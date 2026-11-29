@@ -604,8 +604,8 @@ export function careerHub(
           }
         }
       }
-      const heading = screen === "slots" ? "" : `<div class="cr-heading"><img src="${burners.crest}" alt=""><div><small>CAREER MODE</small><h1 class="${screen === "hub" ? "cr-season-title" : ""}">${screen === "hub" && state ? seasonName(state.season) + " · " + division(state.division) : "Clubhouse"}</h1></div></div>`;
-      shell.innerHTML = `${navigation ? `<header class="cr-hub-header">${heading}${navigation}</header><div class="cr-hub-content${tab === "Team Chat" ? " cr-chat-content" : ""}">${content}</div>` : heading + content}<div class="cr-help menu-legend controller-legend"><span>${hint("Arrows", "LS")} Cursor</span><span>${hint("Enter", "A")} Click</span><button data-action="menu-back">${hint("Esc", "B")} Back</button>${screen === "setup" ? `<button data-action="create">${padBadge("Menu")} Start Career</button>` : ""}</div>`;
+      const heading = screen === "slots" ? "" : `<div class="cr-heading cr-hub-heading"><img src="${burners.crest}" alt=""><div><small>${burners.name}</small><h1>${screen === "setup" ? "New Career" : "Career Mode"}</h1></div>${screen === "hub" && state ? `<span class="cr-season-context">${seasonName(state.season)} · ${division(state.division)}</span>` : ""}</div>`;
+      shell.innerHTML = `${navigation ? `<header class="cr-hub-header">${heading}${navigation}</header><div class="cr-hub-content${tab === "Team Chat" ? " cr-chat-content" : ""}">${content}</div>` : screen === "setup" ? `<header class="cr-hub-header cr-setup-header">${heading}</header>${content}` : content}<div class="cr-help menu-legend controller-legend"><span>${hint("Arrows", "LS")} Cursor</span><span>${hint("Enter", "A")} Click</span><button data-action="menu-back">${hint("Esc", "B")} Back</button>${screen === "setup" ? `<button data-action="create">${padBadge("Menu")} Start Career</button>` : ""}</div>`;
       const target = shell.querySelector<HTMLElement>(
         focus
           ? `[data-action="${focus}"]`

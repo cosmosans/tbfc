@@ -14,9 +14,9 @@
   box-sizing: border-box;
 }
 #career .cr-shell {
-  max-width: 1120px;
   margin: auto;
   padding: clamp(14px, 3vw, 36px);
+  width: 75vw;
 }
 #career .cr-heading {
   justify-self: stretch;
@@ -196,7 +196,6 @@
 }
 #career .cr-shell {
   padding: clamp(10px, 2vw, 24px);
-  width: min(1120px, 100%);
 }
 #career .cr-heading {
   border-color: #872b26;
@@ -634,13 +633,6 @@ button {
   }
 }
 
-#career .cr-season-title {
-  margin-top: -10px;
-}
-.cr-heading:has(.cr-season-title) small {
-  display: block;
-  padding-bottom: 3px;
-}
 .cr-header-player {
   display: flex;
   align-items: center;
@@ -716,19 +708,76 @@ button {
 }
 #career .cr-hub-header {
   display: flow-root;
+  align-self: stretch;
   flex: none;
+  width: auto;
   padding: 15px;
+  padding-top: max(
+    0px,
+    calc(
+      clamp(12px, 3vh, 28px) * var(--career-header-scale, 1) -
+        clamp(10px, 2vw, 24px)
+    )
+  );
+}
+#career .cr-hub-heading {
+  border-bottom: calc(2px * var(--career-header-scale, 1)) solid #872b26;
+  gap: calc(12px * var(--career-header-scale, 1));
+  padding-bottom: calc(10px * var(--career-header-scale, 1));
+  margin-bottom: calc(15px * var(--career-header-scale, 1) - 4px);
+}
+#career .cr-setup-header .cr-hub-heading {
+  margin-bottom: 0;
+}
+#career .cr-hub-heading img {
+  width: calc(clamp(40px, 6vw, 64px) * var(--career-header-scale, 1));
+  height: calc(clamp(40px, 6vw, 64px) * var(--career-header-scale, 1));
+}
+#career .cr-hub-heading small {
+  display: block;
+  font:
+    calc(14px * var(--career-header-scale, 1))/0.85 Upheaval,
+    monospace;
+  color: #ffab7b;
+  text-transform: uppercase;
+}
+#career .cr-hub-heading h1 {
+  margin: 0;
+  font-size: calc(clamp(28px, 4.5vw, 48px) * var(--career-header-scale, 1));
+  line-height: 0.85;
+  letter-spacing: calc(1px * var(--career-header-scale, 1));
+  color: #fff6ef;
+  text-transform: uppercase;
+}
+#career .cr-season-context {
+  margin-left: auto;
+  align-self: flex-end;
+  padding-bottom: 4px;
+  font:
+    clamp(16px, 1.6vw, 22px)/1 Upheaval,
+    monospace;
+  color: #ffb98b;
 }
 #career nav.cr-sections {
+  width: 100%;
+  min-width: 1100px;
   margin-bottom: 0;
-  padding-block: 4px;
+  padding: 4px 0;
   align-items: center;
   justify-content: center;
   flex-wrap: nowrap;
-  gap: clamp(3px, 1vw, 8px);
+  gap: clamp(8px, 1.2vw, 16px);
   background: transparent !important;
+  border: 0;
+}
+#career .cr-sections button:not(.menu-bumper) {
+  min-width: 0;
+  min-height: 64px;
+  padding: 12px 16px;
+  font-size: clamp(20px, 2.2vw, 28px);
 }
 #career .cr-sections button.menu-bumper {
+  flex: none;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -738,7 +787,19 @@ button {
   background: #ca5126;
   color: white;
 }
+@media (max-width: 1200px) {
+  #career nav.cr-sections {
+    min-width: 0;
+  }
+}
 @media (max-width: 650px) {
+  #career .cr-hub-heading {
+    flex-wrap: wrap;
+  }
+  #career .cr-season-context {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
   #career .cr-sections button:not(.menu-bumper) {
     white-space: normal;
     min-width: 0;
@@ -750,12 +811,6 @@ button {
 /* Career pages can use screen space for more information instead of enlarging every row. */
 #career .cr-shell {
   zoom: clamp(0.75, var(--menu-scale, 1), 1.15);
-}
-@media (min-width: 1600px) and (min-height: 900px) {
-  #career .cr-shell {
-    max-width: none;
-    width: min(2200px, 80vw);
-  }
 }
 
 #career .cr-vote-group {
@@ -884,16 +939,15 @@ button {
 #career.cr-hub-open .cr-shell {
   flex: none;
   min-height: 0;
-  margin-block: 0;
 }
 #career .cr-hub-content,
 #career .cr-chat-log {
   min-height: 0;
   overflow: visible;
-  max-width: 1450px;
 }
 #career .cr-hub-content {
   flex: none;
+  width: 100%;
 }
 #career .cr-chat-content,
 #career .cr-chat-content > .cr-panel {

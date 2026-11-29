@@ -20,7 +20,8 @@
 .lu-bench > div {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  flex: 1;
 }
 .lu-heading {
   justify-content: space-between;
@@ -130,15 +131,28 @@
   font-size: 14px;
 }
 .lu-form {
-  width: 100%;
-  max-width: 700px;
-  margin: 14px auto;
+  margin: 15px;
   justify-content: center;
 }
 .lu-form [data-shape] {
   flex: 1;
   min-width: 0;
   white-space: nowrap;
+}
+#lineup .lu-form button.menu-bumper {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+@media (max-width: 1160px) {
+  .lu-form {
+    width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+    transform: none;
+  }
 }
 @media (max-width: 700px) {
   .lu-heading:has(#lu-teams) {
@@ -247,11 +261,7 @@
   white-space: nowrap;
   font-size: clamp(11px, 1.6vw, 17px);
 }
-.lu-bench > div {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
-}
+
 .lu-bench button {
   font-size: 15px !important;
   padding: 5px 1px;
