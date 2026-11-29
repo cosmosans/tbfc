@@ -7,9 +7,6 @@ import {
   builtInHousePresets,
   houseShotProfile,
   randomHouse,
-  saveHousePreset,
-  readHousePresets,
-  deleteHousePreset,
   saveHouseResult,
 } from "../src/houseRules.ts";
 import { targetReached, classicRules } from "../src/matchRules.ts";
@@ -130,21 +127,12 @@ test("super and weak keeper profiles move save probability in opposite direction
   assert.ok(count(0.72) < count(1));
   assert.ok(count(1.2) > count(1));
 });
-test("presets support save, load, overwrite, copy, delete, and corrupt storage", () => {
+test("House Rules results record the match outcome", () => {
   const memory = new Map();
   globalThis.localStorage = {
     getItem: (k) => memory.get(k) ?? null,
     setItem: (k, v) => memory.set(k, v),
   };
-  const a = saveHousePreset(config({ name: "One" }));
-  assert.equal(readHousePresets().length, 1);
-  saveHousePreset(config({ name: "Edited", target: 10 }), a.id);
-  assert.equal(readHousePresets()[0].config.name, "Edited");
-  const copy = saveHousePreset(readHousePresets()[0].config);
-  assert.notEqual(copy.id, a.id);
-  assert.equal(readHousePresets().length, 2);
-  deleteHousePreset(a.id);
-  assert.equal(readHousePresets().length, 1);
   saveHouseResult(config(), {
     score: [2, 0],
     goals: [{ player: "Example", assist: "Teammate" }],
@@ -155,8 +143,6 @@ test("presets support save, load, overwrite, copy, delete, and corrupt storage",
   assert.equal(results[0].physicalGoals, 1);
   assert.equal(results[0].score[0], 2);
   assert.equal(results[0].mode, "houseRules");
-  memory.set("tbfc.house.presets.v1", "invalid");
-  assert.deepEqual(readHousePresets(), []);
 });
 
 test("retired Double Points presets fall back to Standard without losing other settings", () => {

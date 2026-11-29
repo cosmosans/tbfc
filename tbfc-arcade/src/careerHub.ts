@@ -63,6 +63,7 @@ import {
 } from "./careerDevelopment";
 import { playerRatings, ratingLabels } from "./playerRatings";
 import { menuPad, menuDirection } from "./menuPad";
+import { menuCursor } from "./menuCursor";
 import {
   archivedMessages,
   kickoffTime,
@@ -316,6 +317,7 @@ export function careerHub(
     tab = "My Career",
     timer = 0,
     frame = 0;
+  let cursor: ReturnType<typeof menuCursor> | undefined;
   const face = (n: string) =>
     headshots[n]
       ? `<img class="cr-face cr-headshot" src="${headshots[n]}" alt="">`
@@ -350,11 +352,12 @@ export function careerHub(
   let viewingUnread = 0;
   let chosen: Attribute | undefined;
   let setup = defaults();
-  const tabs = ["My Career", "Team Chat", "League table", "Calendar", "Squad"];
+  const tabs = ["My Career", "Team Chat", "League table", "Squad"];
   return new Promise((resolve) => {
     function leave(ticket: Ticket | null) {
       clearTimeout(timer);
       cancelAnimationFrame(frame);
+      cursor?.destroy();
       root.remove();
       main.inert = false;
       resolve(ticket);
@@ -497,7 +500,7 @@ export function careerHub(
               btn("advance", "Advance day", true) +
               btn(
                 timer ? "stop" : "fast",
-                timer ? "Pause calendar" : "Advance to matchday",
+                timer ? "Pause advance" : "Advance to matchday",
               );
           const buckets: Record<"Yes" | "No", string[]> = { Yes: [], No: [] };
           for (const name of roster) {
@@ -613,22 +616,6 @@ export function careerHub(
                 : "Awaiting teams",
             );
           }
-        } else if (tab === "Calendar") {
-          content +=
-            s.schedule
-              .map((games, i) =>
-                panel(
-                  "Week " + (i + 1),
-                  scores(s, i),
-                  games.length && games.every((game) => game.score)
-                    ? "cr-week-complete"
-                    : "",
-                ),
-              )
-              .join("") +
-            (s.schedule.length < 8
-              ? "<p>Weeks 7 and 8 · Playoff opponents are decided by league position and semifinal results.</p>"
-              : "");
         } else if (tab === "Squad") {
           content += panel(
             "Squad",
@@ -637,7 +624,7 @@ export function careerHub(
         }
       }
       const heading = screen === "slots" ? "" : `<div class="cr-heading"><img src="${burners.crest}" alt=""><div><small>CAREER MODE</small><h1 class="${screen === "hub" ? "cr-season-title" : ""}">${screen === "hub" && state ? seasonName(state.season) + " · " + division(state.division) : "Clubhouse"}</h1></div></div>`;
-      shell.innerHTML = `${navigation ? `<header class="cr-hub-header">${heading}${navigation}</header><div class="cr-hub-content${tab === "Team Chat" ? " cr-chat-content" : ""}">${content}</div>` : heading + content}<div class="cr-help menu-legend controller-legend"><span>${hint("Arrows", "LS")} Move</span><span>${hint("Enter", "A")} Select</span><button data-action="menu-back">${hint("Esc", "B")} Back</button></div>`;
+      shell.innerHTML = `${navigation ? `<header class="cr-hub-header">${heading}${navigation}</header><div class="cr-hub-content${tab === "Team Chat" ? " cr-chat-content" : ""}">${content}</div>` : heading + content}<div class="cr-help menu-legend controller-legend"><span>${hint("Arrows", "LS")} ${screen === "hub" ? "Cursor" : "Move"}</span><span>${hint("Enter", "A")} ${screen === "hub" ? "Click" : "Select"}</span><button data-action="menu-back">${hint("Esc", "B")} Back</button></div>`;
       const target = shell.querySelector<HTMLElement>(
         focus
           ? `[data-action="${focus}"]`
@@ -649,6 +636,11 @@ export function careerHub(
       root.classList.toggle("cr-slots-open", screen === "slots");
       scrollArea().scrollTop = previousScroll;
       target?.focus({ preventScroll: true });
+      if (screen === "hub" && !cursor) cursor = menuCursor(root);
+      if (screen !== "hub" && cursor) {
+        cursor.destroy();
+        cursor = undefined;
+      }
       if (screen === "hub" && state) showRecap(state);
     }
     function showRecap(s: Career) {
@@ -1146,8 +1138,11 @@ export function careerHub(
       const p = menuPad(),
         d = p ? menuDirection(p) : "",
         pressed = buttons();
+      const freeCursor =
+        screen === "hub" && !root.hidden && !shell.querySelector("dialog[open]");
+      cursor?.update(freeCursor ? p : undefined, now);
       if (!root.hidden && p) {
-        if (d && (dir !== d || now >= repeatAt)) {
+        if (!freeCursor && d && (dir !== d || now >= repeatAt)) {
           move(d);
           repeatAt = now + (dir === d ? 150 : 380);
         }
@@ -1155,7 +1150,8 @@ export function careerHub(
           const confirm = shell.querySelector<HTMLButtonElement>(
             'dialog[open] [data-action="confirm-delete"]',
           );
-          (confirm ?? (document.activeElement as HTMLElement))?.click();
+          if (freeCursor) cursor?.click();
+          else (confirm ?? (document.activeElement as HTMLElement))?.click();
         }
         if (pressed[1] && !previous[1]) back();
         if (pressed[2] && !previous[2]) changeTab(-1);

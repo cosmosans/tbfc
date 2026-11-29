@@ -1,0 +1,23 @@
+.house-pad-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  box-sizing: border-box;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  z-index: 2147483647;
+  pointer-events: none;
+  background: transparent;
+  box-shadow: 0 0 3px 1px #0008;
+}
+.house-pad-cursor[hidden] {
+  display: none;
+}
+.house-pad-cursor-clickable {
+  box-shadow:
+    0 0 3px 1px #0008,
+    0 0 6px #fff8;
+}

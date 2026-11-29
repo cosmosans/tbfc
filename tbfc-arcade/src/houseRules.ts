@@ -260,51 +260,7 @@ export const builtInHousePresets = [
   preset("THE IMPOSSIBLE WALL", {
     modifiers: ["theWall", "aerialAssist", "superCurve"],
   }),
-  preset("SUNDAY LEAGUE SIMULATOR", { speed: 0.65, ball: "heavy" }),
 ];
-export type HousePreset = {
-  id: string;
-  created: string;
-  updated: string;
-  config: HouseConfig;
-};
-const storageKey = "tbfc.house.presets.v1";
-export function readHousePresets(): HousePreset[] {
-  try {
-    const raw = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-    return Array.isArray(raw)
-      ? raw
-          .filter((p) => p && typeof p.id === "string" && p.config)
-          .slice(0, 50)
-      : [];
-  } catch {
-    return [];
-  }
-}
-export function saveHousePreset(value: unknown, id?: string): HousePreset {
-  const presets = readHousePresets(),
-    existing = presets.find((p) => p.id === id),
-    now = new Date().toISOString();
-  const result = {
-    id: existing?.id ?? crypto.randomUUID(),
-    created: existing?.created ?? now,
-    updated: now,
-    config: validateHouse(value).config,
-  };
-  localStorage.setItem(
-    storageKey,
-    JSON.stringify(
-      [...presets.filter((p) => p.id !== result.id), result].slice(-50),
-    ),
-  );
-  return result;
-}
-export function deleteHousePreset(id: string) {
-  localStorage.setItem(
-    storageKey,
-    JSON.stringify(readHousePresets().filter((p) => p.id !== id)),
-  );
-}
 // Shooting assistance takes the strongest benefit. planShot already applies a
 // 1.15 accuracy bonus for its enhanced profile, so compensate before calling it.
 export function houseShotProfile(

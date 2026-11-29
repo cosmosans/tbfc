@@ -3,7 +3,6 @@ import {
   resolveHouse,
   houseSummary,
   houseShotProfile,
-  saveHousePreset,
   saveHouseResult,
   type HouseConfig,
 } from "./houseRules";
@@ -172,7 +171,12 @@ import {
 import tutorialScene from "./tutorial/scene.json";
 import { dressPark } from "./tutorial/park";
 import { firstTouchSoundtrack } from "./tutorial/soundtrack";
-import { freeDrill, aerialDrill, practicePanel, shotPoints } from "./practiceDrills";
+import {
+  freeDrill,
+  aerialDrill,
+  practicePanel,
+  shotPoints,
+} from "./practiceDrills";
 import { startMenuMusic, type MenuMusic } from "./menuMusic";
 import { mainMenu, mountMenuBackdrop } from "./mainMenu";
 import { matchIntro, prepareMatchIntro } from "./matchIntro";
@@ -3964,15 +3968,15 @@ async function start() {
       // Let an unplayed aerial ball come down to the receiver's feet.
       // A buffered or held shot still meets it in the air.
       const finishing = players.includes(actor)
-        ? (charge?.action === "shot" || queued?.action === "shot")
-        : airBalls && [...airSeatShots.values()].some(
+        ? charge?.action === "shot" || queued?.action === "shot"
+        : airBalls &&
+          [...airSeatShots.values()].some(
             (input) => input.side === 1 && performance.now() <= input.expires,
           );
       const contactHeight = finishing
         ? 1.35 * (airBalls ? airBallsProfile.contact : 1)
         : 0.84;
-      if (ballPos.y > contactHeight || distance >= closest)
-        continue;
+      if (ballPos.y > contactHeight || distance >= closest) continue;
       closest = distance;
       winner = actor;
     }
@@ -5819,7 +5823,11 @@ async function start() {
       }
     }
   }
-  function beginStrikeWindup(actor: typeof sean, style: string | null, burn: boolean) {
+  function beginStrikeWindup(
+    actor: typeof sean,
+    style: string | null,
+    burn: boolean,
+  ) {
     held = false;
     inFlight = false;
     blastShooter = actor;
@@ -5827,21 +5835,27 @@ async function start() {
     windupBurn = burn;
     aerialApproach.copy(ball.position);
     // Aim the moving ball at the contact pose, then release it on that frame.
-    const contactAge = style === "HEADER" ? 0.30 : 0.24;
+    const contactAge = style === "HEADER" ? 0.3 : 0.24;
     const animationDuration = ["Pam", "José"].includes(actor.displayName)
       ? headerAnimationSeconds
       : 0.42;
     const lift = style
-      ? Math.sin(Math.PI * contactAge / animationDuration) *
+      ? Math.sin((Math.PI * contactAge) / animationDuration) *
         (style === "VOLLEY" ? 0.19 : 0.305)
       : 0;
     const [fx, fz] = dirs[actor.face];
     const length = Math.hypot(fx, fz);
-    const reach = style === "HEADER" ? 0.18 : 0.40;
+    const reach = style === "HEADER" ? 0.18 : 0.4;
     aerialContact.set(
-      actor.sprite.position.x + fx / length * reach,
-      (style === "HEADER" ? 1.30 : style === "BICYCLE KICK" ? 1.05 : style ? 0.40 : restingHeight) + lift,
-      actor.sprite.position.z + fz / length * reach,
+      actor.sprite.position.x + (fx / length) * reach,
+      (style === "HEADER"
+        ? 1.3
+        : style === "BICYCLE KICK"
+          ? 1.05
+          : style
+            ? 0.4
+            : restingHeight) + lift,
+      actor.sprite.position.z + (fz / length) * reach,
     );
     if (style) jumps.delete(actor);
     blastWindup = 0;
@@ -5854,7 +5868,8 @@ async function start() {
         attackSign * fieldX - shooter.sprite.position.x,
         -shooter.sprite.position.z,
       );
-      const style = aerial && players[aerial.index] === shooter ? aerial.style : null;
+      const style =
+        aerial && players[aerial.index] === shooter ? aerial.style : null;
       beginStrikeWindup(shooter, style, true);
       return;
     }
@@ -7975,8 +7990,14 @@ async function start() {
           lastHome = lastAway = -1;
           syncSeats();
           for (const seat of seats) {
-            const pad = seat.device < 0 ? undefined : navigator.getGamepads()[seat.device];
-            buttons.set(seat, Array.from(pad?.buttons ?? [], (button) => button.pressed));
+            const pad =
+              seat.device < 0
+                ? undefined
+                : navigator.getGamepads()[seat.device];
+            buttons.set(
+              seat,
+              Array.from(pad?.buttons ?? [], (button) => button.pressed),
+            );
           }
           aiHome = !seats.some((s) => s.side === -1);
           simulation = false;
@@ -9928,16 +9949,6 @@ async function start() {
       };
       proceed.before(rematch);
       if (house) {
-        const save = document.createElement("button");
-        save.textContent = "Save Rules";
-        save.onclick = () => {
-          try {
-            saveHousePreset(house.config);
-            save.textContent = "Rules saved";
-          } catch {
-            save.textContent = "Unable to save";
-          }
-        };
         const edit = document.createElement("button");
         edit.textContent = "Edit Rules";
         edit.onclick = () => {
@@ -9958,7 +9969,7 @@ async function start() {
           history.replaceState({ ...history.state, houseMainMenu: true }, "");
           void finish();
         };
-        proceed.before(save, edit, menu);
+        proceed.before(edit, menu);
       }
     }
     async function finish() {
@@ -10346,11 +10357,9 @@ async function start() {
                         : "Friendly",
       modeGuide: house
         ? houseSummary(house.config).slice(0, 7).join(" · ")
-        : airBalls
-          ? "HEADERS. VOLLEYS. SET PIECES. · GROUNDED GOALS DON’T COUNT. · KEEP IT UP!"
-          : mystery
-            ? "THE RULES CHANGE EVERY 30 SECONDS · EXPECT THE UNEXPECTED"
-            : undefined,
+        : mystery
+          ? "RULES CHANGE EVERY 30 SECONDS · EXPECT THE UNEXPECTED"
+          : undefined,
       ...careerDetails,
       exitPreview: introTest
         ? () => {
@@ -10393,7 +10402,15 @@ async function start() {
     const elapsed = Math.max(0, now - (last ?? now)) / 1000,
       dt =
         Math.min(0.04, elapsed) *
-        (blastShooter ? (strikeWindup ? 0.25 : 0) : impactTime > 0 ? 0.08 : celebrating ? 0.38 : 1) *
+        (blastShooter
+          ? strikeWindup
+            ? 0.25
+            : 0
+          : impactTime > 0
+            ? 0.08
+            : celebrating
+              ? 0.38
+              : 1) *
         (house?.config.speed ??
           (mysteryOn("turbo") ? 1.5 : mysteryOn("slowMotion") ? 0.65 : 1));
     last = now;
@@ -10555,21 +10572,35 @@ async function start() {
         blastShooter.age = progress * 0.34;
         if (strikeWindup) {
           if (aerial && players[aerial.index] === blastShooter)
-            aerial.age = progress * (aerial.style === "HEADER" ? 0.30 : 0.24);
+            aerial.age = progress * (aerial.style === "HEADER" ? 0.3 : 0.24);
           ball.position.lerpVectors(aerialApproach, aerialContact, progress);
           updateSpin();
           // Keep the surrounding action moving at quarter speed during contact.
           // Possession stays reserved until the strike has left the shooter.
           for (const actor of outfield) {
-            if (actor === blastShooter || actor.penalty || !actor.sprite.visible) continue;
+            if (
+              actor === blastShooter ||
+              actor.penalty ||
+              !actor.sprite.visible
+            )
+              continue;
             if (actor.moving && actor.age < 0) {
               const [x, z] = dirs[actor.face];
-              const step = 3 * dt / Math.hypot(x, z);
-              actor.sprite.position.x = T.MathUtils.clamp(actor.sprite.position.x + x * step, -fieldX, fieldX);
-              actor.sprite.position.z = T.MathUtils.clamp(actor.sprite.position.z + z * step, -fieldZ, fieldZ);
+              const step = (3 * dt) / Math.hypot(x, z);
+              actor.sprite.position.x = T.MathUtils.clamp(
+                actor.sprite.position.x + x * step,
+                -fieldX,
+                fieldX,
+              );
+              actor.sprite.position.z = T.MathUtils.clamp(
+                actor.sprite.position.z + z * step,
+                -fieldZ,
+                fieldZ,
+              );
               actor.runClock += dt;
             }
-            if (actor.age >= 0 && (actor.age += dt) > kickAnimationSeconds) actor.age = -1;
+            if (actor.age >= 0 && (actor.age += dt) > kickAnimationSeconds)
+              actor.age = -1;
           }
           for (const [actor, age] of jumps) {
             if (age + dt >= 0.92) jumps.delete(actor);
@@ -12009,9 +12040,9 @@ async function start() {
                 start,
                 end: new T.Vector3(-end * 4, restingHeight, side * 3),
               };
-            el("shotResult").textContent = "NO GOAL! · AERIAL FINISHES ONLY!";
+            el("shotResult").textContent = "NO GOAL!";
             noticeTime = 2;
-            goalBanner.textContent = "NO GOAL! · KEEP IT UP!";
+            goalBanner.textContent = "NO GOAL!";
             goalBanner.hidden = false;
             airInvalidUntil = now + 1800;
             requestAnimationFrame(tick);
@@ -13501,7 +13532,8 @@ async function start() {
     );
     if (!shot) blastFlying = false;
     for (const [i, ember] of flames.entries()) {
-      ember.visible = ((!!blastShooter && windupBurn) || blastFlying) && replay.cut < 0;
+      ember.visible =
+        ((!!blastShooter && windupBurn) || blastFlying) && replay.cut < 0;
       if (!ember.visible) continue;
       if (blastShooter) {
         const angle = (i * Math.PI) / 6 + blastWindup * 9,

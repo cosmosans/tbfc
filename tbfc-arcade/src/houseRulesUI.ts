@@ -7,13 +7,18 @@ import {
   validateHouse,
   houseSummary,
   builtInHousePresets,
-  readHousePresets,
-  saveHousePreset,
-  deleteHousePreset,
   randomHouse,
   type HouseConfig,
 } from "./houseRules";
 import "./houseRules.css";
+import carnageIcon from "./art/house-presets/absolute-carnage.png";
+import frozenIcon from "./art/house-presets/hell-has-frozen-over.png";
+import lunarIcon from "./art/house-presets/lunar-football.png";
+import worldieIcon from "./art/house-presets/worldie-factory.png";
+import burnerIcon from "./art/house-presets/last-burner.png";
+import streetIcon from "./art/house-presets/street-fight.png";
+import wallIcon from "./art/house-presets/impossible-wall.png";
+
 import { settingsOptions, type MatchSettings } from "./matchSettings";
 import { courtPresets, type CourtPreset } from "./matchRules";
 const escape = (s: string) =>
@@ -24,6 +29,43 @@ const escape = (s: string) =>
         c
       ]!,
   );
+const presetLooks = [
+  {
+    icon: carnageIcon,
+    tone: "carnage",
+    summary: "No rules. Full speed. Everyone burns.",
+  },
+  {
+    icon: frozenIcon,
+    tone: "frozen",
+    summary: "An icy pitch with every player on fire.",
+  },
+  {
+    icon: lunarIcon,
+    tone: "lunar",
+    summary: "Low gravity and wild curling shots.",
+  },
+  {
+    icon: worldieIcon,
+    tone: "worldie",
+    summary: "Long shots and outrageous curves.",
+  },
+  {
+    icon: burnerIcon,
+    tone: "burner",
+    summary: "Survive each goal in a fiery race to ten.",
+  },
+  {
+    icon: streetIcon,
+    tone: "street",
+    summary: "Three a side. Five goals. No rules.",
+  },
+  {
+    icon: wallIcon,
+    tone: "wall",
+    summary: "Beat a keeper who feels impossible.",
+  },
+] as const;
 const options = {
   format: ["classic", "street3", "street5"],
   lifecycle: ["timed", "target", "golden"],
@@ -58,8 +100,7 @@ export function houseBuilder(
     root.classList.add("house-screen", "house-builder");
     root.setAttribute("aria-label", "House Rules builder");
     let { config, issues } = validateHouse(initial),
-      category = "Format",
-      selectedId: string | undefined;
+      category = "Format";
     const categories = [
       "Format",
       "Player Mods",
@@ -184,22 +225,15 @@ export function houseBuilder(
           .join("");
       }
       if (category === "Presets")
-        fields = `<label class="house-name">Preset name<input type="text" data-name maxlength="40" value="${escape(config.name)}" placeholder="My House Rules"></label><div class="house-actions"><button data-action="save">${selectedId ? "Overwrite selected preset" : "Save new preset"}</button><button data-action="duplicate">Save a copy</button>${selectedId ? '<button data-action="delete">Delete selected preset</button>' : ""}</div><h3>Built-in presets</h3>${builtInHousePresets.map((p, i) => `<button data-built="${i}">${escape(p.name)}</button>`).join("")}<h3>Your presets</h3>${
-          readHousePresets()
-            .map(
-              (p) =>
-                `<button data-saved="${escape(p.id)}">${escape(validateHouse(p.config).config.name)}</button>`,
-            )
-            .join("") || "<p>No saved presets yet.</p>"
-        }`;
-      root.innerHTML = `<div class="house-shell"><h1>HOUSE RULES</h1><div class="house-layout"><nav aria-label="Rules categories"><button class="house-bumper" data-tab-step="-1" data-pad-button="4" aria-label="Previous tab">${padBadge("LB")}</button><div class="house-tabs">${categories.map((c) => `<button data-category="${c}" aria-pressed="${c === category}">${c}</button>`).join("")}</div><button class="house-bumper" data-tab-step="1" data-pad-button="5" aria-label="Next tab">${padBadge("RB")}</button></nav><section class="house-fields" aria-label="${category}">${fields}</section><aside aria-label="Current rules"><h2>YOUR RULES</h2><ul>${houseSummary(
+        fields = `<h3>Built-in presets</h3>${builtInHousePresets.map((p, i) => `<button class="house-preset-card house-preset--${presetLooks[i].tone}" data-built="${i}" aria-pressed="${config.name === p.name}"><span class="house-preset-icon" aria-hidden="true"><img src="${presetLooks[i].icon}" alt=""></span><span class="house-preset-copy"><strong>${escape(p.name)}</strong><small>${presetLooks[i].summary}</small></span><span class="house-preset-arrow" aria-hidden="true">›</span></button>`).join("")}`;
+      root.innerHTML = `<div class="house-shell"><h1>HOUSE RULES</h1><div class="house-layout"><nav aria-label="Rules categories"><button class="house-bumper" data-tab-step="-1" data-pad-button="4" aria-label="Previous tab">${padBadge("LB")}</button><div class="house-tabs">${categories.map((c) => `<button data-category="${c}" aria-pressed="${c === category}">${c}</button>`).join("")}</div><button class="house-bumper" data-tab-step="1" data-pad-button="5" aria-label="Next tab">${padBadge("RB")}</button></nav><section class="house-fields" aria-label="${category}">${fields}</section><aside aria-label="Match rules"><h3>MATCH RULES</h3><div class="house-rules-summary"><ul style="margin-block: 0;">${houseSummary(
         config,
       )
         .slice(1)
         .map((s) => `<li>${escape(s)}</li>`)
         .join(
           "",
-        )}</ul><p class="house-notice" role="status">${issues.map(escape).join(" ")}</p></aside></div><footer class="menu-legend controller-legend"><button data-back>${padBadge("B")} Back</button><span>${padBadge("LS")} Cursor</span><span>${padBadge("A")} Click</span><button data-action="random" data-pad-button="2">${padBadge("X")} Randomize</button><button data-action="reset" data-pad-button="3">${padBadge("Y")} Reset</button><button data-next>${padBadge("Menu")} Continue</button></footer></div>`;
+        )}</ul></div></aside></div><footer class="menu-legend controller-legend"><button data-back>${padBadge("B")} Back</button><span>${padBadge("LS")} Cursor</span><span>${padBadge("A")} Click</span><button data-action="random" data-pad-button="2">${padBadge("X")} Randomize</button><button data-action="reset" data-pad-button="3">${padBadge("Y")} Reset</button><button data-next>${padBadge("Menu")} Continue</button></footer></div>`;
       if (focus) root.querySelector<HTMLElement>(focus)?.focus();
     }
     function commit(value: unknown, focus?: string) {
@@ -208,13 +242,6 @@ export function houseBuilder(
       issues = checked.issues;
       draw(focus);
     }
-    root.oninput = (e) => {
-      const input = e.target as HTMLInputElement;
-      if (input.hasAttribute("data-name")) {
-        config.name = input.value;
-        return;
-      }
-    };
     root.onclick = (e) => {
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
       if (!b || b.disabled) return;
@@ -260,47 +287,17 @@ export function houseBuilder(
         }
         commit({ ...config, modifiers: mods }, `[data-toggle="${id}"]`);
       } else if (b.dataset.built !== undefined) {
-        selectedId = undefined;
         commit(
           builtInHousePresets[Number(b.dataset.built)],
           `[data-built="${b.dataset.built}"]`,
         );
-      } else if (b.dataset.saved) {
-        const p = readHousePresets().find((p) => p.id === b.dataset.saved);
-        if (p) {
-          selectedId = p.id;
-          commit(p.config, `[data-saved="${p.id}"]`);
-        }
       } else if (b.dataset.action) {
         const action = b.dataset.action;
         if (action === "reset") {
-          selectedId = undefined;
           commit(houseDefaults(), '[data-action="reset"]');
         } else if (action === "random") {
-          selectedId = undefined;
           commit(randomHouse(), '[data-action="random"]');
-        } else
-          try {
-            if (action === "delete" && selectedId) {
-              deleteHousePreset(selectedId);
-              selectedId = undefined;
-              issues = ["Preset deleted."];
-            } else {
-              const saved = saveHousePreset(
-                { ...config, name: config.name || "My House Rules" },
-                action === "save" ? selectedId : undefined,
-              );
-              selectedId = saved.id;
-              config = saved.config;
-              issues = ["Preset saved."];
-            }
-            draw('[data-action="save"]');
-          } catch {
-            issues = [
-              "Unable to save presets in this browser. Your current rules are still ready to play.",
-            ];
-            draw();
-          }
+        }
       }
     };
     draw('[data-category="Format"]');
@@ -309,7 +306,7 @@ export function houseBuilder(
 export function houseRulesReview(config: HouseConfig): Promise<boolean | null> {
   return screen((root, finish) => {
     root.classList.add("house-screen");
-    root.innerHTML = `<div class="house-review"><h1>HOUSE RULES</h1><p class="house-rules-text">${houseSummary(config).slice(1).map(escape).join(' • ')}</p><div class="menu-legend controller-legend"><button data-back>${padBadge("B")} Edit Rules</button><button data-next>${padBadge("Menu")} Play Match</button></div></div>`;
+    root.innerHTML = `<div class="house-review"><h1>HOUSE RULES</h1><p class="house-rules-text">${houseSummary(config).slice(1).map(escape).join(" • ")}</p><div class="menu-legend controller-legend"><button data-back>${padBadge("B")} Edit Rules</button><button data-next>${padBadge("Menu")} Play Match</button></div></div>`;
     root.querySelector<HTMLButtonElement>("[data-back]")!.onclick = () =>
       finish(null);
     root.querySelector<HTMLButtonElement>("[data-next]")!.onclick = () =>

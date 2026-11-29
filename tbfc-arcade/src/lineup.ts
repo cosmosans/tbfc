@@ -451,12 +451,7 @@ export function selectLineup(
         rules: street
           ? ""
           : renderMarkup(lineupClassicRulesTemplate, {
-              slot01: match ? shape + " · " : "",
               slot02: availableWomen(slots),
-              slot03:
-                match && !slots.slice(count).some(Boolean)
-                  ? " · No substitutes named"
-                  : "",
             }),
         chemistry: chemistry
           ? renderMarkup(lineupChemistryTemplate, {

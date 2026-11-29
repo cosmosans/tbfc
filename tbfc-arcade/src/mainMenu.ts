@@ -116,6 +116,9 @@ export function mainMenu(
     | "debug"
     | Extract<Destination, { kind: "matchIntro" }> = "menu",
 ): Promise<Destination> {
+  const debugMenuEnabled = ["localhost", "127.0.0.1", "[::1]"].includes(
+    location.hostname,
+  );
   const root = document.createElement("section");
   root.id = "main-menu";
   root.tabIndex = -1; // The button-free title screen still receives keyboard input.
@@ -156,6 +159,7 @@ export function mainMenu(
       return `<button data-action="${action}" aria-label="${label}" aria-pressed="${on}"><span>${label} <span class="menu-toggle-state">${on ? "On" : "Off"}</span></span></button>`;
     }
     function draw(next: typeof screen, returnFocus = "first") {
+      if (next === "debug" && !debugMenuEnabled) next = "menu";
       if (screen && screen !== "intro" && screen !== "loading")
         audio.menu(next === "menu" ? "nav" : "success");
       screen = next;
@@ -169,7 +173,7 @@ export function mainMenu(
       if (next === "menu")
         shell.innerHTML =
           title +
-          '<nav class="menu-ball-options" aria-label="Main menu"><button class="menu-kick" data-action="kick"><span>Kick Off</span></button><button data-action="career"><span>Career Mode</span></button><button class="menu-practice" data-action="practice"><span>Practice</span></button><button data-action="settings"><span>Settings</span></button><button data-action="debug"><span>Debug</span></button></nav>';
+          `<nav class="menu-ball-options" aria-label="Main menu"><button class="menu-kick" data-action="kick"><span>Kick Off</span></button><button data-action="career"><span>Career Mode</span></button><button class="menu-practice" data-action="practice"><span>Practice</span></button><button data-action="settings"><span>Settings</span></button>${debugMenuEnabled ? '<button data-action="debug"><span>Debug</span></button>' : ""}</nav>`;
       if (next === "debug")
         shell.innerHTML =
           '<h1 id="menu-title">Debug</h1><nav aria-label="Debug"><button data-action="gulchTest">The Gulch · 3v3</button><button data-action="spriteViewer">Sprite Viewer</button><button data-action="celebrations">Goal Celebrations</button><button data-action="introWorkshop">Match Intros</button><button data-action="weatherLab">Weather Playground</button><button data-action="curveLab">Shot Curve Lab</button><button data-action="penalties">Penalty Shootout Test</button><button data-action="burnLab">On Fire Scrimmage</button><button data-action="stadiumTest">Stadium Test</button></nav>';

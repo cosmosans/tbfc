@@ -58,7 +58,6 @@
   color: #ffefdc;
   background: #30251e;
   border: 1px solid #866347;
-  border-radius: 3px;
   padding: 8px 12px;
   cursor: pointer;
 }
@@ -66,6 +65,16 @@
 #career button:focus-visible,
 #career select:focus-visible {
   outline: 2px solid #f6a064;
+}
+#career.house-cursor-active button:focus {
+  outline: none;
+}
+#career button.house-cursor-hover,
+#career summary.house-cursor-hover {
+  outline: 3px solid #fff3b0;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #16100b;
+  border-color: #fff3b0;
 }
 #career button.primary {
   background: #a94017;
@@ -82,7 +91,7 @@
 }
 #career section.cr-panel {
   background: #1d1916;
-  border: 1px solid #614736;
+  border: 2px solid #513728;
   padding: 20px;
   margin: 0 0 12px;
   max-width: 1000px;
@@ -218,13 +227,15 @@
 button {
   outline: none !important;
   box-shadow: none !important;
+  border-radius: 0px;
 }
 
 #career button {
   background: #0c0806;
-  border: 1px solid #69403a;
+  border: 2px solid #69403a;
   color: #fff6ef;
   min-height: 35px;
+  border-radius: 0px !important;
 }
 #career button[aria-pressed="true"],
 #career button[aria-current="page"],
@@ -233,21 +244,13 @@ button {
   color: white;
   border-color: #ff9665;
 }
-#career button:focus,
-#career summary:focus {
-  /* outline: 2px solid #ffb279;
-  outline-offset: 2px;
-  z-index: 1;
-  box-shadow: 0 0 0 4px #28120c; */
-}
+
 #career nav button {
   flex: 1;
   white-space: nowrap;
 }
 #career section.cr-panel {
   background: #191310;
-  border-color: #50342c;
-  padding: clamp(10px, 1.4vw, 18px);
 }
 #career .cr-crest {
   width: 20px;
@@ -488,7 +491,7 @@ button {
   margin: 0 0 12px;
   padding: 0;
   background: rgba(0, 0, 0, 0.75);
-  border: 1px solid #69403a;
+  border: 2px solid #69403a;
 }
 #career .cr-week::before {
   content: "";
@@ -888,10 +891,6 @@ button {
   }
 }
 
-#career .cr-week-complete {
-  opacity: 0.4;
-}
-
 #career .cr-unread {
   display: inline-block;
   position: relative;
@@ -951,6 +950,7 @@ button {
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
+  max-width: 1450px;
 }
 #career .cr-hub-content {
   flex: 1;
@@ -960,6 +960,7 @@ button {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  min-width: 50vw;
 }
 #career .cr-chat-content > .cr-panel {
   min-height: 0;

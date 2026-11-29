@@ -226,17 +226,23 @@
   margin: 20px auto;
   text-align: center;
 }
-.house-pause-summary h3 { text-align: center; }
+.house-pause-summary h3 {
+  text-align: center;
+}
 .house-review.house-environment {
   box-sizing: border-box;
   width: min(860px, 96vw);
   max-width: 860px;
 }
 .house-layout aside {
+  margin-top: 20px;
+  font: 16px/1.4 var(--ui-font);
+  height: fit-content;
+}
+.house-rules-summary {
   padding: 12px;
   background: #0e0b0a;
-  border: 1px solid #6b4438;
-  font: 16px/1.4 var(--ui-font);
+  border: 2px solid #6b4438;
 }
 .house-layout ul,
 .house-review ul {
@@ -245,6 +251,10 @@
 .house-layout li {
   margin-bottom: 6px;
 }
+.house-layout li:last-child {
+  margin-bottom: 0px;
+}
+
 .house-notice {
   color: #ffd073;
   margin: 12px 0 !important;
@@ -256,23 +266,6 @@
 .house-shell footer button {
   background: transparent;
   border: 0;
-}
-.house-name {
-  display: grid;
-  gap: 8px;
-}
-.house-name input {
-  padding: 10px;
-  color: #fff3d8;
-  background: #0e0b0a;
-  border: 2px solid #6b4438;
-  font: 18px var(--ui-font);
-}
-.house-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 12px 0;
 }
 .house-review {
   max-width: 740px;
@@ -315,29 +308,6 @@
 }
 
 /* The pointer shows the actual click target; selection remains orange. */
-.house-pad-cursor {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 26px;
-  height: 26px;
-  margin: -13px 0 0 -13px;
-  box-sizing: border-box;
-  border: 4px solid #fff;
-  border-radius: 50%;
-  z-index: 2147483647;
-  pointer-events: none;
-  background: transparent;
-  box-shadow: 0 0 3px 1px #0008;
-}
-.house-pad-cursor[hidden] {
-  display: none;
-}
-.house-pad-cursor-clickable {
-  box-shadow:
-    0 0 3px 1px #0008,
-    0 0 6px #fff8;
-}
 .house-cursor-active button:focus {
   outline: none !important;
   box-shadow: none !important;
@@ -351,4 +321,124 @@
 .house-screen input.house-cursor-hover {
   outline: 3px solid #fff3b0;
   outline-offset: 2px;
+}
+
+/* The built-in rulesets read as distinct modes, while preserving the button targets. */
+.house-fields > h3,
+.house-layout aside > h3 {
+  margin: 28px 0 14px;
+  color: #ffb37c;
+  font:
+    19px Upheaval,
+    monospace;
+}
+.house-fields > .house-preset-card {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 92px;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-color: #745043;
+  border-radius: 0px;
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease;
+}
+.house-preset-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--preset-color);
+}
+.house-fields > .house-preset-card[aria-pressed="true"] {
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--preset-color) 28%, #17100e),
+    #1b110e 85%
+  );
+  border-color: var(--preset-color);
+}
+.house-preset-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--preset-color);
+  border-radius: 0;
+  color: #fff3d8;
+  background: color-mix(in srgb, var(--preset-color) 34%, #100a0a);
+  font:
+    34px/1 Upheaval,
+    monospace;
+  text-shadow: 0 2px #000b;
+}
+.house-preset-icon img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.house-preset-copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.house-preset-copy strong {
+  font:
+    19px/1.1 Upheaval,
+    monospace;
+}
+.house-preset-copy small {
+  color: #d6c5b5;
+  font: 14px/1.25 var(--ui-font);
+}
+.house-preset-arrow {
+  color: var(--preset-color);
+  font:
+    32px/1 Upheaval,
+    monospace;
+}
+.house-preset--carnage {
+  --preset-color: #ef6535;
+}
+.house-preset--frozen {
+  --preset-color: #8ed8f8;
+}
+.house-preset--lunar {
+  --preset-color: #b8a5fa;
+}
+.house-preset--worldie {
+  --preset-color: #ffca65;
+}
+.house-preset--burner {
+  --preset-color: #f08a48;
+}
+.house-preset--street {
+  --preset-color: #e86d72;
+}
+.house-preset--wall {
+  --preset-color: #7fc6d4;
+}
+.house-preset--sunday {
+  --preset-color: #a5c781;
+}
+@media (max-width: 520px) {
+  .house-fields > .house-preset-card {
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    gap: 10px;
+    min-height: 78px;
+    padding: 9px;
+  }
+  .house-preset-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 27px;
+  }
+  .house-preset-copy strong {
+    font-size: 16px;
+  }
+  .house-preset-copy small {
+    font-size: 12px;
+  }
 }

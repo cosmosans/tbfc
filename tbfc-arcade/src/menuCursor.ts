@@ -1,4 +1,6 @@
 /** Free-moving controller pointer for settings screens. Coordinates are viewport pixels. */
+import "./menuCursor.css";
+
 export function menuCursor(root: HTMLElement) {
   const pointer = document.createElement('div');
   pointer.className = 'house-pad-cursor';
@@ -61,7 +63,7 @@ export function menuCursor(root: HTMLElement) {
         break;
       }
       element = hit();
-      const next = element?.closest<HTMLElement>('button:enabled,input:enabled') ?? null;
+      const next = element?.closest<HTMLElement>('button:enabled,input:enabled,summary') ?? null;
       if (next !== hovered) {
         clearHover();
         hovered = next;
@@ -70,7 +72,7 @@ export function menuCursor(root: HTMLElement) {
       pointer.classList.toggle('house-pad-cursor-clickable', !!hovered);
     },
     click() {
-      const target = hit()?.closest<HTMLElement>('button:enabled,input:enabled');
+      const target = hit()?.closest<HTMLElement>('button:enabled,input:enabled,summary');
       if (!target || pointer.hidden) return;
       target.focus({preventScroll: true});
       target.click();
