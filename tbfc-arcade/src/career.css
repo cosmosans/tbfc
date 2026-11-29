@@ -236,6 +236,7 @@ button {
   color: #fff6ef;
   min-height: 35px;
   border-radius: 0px !important;
+  flex: 1;
 }
 #career button[aria-pressed="true"],
 #career button[aria-current="page"],
@@ -465,17 +466,12 @@ button {
 }
 #career .cr-setup .cr-roster {
   margin-bottom: 16px;
+  min-width: 450px;
 }
 #career .cr-setup > .cr-panel:last-child {
   display: flex;
   flex-direction: column;
 }
-#career .cr-start {
-  justify-content: space-between;
-  margin: auto 0 0;
-  padding-top: 12px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   #career .cr-track i {
     transition: transform 0.3s ease-out;
@@ -527,66 +523,6 @@ button {
 #career .cr-week small {
   font-size: clamp(9px, 1.3vw, 12px);
   color: #ffb37a;
-}
-
-#career .cr-squad-table {
-  table-layout: fixed;
-}
-#career .cr-squad-table th {
-  font-weight: 700;
-  color: #ffc094;
-  padding: 8px 10px;
-  text-align: center;
-  border-bottom: 2px solid #80513a;
-}
-#career .cr-squad-table th:first-child {
-  width: 34%;
-  text-align: left;
-}
-#career .cr-squad-table th:nth-child(2) {
-  width: 26%;
-  text-align: left;
-}
-#career .cr-squad-table th:nth-child(3) {
-  width: 24%;
-}
-#career .cr-squad-table th:nth-child(4) {
-  width: 16%;
-}
-#career .cr-squad-table td {
-  padding: 8px 10px;
-}
-#career .cr-squad-table .cr-squad-player {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-align: left;
-  font-weight: 700;
-}
-#career .cr-squad-table .cr-squad-position {
-  text-align: left;
-}
-#career .cr-squad-table .cr-squad-count {
-  text-align: center;
-  font-size: 2em;
-  font-weight: 700;
-  line-height: 1;
-}
-@media (max-width: 640px) {
-  #career .cr-squad-table th,
-  #career .cr-squad-table td {
-    padding: 7px 3px;
-  }
-  #career .cr-squad-table .cr-squad-player {
-    gap: 3px;
-  }
-  #career .cr-squad-table .cr-squad-player .cr-face {
-    width: 26px;
-    height: 26px;
-  }
-  #career .cr-squad-table .cr-squad-count {
-    font-size: 24px;
-  }
 }
 
 #career .cr-bracket {
@@ -919,7 +855,6 @@ button {
 #career .cr-chat-log .lb-row {
   margin-block: 12px;
 }
-
 #career [aria-current="page"] .cr-unread {
   --bubble: #000;
 }
@@ -941,31 +876,30 @@ button {
 #career.cr-hub-open {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: auto;
 }
 #career.cr-hub-open[hidden] {
   display: none;
 }
 #career.cr-hub-open .cr-shell {
-  flex: 1;
+  flex: none;
   min-height: 0;
   margin-block: 0;
 }
 #career .cr-hub-content,
 #career .cr-chat-log {
   min-height: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
+  overflow: visible;
   max-width: 1450px;
 }
 #career .cr-hub-content {
-  flex: 1;
+  flex: none;
 }
 #career .cr-chat-content,
 #career .cr-chat-content > .cr-panel {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: visible;
   min-width: 50vw;
 }
 #career .cr-chat-content > .cr-panel {
@@ -973,6 +907,9 @@ button {
 }
 #career .cr-chat-content h2,
 #career .cr-help {
+  flex: none;
+}
+#career .cr-help > button {
   flex: none;
 }
 

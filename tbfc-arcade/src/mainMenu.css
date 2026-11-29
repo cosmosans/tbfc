@@ -166,7 +166,9 @@
   color: #fff2dc;
   background: linear-gradient(100deg, #8c300d, #c64b14 50%, #8c300d);
   clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
-  font: 12px/1.1 Upheaval, monospace;
+  font:
+    12px/1.1 Upheaval,
+    monospace;
   letter-spacing: 0.3em;
   white-space: nowrap;
   text-shadow: 0 2px #56210e;
@@ -393,6 +395,7 @@ body:has(> .menu-broadcast) :is(#main-menu, #team-select, #lineup) {
   padding-inline-start: 1.3em;
   text-align: left;
   font: clamp(15px, 2.5vh, 20px)/1.45 var(--ui-font);
+  font-size: 10px;
 }
 .menu-release-notes li + li {
   margin-top: 0.55em;
@@ -461,9 +464,27 @@ body:has(> .career-backdrop) :is(#career, #lineup, #team-select) {
   white-space: nowrap;
   text-transform: uppercase;
 }
-.menu-release-notes .change-tag--bug-fix { color: #ffa8a8; background: #622629; }
-.menu-release-notes .change-tag--visuals { color: #f3b8f9; background: #4b2856; }
-.menu-release-notes .change-tag--environments { color: #aee3a8; background: #28503a; }
-.menu-release-notes .change-tag--feature { color: #ffbd8c; background: #65351e; }
-.menu-release-notes .change-tag--mechanic-tweak { color: #9ed3ff; background: #254868; }
-.menu-release-notes .change-tag--ui { color: #f8d893; background: #5b4825; }
+.menu-release-notes .change-tag--bug-fix {
+  color: #ffa8a8;
+  background: #622629;
+}
+.menu-release-notes .change-tag--visuals {
+  color: #f3b8f9;
+  background: #4b2856;
+}
+.menu-release-notes .change-tag--environments {
+  color: #aee3a8;
+  background: #28503a;
+}
+.menu-release-notes .change-tag--feature {
+  color: #ffbd8c;
+  background: #65351e;
+}
+.menu-release-notes .change-tag--mechanic-tweak {
+  color: #9ed3ff;
+  background: #254868;
+}
+.menu-release-notes .change-tag--ui {
+  color: #f8d893;
+  background: #5b4825;
+}

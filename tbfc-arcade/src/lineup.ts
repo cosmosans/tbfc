@@ -852,7 +852,11 @@ export function selectLineup(
           draw(candidate ? "name-" + names.indexOf(candidate) : "lu-legend-back");
           return;
         }
-        draw(b.id);
+        const firstAvailable =
+          target >= count && !slots[target]
+            ? names.find((name) => !slots.includes(name))
+            : undefined;
+        draw(firstAvailable ? "name-" + names.indexOf(firstAvailable) : b.id);
         return;
       }
       if (b.dataset.name && editing >= 0) {

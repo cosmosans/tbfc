@@ -40,7 +40,7 @@ import joseHead from "./art/headshots/jose.png?url";
 import pamHead from "./art/headshots/pam.png?url";
 import stubbsHead from "./art/headshots/stubbs.png?url";
 import spencerHead from "./art/headshots/spencer.png?url";
-import { hint, menuBumper } from "./screenUI";
+import { hint, menuBumper, padBadge } from "./screenUI";
 import { scoreRow } from "./leagueBoard";
 import {
   burners,
@@ -352,7 +352,7 @@ export function careerHub(
   let viewingUnread = 0;
   let chosen: Attribute | undefined;
   let setup = defaults();
-  const tabs = ["My Career", "Team Chat", "League table", "Squad", "History"];
+  const tabs = ["My Career", "Team Chat", "League table"];
   return new Promise((resolve) => {
     function leave(ticket: Ticket | null) {
       clearTimeout(timer);
@@ -376,11 +376,7 @@ export function careerHub(
       shell.querySelector("p")!.textContent = String(e);
     }
     function scrollArea() {
-      return (
-        shell.querySelector<HTMLElement>(
-          ".cr-chat-log, .cr-hub-content:not(.cr-chat-content)",
-        ) ?? root
-      );
+      return root;
     }
     function draw(focus = "") {
       const previousScroll = scrollArea().scrollTop;
@@ -442,7 +438,7 @@ export function careerHub(
           ) +
           panel(
             "Roster",
-            `<div class="cr-roster">${grid}</div><h2>Season Settings</h2>${settings}<div class="cr-actions cr-start">${btn("create", "Start Career", true)}</div>`,
+            `<div class="cr-roster">${grid}</div><h2>Season Settings</h2>${settings}`,
           ) +
           "</div>";
       } else if (state) {
@@ -606,25 +602,10 @@ export function careerHub(
                 : "Awaiting teams",
             );
           }
-        } else if (tab === "Squad") {
-          content += panel(
-            "Squad",
-            `<table class="cr-squad-table"><thead><tr><th scope="col">Player</th><th scope="col">Position</th><th scope="col">Appearances</th><th scope="col">Goals</th></tr></thead><tbody>${roster.map((n) => `<tr><td class="cr-squad-player">${face(n)}<b>${n}</b></td><td class="cr-squad-position">${bios[n]?.[1] ?? ""}</td><td class="cr-squad-count">${s.stats[n]?.apps ?? 0}</td><td class="cr-squad-count">${s.stats[n]?.goals ?? 0}</td></tr>`).join("")}</tbody></table>`,
-          );
-        } else if (tab === "History") {
-          content += panel(
-            "Season history",
-            s.history
-              .map(
-                (h) =>
-                  `<details><summary>${seasonName(h.season)} · ${division(h.division)} · ${h.place === 1 ? "🏆 Champions" : "Place " + h.place}</summary><p>${h.points} league points</p>${h.reports.map((r, i) => `<p>Week ${i + 1} · TBFC ${r.score.join(" – ")} ${careerClubs(h)[opponent({ ...s, round: i, schedule: h.schedule })].name}</p>`).join("")}</details>`,
-              )
-              .join("") || "Your first season is underway.",
-          );
         }
       }
       const heading = screen === "slots" ? "" : `<div class="cr-heading"><img src="${burners.crest}" alt=""><div><small>CAREER MODE</small><h1 class="${screen === "hub" ? "cr-season-title" : ""}">${screen === "hub" && state ? seasonName(state.season) + " · " + division(state.division) : "Clubhouse"}</h1></div></div>`;
-      shell.innerHTML = `${navigation ? `<header class="cr-hub-header">${heading}${navigation}</header><div class="cr-hub-content${tab === "Team Chat" ? " cr-chat-content" : ""}">${content}</div>` : heading + content}<div class="cr-help menu-legend controller-legend"><span>${hint("Arrows", "LS")} ${screen === "hub" ? "Cursor" : "Move"}</span><span>${hint("Enter", "A")} ${screen === "hub" ? "Click" : "Select"}</span><button data-action="menu-back">${hint("Esc", "B")} Back</button></div>`;
+      shell.innerHTML = `${navigation ? `<header class="cr-hub-header">${heading}${navigation}</header><div class="cr-hub-content${tab === "Team Chat" ? " cr-chat-content" : ""}">${content}</div>` : heading + content}<div class="cr-help menu-legend controller-legend"><span>${hint("Arrows", "LS")} Cursor</span><span>${hint("Enter", "A")} Click</span><button data-action="menu-back">${hint("Esc", "B")} Back</button>${screen === "setup" ? `<button data-action="create">${padBadge("Menu")} Start Career</button>` : ""}</div>`;
       const target = shell.querySelector<HTMLElement>(
         focus
           ? `[data-action="${focus}"]`
@@ -636,11 +617,7 @@ export function careerHub(
       root.classList.toggle("cr-slots-open", screen === "slots");
       scrollArea().scrollTop = previousScroll;
       target?.focus({ preventScroll: true });
-      if (screen === "hub" && !cursor) cursor = menuCursor(root);
-      if (screen !== "hub" && cursor) {
-        cursor.destroy();
-        cursor = undefined;
-      }
+      if (!cursor) cursor = menuCursor(root);
       if (screen === "hub" && state) showRecap(state);
     }
     function showRecap(s: Career) {
@@ -959,6 +936,8 @@ export function careerHub(
               .map((e) => e.name),
           ].map((n) => [n, portraits[n]]),
         );
+        cursor?.destroy();
+        cursor = undefined;
         root.hidden = true;
         settings.difficulty = c.division;
         settings.speed = c.speed;
@@ -1129,7 +1108,7 @@ export function careerHub(
       }
     };
     const buttons = () =>
-      [0, 1, 4, 5].map((i) => !!menuPad()?.buttons[i]?.pressed);
+      [0, 1, 4, 5, 9].map((i) => !!menuPad()?.buttons[i]?.pressed);
     let previous = buttons(),
       dir = "",
       repeatAt = 0;
@@ -1138,8 +1117,7 @@ export function careerHub(
       const p = menuPad(),
         d = p ? menuDirection(p) : "",
         pressed = buttons();
-      const freeCursor =
-        screen === "hub" && !root.hidden && !shell.querySelector("dialog[open]");
+      const freeCursor = !root.hidden && !shell.querySelector("dialog[open]");
       cursor?.update(freeCursor ? p : undefined, now);
       if (!root.hidden && p) {
         if (!freeCursor && d && (dir !== d || now >= repeatAt)) {
@@ -1156,6 +1134,8 @@ export function careerHub(
         if (pressed[1] && !previous[1]) back();
         if (pressed[2] && !previous[2]) changeTab(-1);
         if (pressed[3] && !previous[3]) changeTab(1);
+        if (pressed[4] && !previous[4] && screen === "setup")
+          void action("create").catch(error);
         const scroll = p.axes[3] ?? 0;
         if (Math.abs(scroll) > 0.22) scrollArea().scrollBy(0, scroll * 12);
       }

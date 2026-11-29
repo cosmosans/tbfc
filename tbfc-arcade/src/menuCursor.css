@@ -21,3 +21,18 @@
     0 0 3px 1px #0008,
     0 0 6px #fff8;
 }
+.house-pad-cursor-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  animation: house-cursor-hello 900ms ease-out forwards;
+}
+@keyframes house-cursor-hello {
+  from { opacity: 1; transform: scale(.5); }
+  to { opacity: 0; transform: scale(2.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .house-pad-cursor-pulse::after { animation: none; opacity: 0; }
+}

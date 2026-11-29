@@ -3,17 +3,26 @@ import "./menuCursor.css";
 
 export function menuCursor(root: HTMLElement) {
   const pointer = document.createElement('div');
-  pointer.className = 'house-pad-cursor';
+  pointer.className = 'house-pad-cursor house-pad-cursor-pulse';
   pointer.setAttribute('aria-hidden', 'true');
-  pointer.hidden = true;
   document.body.append(pointer);
-  const initial = (root.contains(document.activeElement) ? document.activeElement : root)?.getBoundingClientRect();
-  let x = initial ? initial.left + initial.width / 2 : innerWidth / 2;
-  let y = initial ? initial.top + initial.height / 2 : innerHeight / 2;
+  let x = innerWidth / 2;
+  let y = innerHeight / 2;
+  pointer.style.transform = `translate(${x}px, ${y}px)`;
+  root.classList.add('house-cursor-active');
+  let introUntil = performance.now() + 900;
   let lastTime = 0;
+  let wasMoving = false;
   let hovered: HTMLElement | null = null;
   const clearHover = () => { hovered?.classList.remove('house-cursor-hover'); hovered = null; };
+  const pulse = () => {
+    pointer.classList.remove('house-pad-cursor-pulse');
+    void pointer.offsetWidth;
+    pointer.classList.add('house-pad-cursor-pulse');
+  };
   const hide = () => {
+    introUntil = 0;
+    wasMoving = false;
     pointer.hidden = true;
     root.classList.remove('house-cursor-active');
     clearHover();
@@ -29,7 +38,10 @@ export function menuCursor(root: HTMLElement) {
     update(pad: Gamepad | undefined, now: number) {
       const dt = lastTime ? Math.min((now - lastTime) / 1000, .05) : 1 / 60;
       lastTime = now;
-      if (!pad) { hide(); return; }
+      if (!pad) {
+        if (now >= introUntil) hide();
+        return;
+      }
       let ax = pad.axes[0] || 0, ay = pad.axes[1] || 0;
       // D-pad also nudges the pointer, without switching back to button focus.
       if (pad.buttons[14]?.pressed) ax = -1;
@@ -38,6 +50,8 @@ export function menuCursor(root: HTMLElement) {
       else if (pad.buttons[13]?.pressed) ay = 1;
       const magnitude = Math.hypot(ax, ay);
       const moving = magnitude > .18;
+      if (moving && !wasMoving) pulse();
+      wasMoving = moving;
       if (moving || pad.buttons.some(b => b.pressed)) {
         pointer.hidden = false;
         root.classList.add('house-cursor-active');
