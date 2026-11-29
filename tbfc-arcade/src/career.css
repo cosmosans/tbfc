@@ -792,6 +792,12 @@ button {
   gap: clamp(3px, 1vw, 8px);
   background: transparent !important;
 }
+#career .cr-sections button.menu-bumper {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
 #career .cr-sections button[aria-current="page"] {
   background: #ca5126;
   color: white;

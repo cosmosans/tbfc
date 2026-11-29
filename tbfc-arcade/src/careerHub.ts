@@ -352,7 +352,7 @@ export function careerHub(
   let viewingUnread = 0;
   let chosen: Attribute | undefined;
   let setup = defaults();
-  const tabs = ["My Career", "Team Chat", "League table", "Squad"];
+  const tabs = ["My Career", "Team Chat", "League table", "Squad", "History"];
   return new Promise((resolve) => {
     function leave(ticket: Ticket | null) {
       clearTimeout(timer);
@@ -535,17 +535,7 @@ export function careerHub(
           );
           const dashboard = `<div class="cr-grid cr-dashboard"><div>${panel(title, `<strong class="cr-day">${calendarDate(s)}</strong> · ${s.day < -1 ? "Off-week" : done ? "Full Time" : s.day === 5 ? "Matchday" : "Next kickoff " + calendarDate(s, 5)} · ${s.week.conditions.time} · ${{ Sun: "Clear", Clouds: "Cloudy", Rain: "Rain", Snow: "Snow" }[s.week.conditions.weather]}${fixtureRow(s, s.round, gameIndex, false)}${summary}<div class="cr-actions">${actions}</div>`)}${s.round >= 6 && !done ? panel("Playoff Fixtures", scores(s, s.round)) : ""}${s.round >= 5 ? panel("Championship Bracket", championshipBracket(s)) : ""}${panel(s.round >= 6 ? "Final league table" : "League table", standings(s))}
           </div><aside>${training}${done ? panel("Around the league", scores(s, s.round)) : panel("Matchday Poll", poll)}</aside></div>`;
-          content +=
-            dashboard +
-            panel(
-              "Season history",
-              s.history
-                .map(
-                  (h) =>
-                    `<details><summary>${seasonName(h.season)} · ${division(h.division)} · ${h.place === 1 ? "🏆 Champions" : "Place " + h.place}</summary><p>${h.points} league points</p>${h.reports.map((r, i) => `<p>Week ${i + 1} · TBFC ${r.score.join(" – ")} ${careerClubs(h)[opponent({ ...s, round: i, schedule: h.schedule })].name}</p>`).join("")}</details>`,
-                )
-                .join("") || "Your first season is underway.",
-            );
+          content += dashboard;
           content += btn("delete", "Delete career");
         } else if (tab === "Team Chat") {
           function divider(date: string, season?: number, round?: number) {
@@ -620,6 +610,16 @@ export function careerHub(
           content += panel(
             "Squad",
             `<table class="cr-squad-table"><thead><tr><th scope="col">Player</th><th scope="col">Position</th><th scope="col">Appearances</th><th scope="col">Goals</th></tr></thead><tbody>${roster.map((n) => `<tr><td class="cr-squad-player">${face(n)}<b>${n}</b></td><td class="cr-squad-position">${bios[n]?.[1] ?? ""}</td><td class="cr-squad-count">${s.stats[n]?.apps ?? 0}</td><td class="cr-squad-count">${s.stats[n]?.goals ?? 0}</td></tr>`).join("")}</tbody></table>`,
+          );
+        } else if (tab === "History") {
+          content += panel(
+            "Season history",
+            s.history
+              .map(
+                (h) =>
+                  `<details><summary>${seasonName(h.season)} · ${division(h.division)} · ${h.place === 1 ? "🏆 Champions" : "Place " + h.place}</summary><p>${h.points} league points</p>${h.reports.map((r, i) => `<p>Week ${i + 1} · TBFC ${r.score.join(" – ")} ${careerClubs(h)[opponent({ ...s, round: i, schedule: h.schedule })].name}</p>`).join("")}</details>`,
+              )
+              .join("") || "Your first season is underway.",
           );
         }
       }
