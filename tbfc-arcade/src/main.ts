@@ -102,6 +102,7 @@ import joseReactionUrl from "./art/jose-reaction.png?url";
 import joseReactionFlashUrl from "./art/jose-reaction-flash.png?url";
 import joseHeaderUrl from "./art/jose-header.png?url";
 import nadiaNewGoalStandUrl from "./art/nadia-new-goal-stand.png?url";
+import nadiaNewGoalSupportUrl from "./art/nadia-new-goal-support.png?url";
 import nadiaNewGoalRunUrl from "./art/nadia-new-goal-run.png?url";
 import danielSupportUrl from "./art/daniel-new-goal-support.png?url";
 import danielGoalGroupUrl from "./art/daniel-new-goal-stand.png?url";
@@ -3305,6 +3306,7 @@ async function start() {
     stevenGoalRun,
     nadiaGoalGroup,
     nadiaGoalRun,
+    nadiaGoalSupport,
     danielGoalGroup,
     danielGoalRun,
     jeremyGoalGroup,
@@ -3328,6 +3330,7 @@ async function start() {
       stevenGoalRunUrl,
       nadiaNewGoalStandUrl,
       nadiaNewGoalRunUrl,
+      nadiaNewGoalSupportUrl,
       danielGoalGroupUrl,
       danielGoalRunUrl,
       jeremyGoalGroupUrl,
@@ -3353,6 +3356,7 @@ async function start() {
     nelsonGoalSupport,
     nadiaGoalGroup,
     nadiaGoalRun,
+    nadiaGoalSupport,
     danielGoalGroup,
     danielGoalRun,
     jeremyGoalGroup,
@@ -3360,6 +3364,10 @@ async function start() {
   ]) {
     map.repeat.y = 1 / 8;
     map.userData.directionalCelebration = true;
+  }
+  for (const map of [nadiaGoalGroup, nadiaGoalRun, nadiaGoalSupport]) {
+    map.userData.cell = 68;
+    map.repeat.x = 68 / map.image.width;
   }
   jeremyGoalGroup.repeat.set(60 / jeremyGoalGroup.image.width, 1 / 8);
   jeremyGoalGroup.userData.cell = 60;
@@ -3528,7 +3536,7 @@ async function start() {
     Bjorn: bjornGoalStand.clone(),
     Nelson: nelsonGoalSupport,
     Meghan: meghanGoal,
-    Nadia: nadiaGoalGroup,
+    Nadia: nadiaGoalSupport,
     Daniel: danielSupport,
     Chris: chrisGoalStand,
     Jeremy: jeremyGoalGroup,
@@ -12824,6 +12832,7 @@ async function start() {
           cell === 50 ||
           cell === 54 ||
           actor.displayName === "Jan" ||
+          actor.displayName === "Nadia" ||
           actor.displayName === "Jules" ||
           actor.displayName === "Mina" ||
           runCelebration.userData.useNativeRunScale ||
@@ -12890,6 +12899,7 @@ async function start() {
           cell === 50 ||
           cell === 54 ||
           actor.displayName === "Jan" ||
+          actor.displayName === "Nadia" ||
           actor.displayName === "Jeremy" ||
           actor.displayName === "Mandy" ||
           actor.displayName === "Jules" ||
@@ -12940,6 +12950,7 @@ async function start() {
           cell === 50 ||
           cell === 54 ||
           actor.displayName === "Jan" ||
+          actor.displayName === "Nadia" ||
           actor.displayName === "Jeremy" ||
           actor.displayName === "Mandy" ||
           actor.displayName === "Jules" ||

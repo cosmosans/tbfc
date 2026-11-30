@@ -108,7 +108,7 @@ const ceremonySheets: Partial<
   Sean: [seanGroup, 15, 8, 68, 45],
   Steven: [steven_new_goal_support, 13, 8, 54, 45],
   Daniel: [daniel_new_goal_support, 17, 8, 68, 46],
-  Nadia: [nadia_new_goal_support, 15, 8, 48, 45],
+  Nadia: [nadia_new_goal_support, 13, 8, 68, 44],
   Jan: [jan_new_goal_support, 15, 8, 64, 46],
   Jeremy: [jeremy_new_goal_group, 17, 8, 60, 41],
   José: [spider_jose_new_stand, 17, 8, 56, 40],
