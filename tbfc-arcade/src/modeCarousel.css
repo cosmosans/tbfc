@@ -24,8 +24,10 @@
   position: static;
   text-align: center;
   pointer-events: auto;
+  transform: scale(1.25);
 }
 .mode-carousel-shell h1 {
+  width: 82vw;
   margin: 0;
   color: #ffad72;
   font:

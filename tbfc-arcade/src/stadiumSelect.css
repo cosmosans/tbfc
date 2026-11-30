@@ -13,24 +13,24 @@ dialog.stadium-picker[open] {
   display: grid;
   place-items: center;
   overflow: auto;
-  padding: 18px;
+  padding: 2vw;
 }
 .stadium-inner {
-  width: min(100%, 1080px);
+  width: 68vw;
   margin: auto;
 }
 .stadium-inner h1 {
   text-align: center;
   font:
-    clamp(29px, 6vw, 60px)/1 Upheaval,
+    3.4vw/1 Upheaval,
     monospace;
   color: #ffb17b;
-  margin: 0 0 clamp(18px, 4vh, 42px);
+  margin: 0 0 1.4vw;
 }
 .stadium-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 1.6vw, 23px);
+  gap: 1.2vw;
 }
 button.stadium-card {
   position: relative;
@@ -50,7 +50,7 @@ button.stadium-card[aria-pressed="true"] {
 }
 .stadium-card img {
   width: 100%;
-  height: clamp(64px, 20vh, 180px);
+  height: 22vh;
   object-fit: cover;
   display: block;
 }
@@ -59,36 +59,35 @@ button.stadium-card[aria-pressed="true"] {
   align-content: center;
   align-self: stretch;
   flex: 1;
-  gap: 4px;
-  padding: clamp(10px, 2.4vh, 25px) 5px;
+  gap: 0.25vw;
+  padding: 0.9vw 0.35vw;
   text-transform: uppercase;
 }
 .stadium-copy strong {
   font:
-    clamp(15px, 2.3vw, 29px)/1 Upheaval,
+    2vw/1 Upheaval,
     monospace;
 }
 .stadium-copy small,
 .stadium-nav span {
-  font: 500 clamp(11px, 1.3vw, 15px) var(--ui-font);
+  font: 500 0.85vw var(--ui-font);
   color: #d4c4b6;
 }
 .stadium-copy small {
   letter-spacing: 0.1em;
-  font-size: clamp(9px, 0.9vw, 12px);
 }
 .stadium-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: clamp(18px, 4vh, 35px);
-  gap: 8px;
+  margin-top: 1.4vw;
+  gap: 0.5vw;
 }
 .stadium-nav button {
   font:
-    20px Upheaval,
+    1.1vw Upheaval,
     monospace;
-  padding: 7px 15px;
+  padding: 0.4vw 0.8vw;
   background: #241d19;
   color: #fff2df;
   border: 1px solid #71513c;
@@ -96,29 +95,12 @@ button.stadium-card[aria-pressed="true"] {
 .stadium-nav [data-next] {
   background: #ad4726;
 }
-@media (max-width: 560px) {
-  dialog.stadium-picker[open] {
-    padding: 10px;
-  }
-  .stadium-cards {
-    gap: 7px;
-  }
-  .stadium-card img {
-    height: clamp(60px, 16vw, 90px);
-  }
-  .stadium-copy {
-    padding: 5px;
-  }
-  .stadium-nav button {
-    font-size: 16px;
-  }
-}
 .stadium-picker::backdrop {
   background: transparent;
 }
 /* Match Team and Side Select's controller legend size on the stadium screen. */
 dialog.stadium-picker .stadium-nav.controller-legend {
-  font: 400 13px/1.4 var(--ui-font);
+  font: 400 0.85vw/1.4 var(--ui-font);
 }
 dialog.stadium-picker .stadium-nav.controller-legend > :is(button, span) {
   font: inherit !important;

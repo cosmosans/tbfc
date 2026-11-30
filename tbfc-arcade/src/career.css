@@ -15,7 +15,7 @@
 }
 #career .cr-shell {
   margin: auto;
-  padding: clamp(14px, 3vw, 36px);
+  padding: 2vw 2vw;
   width: 75vw;
 }
 #career .cr-heading {
@@ -167,9 +167,6 @@
     monospace;
   color: #fff;
 }
-#career .cr-day {
-  color: #ffc18e;
-}
 #career .cr-error {
   color: #ffd4a7;
 }
@@ -253,13 +250,15 @@ button {
   background: #191310;
 }
 #career .cr-crest {
-  width: 20px;
-  height: 20px;
+  width: 75px;
+  height: 50px;
   object-fit: contain;
   vertical-align: middle;
-  margin-right: 6px;
+  margin-right: 0;
   image-rendering: pixelated;
+  margin-block: 5px;
 }
+
 #career .poll[data-vote="No"] {
   opacity: 0.52;
   filter: grayscale(1);
@@ -959,6 +958,10 @@ button {
 #career .cr-chat-content > .cr-panel {
   min-height: 0;
 }
+#career .cr-chat-log {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 #career .cr-chat-content h2,
 #career .cr-help {
   flex: none;
@@ -1297,4 +1300,267 @@ body:has(> .career-backdrop) #career nav {
   #career.cr-slots-open .cr-shell {
     width: min(2200px, 80vw);
   }
+}
+
+/* The arcade is a fixed 16:9 canvas with one console layout. */
+#career {
+  --career-header-scale: var(--menu-scale, 1);
+  font-size: 0.83vw;
+}
+#career .cr-shell,
+#career.cr-slots-open .cr-shell,
+#career.cr-hub-open .cr-shell {
+  width: 100%;
+  max-width: none;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 2vw 5vw;
+  zoom: 1;
+  align-items: stretch;
+}
+#career .cr-hub-header {
+  padding: 0;
+  margin: 0 0 0.75vw;
+}
+#career .cr-hub-heading {
+  margin-bottom: 0.75vw;
+}
+#career nav.cr-sections {
+  min-width: 0;
+  gap: 0.8vw;
+}
+#career .cr-sections button:not(.menu-bumper) {
+  height: 52px;
+  min-height: 0;
+  padding: 6px 14px;
+  font-size: clamp(18px, 1.4vw, 28px);
+  white-space: nowrap;
+}
+#career .cr-hub-heading,
+#career .cr-season-context {
+  flex-wrap: nowrap;
+}
+#career .cr-season-context {
+  margin-left: auto;
+  flex-basis: auto;
+  font-size: 1.1vw;
+}
+#career .cr-week {
+  margin-bottom: 0.8vw;
+}
+#career .cr-week li {
+  min-height: 3.4vw;
+  padding: 0.35vw 0.1vw;
+}
+#career .cr-week b {
+  font-size: 1.3vw;
+}
+#career .cr-week span {
+  font-size: 0.8vw;
+}
+#career .cr-week small {
+  font-size: 0.7vw;
+}
+#career .cr-grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1vw;
+}
+#career .cr-dashboard {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: start;
+}
+#career .cr-dashboard > aside {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+#career section.cr-panel {
+  max-width: none;
+  margin-bottom: 0.8vw;
+  padding: 1vw;
+  border-width: 0.1vw;
+  background: rgb(7 8 7 / 83%);
+}
+#career section.cr-panel h2 {
+  margin-bottom: 0.55vw;
+  font-size: 1.35vw;
+}
+#career .cr-match-card {
+  background: linear-gradient(
+    135deg,
+    rgb(43 26 17 / 94%),
+    rgb(7 8 7 / 88%) 65%
+  );
+  border-color: #a14b2b;
+  box-shadow: inset 0 0.16vw 0 #d47743;
+}
+#career .cr-match-card .lb-row {
+  margin: 0.7vw 0;
+}
+#career .cr-match-card .lb-side {
+  min-height: 3vw;
+  font-size: 1.05vw;
+}
+#career .cr-match-card .lb-score strong {
+  font-size: 1.65vw;
+  padding-inline: 0.5vw;
+}
+#career .cr-match-card .cr-actions {
+  margin: 0.7vw 0 0;
+}
+#career .cr-actions button {
+  min-height: 2.35vw;
+  padding: 0.35vw 0.7vw;
+  font-size: 1vw;
+}
+#career .cr-league-card th,
+#career .cr-league-card td {
+  padding: 0.19vw 0.1vw;
+}
+#career .cr-league-card .cr-crest {
+  width: 1.1vw;
+  height: 1.1vw;
+}
+
+#career .cr-league-card .team .cr-crest {
+  margin-inline: 0.2vw;
+  position: relative;
+  top: -2px;
+}
+
+#career .cr-dev-profile {
+  grid-template-columns: 5.2vw minmax(0, 1fr);
+  gap: 0.8vw;
+  margin-bottom: 0.8vw;
+}
+#career .cr-dev-profile h3 {
+  font-size: 1.7vw;
+}
+#career .cr-dashboard .cr-training {
+  margin-top: 0.5vw;
+  gap: 0.35vw;
+}
+#career .cr-training button {
+  padding: 0.3vw;
+  font-size: 0.8vw;
+}
+#career .cr-vote-group {
+  margin-bottom: 0.5vw;
+}
+#career .cr-vote-group .cr-face {
+  width: 1.7vw;
+  height: 1.7vw;
+}
+#career .cr-help {
+  align-self: center;
+  width: 100%;
+  margin-top: auto;
+  padding: 0.5vw 0 0;
+  font-size: 0.75vw;
+}
+
+/* Save selection is a compact, centered menu rather than a full-width panel. */
+#career.cr-slots-open .cr-shell {
+  justify-content: center;
+  align-items: center;
+}
+#career.cr-slots-open section.cr-panel {
+  width: 64vw;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
+  background: transparent;
+}
+#career.cr-slots-open section.cr-panel h2 {
+  margin: 0 0 1.5vw;
+  color: #fff6ef;
+  font-size: 2.8vw;
+  line-height: 1;
+}
+#career.cr-slots-open .cr-saves {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1vw;
+}
+#career.cr-slots-open .cr-saves button {
+  width: 100%;
+  min-width: 0;
+  max-height: none;
+  aspect-ratio: 1.2;
+  gap: 0.45vw;
+  padding: 1.2vw;
+  border: 0.13vw solid #69403a;
+  background: rgb(8 7 7 / 88%);
+  font-size: 1vw;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+#career.cr-slots-open
+  .cr-saves
+  button:is(:hover, :focus-visible, .house-cursor-hover) {
+  border-color: #ffad72;
+  background: rgb(74 29 16 / 92%);
+}
+#career.cr-slots-open .cr-saves button:not(:has(.cr-face))::before {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 3.6vw;
+  height: 3.6vw;
+  margin-bottom: 0.4vw;
+  border: 0.12vw solid #b96946;
+  color: #ffb98b;
+  font:
+    3vw/1 Upheaval,
+    monospace;
+}
+#career.cr-slots-open .cr-saves .cr-face,
+#career.cr-slots-open .cr-saves button:is(:hover, :focus) .cr-face {
+  width: 4vw;
+  height: 4vw;
+  flex: none;
+}
+#career.cr-slots-open .cr-saves strong {
+  font-size: 1.55vw;
+}
+#career.cr-slots-open .cr-saves small,
+#career.cr-slots-open .cr-saves button > span:last-child {
+  font-size: 0.9vw;
+}
+#career.cr-slots-open .cr-help {
+  align-self: center;
+  width: auto;
+  margin-top: 1.4vw;
+  padding: 0;
+  font-size: 0.8vw;
+}
+
+/* Keep the chat panel between the navigation and controller hints. */
+#career.cr-chat-open {
+  overflow: hidden;
+}
+#career.cr-chat-open .cr-shell {
+  height: 100%;
+  min-height: 0;
+}
+#career.cr-chat-open .cr-chat-content,
+#career.cr-chat-open .cr-chat-content > .cr-panel,
+#career.cr-chat-open .cr-chat-log {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+#career.cr-chat-open .cr-chat-content > .cr-panel {
+  margin-bottom: 0;
+}
+#career.cr-chat-open .cr-chat-log {
+  max-height: none;
+}
+#career.cr-chat-open .cr-help {
+  margin-top: 0;
 }

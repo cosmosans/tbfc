@@ -3491,9 +3491,10 @@ async function start() {
     map.repeat.set(cell / map.image.width, 1 / 8);
   }
   for (const map of [janGoal, janGoalRun]) {
-    map.repeat.set(64 / map.image.width, 1 / 8);
+    const cell = map.image.height / 8;
+    map.repeat.set(cell / map.image.width, 1 / 8);
     map.userData.directionalCelebration = true;
-    map.userData.cell = 64;
+    map.userData.cell = cell;
   }
   for (const map of [stevenGoalRun, stevenGoalGroup]) {
     map.userData.cell = 54;
@@ -9834,8 +9835,7 @@ async function start() {
         teams: [home.name, matchOpponent.name],
       });
     } else if (street) {
-      summary.querySelector("p")!.textContent =
-        `STREET · ${rules.teamSize}V${rules.teamSize} · ${homeScore === awayScore ? "DRAW" : (homeScore > awayScore ? home.name : matchOpponent.name) + " WINS"} · ${careerGoals.map((g) => g.player + (g.assist ? " (assist " + g.assist + ")" : "")).join(" · ")}`;
+      summary.querySelector("p")!.remove();
     } else if (airBalls) {
       summary.querySelector("p")!.textContent =
         `AIR BALLS · ${invalidAirGoals} grounded goals disallowed`;

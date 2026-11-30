@@ -463,7 +463,10 @@ export function careerHub(
         navigation = `<nav class="cr-sections" aria-label="Career sections">${menuBumper("previous", "Previous career section", 'data-action="previous-tab"')}${tabs.map((t, i) => `<button data-action="tab${i}" aria-current="${t === tab ? "page" : "false"}">${t}${t === "Team Chat" && unread ? ` <span class="cr-unread" aria-label="${unread} unread messages">${unread}</span>` : ""}${t === "My Career" && availableUpgrades(s) ? " (+" + availableUpgrades(s) + ")" : ""}</button>`).join("")}${menuBumper("next", "Next career section", 'data-action="next-tab"')}</nav>`;
         if (tab === "My Career") {
           content += weekStrip(s);
-          const title = stage(s.round, gameIndex);
+          const title = stage(s.round, gameIndex).replace(
+            /^League/,
+            done ? "Last Match" : "Next Match",
+          );
           let actions = "",
             summary = "";
           if (done) {
@@ -489,8 +492,8 @@ export function careerHub(
             } else actions = btn("next", "Continue to next week", true);
           } else if (s.day === 5)
             actions =
-              btn("lineup", "Set lineup & play", true) +
-              (s.simulate ? btn("simline", "Set lineup & simulate") : "");
+              (s.simulate ? btn("simline", "Simulate") : "") +
+              btn("lineup", "Play match", true);
           else
             actions =
               btn("advance", "Advance day", true) +
@@ -529,8 +532,7 @@ export function careerHub(
             `<div class="cr-dev-profile"><span class="cr-dev-sprite" aria-hidden="true" style="background-image:url('${portraits[s.player]}')"></span><div><h3>${s.player}</h3><div class="cr-rating"><strong>Level ${1 + Math.floor(s.xp / 100)}</strong><b>${s.xp} XP</b><div class="cr-track"><i style="transform:scaleX(${(s.xp % 100) / 100})"></i></div></div><small>${100 - (s.xp % 100)} XP to next level</small></div></div>${credits ? "<p>" + credits + " upgrade" + (credits === 1 ? "" : "s") + " available</p>" : ""}<div class="cr-training">${choices}</div>${chosen ? btn("upgrade", "Improve " + chosen, true) : ""}`,
             credits ? "cr-upgrade-ready" : "",
           );
-          const dashboard = `<div class="cr-grid cr-dashboard"><div>${panel(title, `<strong class="cr-day">${calendarDate(s)}</strong> · ${s.day < -1 ? "Off-week" : done ? "Full Time" : s.day === 5 ? "Matchday" : "Next kickoff " + calendarDate(s, 5)} · ${s.week.conditions.time} · ${{ Sun: "Clear", Clouds: "Cloudy", Rain: "Rain", Snow: "Snow" }[s.week.conditions.weather]}${fixtureRow(s, s.round, gameIndex, false)}${summary}<div class="cr-actions">${actions}</div>`)}${s.round >= 6 && !done ? panel("Playoff Fixtures", scores(s, s.round)) : ""}${s.round >= 5 ? panel("Championship Bracket", championshipBracket(s)) : ""}${panel(s.round >= 6 ? "Final league table" : "League table", standings(s))}
-          </div><aside>${training}${done ? panel("Around the league", scores(s, s.round)) : panel("Matchday Poll", poll)}</aside></div>`;
+          const dashboard = `<div class="cr-grid cr-dashboard"><aside>${training}</aside><div class="cr-dashboard-match">${panel(title, `${fixtureRow(s, s.round, gameIndex, false)}${summary}<div class="cr-actions">${actions}</div>`, "cr-match-card")}${done ? panel("Around the league", scores(s, s.round)) : panel("Matchday Poll", poll)}</div><div class="cr-dashboard-league">${s.round >= 6 && !done ? panel("Playoff Fixtures", scores(s, s.round)) : ""}${s.round >= 5 ? panel("Championship Bracket", championshipBracket(s)) : ""}${panel(s.round >= 6 ? "Final league table" : "League table", standings(s), "cr-league-card")}</div></div>`;
           content += dashboard;
           content += btn("delete", "Delete career");
         } else if (tab === "Team Chat") {
@@ -614,6 +616,7 @@ export function careerHub(
             : "button,select",
       );
       root.classList.toggle("cr-hub-open", Boolean(navigation));
+      root.classList.toggle("cr-chat-open", Boolean(navigation) && tab === "Team Chat");
       root.classList.toggle("cr-slots-open", screen === "slots");
       scrollArea().scrollTop = previousScroll;
       target?.focus({ preventScroll: true });
@@ -904,8 +907,11 @@ export function careerHub(
         chosen = undefined;
         tab = tabs[Number(a.slice(3))];
         draw(a);
-        const area = scrollArea();
-        area.scrollTop = tab === "Team Chat" ? area.scrollHeight : 0;
+        scrollArea().scrollTop = 0;
+        if (tab === "Team Chat") {
+          const chatLog = shell.querySelector<HTMLElement>(".cr-chat-log");
+          if (chatLog) chatLog.scrollTop = chatLog.scrollHeight;
+        }
         return;
       }
       if (a === "advance") {
@@ -1137,7 +1143,12 @@ export function careerHub(
         if (pressed[4] && !previous[4] && screen === "setup")
           void action("create").catch(error);
         const scroll = p.axes[3] ?? 0;
-        if (Math.abs(scroll) > 0.22) scrollArea().scrollBy(0, scroll * 12);
+        if (Math.abs(scroll) > 0.22) {
+          const scrollTarget = screen === "hub" && tab === "Team Chat"
+            ? shell.querySelector<HTMLElement>(".cr-chat-log")
+            : null;
+          (scrollTarget ?? scrollArea()).scrollBy(0, scroll * 12);
+        }
       }
       dir = d;
       previous = pressed;

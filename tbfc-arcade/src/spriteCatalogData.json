@@ -159,7 +159,7 @@
             "Tackle": {
               "file": "jan-new-tackle.png",
               "status": "Individual",
-              "note": "North-east and north use east; north-west uses west"
+              "note": ""
             },
             "Tackle reaction (stumble)": {
               "file": "jan-new-reaction.png",
@@ -169,12 +169,12 @@
             "Foul reaction (fall)": {
               "file": "jan-new-foul.png",
               "status": "Individual",
-              "note": "North-east and north use east; north-west uses west"
+              "note": "Missing source directions use the nearest supplied pose"
             },
             "Running celebration": {
               "file": "jan-new-goal-run.png",
               "status": "Individual",
-              "note": "Uses new run animation; no separate running celebration supplied"
+              "note": ""
             },
             "Support celebration": {
               "file": "jan-new-goal-support.png",
@@ -16284,58 +16284,58 @@
       "rows": 8
     },
     "jan-new-kick.png": {
-      "width": 576,
-      "height": 512,
-      "cell": 64,
+      "width": 612,
+      "height": 544,
+      "cell": 68,
       "columns": 9,
       "rows": 8
     },
     "jan-new-jump.png": {
-      "width": 648,
-      "height": 576,
-      "cell": 72,
+      "width": 612,
+      "height": 544,
+      "cell": 68,
       "columns": 9,
       "rows": 8
     },
     "jan-new-tackle.png": {
-      "width": 576,
-      "height": 512,
-      "cell": 64,
+      "width": 612,
+      "height": 544,
+      "cell": 68,
       "columns": 9,
       "rows": 8
     },
     "jan-new-reaction.png": {
-      "width": 576,
-      "height": 512,
-      "cell": 64,
+      "width": 612,
+      "height": 544,
+      "cell": 68,
       "columns": 9,
       "rows": 8
     },
     "jan-new-foul.png": {
-      "width": 576,
-      "height": 512,
-      "cell": 64,
+      "width": 612,
+      "height": 544,
+      "cell": 68,
       "columns": 9,
       "rows": 8
     },
     "jan-new-goal-run.png": {
-      "width": 512,
-      "height": 512,
-      "cell": 64,
+      "width": 544,
+      "height": 544,
+      "cell": 68,
       "columns": 8,
       "rows": 8
     },
     "jan-new-goal-stand.png": {
-      "width": 960,
-      "height": 512,
-      "cell": 64,
+      "width": 1020,
+      "height": 544,
+      "cell": 68,
       "columns": 15,
       "rows": 8
     },
     "jan-new-goal-support.png": {
-      "width": 960,
-      "height": 512,
-      "cell": 64,
+      "width": 1020,
+      "height": 544,
+      "cell": 68,
       "columns": 15,
       "rows": 8
     },

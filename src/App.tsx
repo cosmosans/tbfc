@@ -840,10 +840,9 @@ export default function App() {
         sx={{
           height: "100dvh",
           display: "flex",
-          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
           bgcolor: "#000",
-          pt: "env(safe-area-inset-top)",
-          pb: "env(safe-area-inset-bottom)",
         }}
       >
         <Button
@@ -861,7 +860,12 @@ export default function App() {
           src="/tbfc-arcade/play.html"
           allow="autoplay; gamepad; fullscreen"
           onLoad={(event) => event.currentTarget.focus()}
-          style={{ width: "100%", flex: 1, minHeight: 0, border: 0 }}
+          style={{
+            width: "min(100vw, 177.777778dvh)",
+            aspectRatio: "16 / 9",
+            flex: "none",
+            border: 0,
+          }}
         />
       </Box>
     );
