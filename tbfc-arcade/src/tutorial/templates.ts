@@ -25,25 +25,22 @@ export function bind(root: ParentNode, selector: string, action: () => void) {
   element<HTMLButtonElement>(root, selector).onclick = action;
 }
 
-/** Shared chapter thumbnail and lock state for both menus. */
+/** Shared chapter thumbnail and completion state for both menus. */
 export function chapterCard(
   chapter: { id: number; title: string },
-  unlocked: boolean,
+  completed: boolean,
   select: () => void,
 ) {
   const choice = template("chapter-choice"),
     button = element<HTMLButtonElement>(choice, "[data-chapter]");
   element(choice, "[data-number]").textContent =
-    `CHAPTER ${String(chapter.id + 1).padStart(2, "0")}`;
+    `CHAPTER ${String(chapter.id + 1).padStart(2, "0")}${completed ? " · COMPLETED" : ""}`;
   element(choice, "[data-chapter-title]").textContent = chapter.title;
   element(choice, "[data-scene]").append(
     template(`chapter-scene-${chapter.id}`),
   );
-  button.disabled = !unlocked;
-  if (!unlocked)
-    button.title = "Reach this chapter in First Touch to unlock it";
-  button.onclick = () => {
-    if (!button.disabled) select();
-  };
+  button.dataset.completed = String(completed);
+  button.setAttribute("aria-label", `Chapter ${String(chapter.id + 1).padStart(2, "0")}: ${chapter.title}${completed ? ", completed" : ""}`);
+  button.onclick = select;
   return choice;
 }

@@ -292,6 +292,7 @@ main.tutorial-session[data-paused] > .first-touch {
   margin: 0;
   height: 116px;
   overflow: hidden;
+  filter: grayscale(100%);
 }
 .ft-chapter-card .ft-chapter-caption {
   display: block;
@@ -505,14 +506,18 @@ main.tutorial-session[data-paused] > .first-touch {
   --foot-padding: 19.38px;
 }
 
-.ft-chapter-card:disabled {
-  opacity: 0.3;
-  filter: grayscale(0.8);
-  cursor: default;
+.ft-chapter-card[data-completed="true"] {
+  border-color: #82b879;
+  background: #203a29;
 }
-.practice-menu .ft-chapter-card:disabled:hover {
-  outline: none;
+.ft-chapter-card[data-completed="true"] .ft-chapter-caption small {
+  color: #a9e3a2;
 }
+
+.ft-chapter-card[data-completed="true"] .ft-chapter-scene {
+  filter: grayscale(0);
+}
+
 .ft-chapter-detail {
   justify-items: center;
   gap: 24px;

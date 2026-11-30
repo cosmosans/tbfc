@@ -3,7 +3,7 @@ import crest from '../art/ground/crest.png?url'
 import { menuPad } from '../menuPad'
 import { TutorialInput } from './input'
 import { hint } from '../screenUI'
-import { TutorialProgressTracker, readProgress, isChapterUnlocked, type TutorialLaunch } from './progress'
+import { TutorialProgressTracker, readProgress, isChapterCompleted, type TutorialLaunch } from './progress'
 import './tutorial.css'
 import '../menuLegend.css'
 import { template, element, bind, chapterCard } from './templates'
@@ -99,6 +99,7 @@ export class TutorialDirector {
   if (!this.hooks.ready()) { this.nextRequested = true; return }
   this.nextRequested = false
   if (this.chapter === chapters.length - 1) { this.end(); return }
+  this.tracker.markCompleted()
   this.say(chapters[this.chapter].transition, false, () => this.enter(this.chapter + 1))
  }
  private end() {
@@ -156,7 +157,7 @@ export class TutorialDirector {
    const panel = template(this.menuPage === 'chapters' ? 'options-chapters' : 'options')
    if (this.menuPage === 'chapters') {
     const list = element(panel, '[data-chapters]')
-    for (const c of chapters) list.append(chapterCard(c, isChapterUnlocked(this.tracker.progress, c.id), () => {
+    for (const c of chapters) list.append(chapterCard(c, isChapterCompleted(this.tracker.progress, c.id), () => {
      this.resume(); this.enter(c.id)
     }))
    } else {

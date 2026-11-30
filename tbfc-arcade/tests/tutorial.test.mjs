@@ -1,13 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { TutorialProgressTracker, decodeProgress, freshProgress, isChapterUnlocked } from '../src/tutorial/progress.ts'
+import { TutorialProgressTracker, decodeProgress, freshProgress, isChapterUnlocked, isChapterCompleted } from '../src/tutorial/progress.ts'
 import { coachingTarget, tutorialAllowsChallenges } from '../src/tutorial/ai.ts'
 const script = JSON.parse(readFileSync(new URL('../src/tutorial/script.json', import.meta.url)))
 
 test('invalid and stale tutorial saves recover safely', () => {
  for (const raw of [null, '{', 'null', '{"version":2}']) assert.deepEqual(decodeProgress(raw), freshProgress())
- assert.deepEqual(decodeProgress('{"version":1,"chapter":200,"completed":"yes","demonstrated":["shot",false,"shot"]}'), {version:1,chapter:11,completed:false,demonstrated:['shot']})
+ assert.deepEqual(decodeProgress('{"version":1,"chapter":200,"completed":"yes","demonstrated":["shot",false,"shot"]}'), {version:1,chapter:11,completed:false,completedChapters:[0,1,2,3,4,5,6,7,8,9,10],demonstrated:['shot']})
 })
 test('all twelve story chapters advance without requiring a successful action', () => {
  const tracker = new TutorialProgressTracker({chapter:0,mode:'story'}, freshProgress(), () => true)
@@ -165,22 +165,28 @@ test('defensive challenges end with keep-away and resume only in the scrimmage',
  assert.equal(coachingTarget(11, 'Meghan', 0, {x:0,z:0}, false, true), null)
 })
 
-test('chapter selection unlocks only reached chapters and always offers the opening', () => {
+test('all chapters are available and completion can be sparse', () => {
  const progress = freshProgress()
- assert.equal(isChapterUnlocked(progress, 0), true)
- assert.equal(isChapterUnlocked(progress, 1), false)
- progress.chapter = 4
- for (let chapter = 0; chapter < 12; chapter++) assert.equal(isChapterUnlocked(progress, chapter), chapter <= 4)
- progress.completed = true
- assert.equal(isChapterUnlocked(progress, 11), true)
+ for (let chapter = 0; chapter < 12; chapter++) assert.equal(isChapterUnlocked(progress, chapter), true)
+ assert.equal(isChapterUnlocked(progress, 12), false)
+ progress.completedChapters = [0, 1, 2, 5, 6, 7]
+ const saved = decodeProgress(JSON.stringify(progress))
+ for (let chapter = 0; chapter < 12; chapter++)
+  assert.equal(isChapterCompleted(saved, chapter), [0, 1, 2, 5, 6, 7].includes(chapter))
 })
-test('replaying earlier chapters preserves furthest reached chapter after reload', () => {
- const tracker = new TutorialProgressTracker({chapter:2,mode:'story'}, {...freshProgress(),chapter:7}, () => true)
- tracker.go(3)
+test('jumping ahead marks only the chapter actually completed', () => {
+ const tracker = new TutorialProgressTracker({chapter:5,mode:'story'}, freshProgress(), () => true)
+ tracker.markCompleted()
+ tracker.go(8)
  const saved = decodeProgress(JSON.stringify(tracker.progress))
- assert.equal(saved.chapter, 3)
- assert.equal(isChapterUnlocked(saved, 7), true)
- assert.equal(isChapterUnlocked(saved, 8), false)
+ assert.deepEqual(saved.completedChapters, [5])
+ assert.equal(saved.furthestChapter, 8)
+ assert.equal(isChapterCompleted(saved, 3), false)
+ assert.equal(isChapterCompleted(saved, 8), false)
+})
+test('older saves preserve completed chapters before the furthest reached', () => {
+ const saved = decodeProgress('{"version":1,"chapter":3,"furthestChapter":7,"completed":false,"demonstrated":[]}')
+ assert.deepEqual(saved.completedChapters, [0, 1, 2, 3, 4, 5, 6])
 })
 
 test('pause chapter grid accepts horizontal controller navigation once per press', () => {

@@ -4,6 +4,7 @@ import "./tutorial.css";
 import {
   readProgress,
   isChapterUnlocked,
+  isChapterCompleted,
   type TutorialLaunch,
 } from "./progress";
 import chapters from "./script.json";
@@ -49,7 +50,7 @@ export async function practiceMenu(): Promise<PracticeChoice | null> {
       if (page === "home") {
         chapters.forEach((c) => {
           nav.append(
-            chapterCard(c, isChapterUnlocked(progress, c.id), () => {
+            chapterCard(c, isChapterCompleted(progress, c.id), () => {
               chapter = c.id;
               page = "chapter";
               draw();

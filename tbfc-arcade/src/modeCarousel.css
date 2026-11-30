@@ -154,6 +154,7 @@
   width: 7px;
   margin: auto;
   background: #797567;
+  transition: 0.2s ease-out;
 }
 .mode-carousel-pip[aria-current="true"]::after {
   width: 17px;
