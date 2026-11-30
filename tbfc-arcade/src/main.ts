@@ -352,7 +352,6 @@ import {
   createMysteryState,
   advanceMystery,
   mysteryInterval,
-  mysteryTime,
   mysteryModifiers,
   type MysteryId,
 } from "./mysteryMatch";
@@ -2051,7 +2050,7 @@ async function start() {
   if (mystery) {
     mysteryHud.className = "mystery-hud";
     mysteryHud.innerHTML =
-      '<span class="mystery-icon"></span><strong class="mystery-name"></strong><span class="mystery-next"></span><i class="mystery-progress"></i>';
+      '<strong class="mystery-name"></strong><i class="mystery-progress"></i>';
     scoreboard.after(mysteryHud);
     mysteryReveal.className = "mystery-reveal";
     mysteryReveal.setAttribute("role", "status");
@@ -3024,8 +3023,7 @@ async function start() {
     }
     if (previous === "blackIce") snowVelocities.clear();
     mysteryHud.style.setProperty("--mystery-color", mystery.current.color);
-    mysteryHud.querySelector(".mystery-icon")!.textContent =
-      mystery.current.icon;
+    mysteryHud.dataset.effect = id;
     mysteryHud.querySelector(".mystery-name")!.textContent =
       mystery.current.name;
     mysteryReveal.innerHTML = `<strong>MYSTERY MODIFIER!</strong><b>${mystery.current.icon} ${mystery.current.name}</b><span>${mystery.current.description}</span>`;
@@ -10556,8 +10554,6 @@ async function start() {
           } else applyMysteryModifier(old);
         }
       }
-      mysteryHud.querySelector(".mystery-next")!.textContent =
-        `NEXT ${mysteryTime(mystery.remaining)}`;
       mysteryHud.style.setProperty(
         "--mystery-progress",
         String(Math.max(0, mystery.remaining / mysteryInterval)),

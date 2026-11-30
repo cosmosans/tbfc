@@ -955,3 +955,8 @@
 .lu-settings .controller-legend button {
   flex: none;
 }
+
+.controller-legend,
+.controller-legend button {
+  font-size: 12px !important;
+}

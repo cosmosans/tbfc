@@ -103,7 +103,7 @@ export const mysteryModifiers = [
     id: "normal",
     name: "BACK TO NORMAL",
     icon: "⚽",
-    color: "#fff0c9",
+    color: "#ff702c",
     description: "Ordinary soccer. For now.",
   },
 ] as const;

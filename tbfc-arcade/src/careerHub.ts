@@ -606,8 +606,11 @@ export function careerHub(
           }
         }
       }
-      const heading = screen === "slots" ? "" : `<div class="cr-heading cr-hub-heading"><img src="${burners.crest}" alt=""><div><small>${burners.name}</small><h1>${screen === "setup" ? "New Career" : "Career Mode"}</h1></div>${screen === "hub" && state ? `<span class="cr-season-context">${seasonName(state.season)} · ${division(state.division)}</span>` : ""}</div>`;
-      shell.innerHTML = `${navigation ? `<header class="cr-hub-header">${heading}${navigation}</header><div class="cr-hub-content${tab === "Team Chat" ? " cr-chat-content" : ""}">${content}</div>` : screen === "setup" ? `<header class="cr-hub-header cr-setup-header">${heading}</header>${content}` : content}<div class="cr-help menu-legend controller-legend"><span>${hint("Arrows", "LS")} Cursor</span><span>${hint("Enter", "A")} Click</span><button data-action="menu-back">${hint("Esc", "B")} Back</button>${screen === "setup" ? `<button data-action="create">${padBadge("Menu")} Start Career</button>` : ""}</div>`;
+      const heading =
+        screen === "slots"
+          ? ""
+          : `<div class="cr-heading cr-hub-heading"><img src="${burners.crest}" alt=""><div><small>${burners.name}</small><h1>${screen === "setup" ? "New Career" : "Career Mode"}</h1></div>${screen === "hub" && state ? `<span class="cr-season-context">${seasonName(state.season)} · ${division(state.division)}</span>` : ""}</div>`;
+      shell.innerHTML = `${navigation ? `<header class="cr-hub-header">${heading}${navigation}</header><div class="cr-hub-content${tab === "Team Chat" ? " cr-chat-content" : ""}">${content}</div>` : screen === "setup" ? `<header class="cr-hub-header cr-setup-header">${heading}</header>${content}` : content}<div class="cr-help menu-legend controller-legend"><span>${hint("Arrows", "LS")} Cursor</span><span>${hint("Enter", "A")} Select</span><button data-action="menu-back">${hint("Esc", "B")} Back</button>${screen === "setup" ? `<button data-action="create">${padBadge("Menu")} Start Career</button>` : ""}</div>`;
       const target = shell.querySelector<HTMLElement>(
         focus
           ? `[data-action="${focus}"]`
@@ -616,7 +619,10 @@ export function careerHub(
             : "button,select",
       );
       root.classList.toggle("cr-hub-open", Boolean(navigation));
-      root.classList.toggle("cr-chat-open", Boolean(navigation) && tab === "Team Chat");
+      root.classList.toggle(
+        "cr-chat-open",
+        Boolean(navigation) && tab === "Team Chat",
+      );
       root.classList.toggle("cr-slots-open", screen === "slots");
       scrollArea().scrollTop = previousScroll;
       target?.focus({ preventScroll: true });
@@ -1144,9 +1150,10 @@ export function careerHub(
           void action("create").catch(error);
         const scroll = p.axes[3] ?? 0;
         if (Math.abs(scroll) > 0.22) {
-          const scrollTarget = screen === "hub" && tab === "Team Chat"
-            ? shell.querySelector<HTMLElement>(".cr-chat-log")
-            : null;
+          const scrollTarget =
+            screen === "hub" && tab === "Team Chat"
+              ? shell.querySelector<HTMLElement>(".cr-chat-log")
+              : null;
           (scrollTarget ?? scrollArea()).scrollBy(0, scroll * 12);
         }
       }
