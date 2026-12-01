@@ -1,0 +1,30 @@
+{
+  "source_sha256": "a00040849dd8a7d6ec685452036aded6398fdfe6bbe39b00e6bffbb4f31997f0",
+  "exporter_sha256": "a7611029b35880c43a16dd14343c9f60b074898159e5640adf0e7ebbd4c889c3",
+  "completed": [
+    "Concrete used|Normal",
+    "Concrete used|Base Color",
+    "Concrete used|Roughness",
+    "Concrete used|Metallic",
+    "Edge Wear Plastic (Worn Blue Plastic)|Normal",
+    "Edge Wear Plastic (Worn Blue Plastic)|Base Color",
+    "Edge Wear Plastic (Worn Blue Plastic)|Roughness",
+    "Edge Wear Plastic (Worn Blue Plastic)|Metallic",
+    "Aluminum|Normal",
+    "Aluminum|Base Color",
+    "Aluminum|Roughness",
+    "Aluminum|Metallic",
+    "Painted White Brick Wall|Normal",
+    "Painted White Brick Wall|Base Color",
+    "Painted White Brick Wall|Roughness",
+    "Painted White Brick Wall|Metallic",
+    "Metal Panels|Normal",
+    "Metal Panels|Base Color",
+    "Metal Panels|Roughness",
+    "Metal Panels|Metallic",
+    "White brick Wall|Normal",
+    "White brick Wall|Base Color",
+    "White brick Wall|Roughness",
+    "White brick Wall|Metallic"
+  ]
+}

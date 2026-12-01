@@ -7,3 +7,7 @@ dist/
 
 # Private production exports
 outputs/production-backup-*.json
+
+# Local Blender sources and backup files
+*.blend
+*.blend[0-9]*

@@ -32,10 +32,10 @@ test('replaying a completed story preserves the unlock and reports storage failu
  const tracker = new TutorialProgressTracker({chapter:0,mode:'story'},{...freshProgress(),completed:true},()=>false)
  assert.equal(tracker.storageAvailable,false); tracker.go(3); assert.equal(tracker.progress.completed,true)
 })
-test('script has every chapter, valid editable dialogues and the exact camera instruction', () => {
+test('script has every chapter, valid editable dialogues and the pause-menu camera instruction', () => {
  assert.deepEqual(script.map(c=>c.id),Array.from({length:12},(_,i)=>i))
  for(const c of script) { assert.ok(c.intro.length); assert.ok(c.events.length); assert.ok(c.prompt); for(const kind of ['intro','success','hint','transition','ambient','ending']) for(const line of c[kind]) assert.ok(line.speaker && line.text) }
- assert.ok(script[0].intro.some(l=>l.speaker==='Chris'&&l.text==='I meant to tell you, you can click {camera} to change the camera if you want.'))
+ assert.ok(script[0].intro.some(l=>l.speaker==='Chris'&&l.text.includes('Y in the pause menu')))
  assert.equal(script[11].ending.length,4)
 })
 test('coaching returns intentions without mutating the ball and releases normal scrimmage AI', () => {
@@ -197,3 +197,14 @@ test('pause chapter grid accepts horizontal controller navigation once per press
  assert.deepEqual(input.read(pad(14), true, false), ['left'])
  assert.deepEqual(input.read(pad(1), true, false), ['resume'])
 })
+
+test('Y cycles camera once per press only while the tutorial menu is open',()=>{
+ const input=new TutorialInput();
+ assert.deepEqual(input.read(pad(3),false,false),[]);
+ assert.deepEqual(input.read(pad(3),true,true),[]);
+ input.read(pad(),true,true);
+ assert.deepEqual(input.read(pad(3),true,true),['camera']);
+ assert.deepEqual(input.read(pad(3),true,true),[]);
+ input.read(pad(),false,false);
+ assert.deepEqual(input.read(pad(3),false,false),[]);
+});

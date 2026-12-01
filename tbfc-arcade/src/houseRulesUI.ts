@@ -342,7 +342,7 @@ export function houseEnvironment(
         )
         .join("")}</fieldset>`;
     function draw(focus?: string) {
-      root.innerHTML = `<div class="house-review house-environment"><h1>MATCH SETTINGS</h1>${group("time")}${group("weather")}${group("difficulty")}${config.format !== "classic" ? `<fieldset><legend>Court colour</legend>${courtPresets.map((c) => `<button data-court="${c.id}" aria-pressed="${c.id === court}">${c.name}</button>`).join("")}</fieldset>` : ""}<div class="menu-legend controller-legend"><button data-back>${padBadge("B")} Back</button><span>${padBadge("LS")} Move</span><span>${padBadge("A")} Select</span><button data-next>${padBadge("Menu")} Review Rules</button></div></div>`;
+      root.innerHTML = `<div class="house-review house-environment"><h1>MATCH SETTINGS</h1>${group("time")}${group("weather")}${group("difficulty")}${config.format !== "classic" ? `<fieldset><legend>Court Color</legend>${courtPresets.map((c) => `<button data-court="${c.id}" aria-pressed="${c.id === court}">${c.name}</button>`).join("")}</fieldset>` : ""}<div class="menu-legend controller-legend"><button data-back>${padBadge("B")} Back</button><span>${padBadge("LS")} Move</span><span>${padBadge("A")} Select</span><button data-next>${padBadge("Menu")} Review Rules</button></div></div>`;
       if (focus) root.querySelector<HTMLElement>(focus)?.focus();
     }
     root.onclick = (e) => {

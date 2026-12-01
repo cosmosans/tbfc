@@ -98,10 +98,3 @@ button.stadium-card[aria-pressed="true"] {
 .stadium-picker::backdrop {
   background: transparent;
 }
-/* Match Team and Side Select's controller legend size on the stadium screen. */
-dialog.stadium-picker .stadium-nav.controller-legend {
-  font: 400 0.85vw/1.4 var(--ui-font);
-}
-dialog.stadium-picker .stadium-nav.controller-legend > :is(button, span) {
-  font: inherit !important;
-}

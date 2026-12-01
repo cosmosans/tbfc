@@ -2,7 +2,7 @@ import {Mesh, Object3D, Triangle, Vector3} from 'three'
 import {advanceOutBall} from './perimeter'
 
 // Index the exported surfaces once. Thin fabric, poles and seats can be hit from either side.
-export function stadiumBallPhysics(ground:Object3D){
+export function stadiumBallPhysics(ground:Object3D, floorAt?: Parameters<typeof advanceOutBall>[4]){
  const cells=new Map<string,Triangle[]>()
  const cell=(n:number)=>Math.floor(n/3)
  ground.updateMatrixWorld(true)
@@ -33,7 +33,7 @@ export function stadiumBallPhysics(ground:Object3D){
   const steps=Math.max(1,Math.ceil((v.length()+17*dt)*dt/.09))
   for(let step=0;step<steps;step++){
    previous.copy(p)
-   if(advanceOutBall(p,v,dt/steps,true))impact=true
+   if(advanceOutBall(p,v,dt/steps,true,floorAt))impact=true
    for(const tri of cells.get(cell(p.x)+','+cell(p.z))??[]){
     tri.closestPointToPoint(p,closest)
     normal.subVectors(p,closest)

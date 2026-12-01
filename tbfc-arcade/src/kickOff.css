@@ -12,7 +12,8 @@
 .ko-shell {
   width: min(92vw, 1000px);
   padding: 22px 0;
-  zoom: var(--menu-scale, 1);
+  --legend-parent-scale: var(--menu-scale, 1);
+  zoom: var(--legend-parent-scale);
 }
 .ko-shell header {
   position: static;
@@ -436,10 +437,6 @@
   color: #eeb59c;
   margin: 8px 0 10px;
 }
-/* Match the compact main-menu controller legend after the setup panel scales. */
-.ko-shell .ko-mode-legend {
-  zoom: min(1, calc(1.15 / var(--menu-scale, 1)));
-}
 
 /* Four mode cards per row, with room for three complete rows on desktop. */
 .kickoff-screen:has(.ko-grid) .ko-shell {
@@ -509,3 +506,4 @@
   color: #ff7d40;
   font-size: 36px;
 }
+

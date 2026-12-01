@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "id": "bff51f9e-631a-4aeb-a665-df4c7044b96a",
+      "name": "Cabbagetown · Evening",
+      "file": "capture-c156a506-4b84-49d4-a5c9-cdb2f8368fc4.jpg",
+      "enabled": true
+    },
+    {
+      "id": "4a431b1e-e891-429e-8e58-eb2a4e253bc6",
+      "name": "West End · Night",
+      "file": "capture-145cb125-caa3-4ec9-b100-5e6cc036a06a.jpg",
+      "enabled": true
+    },
+    {
+      "id": "0d397a91-e0e2-41ea-adb0-486ce1f86a0d",
+      "name": "Old 4th Ward · Evening",
+      "file": "capture-4dc65c2c-dbec-43fa-80b6-497768ed6e79.jpg",
+      "enabled": true
+    }
+  ],
+  "tips": [
+    {
+      "id": "tip-ac81f7de528e",
+      "text": "The ball moves faster than any player. Make it do the running.",
+      "enabled": true
+    },
+    {
+      "id": "tip-d61864b2832a",
+      "text": "Sometimes the best pass is backwards.",
+      "enabled": true
+    },
+    {
+      "id": "tip-8f6940d79190",
+      "text": "You don't have to sprint everywhere. Save your energy for when it matters.",
+      "enabled": true
+    },
+    {
+      "id": "tip-20152250ab22",
+      "text": "A through ball is most effective when your teammate is already making a run.",
+      "enabled": true
+    },
+    {
+      "id": "tip-33b0f7a09cc7",
+      "text": "Use crosses to create opportunities when the middle of the pitch is crowded.",
+      "enabled": true
+    },
+    {
+      "id": "tip-fce353702e9d",
+      "text": "Creating space is just as important as finding space.",
+      "enabled": true
+    },
+    {
+      "id": "tip-2ade49d8571d",
+      "text": "Don't be afraid to shoot from distance. Fortune favors the ambitious.",
+      "enabled": true
+    },
+    {
+      "id": "tip-21fc98dc1a08",
+      "text": "A well-timed pass can take several defenders out of the game.",
+      "enabled": true
+    },
+    {
+      "id": "tip-4e11f4ec8df7",
+      "text": "Not enjoying your camera angle? You can change it from the pause menu.",
+      "enabled": true
+    },
+    {
+      "id": "tip-5325b2384ac3",
+      "text": "Visit Practice to sharpen your skills without the pressure of a match.",
+      "enabled": true
+    },
+    {
+      "id": "tip-08b49fec1eed",
+      "text": "A one-on-one with the keeper is worth an extra pass.",
+      "enabled": true
+    },
+    {
+      "id": "tip-d0f48967c364",
+      "text": "You can't score if you don't shoot. Revolutionary stuff, we know.",
+      "enabled": true
+    },
+    {
+      "id": "tip-4b15ce56ac3f",
+      "text": "Arcade controls automatically calculate shot placement and power. Just press B!",
+      "enabled": true
+    },
+    {
+      "id": "tip-2fe21c54b446",
+      "text": "Simulation controls give you direct control over shot power, aim and curvature.",
+      "enabled": true
+    },
+    {
+      "id": "tip-dd56d26519c3",
+      "text": "Local multiplayer supports independent control preferences. Play your way.",
+      "enabled": true
+    },
+    {
+      "id": "tip-1fffc2d32caf",
+      "text": "When using Arcade controls, hold RB and press B to bend a shot around defenders.",
+      "enabled": true
+    },
+    {
+      "id": "tip-6ce9694e83f5",
+      "text": "A curled shot changes the ball's journey, not its intended destination.",
+      "enabled": true
+    },
+    {
+      "id": "tip-f56a914ae911",
+      "text": "Even your best finisher can miss a sitter.",
+      "enabled": true
+    },
+    {
+      "id": "tip-5eccc421975c",
+      "text": "Shooting from a tight angle? Look for a teammate in a better position.",
+      "enabled": true
+    },
+    {
+      "id": "tip-9d84cc6b65e9",
+      "text": "Player attributes influence how effectively they finish their chances.",
+      "enabled": true
+    },
+    {
+      "id": "tip-c38a513426ee",
+      "text": "Give your striker a better opportunity instead of demanding a better finish.",
+      "enabled": true
+    },
+    {
+      "id": "tip-832fb5843b50",
+      "text": "You miss 100% of the shots you don't take. You also miss a decent chunk of the ones you do.",
+      "enabled": true
+    },
+    {
+      "id": "tip-f59a8756b4aa",
+      "text": "Build chemistry through passing combinations to unleash devastating Burn shots.",
+      "enabled": true
+    },
+    {
+      "id": "tip-ed7e9bbdb57c",
+      "text": "Players with strong chemistry can be particularly dangerous together.",
+      "enabled": true
+    },
+    {
+      "id": "tip-cacede49bb50",
+      "text": "Keep your attacking combinations flowing to build momentum.",
+      "enabled": true
+    },
+    {
+      "id": "tip-d5d90e262181",
+      "text": "A team of great individuals isn't necessarily a great team.",
+      "enabled": true
+    },
+    {
+      "id": "tip-04ae5c48fe4a",
+      "text": "Experiment with your lineup to discover effective player combinations.",
+      "enabled": true
+    },
+    {
+      "id": "tip-67739b7822ff",
+      "text": "When Turf Burners are on fire, the opposition has a problem.",
+      "enabled": true
+    },
+    {
+      "id": "tip-c10512f0b606",
+      "text": "A spectacular goal often begins with an unremarkable pass.",
+      "enabled": true
+    },
+    {
+      "id": "tip-68fb277d1158",
+      "text": "Don't just pick your best players. Pick players who work well together.",
+      "enabled": true
+    },
+    {
+      "id": "tip-ded68ff04934",
+      "text": "The best way to start a fire? Three good passes.",
+      "enabled": true
+    },
+    {
+      "id": "tip-d46553c87255",
+      "text": "A formation is a starting position, not a prison.",
+      "enabled": true
+    },
+    {
+      "id": "tip-18a4f9f2aebd",
+      "text": "Use the width of the pitch to stretch compact defenses.",
+      "enabled": true
+    },
+    {
+      "id": "tip-da92d2185805",
+      "text": "Tired players? Fresh legs can change a match.",
+      "enabled": true
+    },
+    {
+      "id": "tip-9cfdf5911e06",
+      "text": "Protecting a lead requires a different approach than chasing one.",
+      "enabled": true
+    },
+    {
+      "id": "tip-06be01452540",
+      "text": "Your fastest player isn't necessarily your best striker.",
+      "enabled": true
+    },
+    {
+      "id": "tip-81cbcd1c3e0c",
+      "text": "A well-organized defense can frustrate even the strongest opponents.",
+      "enabled": true
+    },
+    {
+      "id": "tip-44789f27275b",
+      "text": "Overlapping runs create difficult decisions for defenders.",
+      "enabled": true
+    },
+    {
+      "id": "tip-e843bf29cdb9",
+      "text": "Experiment with different formations against different opponents.",
+      "enabled": true
+    },
+    {
+      "id": "tip-d3f0f6f96c93",
+      "text": "Parking the bus is a legitimate tactic. Parking it in the opponent's box is less effective.",
+      "enabled": true
+    },
+    {
+      "id": "tip-00cde601728f",
+      "text": "In Snowpocalypse, momentum is your enemy. Try changing direction before you actually need to.",
+      "enabled": true
+    },
+    {
+      "id": "tip-1b9138f6e093",
+      "text": "With nobody guarding the goal, losing possession in Street can lead to disaster very quickly.",
+      "enabled": true
+    },
+    {
+      "id": "tip-78e9095514f7",
+      "text": "Some people say soccer is a fiery game of passion. Inferno takes that quite literally.",
+      "enabled": true
+    },
+    {
+      "id": "tip-7cdd22809617",
+      "text": "Only aerial finishes, free kicks and penalties count in Air Balls. It's not showboating if the rules require it.",
+      "enabled": true
+    },
+    {
+      "id": "tip-0ee64d897a62",
+      "text": "Every goal in Survival costs your team a player. The better you attack, the harder you'll have to defend.",
+      "enabled": true
+    },
+    {
+      "id": "tip-77e83012a767",
+      "text": "In Long Range, goals from outside the marked zone count double. Unleash your inner sniper.",
+      "enabled": true
+    },
+    {
+      "id": "tip-abbe440c584f",
+      "text": "In First to 5, there is no clock to save you. Get scoring.",
+      "enabled": true
+    },
+    {
+      "id": "tip-aa2b355ef7ae",
+      "text": "Adapt quickly if you find yourself in a Mystery Match. The rules might not be what you expect.",
+      "enabled": true
+    },
+    {
+      "id": "tip-c83fd0725fb4",
+      "text": "Atlanta traffic: the only opponent nobody has figured out how to beat.",
+      "enabled": true
+    },
+    {
+      "id": "tip-9ac1c90194ce",
+      "text": "The Midtown rooftop offers incredible views. Try to keep the ball on the building.",
+      "enabled": true
+    },
+    {
+      "id": "tip-fae64f291e19",
+      "text": "Cabbagetown proves you don't need grass to burn turf.",
+      "enabled": true
+    },
+    {
+      "id": "tip-6fa6cdde084e",
+      "text": "Different weather conditions can change how a familiar pitch feels.",
+      "enabled": true
+    },
+    {
+      "id": "tip-ee5c27cbd6e3",
+      "text": "Use House Rules to create your own arcade chaos. Slow motion moon gravity with infinite BURN in the rain? Yes please.",
+      "enabled": true
+    },
+    {
+      "id": "tip-8a8f1e2875a3",
+      "text": "Try your favorite pitch at a different time of day.",
+      "enabled": true
+    },
+    {
+      "id": "tip-5c096da25e57",
+      "text": "Have you considered simply being better than Shooting Stars FC?",
+      "enabled": true
+    },
+    {
+      "id": "tip-f6b7a5983b85",
+      "text": "The goalkeeper would appreciate some assistance.",
+      "enabled": true
+    },
+    {
+      "id": "tip-afc8915b17e0",
+      "text": "This loading screen has excellent positional awareness.",
+      "enabled": true
+    },
+    {
+      "id": "tip-61c23f1e50d5",
+      "text": "Tactical masterclass or complete accident? History remembers the scoreline.",
+      "enabled": true
+    },
+    {
+      "id": "tip-d113e253aaf6",
+      "text": "If you're reading this, the opposition is also loading. Remain calm.",
+      "enabled": true
+    },
+    {
+      "id": "tip-7194efea637e",
+      "text": "The real BURN meter was the friendships we made along the way.",
+      "enabled": true
+    },
+    {
+      "id": "tip-9e7d5ab9c2d3",
+      "text": "You've spent longer reading this tip than some players spend tracking back.",
+      "enabled": true
+    },
+    {
+      "id": "arcade-delivery-controls",
+      "text": "Arcade: point toward a teammate and tap A to pass, X to cross, or Y to play into space. Power is automatic; Passing still matters.",
+      "enabled": true
+    },
+    {
+      "id": "classic-delivery-controls",
+      "text": "Classic keeps the original manual delivery controls. Choose your preferred mode with Y on Side Select; Street currently requires Classic.",
+      "enabled": true
+    }
+  ]
+}

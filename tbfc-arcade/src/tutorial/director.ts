@@ -9,9 +9,9 @@ import '../menuLegend.css'
 import { template, element, bind, chapterCard } from './templates'
 
 type Line = { speaker: string; text: string }
-type Hooks = { pause: (on: boolean) => void; reset: () => void; exit: () => void; chapter: (index: number) => void; ready: () => boolean }
+type Hooks = { camera: () => HTMLButtonElement; pause: (on: boolean) => void; reset: () => void; exit: () => void; chapter: (index: number) => void; ready: () => boolean }
 const controls: Record<string, [string, string]> = {
- move: ['WASD', 'LS'], camera: ['.', 'RS'], pass: ['J', 'A'], shot: ['K', 'B'], cross: ['X', 'X'],
+ move: ['WASD', 'LS'], pass: ['J', 'A'], shot: ['K', 'B'], cross: ['X', 'X'],
  through: ['Y', 'Y'], sprint: ['Shift', 'RT'], switch: ['→', 'LB'],
 }
 const escape = (text: string) => text.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!))
@@ -165,6 +165,7 @@ export class TutorialDirector {
     bind(panel, '[data-open-chapters]', () => { this.menuPage = 'chapters'; this.draw() })
     bind(panel, '[data-exit]', () => this.hooks.exit())
    }
+   if (this.menuPage === 'main') element(panel, '.controller-legend').append(this.hooks.camera())
    this.root.append(panel); this.root.querySelector<HTMLButtonElement>('.ft-options button:enabled')?.focus()
   }
 
@@ -176,6 +177,7 @@ export class TutorialDirector {
   if (this.menuOpen) {
    const direction = ({ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'} as Record<string, 'up' | 'down' | 'left' | 'right'>)[code]
    if (direction) { event.preventDefault(); this.navigate(direction) }
+   if (code === 'KeyY') { event.preventDefault(); if (!event.repeat) this.root.querySelector<HTMLButtonElement>('[data-camera]')?.click() }
    if (code === 'Enter') { event.preventDefault(); if (!event.repeat) (document.activeElement as HTMLButtonElement)?.click() }
    event.stopImmediatePropagation(); return
   }
@@ -185,7 +187,7 @@ export class TutorialDirector {
   } else if (code === 'KeyN') { event.preventDefault(); event.stopImmediatePropagation(); if (!event.repeat) this.next() }
  }
  private navigate(direction: 'up' | 'down' | 'left' | 'right') {
-  const choices = [...this.root.querySelectorAll<HTMLButtonElement>('.ft-options button:enabled')].filter(b => b.getClientRects().length)
+  const choices = [...this.root.querySelectorAll<HTMLButtonElement>('.ft-options button:enabled,.ft-pause-page .controller-legend button:enabled')].filter(b => b.getClientRects().length)
   const current = document.activeElement as HTMLButtonElement
   if (!choices.includes(current)) { choices[0]?.focus(); return }
   const rect = current.getBoundingClientRect()
@@ -204,6 +206,7 @@ export class TutorialDirector {
   const captured = this.capturesInput
   for (const command of this.inputRouter.read(pad, this.menuOpen, this.capturesInput)) {
    if (command === 'options') this.options()
+   else if (command === 'camera') this.root.querySelector<HTMLButtonElement>('[data-camera]')?.click()
    else if (command === 'select') (document.activeElement as HTMLButtonElement)?.click()
    else if (command === 'resume') this.menuBack()
    else if (command === 'advance') this.advance()

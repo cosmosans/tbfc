@@ -1,9 +1,10 @@
+import { readPlayerControlMode, setPlayerControlMode, toggleControlMode, controlModeLabel, matchControlMode, type ShootingMode } from "./shootingMode"
 import sideLegendTemplate from './templates/street/side-legend.html?raw'
 import {renderMarkup} from './templates/renderMarkup'
 import {padBadge} from './screenUI'
 import type { Fixture } from './opponentSquads'
 import keyboardIcon from './art/device-keyboard.png'
-import gamepadIcon from './art/device-gamepad.png'
+import gamepadIcon from './art/side-controller.png'
 import css from './teamSelect.css?inline'
 import {challengeSide} from './beatTheClock'
 import {audio} from './matchAudio'
@@ -11,18 +12,22 @@ import {audio} from './matchAudio'
 const colors=['#e67732','#1987c4','#229621','#d62828','#9344ae','#168779']
 export function playerColor(number:number){return colors[(number-1)%colors.length]}
 
-export type Seat = { device:number; side:-1|1; number:number; actor:number }
-export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock=false, initialSeats?:readonly Seat[]):Promise<Seat[]|null>{
+export type Seat = { device:number; side:-1|1; number:number; actor:number; controlMode:ShootingMode }
+export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock=false, initialSeats?:readonly Seat[], classicOnly=false):Promise<Seat[]|null>{
  const root=document.createElement('section')
  root.id='team-select'
  root.className='side-select'
  if(beatTheClock)root.dataset.beatClock=''
- root.innerHTML=`<style>${css}</style><div class="ts-wrap"><h1>Side Select</h1>${beatTheClock?'<p class="beat-side-error" role="alert" hidden>BEAT THE CLOCK REQUIRES ALL HUMAN PLAYERS ON THE SAME TEAM.</p>':''}<div class="ts-match"></div>${renderMarkup(sideLegendTemplate, {backHint:padBadge("B"),moveHint:padBadge("LS"),continueHint:padBadge("A")})}</div>`
+ root.innerHTML=`<style>${css}</style><div class="ts-wrap"><h1>Side Select</h1>${beatTheClock?'<p class="beat-side-error" role="alert" hidden>BEAT THE CLOCK REQUIRES ALL HUMAN PLAYERS ON THE SAME TEAM.</p>':''}<div class="ts-match"></div>${renderMarkup(sideLegendTemplate, {backHint:padBadge("B"),moveHint:padBadge("LS"),continueHint:padBadge("A"),modeHint:padBadge("Y")})}</div>`
+ const modeLegend=root.querySelector<HTMLButtonElement>('.ts-control-mode')!
+ modeLegend.disabled=classicOnly
+ if(classicOnly)modeLegend.title='Street uses Classic controls while Arcade shooting is being balanced for matches without goalkeepers.'
  const grid=root.querySelector('.ts-match')!
  const sides=new Map<number,number>([[-1,keyboardSide],...(initialSeats??[]).map(s=>[s.device,s.side] as [number,number])])
  let suggestedPad:number|null=null
- const command=(p:Gamepad)=>(p.buttons[0]?.pressed||p.buttons[9]?.pressed)?'start':p.buttons[1]?.pressed?'back':p.buttons[14]?.pressed||p.axes[0]<-.6?'left':p.buttons[15]?.pressed||p.axes[0]>.6?'right':''
+ const command=(p:Gamepad)=>(p.buttons[0]?.pressed||p.buttons[9]?.pressed)?'start':p.buttons[1]?.pressed?'back':p.buttons[3]?.pressed?'mode':p.buttons[14]?.pressed||p.axes[0]<-.6?'left':p.buttons[15]?.pressed||p.axes[0]>.6?'right':''
  const held=new Map<number,string>(Array.from(navigator.getGamepads?.()??[]).filter((p):p is Gamepad=>!!p).map(p=>[p.index,command(p)]))
+ const modes=new Map<number,ShootingMode>((initialSeats??[]).map(s=>[s.device,s.controlMode]))
  const badges=new Map<number,HTMLElement>()
  const numbers=new Map<number,number>((initialSeats??[]).map(s=>[s.device,s.number]))
  function reject(){
@@ -62,9 +67,17 @@ export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock
   sides.set(device,side)
   root.querySelector<HTMLElement>('.beat-side-error')?.setAttribute('hidden','')
  }
+ function swapMode(device:number){
+  if(classicOnly)return
+  const number=numbers.get(device)
+  if(number===undefined)return
+  const mode=toggleControlMode(modes.get(device)!)
+  modes.set(device,mode);setPlayerControlMode(number,mode)
+  audio.menu('nav');paint()
+ }
  function paint(){
   for(const [device,badge] of badges)if(!sides.has(device)){
-   badge.remove();badges.delete(device);numbers.delete(device)
+   badge.remove();badges.delete(device)
   }
   const counts=[0,0,0]
   for(const [device,side] of sides){
@@ -73,14 +86,25 @@ export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock
     let n=numbers.get(device)??1
     while([...numbers].some(([id,value])=>id!==device&&value===n))n++
     numbers.set(device,n)
+    if(!modes.has(device))modes.set(device,readPlayerControlMode(n))
     badge=document.createElement('span')
     badge.className='side-badge'
     const label='P'+n
     badge.setAttribute('aria-label',label+' '+(device===-1?'Keyboard':'Controller '+(device+1)))
     badge.innerHTML='<b>'+label+'</b><i><img alt="" src="'+(device===-1?keyboardIcon:gamepadIcon)+'"></i>'
+    const modeButton=document.createElement('button')
+    modeButton.type='button';modeButton.className='side-control-mode'
+    modeButton.onclick=e=>{e.stopPropagation();swapMode(device)}
+    badge.append(modeButton)
     badge.style.setProperty('--player-color',playerColor(n))
     badges.set(device,badge);layer.append(badge)
    }
+   const modeButton=badge.querySelector<HTMLButtonElement>('.side-control-mode')!
+   const label=controlModeLabel(matchControlMode(modes.get(device)!,classicOnly))
+   modeButton.textContent=label
+   modeButton.disabled=classicOnly
+   modeButton.title=classicOnly?'Classic controls are required in Street. Your saved preference is kept for other modes.':''
+   modeButton.setAttribute('aria-label','P'+numbers.get(device)+' control mode: '+label+'. '+(classicOnly?'Locked for Street':'Switch control mode'))
    const column=side+1
    const row=side?counts[column]:numbers.get(device)!-1
    counts[column]++
@@ -102,15 +126,18 @@ export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock
     reject();return
    }
    done=true;cancelAnimationFrame(frame);removeEventListener('keydown',key);root.remove()
-   resolve(back?null:[...sides].flatMap(([device,side])=>side?[{device,side:side as -1|1,number:numbers.get(device)!,actor:-1}]:[]))
+   resolve(back?null:[...sides].flatMap(([device,side])=>side?[{device,side:side as -1|1,number:numbers.get(device)!,actor:-1,controlMode:matchControlMode(modes.get(device)!,classicOnly)}]:[]))
   }
   function move(id:number,dir:number){choose(id,Math.max(-1,Math.min(1,(sides.get(id)??0)+dir)));paint()}
   function key(e:KeyboardEvent){
    if(e.repeat)return
-   if(e.code==='Escape')finish(true)
+   if(e.code==='KeyY'){e.preventDefault();swapMode(-1)}
+   else if(e.code==='Escape')finish(true)
    else if(e.code==='Enter'){
     e.preventDefault();
-    finish((e.target as HTMLElement).closest('.ts-back')!==null)
+    const target=e.target as HTMLElement
+    if(target.closest('.side-control-mode,.ts-control-mode'))target.click()
+    else finish(target.closest('.ts-back')!==null)
    }
    else if(['ArrowLeft','KeyA','ArrowRight','KeyD'].includes(e.code)){e.preventDefault();move(-1,['ArrowLeft','KeyA'].includes(e.code)?-1:1)}
   }
@@ -127,13 +154,15 @@ export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock
     }
     else if(cmd&&held.get(p.index)!==cmd){
      if(cmd==='start'||cmd==='back'){finish(cmd==='back');if(done)return}
-     move(p.index,cmd==='left'?-1:1)
+     if(cmd==='mode')swapMode(p.index)
+     else move(p.index,cmd==='left'?-1:1)
     }
     held.set(p.index,cmd)
    }
    frame=requestAnimationFrame(poll)
   }
   root.querySelector('.ts-back')!.addEventListener('click',()=>finish(true))
+  root.querySelector('.ts-control-mode')!.addEventListener('click',()=>swapMode(-1))
   root.querySelector('.ts-next')!.addEventListener('click',()=>finish())
   addEventListener('keydown',key);paint();poll()
  })

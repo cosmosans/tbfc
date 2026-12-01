@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Environment capture · Turf Burners Arcade</title>
+<style>
+@font-face{font-family:Upheaval;src:url('../src/fonts/upheavtt.ttf')}
+body{margin:0;background:#10151d;color:#fff;font:16px/1.5 system-ui}main{max-width:1440px;padding:24px;margin:auto}h1{font:36px Upheaval,monospace}button{background:#243241;color:#fff;border:1px solid #52677d;border-radius:6px;padding:10px 14px;font:600 16px system-ui;cursor:pointer}a{color:#ffad72}
+</style>
+<main class="loading-workshop"><h1>Environment capture</h1><p>Keep creating shots here, or manage them in <strong>Debug → Loading Screens</strong>.</p><div id="capture"></div><p id="saved" role="status"></p><a href="../play.html">Return to the game</a></main>
+<script type="module">
+import css from '../src/loadingWorkshop.css?inline';
+import {environmentCapture} from '../src/environmentCapture.ts';
+const style=document.createElement('style');style.textContent=css;document.head.append(style);
+if(new URLSearchParams(location.search).has('clean')){
+ const clean=document.createElement('style');clean.textContent='body{overflow:hidden}main{max-width:none;padding:0;margin:0}main>h1,main>p,main>a,#capture>*:not(canvas){display:none!important}#capture canvas{border-radius:0;width:100vw;aspect-ratio:16/9}';document.head.append(clean);
+}
+async function api(path,init){const response=await fetch('/__loading-screen/'+path,init);const value=await response.json();if(!response.ok)throw Error(value.error||'Unable to save');return value;}
+const cleanup=environmentCapture(document.querySelector('#capture'),async(blob,name)=>{
+ const library=await api('library');
+ const {file}=await api('images',{method:'POST',headers:{'Content-Type':blob.type},body:blob});
+ library.data.images.push({id:crypto.randomUUID(),name,file,enabled:true});
+ await api('library',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(library)});
+ document.querySelector('#saved').textContent='Saved to the loading-screen library. Open Debug → Loading Screens to preview or manage it.';
+});
+window.addEventListener('pagehide',cleanup,{once:true});
+</script>
+</html>

@@ -68,7 +68,7 @@
   outline: 0;
   z-index: 2;
 }
-#lineup button:not(.lu-marker):focus::after {
+#lineup button:not(.lu-marker):where(:not(.controller-legend button)):focus::after {
   content: "";
   position: absolute;
   inset: -4px;
@@ -119,7 +119,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #lineup button:not(.lu-marker):focus::after,
+  #lineup button:not(.lu-marker):where(:not(.controller-legend button)):focus::after,
   .lu-portrait .lu-avatar {
     animation: none;
   }
@@ -867,7 +867,8 @@
 
 /* Keep the complete menu in proportion with the current viewport. */
 #lineup .lu-wrap {
-  zoom: var(--menu-scale, 1);
+  --legend-parent-scale: var(--menu-scale, 1);
+  zoom: var(--legend-parent-scale);
 }
 
 #lineup[data-street] .lu-field {
@@ -954,9 +955,4 @@
 }
 .lu-settings .controller-legend button {
   flex: none;
-}
-
-.controller-legend,
-.controller-legend button {
-  font-size: 12px !important;
 }

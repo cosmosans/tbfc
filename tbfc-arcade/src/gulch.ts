@@ -64,8 +64,24 @@ export async function buildGulch(scene:T.Scene,renderer:T.WebGLRenderer,settings
   renderer.shadowMap.needsUpdate=true
   scene.environment=null
   const generator=new T.PMREMGenerator(renderer)
-  const next=generator.fromScene(scene,0,.1,160,{size:256,position:new T.Vector3(0,4,0)})
-  generator.dispose()
+  // Fine baked normals can have degenerate UV derivatives in the small probe
+  // faces. One invalid sample spreads through PMREM filtering and darkens the
+  // whole scene. Capture geometric normals, then restore full surface detail.
+  const normalMaps=new Map<T.MeshStandardMaterial,T.Texture>()
+  model.traverse(node=>{
+   if(!(node instanceof T.Mesh))return
+   for(const material of Array.isArray(node.material)?node.material:[node.material]){
+    if(!(material instanceof T.MeshStandardMaterial)||!material.normalMap)continue
+    normalMaps.set(material,material.normalMap);material.normalMap=null;material.needsUpdate=true
+   }
+  })
+  const next=(()=>{
+   try{return generator.fromScene(scene,0,.1,160,{size:256,position:new T.Vector3(0,4,0)})}
+   finally{
+    for(const [material,map] of normalMaps){material.normalMap=map;material.needsUpdate=true}
+    generator.dispose()
+   }
+  })()
   reflections?.dispose();reflections=next
   scene.environment=next.texture
  }

@@ -1,5 +1,5 @@
 type Pad = { buttons: readonly { pressed: boolean }[]; axes: readonly number[] }
-export type TutorialCommand = 'options' | 'select' | 'resume' | 'advance' | 'dismiss' | 'next' | 'up' | 'down' | 'left' | 'right'
+export type TutorialCommand = 'options' | 'camera' | 'select' | 'resume' | 'advance' | 'dismiss' | 'next' | 'up' | 'down' | 'left' | 'right'
 /** Edge-triggered UI commands. Gameplay still reads the original pad after UI consumption. */
 export class TutorialInput {
  private held: boolean[]
@@ -16,6 +16,7 @@ export class TutorialInput {
    this.direction = direction
    if (edge(0)) commands.push('select')
    else if (edge(1)) commands.push('resume')
+   else if (edge(3)) commands.push('camera')
   } else if (dialogue) {
    if (edge(0)) commands.push('advance')
    else if (edge(1)) commands.push('dismiss')

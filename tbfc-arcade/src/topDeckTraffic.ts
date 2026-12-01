@@ -1,7 +1,6 @@
 import * as T from 'three'
+import {topDeckStreetY} from './topDeckSurface'
 
-// The garage roof is at y=0. The top of the street mesh in the Blender model is -16.10.
-const streetY=-16.08
 function blockLoop(offset:number){
  const x=42+offset,z=30+offset,r=8+offset
  const shape=new T.Shape()
@@ -14,7 +13,7 @@ function blockLoop(offset:number){
 
 export function topDeckTraffic(scene:T.Scene,initialTime:'Day'|'Evening'|'Night'){
  const street=new T.Group()
- street.name='Top Deck street traffic';street.position.y=streetY;scene.add(street)
+ street.name='Top Deck street traffic';street.position.y=topDeckStreetY;scene.add(street)
  const asphalt=new T.MeshStandardMaterial({color:0x454650,roughness:.96})
  const surface=blockLoop(3.25)
  surface.holes.push(blockLoop(-3.25))

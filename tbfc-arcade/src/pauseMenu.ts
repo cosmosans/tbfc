@@ -1,3 +1,4 @@
+import {cameraButton, type CameraControl} from './matchCamera'
 import {renderMarkup} from './templates/renderMarkup'
 import pauseScoreTemplate from './templates/street/pause-score.html?raw'
 import pauseTemplate from './templates/street/pause.html?raw'
@@ -8,7 +9,7 @@ import {menuDirection,menuPad} from './menuPad'
 import {hint,reveal} from './screenUI'
 
 type Choice='resume'|'squad'|'sides'|'simulate'|'quit'
-export function pauseMenu(home:Club,away:Club,goals:number[],period:number,seconds:number,canSub:boolean,canSim:boolean,canQuit:boolean,practice=false,playground?:WeatherPlayground,formatLabel?:string,clockLabel?:string,rulesSummary?:string[],canSides=false):Promise<Choice>{
+export function pauseMenu(home:Club,away:Club,goals:number[],period:number,seconds:number,canSub:boolean,canSim:boolean,canQuit:boolean,practice=false,playground?:WeatherPlayground,formatLabel?:string,clockLabel?:string,rulesSummary?:string[],canSides=false,camera?:CameraControl):Promise<Choice>{
  const dialog=document.createElement('dialog')
  dialog.className='career-whistle pause-menu';dialog.setAttribute('aria-label',practice?'Practice Paused':'Match Paused')
  const clock=clockLabel??Math.floor(seconds/60)+':'+String(Math.floor(seconds)%60).padStart(2,'0')
@@ -75,6 +76,7 @@ export function pauseMenu(home:Club,away:Club,goals:number[],period:number,secon
     const text=document.createElement('p');text.className='house-rules-text';text.textContent=rulesSummary.slice(1).join(' • ');rules.append(text);section.prepend(rules);
    }
    section.insertAdjacentHTML('beforeend',`<div class="menu-legend controller-legend"><button data-choice="back">${hint('Esc','B')} Back</button><span>${hint('Arrows','LS')} Move</span><span>${hint('Enter','A')} Select</span><button data-choice="resume">${hint('Esc','Menu')} Resume</button></div>`)
+   if(camera && !confirming) section.querySelector('.controller-legend')!.insertBefore(cameraButton(camera,hint('Y','Y')),section.querySelector('[data-choice=resume]'))
    section.querySelector<HTMLButtonElement>(confirming?'[data-choice=back]':'[data-choice=resume]')!.focus()
   }
   function back(){if(confirming){confirming=false;draw()}else done('resume')}
@@ -88,6 +90,9 @@ export function pauseMenu(home:Club,away:Club,goals:number[],period:number,secon
    if(e.key==='Escape'){
     e.preventDefault()
     if(!e.repeat)back()
+   }else if(e.code==='KeyY'){
+    e.preventDefault()
+    if(!e.repeat) section.querySelector<HTMLButtonElement>('[data-camera]')?.click()
    }else if(e.key.startsWith('Arrow')){
     e.preventDefault()
     if(document.activeElement instanceof HTMLInputElement && (e.key==='ArrowLeft'||e.key==='ArrowRight'))adjust(e.key==='ArrowLeft'?-1:1)
@@ -98,7 +103,7 @@ export function pauseMenu(home:Club,away:Club,goals:number[],period:number,secon
    const input=document.activeElement as HTMLInputElement
    input.stepUp(step);input.dispatchEvent(new Event('input'))
   }
-  const buttons=(pad=menuPad())=>[0,1,9].map(i=>!!pad?.buttons[i]?.pressed)
+  const buttons=(pad=menuPad())=>[0,1,9,3].map(i=>!!pad?.buttons[i]?.pressed)
   let previous=buttons(),dir=''
   function poll(){
    if(!dialog.isConnected)return
@@ -109,6 +114,7 @@ export function pauseMenu(home:Club,away:Club,goals:number[],period:number,secon
    }
    if(pressed[2]&&!previous[2])done('resume')
    else if(pressed[1]&&!previous[1])back()
+   else if(pressed[3]&&!previous[3])section.querySelector<HTMLButtonElement>('[data-camera]')?.click()
    else if(pressed[0]&&!previous[0])(document.activeElement as HTMLButtonElement)?.click()
    previous=pressed;dir=next;if(dialog.isConnected)frame=requestAnimationFrame(poll)
   }

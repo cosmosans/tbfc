@@ -2,7 +2,8 @@ import * as T from 'three'
 import {clubAccent,type Club} from './opponentSquads'
 import supportersUrl from './art/eastside-supporters-pink.png?url'
 
-export async function eastsideStreetLife(scene:T.Scene,park:T.Object3D,homeClub:Club|null){
+export async function eastsideStreetLife(scene:T.Scene,park:T.Object3D,homeClub:Club|null,includeSupporters=true){
+ if(includeSupporters){
  const source=await new T.TextureLoader().loadAsync(supportersUrl)
  const canvas=document.createElement('canvas')
  canvas.width=source.image.width;canvas.height=source.image.height
@@ -42,6 +43,7 @@ export async function eastsideStreetLife(scene:T.Scene,park:T.Object3D,homeClub:
   scene.add(sprite)
  }
 
+ }
  const parked=park.children.filter(node=>node.name.startsWith('Curbside'))
  const lanes=[-1,1].map(direction=>{
   const passing=new T.Group()

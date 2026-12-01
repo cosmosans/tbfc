@@ -234,17 +234,12 @@ export function selectGameMode(initial: GameMode = "classic") {
         image: firstToFiveArt,
       },
       {
-        id: "longRange",
-        title: "LONG RANGE",
-        tag: "Shooting stats are boosted for all players, and goals from outside the dotted box count double.",
-        image: longRangeArt,
-      },
-      {
         id: "snowpocalypse",
         title: "SNOWPOCALYPSE",
         tag: "A completely snow-covered pitch, slippery physics, and messier tackles. Bring the bread and milk.",
         image: snowpocalypseArt,
       },
+
       {
         id: "survival",
         title: "SURVIVAL",
@@ -258,17 +253,24 @@ export function selectGameMode(initial: GameMode = "classic") {
         image: infernoArt,
       },
       {
-        id: "beatTheClock",
-        title: "BEAT THE CLOCK",
-        tag: "Start with 90 seconds. Score a goal and gain 30 more seconds, but concede and lose 15. How long can you last?",
-        image: beatTheClockArt,
-      },
-      {
         id: "airBalls",
         title: "AIR BALLS",
         tag: "Enhanced aerial assistance makes spectacular finishes easier, so only headers, volleys, free kicks, and penalties count.",
         image: airBallsArt,
       },
+      {
+        id: "longRange",
+        title: "LONG RANGE",
+        tag: "Shooting stats are boosted for all players, and goals from outside the dotted box count double.",
+        image: longRangeArt,
+      },
+      {
+        id: "beatTheClock",
+        title: "BEAT THE CLOCK",
+        tag: "Start with 90 seconds. Score a goal and gain 30 more seconds, concede and lose 15. How long can you last?",
+        image: beatTheClockArt,
+      },
+
       {
         id: "mysteryMatch",
         title: "MYSTERY MATCH",
@@ -437,3 +439,4 @@ export function customizeStreet(preferences: StreetPreferences) {
     sync();
   });
 }
+

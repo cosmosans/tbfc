@@ -307,6 +307,7 @@ export function careerHub(
   root.append(style);
   const shell = document.createElement("div");
   shell.className = "cr-shell";
+  shell.tabIndex = -1;
   root.append(shell);
   document.body.append(root);
   const main = document.querySelector("main")!;
@@ -625,7 +626,9 @@ export function careerHub(
       );
       root.classList.toggle("cr-slots-open", screen === "slots");
       scrollArea().scrollTop = previousScroll;
-      target?.focus({ preventScroll: true });
+      // Keep keyboard events inside the screen without preselecting a save
+      // underneath the independently positioned controller pointer.
+      (screen === "slots" && !focus ? shell : target)?.focus({ preventScroll: true });
       if (!cursor) cursor = menuCursor(root);
       if (screen === "hub" && state) showRecap(state);
     }

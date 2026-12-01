@@ -1,3 +1,7 @@
+import {planArcadeDelivery, selectDeliveryRecipient, DeliveryButtonLatch, type DeliveryKind} from "./arcadePassing";
+import { cameraView, cameraButton, readCamera, saveCamera, validCamera, type CameraId } from './matchCamera';
+import { initialControlMode, readPlayerControlMode, controlModeForSeat, matchControlMode, type ShootingMode } from "./shootingMode";
+import { calculateDirectedArcadeShot, arcadeGoalResult, defaultTuning, trajectory, trajectoryPoint, type ArcadeShot } from "./arcadeShooting";
 import {
   houseDefaults,
   resolveHouse,
@@ -72,6 +76,8 @@ import {
   planMillBank,
 } from "./millBoards";
 import { CurveGesture, type CurveStrike } from "./burnCurve";
+import { arcadePlayground } from "./arcadePlayground";
+import { keeperCover, keeperDivePosition, keeperContact } from "./shootingKeeper";
 import "./menuScale";
 import { playPenalties } from "./penaltyArena";
 import {
@@ -296,6 +302,7 @@ import {
 import refereeIdle from "./art/ref-idle.png?url";
 import refereeRun from "./art/ref-run.png?url";
 import { advanceOutBall } from "./perimeter";
+import { overTopDeckRoof, topDeckStreetY } from "./topDeckSurface";
 import pamSideKicks from "./art/pam-kick.png?url";
 import pamHeaderUrl from "./art/pam-header.png?url";
 import pamTackleUrl from "./art/pam-tackle.png?url";
@@ -931,7 +938,6 @@ async function start() {
             ? "practice"
             : await mainMenu(
                 music,
-                !returning,
                 removeBackdrop.ready,
                 previewReturn ??
                   (history.state?.keeperDebug ? "debug" : "menu"),
@@ -1058,7 +1064,7 @@ async function start() {
         lineup = squad(fixture.home);
         awayLineup = squad(fixture.away);
         seats = [
-          { number: 1, device: menuPad()?.index ?? -1, side: -1, actor: 0 },
+          { number: 1, device: menuPad()?.index ?? -1, side: -1, actor: 0, controlMode: readPlayerControlMode(1) },
         ];
         // Start immediately with the reusable STREET specification.
         kickOffVenue = "gulch";
@@ -1068,7 +1074,7 @@ async function start() {
       }
       if (destination === "spriteViewer") {
         await spriteViewer();
-        destination = await mainMenu(music, false, undefined, "debug");
+        destination = await mainMenu(music, undefined, "debug");
         continue;
       }
       if (destination === "career") {
@@ -1131,7 +1137,7 @@ async function start() {
           starters: [...burners.outfield, burners.keeper],
           bench: [...burners.bench],
         };
-        seats = [{ number: 1, device: -1, side: -1, actor: 0 }];
+        seats = [{ number: 1, device: -1, side: -1, actor: 0, controlMode: readPlayerControlMode(1) }];
         kickOffVenue = destination.venue;
         settings.time = destination.time;
         break;
@@ -1178,7 +1184,7 @@ async function start() {
         if (stadiumTest) {
           const selected = await selectStadium();
           if (!selected) {
-            destination = await mainMenu(music, false, undefined, "debug");
+            destination = await mainMenu(music, undefined, "debug");
             continue;
           }
           mill = selected === "mill";
@@ -1312,7 +1318,7 @@ async function start() {
                 rules.house?.snow ? "snowpocalypse" : rules.mode,
               );
         if (!selectedVenue) break;
-        seats = await selectSides(fixture, 0, rules.mode === "beatTheClock");
+        seats = await selectSides(fixture, 0, rules.mode === "beatTheClock", undefined, rules.goalkeepers === 0);
       } while (!seats && rules.goalkeepers !== 0);
       if (!seats || !selectedVenue) continue;
       if (rules.mode === "beatTheClock" && challengeSide(seats) === null) {
@@ -1500,6 +1506,7 @@ async function start() {
     removeBackdrop();
     music.finish();
   }
+  let selectedCamera: CameraId = readCamera((seats?.length ?? 1) > 1);
   // Only earned points modify the existing match tuning. Substitutions move the bonus with the player.
   const gains = new Map<Attribute, number>();
   if (ticket) {
@@ -1523,6 +1530,11 @@ async function start() {
       ? 1 + (gains.get(stat) ?? 0) * 0.01
       : 1;
   }
+  const classicControlsOnly = rules.goalkeepers === 0;
+  const matchControlDefault = matchControlMode(initialControlMode, classicControlsOnly);
+  const soloControlMode = matchControlMode(seats ? matchControlDefault : readPlayerControlMode(1), classicControlsOnly);
+  // Enforce the Street restriction for rematches and direct/debug entry too.
+  if (seats) seats = seats.map(seat => ({ ...seat, controlMode: matchControlMode(seat.controlMode, classicControlsOnly) }));
   let aiHome =
     broadcast || simulation || (!!seats && !seats.some((s) => s.side === -1));
   const { home, away: matchOpponent } = fixture;
@@ -1597,19 +1609,7 @@ async function start() {
     ? { ...strikerView, along: -15, side: 4, height: 8, fov: 46 }
     : strikerView;
   const camera = new T.PerspectiveCamera(liveCamera.fov, 1, 0.1, 140);
-  const distance = Math.hypot(liveCamera.along, liveCamera.side);
-  const views = [
-    {
-      ...liveCamera,
-      label: "End to end",
-      end: true,
-      along: -distance,
-      side: 0,
-    },
-    { ...liveCamera, label: "Sideline", end: false, along: 0, side: distance },
-  ];
-  let viewIndex = 1;
-  let view = views[viewIndex];
+  let view = cameraView(selectedCamera, street);
   el("changeView").textContent = view.label;
   const screenPoint = new T.Vector3();
   const screenUp = new T.Vector3(0, 1, 0);
@@ -2831,6 +2831,9 @@ async function start() {
     age: number;
     duration: number;
     loft?: number;
+    arcadeDelivery?: boolean;
+    launchSpeed?: number;
+    deceleration?: number;
   } | null = null;
   let surfaceMomentum = 1;
   function groundStep(dt: number, age: number) {
@@ -2883,6 +2886,8 @@ async function start() {
     });
   let shot:
     | (ReturnType<typeof planShot> & {
+        arcade?: ArcadeShot;
+        keeperAbility?: number;
         airFinish?: AirFinish;
         points?: number;
         origin?: { x: number; z: number };
@@ -2901,6 +2906,8 @@ async function start() {
       expires: number;
       power: number;
       gesture: CurveGesture;
+      curled?: boolean;
+      controlMode: ShootingMode;
     }
   >();
   const burnHud = el("burnHud");
@@ -3176,7 +3183,7 @@ async function start() {
       if (goalEnd && Math.abs(ball.position.z) < 2 && ball.position.y < 2) {
         const net = goalEnd === 1 ? attackingGoal : homeGoal;
         net.strike(ball.position.x, ball.position.y, ball.position.z, 0.5);
-        if (curveLab) el("shotResult").textContent = curveStyle + " · GOAL";
+        if (curveLab) el("shotResult").textContent = "GOAL";
         audio.play("net", 0.48);
         outVelocity.multiplyScalar(0.15);
       }
@@ -3240,23 +3247,11 @@ async function start() {
   ball.center.set(0.5, 0.22);
   scene.add(ball);
   const gesture = new CurveGesture();
-  let curveRate = 0,
-    fireCurve = false,
-    curveStyle = "",
-    ballsUsed = 0;
-  const practiceBalls: T.Sprite[] = [];
+  let curveRate = 0, curveStyle = "";
+  let playground: ReturnType<typeof arcadePlayground> | undefined;
   let pendingCurve: { actor: typeof sean; strike: CurveStrike } | null = null;
   let flightCurve: CurveStrike | null = null;
-  let labBend: {
-    x: number;
-    z: number;
-    dx: number;
-    dz: number;
-    distance: number;
-    amplitude: number;
-    offset: number;
-  } | null = null;
-  let awayCharge: { seat: Seat; actor: number; gesture: CurveGesture } | null =
+  let awayCharge: { seat: Seat; actor: number; gesture: CurveGesture; start: number } | null =
     null;
   let peachShotWindup: { index: number; human: boolean } | null = null;
   const burningBall = createBurningBall(scene);
@@ -3752,6 +3747,7 @@ async function start() {
   let windupReceiver = -1;
   let passPower = 0.4;
   let passWasFirstTime = false;
+  let arcadePassFlight = false;
   let tutorialReturnKicker = -1;
   let tutorialTackler: typeof sean | null = null;
   let passKind: PassKind = "pass",
@@ -3768,9 +3764,13 @@ async function start() {
     action: Action;
     power: number;
     curve?: CurveStrike | null;
+    curled?: boolean;
+    deliveryTarget?: number;
     expires?: number;
+    controlMode?: ShootingMode;
+    playerNumber?: number;
   } | null = null;
-  let charge: { action: Action; source: string; start: number } | null = null;
+  let charge: { action: Action; source: string; start: number; controlMode?: ShootingMode; playerNumber?: number } | null = null;
   let rushSource: string | null = null;
   let puntHold: { source: string; start: number } | null = null;
   let puntPower: number | null = null;
@@ -3900,7 +3900,7 @@ async function start() {
     headScreen = new T.Vector3();
   function showPower(fraction: number) {
     fill.style.transform = "scaleX(" + fraction + ")";
-    meter.hidden = charge === null && queued === null;
+    meter.hidden = (charge === null && queued === null) || ((charge?.controlMode ?? queued?.controlMode ?? actorControlMode()) === "arcade");
     meter.setAttribute("aria-valuenow", String(Math.round(fraction * 100)));
   }
   const chargeTimeMs = 650;
@@ -3975,11 +3975,9 @@ async function start() {
       // Let an unplayed aerial ball come down to the receiver's feet.
       // A buffered or held shot still meets it in the air.
       const finishing = players.includes(actor)
-        ? charge?.action === "shot" || queued?.action === "shot"
-        : airBalls &&
-          [...airSeatShots.values()].some(
-            (input) => input.side === 1 && performance.now() <= input.expires,
-          );
+        ? ((actor === players[active] && (charge?.action === "shot" || queued?.action === "shot" || playground?.hasQueuedShot)) ||
+            !!bufferedShotFor(-1, players.indexOf(actor)))
+        : !!bufferedShotFor(1, opponents.indexOf(actor));
       const contactHeight = finishing
         ? 1.35 * (airBalls ? airBallsProfile.contact : 1)
         : 0.84;
@@ -3998,24 +3996,23 @@ async function start() {
         return true;
       }
       if ((charge ?? queued)?.action !== "shot") {
-        finishRep(5, "Claimed · charge B before contact");
+        finishRep(5, useArcadeShooting() ? "Claimed · tap B before contact" : "Claimed · charge B before contact");
         return true;
       }
       firstTimeCross = true;
     }
     if (i < 0) {
       const finish = aerialFinish(ball.position.y);
-      const buffer = airBalls
-        ? [...airSeatShots.entries()].find(
-            ([, b]) => b.side === 1 && performance.now() <= b.expires,
-          )
-        : undefined;
+      claim(1, opponents.indexOf(winner));
+      const buffer = bufferedShotFor(1, opponents.indexOf(winner));
       blueWins(opponents.indexOf(winner), "AIR BALL");
-      if (airBalls && (buffer || !seats?.some((s) => s.side === 1))) {
+      if (buffer || (airBalls && !seats?.some((s) => s.side === 1))) {
         airIntents.set(winner, { finish, until: performance.now() + 1500 });
         if (buffer) {
           const strike = buffer[1].gesture.finish(meters[1].value === 100);
           pendingCurve = strike ? { actor: winner, strike } : null;
+          strikeControlModes.set(winner, buffer[1].controlMode);
+          if (buffer[1].controlMode === "arcade") arcadeCurled.set(winner, !!buffer[1].curled);
           airShotPower.set(
             winner,
             buffer[1].expires === Infinity
@@ -4042,7 +4039,55 @@ async function start() {
     }
     return true;
   }
+  const arcadeCurled = new WeakMap<typeof sean, boolean>();
+  const strikeControlModes = new WeakMap<typeof sean, ShootingMode>();
+  function actorControlMode(actor: typeof sean = players[active]): ShootingMode {
+    const homeIndex = players.indexOf(actor);
+    const seat = homeIndex >= 0 ? owner(-1, homeIndex) : owner(1, opponents.indexOf(actor));
+    return controlModeForSeat(seat, !seats && homeIndex >= 0 && !aiHome ? soloControlMode : matchControlDefault);
+  }
+  const useArcadeShooting = (actor: typeof sean = players[active]) => actorControlMode(actor) === "arcade";
+  function takeStrikeControlMode(actor: typeof sean) {
+    const mode = strikeControlModes.get(actor) ?? actorControlMode(actor);
+    strikeControlModes.delete(actor);
+    return mode;
+  }
+  function bufferedShotFor(side: -1 | 1, index: number) {
+    const seat = owner(side, index);
+    if (!seat) return undefined;
+    const buffer = airSeatShots.get(seat.number);
+    return buffer && buffer.side === side && performance.now() <= buffer.expires
+      ? [seat.number, buffer] as const : undefined;
+  }
+  function curlPressed(seat = owner(-1, active)) {
+    return seat ? (seat.device < 0 ? couchKeys.has("KeyC") : !!seatPad(seat)?.buttons[5]?.pressed)
+      : keys.has("KeyC") || !!menuPad()?.buttons[5]?.pressed;
+  }
+  function tryQueuedArcadeShot() {
+    if (playground || queued?.action !== "shot" || (queued.controlMode ?? actorControlMode()) !== "arcade") return;
+    if (queued.expires && performance.now() > queued.expires) { queued = null; showPower(0); return; }
+    if (paused || squadOpen || phase !== "play" || celebrating || replay.cut >= 0 || blastShooter ||
+        !held || inFlight || ballPlayer !== active || players[active].age >= 0) return;
+    if (queued.playerNumber !== undefined && owner(-1, active)?.number !== queued.playerNumber) return;
+    const curled = !!queued.curled;
+    strikeControlModes.set(players[active], queued.controlMode ?? actorControlMode());
+    cancelCharge();
+    arcadeCurled.set(players[active], curled);
+    prepareSetPiece();
+    kick();
+  }
+  function tryPlaygroundShot() {
+    if (!playground || paused || squadOpen || phase !== "play" || playground.waiting || blastShooter ||
+        !held || inFlight || ballPlayer !== active || players[active].age >= 0) return;
+    const request = playground.takeQueuedShot();
+    if (!request) return;
+    cancelCharge();
+    playground.requestShot(request.curled);
+    kick();
+  }
+  const deliveryButtons = new DeliveryButtonLatch();
   function press(action: Action, source: string) {
+    if (source !== "auto" && !deliveryButtons.down(source)) return;
     if (keeperPanel && !paused) {
       if (action === "cross" && (keeperReady || keeperGather > 0)) {
         keeperPanel.toggle();
@@ -4085,6 +4130,15 @@ async function start() {
       return;
     }
     if (tutorial?.capturesInput) return;
+    if (playground && action === "shot") {
+      // A tap records one intention, whether the ball is held, incoming, or
+      // being replenished. Release never changes power or fires another shot.
+      if (paused || squadOpen || phase !== "play" || celebrating || replay.cut >= 0) return;
+      playground.queueShot(keys.has("KeyC") || !!menuPad()?.buttons[5]?.pressed);
+      tryPlaygroundShot();
+      return;
+    }
+    if (playground?.waiting) return;
     if (blastShooter) return;
     if (!broadcast) audio.unlock();
     if (crossingDrill && (bins.flying || repReset >= 0 || training.count === 5))
@@ -4137,6 +4191,13 @@ async function start() {
       }
       return;
     }
+    if (action === "shot" && useArcadeShooting()) {
+      if (paused || squadOpen || shot || outBall || keeperRestart) return;
+      if (!held && !inFlight && !canChargeLooseShot() && windupReceiver < 0) return;
+      queued = { action: "shot", power: .65, controlMode: actorControlMode(), playerNumber: owner(-1, active)?.number, curled: curlPressed(), expires: performance.now() + 2500 };
+      tryQueuedArcadeShot();
+      return;
+    }
     const looseShot = action === "shot" && canChargeLooseShot();
     if (active !== ballPlayer && !looseShot) return;
     const incoming =
@@ -4148,13 +4209,31 @@ async function start() {
       queued !== null
     )
       return;
+    if (action !== "shot" && arcadeDeliveryEnabled(players[active])) {
+      if (crossingDrill && training.drill===3) {
+        if(action!=="cross"){finishRep(0,"Use X / Cross");return;}
+        const actor=players[active];
+        const delivery=automaticDelivery(actor,actor,"cross",false,bins.targetPosition);
+        bins.launchDelivery(ball.position,delivery.target,delivery.duration);
+        audio.kick(delivery.power);actor.moving=false;actor.shooting=true;actor.age=.12;held=false;
+        return;
+      }
+      const target = arcadeRecipient(players[active], false, action);
+      if (incoming) {
+        queued = {action, power: .5, deliveryTarget: target, controlMode: "arcade", playerNumber: owner(-1, active)?.number, expires: performance.now()+2500};
+      } else {
+        prepareSetPiece();
+        pass(1.5, action, false, target);
+      }
+      return;
+    }
     suppressTap =
       action === "shot" &&
       held &&
       !incoming &&
       performance.now() - afterChallenge < 350;
-    charge = { action, source, start: performance.now() };
-    if (action === "shot") {
+    charge = { action, source, start: performance.now(), controlMode: actorControlMode(), playerNumber: owner(-1, active)?.number };
+    if (action === "shot" && !curveLab) {
       pendingCurve = null;
       const [dx, dz] = dirs[players[active].face];
       gesture.reset(Math.atan2(dz, dx));
@@ -4164,6 +4243,7 @@ async function start() {
     showPower(0);
   }
   function release(source: string) {
+    deliveryButtons.up(source);
     if (tutorial?.capturesInput) {
       cancelCharge();
       return;
@@ -4197,6 +4277,7 @@ async function start() {
           : undefined,
         action,
         power: fraction,
+        controlMode: charge.controlMode, playerNumber: charge.playerNumber,
         curve:
           action === "shot" ? gesture.finish(canBlast(players[active])) : null,
       };
@@ -4204,9 +4285,10 @@ async function start() {
       showPower(fraction);
       return;
     }
-    if (action === "shot") {
+    if (action === "shot" && !curveLab) {
       const actor = players[active];
-      const strike = gesture.finish(curveLab ? fireCurve : canBlast(actor));
+      strikeControlModes.set(actor, charge.controlMode ?? actorControlMode(actor));
+      const strike = gesture.finish(canBlast(actor));
       pendingCurve = strike ? { actor, strike } : null;
     }
     cancelCharge();
@@ -4651,11 +4733,11 @@ async function start() {
     showFullTime();
   }
   function reset(blue = false, afterGoal = false) {
+    airSeatShots.clear();
     if (airBalls) {
       airLooseAttempt = null;
       airWasAloft = false;
       airBounceAt = -Infinity;
-      airSeatShots.clear();
       for (const actor of [...players, ...opponents]) {
         airIntents.delete(actor);
         airShotPower.delete(actor);
@@ -4692,7 +4774,6 @@ async function start() {
     lastDelivery = null;
     homePasser = "";
     pendingCurve = flightCurve = awayCharge = null;
-    labBend = null;
     curveRate = 0;
     burningBall.clear();
     jumps.clear();
@@ -5491,7 +5572,6 @@ async function start() {
     power: number,
     velocityScale = 1,
   ) {
-    labBend = null;
     curveRate = 0;
     flightCurve = null;
     const speed = (7 + 11 * power) * physics.ballSpeed * velocityScale,
@@ -5650,10 +5730,9 @@ async function start() {
     audio.kick(passPower);
   }
   function receivePass(collector: number, aerialFinish: boolean) {
-    if (airBalls) {
-      const buffer = [...airSeatShots.entries()].find(
-        ([, b]) => b.side === -1 && performance.now() <= b.expires,
-      );
+    claim(-1, collector);
+    if (airBalls || airSeatShots.size) {
+      const buffer = bufferedShotFor(-1, collector);
       if (buffer) {
         queued = {
           action: "shot",
@@ -5661,7 +5740,9 @@ async function start() {
             buffer[1].expires === Infinity
               ? heldPower(buffer[1].start)
               : buffer[1].power,
-          curve: buffer[1].gesture.finish(canBlast(players[collector])),
+          curve: buffer[1].controlMode === "arcade" ? null : buffer[1].gesture.finish(canBlast(players[collector])),
+          controlMode: buffer[1].controlMode, playerNumber: buffer[0],
+          curled: buffer[1].curled,
           expires: performance.now() + 600,
         };
         airSeatShots.delete(buffer[0]);
@@ -5716,18 +5797,28 @@ async function start() {
       lastDelivery = { sender: homePasser, receiver };
     }
     homePasser = "";
-    if (airBalls && queued?.expires && performance.now() > queued.expires)
+    if (queued?.expires && performance.now() > queued.expires)
       queued = null;
-    const intent = charge
+    const playgroundIntent = playground?.takeQueuedShot();
+    const receiverNumber = owner(-1, collector)?.number;
+    const receiverCharge = charge && (charge.playerNumber === undefined || charge.playerNumber === receiverNumber) ? charge : null;
+    let intent = playgroundIntent ? { action: "shot" as const, power: 0.5, curve: null } : receiverCharge
       ? {
-          action: charge.action,
-          power: heldPower(charge.start),
+          action: receiverCharge.action,
+          power: heldPower(receiverCharge.start),
+          controlMode: receiverCharge.controlMode, playerNumber: receiverCharge.playerNumber,
           curve:
-            charge.action === "shot"
+            receiverCharge.action === "shot"
               ? gesture.finish(canBlast(players[collector]))
               : null,
         }
       : queued;
+    if (intent && "playerNumber" in intent && intent.playerNumber !== undefined &&
+        owner(-1, collector)?.number !== intent.playerNumber) intent = null;
+    if (intent?.action === "shot") {
+      strikeControlModes.set(players[collector], "controlMode" in intent && intent.controlMode || actorControlMode(players[collector]));
+      arcadeCurled.set(players[collector], "curled" in intent && !!intent.curled);
+    }
     const intended = collector === ballPlayer;
     if (
       (receiver === "Pam" || receiver === "José") &&
@@ -5769,6 +5860,7 @@ async function start() {
     held = true;
     inFlight = false;
     if (intent?.action === "shot") {
+      if (playgroundIntent) playground!.requestShot(playgroundIntent.curled);
       const actor = players[collector],
         goalX = attackSign * fieldX;
       pendingCurve = intent.curve ? { actor, strike: intent.curve } : null;
@@ -5826,7 +5918,7 @@ async function start() {
       carry();
       if (intent && intended) {
         players[collector].age = -1;
-        pass(1 + intent.power, intent.action, true);
+        pass(1 + intent.power, intent.action, true, "deliveryTarget" in intent ? intent.deliveryTarget : undefined);
       }
     }
   }
@@ -5869,7 +5961,91 @@ async function start() {
     actor.age = 0;
     actor.shooting = true;
   }
+  function shootingRating(actor: typeof sean, keeping = false, away = false) {
+    const club = away ? matchOpponent.name : home.name;
+    const index = keeping ? 5 : 2;
+    const base = squadRatings(club, actor.displayName)?.[index] ??
+      playerRatings[bios[actor.displayName]?.[0]]?.[index] ?? 75;
+    return T.MathUtils.clamp(base * trainingFactor(actor.displayName, keeping ? "Keeping" : "Shooting", club), 0, 100);
+  }
+  function launchArcadeMatchShot(actor: typeof sean, direction: number, blast: boolean) {
+    const away = direction !== attackSign, goalie = away ? homeKeeper : keeper;
+    const defenders = (away ? players : opponents).filter(p => !p.penalty && p.sprite.visible);
+    const rating = shootingRating(actor, false, away);
+    const ability = T.MathUtils.clamp(shootingRating(away ? sean : awayGK, true, !away) /
+      (house?.keeperFactor ?? (mysteryOn("theWall") ? .72 : 1)), 0, 100);
+    const [dx, dz] = dirs[actor.face];
+    const range = Math.hypot(direction * fieldX - ball.position.x, ball.position.z);
+    const longShot = longRange && longRangeEligible(ball.position.x, ball.position.z, direction);
+    const finish = airBalls ? airIntent(actor) : undefined;
+    if (finish) airLooseAttempt = { finish, scorer: actor, direction };
+    const profile = house ? shotProfile(actor, direction) : null;
+    const tune = { ...defaultTuning,
+      distanceWeight: defaultTuning.distanceWeight * ((longShot || mysteryOn("shootOnSight")) ? longRangeBalance.distancePenalty : 1),
+      accuracyScale: (profile?.error ?? ((mysteryOn("shootOnSight") ? .82 : 1) /
+        (airBalls ? airAccuracy(finish ?? "GROUNDED") : 1))) * (away ? difficulty().shootingError : 1),
+      curveMultiplier: defaultTuning.curveMultiplier * (mysteryOn("superCurve") ? 2 : 1) * (longShot ? longRangeBalance.curve : 1),
+    };
+    const flight = calculateDirectedArcadeShot({
+      origin: { ...ball.position }, goalX: direction * fieldX,
+      halfWidth: rules.goal.halfWidth, goalHeight: rules.goal.height, pitchHalfWidth: fieldZ,
+      shooting: rating, finishing: rating, technique: rating, stamina: actor.staminaCapacity,
+      facing: Math.atan2(dz, dx), speed: actor.moving ? (actor.sprintTime > 0 ? 6 : 4) : 0,
+      pressure: Math.min(1, defenders.reduce((n, p) => n + Math.max(0, 1 - p.sprite.position.distanceTo(actor.sprite.position) / 3), 0)),
+      chemistry: !!lastDelivery && pairRating(away ? matchOpponent.name : home.name, lastDelivery.sender, actor.displayName, away ? undefined : ticket?.career.bonds) >= 70,
+      burn: blast, keeper: goalie.visible ? { x: goalie.position.x, z: goalie.position.z, ability } : null,
+      obstacles: defenders.map(p => ({ x: p.sprite.position.x, z: p.sprite.position.z, radius: .38, height: 1.5 })),
+      curled: arcadeCurled.get(actor) ?? false, seed: Math.random() * 0xffffffff >>> 0,
+    }, direction as 1 | -1, tune);
+    arcadeCurled.delete(actor);
+    airShotPower.delete(actor);
+    if (airBalls) airIntents.delete(actor);
+    if (flight.requestedType === "Curled" && !away) tutorial?.record("curve");
+    let speed = (house || slippery || mysteryOn("heavyBall")) ? physics.ballSpeed : 1;
+    if (house) speed *= houseShotProfile(house.config, longShot, airBalls ? airAccuracy(finish ?? "GROUNDED") : 1).speed;
+    else {
+      if (longShot) speed *= longRangeBalance.velocity;
+      if (mysteryOn("shootOnSight")) speed *= 1.15;
+      if (airBalls && airAccuracy(finish ?? "GROUNDED") > 1) speed *= airBallsProfile.shotSpeed;
+    }
+    flight.duration = Math.max(.08, flight.duration / speed, range / 45);
+    Object.assign(flight, trajectory(flight.origin, flight.actualTarget, flight.duration, flight.curvature * flight.curveDirection));
+    flight.acceleration.y *= house?.gravity ?? (mysteryOn("moonBall") ? .4 : 1);
+    flight.velocity.y = (flight.actualTarget.y - flight.origin.y) / flight.duration - flight.acceleration.y * flight.duration / 2;
+    shot = { result: arcadeGoalResult(flight.actualTarget, rules.goal.halfWidth, rules.goal.height),
+      targetX: flight.actualTarget.x, targetZ: flight.actualTarget.z, duration: flight.duration,
+      arcade: flight, keeperAbility: ability, airFinish: finish,
+      points: mysteryOn("doublePoints") ? 2 : goalValue(longRange ? "longRange" : rules.mode, ball.position.x, ball.position.z, direction),
+      origin: { x: ball.position.x, z: ball.position.z } };
+    shotDirection = direction;
+    shotStart.copy(ball.position);
+    shotTime = 0;
+    keeperStartX = goalie.position.x; keeperStart = goalie.position.z;
+    shotMultiplier = 1 + flight.power;
+    shotZone = range < 7 ? 0 : range < 14 ? 1 : 2;
+    scorer = actor;
+    replay.markStrike(actor.sprite, ball.position);
+    pendingCurve = flightCurve = null; curveRate = 0;
+    held = inFlight = struckLoose = clearanceLoose = false;
+    lastBlue = away;
+    if (blast) { blastFlying = true; impactTime = .08; }
+    audio.kick(flight.power);
+    if (away) {
+      actor.face = facing(shot.targetX - actor.sprite.position.x, shot.targetZ - actor.sprite.position.z);
+      actor.age = .12; actor.shooting = true;
+      recentKicker = blueCarrier; lateTime = lateTackleWindow; blueCarrier = -1;
+    } else if (!celebrationLab && !freePractice) startFollowUpRuns(active);
+  }
   function launchShot(shooter: (typeof players)[number], blast = false) {
+    if (playground) {
+      held = inFlight = false;
+      struckLoose = clearanceLoose = false;
+      vx = vz = reboundVY = 0;
+      pendingCurve = flightCurve = null;
+      const result = playground.shoot();
+      audio.kick(result.power);
+      return;
+    }
     if (!blast && canBlast(shooter)) {
       shooter.face = facing(
         attackSign * fieldX - shooter.sprite.position.x,
@@ -5908,6 +6084,7 @@ async function start() {
     inFlight = false;
     lastBlue = false;
     shotStart.copy(ball.position);
+    if (takeStrikeControlMode(shooter) === "arcade") { launchArcadeMatchShot(shooter, attackSign, blast); return; }
     const power = shotMultiplier - 1;
     const curve = pendingCurve?.actor === shooter ? pendingCurve.strike : null;
     if (curve) tutorial?.record("curve");
@@ -5915,7 +6092,6 @@ async function start() {
     flightCurve = null;
     curveRate = 0;
     if (
-      curveLab ||
       (curve &&
         (freePractice ||
           ownBox(shooter.sprite.position) ||
@@ -5930,25 +6106,6 @@ async function start() {
       );
       curveRate = (curve?.rate ?? 0) * (mysteryOn("superCurve") ? 2 : 1);
       curveStyle = curve?.style ?? "Straight";
-      if (curveLab && curve) {
-        const dx = Math.cos(aim),
-          dz = Math.sin(aim);
-        const distance = (attackSign * fieldX - ball.position.x) / dx;
-        if (Number.isFinite(distance) && distance > 0 && Math.abs(dx) > 0.15) {
-          labBend = {
-            x: ball.position.x,
-            z: ball.position.z,
-            dx,
-            dz,
-            distance,
-            amplitude:
-              -Math.sign(curve.rate) *
-              Math.min(distance * 0.25, Math.abs(curve.rate) * distance * 0.18),
-            offset: 0,
-          };
-          curveRate = 0;
-        }
-      }
       reboundVY = (2 + power * 3) * (blast ? burnShotVelocityScale : 1);
       el("shotResult").textContent =
         curveStyle + " · " + Math.round(power * 100) + "%";
@@ -6816,6 +6973,7 @@ async function start() {
       peachShotWindup = { index: blueCarrier, human };
       return true;
     }
+    if (takeStrikeControlMode(carrier) === "arcade") { launchArcadeMatchShot(carrier, -attackSign, blast); return true; }
     const curve = pendingCurve?.actor === carrier ? pendingCurve.strike : null;
     if (airBalls)
       airLooseAttempt = {
@@ -6832,7 +6990,7 @@ async function start() {
     shotMultiplier = blast
       ? blastMultiplier
       : 1 + T.MathUtils.clamp(range / 15, 0.28, 0.85);
-    if (airBalls && !blast && airShotPower.has(carrier))
+    if (!blast && airShotPower.has(carrier))
       shotMultiplier = 1 + airShotPower.get(carrier)!;
     airShotPower.delete(carrier);
     audio.kick(shotMultiplier - 1);
@@ -7047,7 +7205,7 @@ async function start() {
     )
       return;
     if (!human && tryCpuBank(true)) return;
-    if (enclosed && human && action === "pass") {
+    if (enclosed && human && human.controlMode !== "arcade" && action === "pass") {
       const [x, z] = seatAim(human);
       if (
         millBankAim(
@@ -7125,6 +7283,20 @@ async function start() {
       }
     }
     if (receiver < 0) return;
+    if (human?.controlMode === "arcade" && action && action !== "shot") {
+      receiver = arcadeRecipient(carrier, true, action, human);
+      if (receiver < 0) return;
+      const delivery = automaticDelivery(carrier, opponents[receiver], action, true);
+      const end = new T.Vector3(delivery.target.x, restingHeight, delivery.target.z);
+      carrier.age=.12; carrier.shooting=true;
+      carrier.face=facing(end.x-from.x,end.z-from.z);
+      recentKicker=blueCarrier; lateTime=lateTackleWindow;
+      audio.kick(delivery.power);
+      bluePass={sender:carrier.displayName,receiver,start:ball.position.clone(),end,age:0,duration:delivery.duration,loft:delivery.lift,arcadeDelivery:true,
+        ...(action === "through" ? {launchSpeed:delivery.launchSpeed,deceleration:delivery.deceleration} : {})};
+      blueCarrier=-1;
+      return;
+    }
     const end = opponents[receiver].sprite.position.clone();
     const scatter =
       (0.12 + 0.035 * from.distanceTo(end)) * difficulty().passingError;
@@ -7231,6 +7403,7 @@ async function start() {
     for (const [i, o] of defenders.entries()) {
       if (
         o.penalty ||
+        (shot?.arcade && !o.sprite.visible) ||
         i === exclude ||
         o.tackling ||
         (tutorial?.chapter === 5 && defenders === players && i !== active)
@@ -7454,10 +7627,9 @@ async function start() {
   }
   function couchInput(s: Seat, index: number, down: boolean) {
     const source = "seat" + s.number + "-" + index;
-    if (airBalls && down && [0, 2, 3].includes(index))
+    if (down && [0, 2, 3].includes(index))
       airSeatShots.delete(s.number);
     if (
-      airBalls &&
       index === 1 &&
       !paused &&
       !celebrating &&
@@ -7465,8 +7637,9 @@ async function start() {
     ) {
       const buffered = airSeatShots.get(s.number);
       if (!down && buffered) {
+        if (s.controlMode === "arcade") return;
         buffered.power = heldPower(buffered.start);
-        buffered.expires = performance.now() + airBallsProfile.inputBufferMs;
+        buffered.expires = performance.now() + (airBalls ? airBallsProfile.inputBufferMs : 2500);
         return;
       }
       if (
@@ -7483,10 +7656,11 @@ async function start() {
           g.reset(Math.atan2(dz, dx));
           g.sample(x, z, performance.now());
           airSeatShots.set(s.number, {
-            side: s.side,
+            side: s.side, controlMode: s.controlMode,
             start: performance.now(),
-            expires: Infinity,
-            power: 0.5,
+            expires: s.controlMode === "arcade" ? performance.now() + 2500 : Infinity,
+            curled: curlPressed(s),
+            power: 0.65,
             gesture: g,
           });
           return;
@@ -7504,6 +7678,8 @@ async function start() {
           s.actor === blueCarrier &&
           !blastShooter
         ) {
+          strikeControlModes.set(opponents[blueCarrier], intent.seat.controlMode);
+          airShotPower.set(opponents[blueCarrier], heldPower(intent.start));
           const strike = intent.gesture.finish(meters[1].value === 100);
           pendingCurve = strike
             ? { actor: opponents[blueCarrier], strike }
@@ -7578,13 +7754,20 @@ async function start() {
     )
       return;
     if (s.side === 1 && s.actor === blueCarrier) {
+      if (!deliveryButtons.down(source)) return;
       if (index === 1) {
+        if (s.controlMode === "arcade") {
+          strikeControlModes.set(actor, s.controlMode);
+          arcadeCurled.set(actor, curlPressed(s));
+          tryBlueShot(false, true);
+          return;
+        }
         const input = new CurveGesture(),
           [dx, dz] = dirs[actor.face],
           [x, z] = seatAim(s);
         input.reset(Math.atan2(dz, dx));
         input.sample(x, z, performance.now());
-        awayCharge = { seat: s, actor: s.actor, gesture: input };
+        awayCharge = { seat: s, actor: s.actor, gesture: input, start: performance.now() };
       } else decideBlueAttack(0, s, faceActions[index]);
     } else if (index === 1 && (s.side === 1 ? held : canTackle())) {
       actor.age = 0;
@@ -7599,10 +7782,11 @@ async function start() {
     }
     if (aiHome) return [autoX, autoZ];
     const x =
-      Number(keys.has("KeyD")) -
+      Number(keys.has("KeyD") || (curveLab && keys.has("ArrowRight"))) -
       Number(keys.has("ArrowLeft") || keys.has("KeyA")) +
       axisX +
-      (pad?.axes[0] ?? 0);
+      (pad?.axes[0] ?? 0) +
+      (curveLab ? Number(!!pad?.buttons[15]?.pressed) - Number(!!pad?.buttons[14]?.pressed) : 0);
     const z =
       Number(keys.has("ArrowDown") || keys.has("KeyS")) -
       Number(keys.has("ArrowUp") || keys.has("KeyW")) +
@@ -7612,7 +7796,26 @@ async function start() {
       Number(!!pad?.buttons[12]?.pressed);
     return view.end ? [-z * attackSign, x * attackSign] : [x, z];
   }
-  function pass(multiplier: number, kind: PassKind, firstTime = false) {
+  function arcadeDeliveryEnabled(actor: typeof sean) {
+    const homeIndex=players.indexOf(actor);
+    const human=homeIndex>=0 ? owner(-1,homeIndex) || (!seats && !aiHome) : owner(1,opponents.indexOf(actor));
+    return !!human && actorControlMode(actor)==="arcade";
+  }
+  function arcadeRecipient(sender: typeof sean, away: boolean, kind: DeliveryKind, seat?: Seat) {
+    const team=away?opponents:players;
+    const [x,z]=seat?seatAim(seat):away?[0,0]:readAim(menuPad());
+    return selectDeliveryRecipient(sender.sprite.position, team.flatMap((mate,index)=>mate===sender||mate.penalty?[]:[{index,x:mate.sprite.position.x,z:mate.sprite.position.z}]), {x,z},kind,away?-attackSign:attackSign,away?-1:lastSender,away?-1:passCallIndex);
+  }
+  const deliveryMotion=new WeakMap<typeof sean,{position:T.Vector3;velocity:T.Vector3}>();
+  function automaticDelivery(sender: typeof sean, receiver: typeof sean, kind: DeliveryKind, away: boolean, targetLocation?: {x:number;z:number}) {
+    const club=away?matchOpponent.name:home.name;
+    const passing=T.MathUtils.clamp((squadRatings(club,sender.displayName)?.[1] ?? playerRatings[bios[sender.displayName]?.[0]]?.[1] ?? 75)*trainingFactor(sender.displayName,"Passing",club),0,100);
+    const nearest=Math.min(5,...(away?players:opponents).filter(p=>!p.penalty).map(p=>p.sprite.position.distanceTo(sender.sprite.position)));
+    return planArcadeDelivery({kind,from:ball.position,target:targetLocation??receiver.sprite.position,velocity:targetLocation?{x:0,z:0}:deliveryMotion.get(receiver)?.velocity??{x:0,z:0},direction:away?-attackSign:attackSign,
+      passing,stamina:Math.min(sender.sprintCharge,sender.staminaCapacity),pressure:Math.max(0,1-nearest/4),ballSpeed:physics.ballSpeed,
+      resistance:house||slippery?physics.rollingResistance:matchSurface?.friction()??1,hangTime:airBalls?airBallsProfile.hangTime:1,halfLength:fieldX,halfWidth:fieldZ});
+  }
+  function pass(multiplier: number, kind: PassKind, firstTime = false, lockedTarget?: number) {
     if (paused || !held || players[active].age >= 0) return;
     if (phase === "kickoff") {
       centerPass = true;
@@ -7670,6 +7873,7 @@ async function start() {
     if (
       enclosed &&
       !aiHome &&
+      !arcadeDeliveryEnabled(sender) &&
       (!seats || owner(-1, active)) &&
       kind === "pass" &&
       aimed &&
@@ -7720,6 +7924,7 @@ async function start() {
       !players[passCallIndex].penalty
     )
       target = passCallIndex;
+    if (arcadeDeliveryEnabled(sender)) target = lockedTarget ?? arcadeRecipient(sender, false, kind);
     if (target < 0 && freePractice) {
       const [x, z] = dirs[sender.face];
       releaseLooseStrike(aimed ? aimX : x, aimed ? aimZ : z, multiplier - 1);
@@ -7802,6 +8007,19 @@ async function start() {
         passDuration / physics.ballSpeed,
         snowpocalypse ? passStart.distanceTo(passTarget) / 45 : 0,
       );
+    arcadePassFlight = arcadeDeliveryEnabled(sender);
+    if (arcadePassFlight && !perfectPass) {
+      const delivery = automaticDelivery(sender, players[target], kind, false);
+      passTarget.set(delivery.target.x, restingHeight, delivery.target.z);
+      passDuration = delivery.duration;
+      crossLift = delivery.lift;
+      multiplier = 1 + delivery.power;
+      if (kind === "through") {
+        passHeading.copy(passTarget).sub(passStart).setY(0).normalize();
+        launchSpeed = delivery.launchSpeed;
+        turfDeceleration = delivery.deceleration;
+      }
+    }
     arc = mysteryKickArc(multiplier, passDuration);
     sender.face =
       kind === "through"
@@ -7917,6 +8135,7 @@ async function start() {
         beatTheClock ? beatClockText(beatRemaining) : undefined,
         house ? houseSummary(house.config) : undefined,
         !standalonePractice && !beatTheClock,
+        rules.mode === "penaltyShootout" ? undefined : cameraControl,
       );
       if (standalonePractice) {
         if (choice === "quit") exitPractice();
@@ -7975,9 +8194,11 @@ async function start() {
           seats?.find((s) => s.device === -1)?.side ?? 0,
           false,
           seats ?? undefined,
+          classicControlsOnly,
         );
         if (selected) {
           cancelCharge();
+          airSeatShots.clear();
           cancelRush();
           keys.clear();
           couchKeys.clear();
@@ -7994,6 +8215,7 @@ async function start() {
             }
           }
           seats = selected;
+          setMatchCamera(selectedCamera);
           lastHome = lastAway = -1;
           syncSeats();
           for (const seat of seats) {
@@ -8122,21 +8344,24 @@ async function start() {
     );
   }
 
-  function cycleView(step: number) {
-    if (celebrating || replay.cut >= 0) return;
-    tutorial?.record("camera");
-    viewIndex = (viewIndex + step + views.length) % views.length;
-    view = views[viewIndex];
+  function setMatchCamera(id: CameraId) {
+    selectedCamera = validCamera(id, (seats?.length ?? 1) > 1);
+    view = cameraView(selectedCamera, street);
+    saveCamera(selectedCamera);
     for (const guest of sidelineGuests)
       guest.map.offset.x = ((guest.face + screenRotation() + 8) % 8) / 8;
     awayGK.face = attackSign === 1 ? 6 : 2;
     el("changeView").textContent = view.label;
     resize();
+    // Match menus stop the simulation loop; redraw the frozen scene immediately.
+    frameAction(camera, view, camTarget, viewportAspect(), view.end ? attackSign : 1, view.end ? 0.8 : 0);
+    renderer.render(scene, camera);
   }
+  const cameraControl = {current: () => selectedCamera, multiplayer: () => (seats?.length ?? 1) > 1, change: setMatchCamera};
   let labIndex = 0;
   let labControls: ReturnType<typeof celebrationControls> | undefined;
   el("skipReplay").onclick = skipGoalPresentation;
-  el("changeView").onclick = () => cycleView(1);
+  el("changeView").onclick = () => void matchMenu();
   const matchPlayers = players.slice(),
     matchRivals = opponents.slice();
   const bins = createChipBins(scene);
@@ -8191,22 +8416,17 @@ async function start() {
       el("shotResult").textContent = reason.toUpperCase();
     }
   }
-  function nextCurveBall() {
-    reset();
-    phase = "play";
-    reboundVY = curveRate = 0;
-    const index = ballsUsed++ % practiceBalls.length;
-    practiceBalls.forEach((spare, i) => {
-      spare.visible = i > index;
-    });
-    const actor = players[0];
-    actor.sprite.position.copy(practiceBalls[index].position);
-    actor.sprite.position.y = 0;
-    actor.face = 2;
+  function replenishPlaygroundBall() {
+    cancelCharge();
+    active = ballPlayer = 0;
+    held = true; inFlight = false; lastBlue = false;
+    struckLoose = clearanceLoose = rollingPass = false;
+    outBall = null; shot = null; bluePass = null; blueCarrier = -1;
+    keeperRestart = null; keeperGather = 0; windupReceiver = -1;
+    vx = vz = reboundVY = curveRate = 0;
     carry();
-    camTarget.copy(ball.position);
-    el("message").textContent = "";
   }
+  function nextCurveBall() { playground?.reset(); }
   function chooseDrill(index: number) {
     if (curveLab) {
       nextCurveBall();
@@ -8330,7 +8550,15 @@ async function start() {
       teams,
       keepers: custom?.keepers ?? [teams[0].at(-1)!, teams[1].at(-1)!],
       attempts: custom ? penaltyLength : undefined,
-      controllers: custom?.controllers,
+      controllers: custom?.controllers ?? (seats && !penaltyLab ? [
+        seats.find(s => s.side === -1)?.device ?? null,
+        seats.find(s => s.side === 1)?.device ?? null,
+      ] : undefined),
+      controlModes: [-1, 1].map(side => {
+        const device = custom?.controllers[side === -1 ? 0 : 1];
+        const seat = seats?.find(s => s.side === side && (device === undefined || s.device === device));
+        return controlModeForSeat(seat, !seats && side === -1 ? soloControlMode : matchControlDefault);
+      }) as [ShootingMode, ShootingMode],
       pause: custom?.pause,
       keeperDiveSheet,
       names: [homeLabel, matchOpponent.name],
@@ -8561,34 +8789,57 @@ async function start() {
       controls.replaceWith(weatherButton);
     }
     if (curveLab) {
-      renderer.domElement.setAttribute("aria-label", "Burn Curve Lab pitch");
-      for (let i = 0; i < 12; i++) {
-        const spare = ball.clone();
-        spare.scale.setScalar(cinematicBallSize);
-        spare.position.set(
-          10 + Math.floor(i / 6) * 1.2,
-          restingHeight,
-          ((i % 6) - 2.5) * 1.5,
-        );
-        scene.add(spare);
-        practiceBalls.push(spare);
-      }
-      training.panel.querySelector("strong")!.textContent = "Burn Curve Lab";
-      training.panel.querySelector("p")!.textContent =
-        "Hold K / B. Aim with WASD or the left stick, sweep a quarter or fast half circle, then release.";
-      const burn = document.createElement("button");
-      function toggleFire() {
-        fireCurve = !fireCurve;
-        burn.textContent = "Burn Mode " + (fireCurve ? "ON" : "OFF") + " · F";
-      }
-      burn.onclick = toggleFire;
-      fireCurve = true;
-      toggleFire();
-      training.panel.querySelector("nav")!.prepend(burn);
-      addEventListener("keydown", (e) => {
-        if (!e.repeat && e.code === "KeyF") toggleFire();
+      renderer.domElement.setAttribute("aria-label", "Arcade Shooting Playground pitch");
+      training.panel.hidden = true;
+      const ratings = (name: string) => playerRatings[bios[name]?.[0]];
+      playground = arcadePlayground({
+        scene, parent: matchView, ball, keeper,
+        names: Object.keys(kits), shooter: () => players[0].displayName,
+        keeperName: () => awayGK.displayName, playerPosition: () => players[0].sprite.position,
+        context: () => {
+          const actor = players[0], rating = ratings(actor.displayName)?.[2] ?? 75;
+          const [dx, dz] = dirs[actor.face];
+          return {
+            origin: { x: ball.position.x, y: ball.position.y, z: ball.position.z },
+            goalX: fieldX, halfWidth: rules.goal.halfWidth, goalHeight: rules.goal.height, pitchHalfWidth: fieldZ,
+            shooting: rating, finishing: rating, technique: rating,
+            stamina: actor.staminaCapacity, facing: Math.atan2(dz, dx), speed: actor.moving ? 4 : 0,
+            pressure: 0, chemistry: false, burn: false,
+            keeper: { x: keeper.position.x, z: keeper.position.z, ability: ratings(awayGK.displayName)?.[5] ?? 80 },
+            obstacles: [], curled: false, seed: 42,
+          };
+        },
+        selectPlayer: async (name, keeping) => {
+          const replacement = keeping ? (burnerKeepers.get(name) ?? await makeKeeper(name)) : await makeHomePlayer(name);
+          scene.remove(replacement.sprite);
+          Object.assign(keeping ? awayGK : players[0], identity(replacement));
+        },
+        feedAerial: () => {
+          replenishPlaygroundBall();
+          const actor = players[0]; actor.age = -1;
+          held = false; clearanceLoose = true;
+          ball.position.set(actor.sprite.position.x + .3, 3.5, actor.sprite.position.z);
+          renderer.domElement.tabIndex = 0;
+          renderer.domElement.focus({ preventScroll: true });
+        },
+        replenish: replenishPlaygroundBall,
+        ready: () => players[0].age < 0 && !blastShooter,
+        resetPlayer: (x, z) => {
+          const actor = players[0]; actor.sprite.position.set(x, 0, z); actor.face = 2; actor.age = -1;
+          actor.goal.copy(actor.sprite.position); phase = "play"; cancelCharge();
+          camTarget.copy(actor.sprite.position);
+        },
+        exit: exitPractice, tracking: () => difficulty().keeperTracking,
+        feedback: (outcome, position) => {
+          el("shotResult").textContent = outcome.toUpperCase();
+          if (outcome === "Goal") { attackingGoal.strike(position.x, position.y, position.z, .6); audio.play("net", .48); }
+          else if (outcome === "Save") audio.play("keeperSave", .5);
+          else if (outcome === "Woodwork") audio.play("post", .5);
+          else if (outcome === "Block") audio.play("bounce", .4);
+        },
       });
-      nextCurveBall();
+      homeKeeper.visible = false;
+      playground.reset();
     }
     if (stadiumTest) {
       training.panel.querySelector("strong")!.textContent = "Stadium Test";
@@ -8747,6 +8998,7 @@ async function start() {
       });
     }
     tutorial = new TutorialDirector(tutorialLaunch, headshots, {
+      camera: () => cameraButton(cameraControl, hint("Y", "Y")),
       pause: (on) => {
         cancelCharge();
         keys.clear();
@@ -8904,6 +9156,7 @@ async function start() {
     });
   }
   addEventListener("keydown", (e) => {
+    if (curveLab && e.target instanceof HTMLElement && e.target.closest(".arcade-playground")) return;
     if (keeperPanel && !paused && !squadOpen && !e.repeat) {
       if (e.code === "KeyR") {
         resetKeeperTest();
@@ -8972,20 +9225,8 @@ async function start() {
       )
     )
       e.preventDefault();
-    if (
-      e.code === "Comma" ||
-      e.code === "Period" ||
-      [",", ".", "<", ">"].includes(e.key)
-    ) {
-      e.preventDefault();
-      if (!e.repeat)
-        cycleView(
-          e.code === "Comma" || e.key === "," || e.key === "<" ? -1 : 1,
-        );
-      return;
-    }
     if (simulation) return;
-    if (e.code === "ArrowRight") {
+    if (e.code === "ArrowRight" && !curveLab) {
       if (!e.repeat) switchPlayer();
       return;
     }
@@ -9028,14 +9269,13 @@ async function start() {
   });
   addEventListener("blur", () => {
     if (celebrationLab || freePractice) {
+      playground?.cancelQueuedShot();
       keys.clear();
       axisX = axisZ = 0;
       cancelCharge();
     } else if (!aiHome && !squadOpen && !crossingDrill) void matchMenu();
   });
-  const utilityButtons = keeperTest
-    ? [4, 5, 14, 15, 11, 1]
-    : [4, 14, 15, 11, 1];
+  const utilityButtons = keeperTest ? [4, 5, 1] : [4, 1];
   const utilityHeld = utilityButtons.map(() => false);
   let padIndex: number | null = null;
   function updatePadStatus(text: string) {
@@ -9065,7 +9305,7 @@ async function start() {
     let number = 1;
     while (used.has(number)) number++;
     seats ??= [];
-    seats.push({ device: available.index, side: beatTeam!, number, actor: -1 });
+    seats.push({ device: available.index, side: beatTeam!, number, actor: -1, controlMode: readPlayerControlMode(number) });
     aiHome = beatTeam === 1;
     beatReconnect.hidden = true;
     buttons.set(
@@ -9139,6 +9379,7 @@ async function start() {
     button.onpointerup = (e) => release("pointer" + e.pointerId);
     button.onlostpointercapture = (e) => {
       const source = "pointer" + e.pointerId;
+      deliveryButtons.up(source);
       if (charge?.source === source) cancelCharge();
       if (rushSource === source || puntHold?.source === source) cancelRush();
     };
@@ -9199,8 +9440,7 @@ async function start() {
     players.push(sean);
     matchView.classList.add("celebration-lab");
     referee.sprite.visible = awayGK.sprite.visible = false;
-    viewIndex = 1;
-    view = views[viewIndex];
+    view = cameraView("sideline", street);
     resize();
     labIndex = homeSlots.findIndex((actor) => actor.displayName === "José");
     labControls = celebrationControls(
@@ -9866,13 +10106,10 @@ async function start() {
         `FIRST TO ${rules.targetScore} · ${homeScore > awayScore ? home.name : matchOpponent.name} WINS · ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")} elapsed`;
     } else if (longRange)
       summary.querySelector("p")!.textContent =
-        "LONG RANGE · Goals outside the dotted box count double.";
+        "LONG RANGE · Goals outside the dotted box count double";
     else if (snowpocalypse)
-      summary.querySelector("p")!.textContent =
-        "SNOWPOCALYPSE · 7V7 · Atlanta shuts down. Football doesn't.";
-    else if (inferno)
-      summary.querySelector("p")!.textContent =
-        "INFERNO · 7V7 · Every player has unlimited Burn.";
+      summary.querySelector("p")!.textContent = "SNOWPOCALYPSE · 7V7";
+    else if (inferno) summary.querySelector("p")!.textContent = "INFERNO · 7V7";
     else if (survival)
       summary.querySelector("p")!.textContent =
         `SURVIVAL · ${home.name}: ${players.filter((p) => !p.penalty).length + 1} left, ${survivalHistory.filter((e) => e.side === 0).length} eliminated · ${matchOpponent.name}: ${opponents.filter((p) => !p.penalty).length + 1} left, ${survivalHistory.filter((e) => e.side === 1).length} eliminated. ${survivalHistory.map((e) => `${e.minute}′ ${e.name} eliminated (${e.team})`).join(" · ")}`;
@@ -10504,20 +10741,36 @@ async function start() {
       updateScore();
       if (beatRemaining === 0 && !shot && !inFlight) finishBeatChallenge();
     }
-    if (airBalls && !paused && phase === "play" && !celebrating) {
+    if ((airBalls || airSeatShots.size || queued?.expires) && !paused && phase === "play" && !celebrating) {
       if (airInvalidUntil && now >= airInvalidUntil) {
         goalBanner.hidden = true;
         airInvalidUntil = 0;
       }
       for (const [number, buffer] of airSeatShots) {
-        if (now > buffer.expires || held || blueCarrier >= 0 || outBall || shot)
+        if (now > buffer.expires || outBall || shot || (buffer.side === 1 ? held : blueCarrier >= 0))
           airSeatShots.delete(number);
         else {
           const seat = seats?.find((s) => s.number === number);
-          if (seat) {
+          if (seat && buffer.controlMode === "simulation") {
             const [x, z] = seatAim(seat);
             buffer.gesture.sample(x, z, now);
           }
+        }
+      }
+      if (blueCarrier >= 0 && !shot && !blastShooter) {
+        claim(1, blueCarrier);
+        const buffer = bufferedShotFor(1, blueCarrier);
+        if (buffer && opponents[blueCarrier].age < 0) {
+          const actor = opponents[blueCarrier], intent = buffer[1];
+          strikeControlModes.set(actor, intent.controlMode);
+          if (intent.controlMode === "arcade") arcadeCurled.set(actor, !!intent.curled);
+          else {
+            const strike = intent.gesture.finish(meters[1].value === 100);
+            pendingCurve = strike ? { actor, strike } : null;
+            airShotPower.set(actor, intent.expires === Infinity ? heldPower(intent.start) : intent.power);
+          }
+          airSeatShots.delete(buffer[0]);
+          tryBlueShot(false, true);
         }
       }
       if (queued?.expires && now > queued.expires) {
@@ -10678,7 +10931,6 @@ async function start() {
       pollSwitchStick(pad, s);
       const next = Array.from(pad?.buttons ?? [], (b) => b.pressed),
         prev = buttons.get(s);
-      if (next[11] && !prev?.[11] && prev) cycleView(1);
       if (prev)
         for (const i of [0, 1, 2, 3, 4])
           if (!!next[i] !== !!prev[i]) couchInput(s, i, !!next[i]);
@@ -10734,7 +10986,7 @@ async function start() {
           if (simulation && (paused || phase === "fulltime")) exitSimulation();
         } else if (n === 4) {
           if (!simulation) switchPlayer();
-        } else if (n !== 5) cycleView(n === 14 ? -1 : 1);
+        }
       }
       utilityHeld[i] = down;
     });
@@ -11180,9 +11432,9 @@ async function start() {
         clampKeeper();
         if (!keeperSeat || keeperSeat === owner(-1, active)) x = z = 0;
       }
-      if (charge?.action === "shot") {
+      if (charge?.action === "shot" && !curveLab) {
         gesture.sample(x, z, performance.now());
-        if (held && (curveLab || gesture.engaged)) {
+        if (held && gesture.engaged) {
           x = z = 0;
           players[active].face = facing(
             Math.cos(gesture.aim),
@@ -11402,14 +11654,9 @@ async function start() {
         foot.y = 0;
         keeperActor().sprite.material.rotation = 0;
       }
-      if (!celebrationLab && !shot && !keeperRestart && resultTime <= 0) {
+      if (!curveLab && !celebrationLab && !shot && !keeperRestart && resultTime <= 0) {
         for (const goalie of keepers) {
-          const cover = T.MathUtils.clamp(
-            ball.position.z *
-              (goalie === keeper ? difficulty().keeperTracking : 0.45),
-            -1.55,
-            1.55,
-          );
+          const cover = keeperCover(ball.position.z, goalie === keeper ? difficulty().keeperTracking : 0.45);
           if (goalie === keeperActor().sprite && (rushing || keeperGather > 0))
             continue;
           const homeX =
@@ -11448,7 +11695,7 @@ async function start() {
         carry();
         if (
           !kickSpot &&
-          drillKeeper.visible &&
+          !curveLab && drillKeeper.visible &&
           p.age < 0 &&
           attackSign * ball.position.x >= fieldX - 1.35 &&
           Math.abs(ball.position.z) <= 2
@@ -11609,7 +11856,9 @@ async function start() {
           ball.position.z - keeperActor().sprite.position.z,
         ) < 1.05;
       if (canCollect()) keeperTouch();
-      if (keeperGather > 0) {
+      if (playground?.waiting) {
+        // Detached shot balls are advanced by the playground; this ball stays out of possession until replenished.
+      } else if (keeperGather > 0) {
         const foot = keeperActor().sprite.position;
         ball.position.set(foot.x + keeperDirection() * 0.38, 0.82, foot.z);
       } else if (outBall) {
@@ -11618,7 +11867,13 @@ async function start() {
         )
           audio.play("board", 0.42);
         outBall.remaining -= dt;
-        if (outBall.remaining <= 0) {
+        const fallingFromRoof =
+          topdeck &&
+          (!overTopDeckRoof(ball.position) ||
+            ball.position.y < restingHeight) &&
+          ball.position.y > topDeckStreetY + restingHeight &&
+          outBall.remaining > -4;
+        if (outBall.remaining <= 0 && !fallingFromRoof) {
           if (celebrationLab) {
             resetLab();
             requestAnimationFrame(tick);
@@ -11773,7 +12028,7 @@ async function start() {
           assistOffset.y = 0;
           assistOffset.clampLength(
             0,
-            airBalls && passKind === "cross" ? 1.5 : 1,
+            arcadePassFlight ? 0 : airBalls && passKind === "cross" ? 1.5 : 1,
           );
           ball.position
             .lerpVectors(passStart, passTarget, fraction)
@@ -11796,7 +12051,7 @@ async function start() {
             );
         const wantsFinish =
           passKind === "cross" &&
-          (charge?.action === "shot" || queued?.action === "shot");
+          (charge?.action === "shot" || queued?.action === "shot" || playground?.hasQueuedShot);
         const collector = perfectPass
           ? fraction === 1
             ? ballPlayer
@@ -11881,75 +12136,55 @@ async function start() {
         previousPassPosition.copy(ball.position);
         shotTime += groundStep(dt, shotTime);
         const t = Math.min(1, shotTime / shot.duration);
-        ball.position.x = T.MathUtils.lerp(shotStart.x, shot.targetX, t);
-        ball.position.z =
-          T.MathUtils.lerp(shotStart.z, shot.targetZ, t) -
-          (flightCurve ? bendOffset * t * (1 - t) : 0);
-        ball.position.y =
-          restingHeight +
-          heightAt(arc, shotTime) +
-          (shotStart.y - restingHeight) * (1 - t);
-        if (shot.result === "Over") {
-          const clearanceHeight = 2.65 + 0.6 * (shotMultiplier - 1);
+        if (shot.arcade) {
+          const flight = shot.arcade;
+          const time = Math.min(shotTime, shot.duration);
+          const point = trajectoryPoint(flight.origin, flight.velocity, flight.acceleration, time);
+          ball.position.set(point.x, Math.max(restingHeight, point.y), point.z);
+          if (!street && !(rushing && shotDirection === -keeperDirection())) {
+            const goalie = shotDirection === attackSign ? keeper : homeKeeper;
+            const remaining = Math.max(0, (goalie.position.x - point.x) / flight.velocity.x);
+            const reach = point.z + (flight.velocity.z + flight.acceleration.z * time) * remaining;
+            const pose = keeperDivePosition(keeperStartX, keeperStart, keeperStartX, reach,
+              Math.min(1, t * (.4 + (shot.keeperAbility ?? 80) / 160)), point.y, true);
+            goalie.position.set(pose.x, pose.y, pose.z);
+          }
+        } else {
+          ball.position.x = T.MathUtils.lerp(shotStart.x, shot.targetX, t);
+          ball.position.z =
+            T.MathUtils.lerp(shotStart.z, shot.targetZ, t) -
+            (flightCurve ? bendOffset * t * (1 - t) : 0);
           ball.position.y =
-            shotStart.y +
-            (clearanceHeight - shotStart.y) * t +
-            2.2 * t * (1 - t);
-        }
-        if (shot.result === "Crossbar")
-          ball.position.y = Math.max(
-            ball.position.y,
-            restingHeight + (rules.goal.height - restingHeight) * t,
-          );
-        if (!street && !(rushing && shotDirection === -keeperDirection())) {
-          const goalie = shotDirection === attackSign ? keeper : homeKeeper;
-          const dive = T.MathUtils.smoothstep(t, 0.25, 1);
-          const reach = flightCurve
-            ? shot.targetZ - bendOffset * (1 - t) ** 2
-            : shot.result === "Goal"
-              ? shot.targetZ - Math.sign(shot.targetZ - keeperStart || 1) * 1.2
-              : shot.targetZ;
-          if (shot.result === "Save")
-            goalie.position.x = T.MathUtils.lerp(
-              keeperStartX,
-              shot.targetX,
-              dive,
+            restingHeight +
+            heightAt(arc, shotTime) +
+            (shotStart.y - restingHeight) * (1 - t);
+          if (shot.result === "Over") {
+            const clearanceHeight = 2.65 + 0.6 * (shotMultiplier - 1);
+            ball.position.y =
+              shotStart.y +
+              (clearanceHeight - shotStart.y) * t +
+              2.2 * t * (1 - t);
+          }
+          if (shot.result === "Crossbar")
+            ball.position.y = Math.max(
+              ball.position.y,
+              restingHeight + (rules.goal.height - restingHeight) * t,
             );
-          goalie.position.z = T.MathUtils.lerp(
-            keeperStart,
-            T.MathUtils.clamp(reach, -2, 2),
-            dive,
-          );
-          goalie.position.y =
-            shot.result === "Save"
-              ? dive * Math.min(0.85, ball.position.y * 0.65)
-              : 0;
+          if (!street && !(rushing && shotDirection === -keeperDirection())) {
+            const goalie = shotDirection === attackSign ? keeper : homeKeeper;
+            const pose = keeperDivePosition(keeperStartX, keeperStart, shot.targetX, shot.targetZ,
+              t, ball.position.y, shot.result === "Save", flightCurve ? bendOffset : undefined);
+            if (shot.result === "Save") goalie.position.x = pose.x;
+            goalie.position.z = pose.z; goalie.position.y = pose.y;
+          }
         }
         let curveContact = false;
-        if (flightCurve) {
+        if (flightCurve || shot.arcade) {
           const goalie = shotDirection === attackSign ? keeper : homeKeeper;
-          const dx = ball.position.x - previousPassPosition.x;
-          const atKeeper = dx
-            ? (goalie.position.x - previousPassPosition.x) / dx
-            : -1;
-          if (goalie.visible && atKeeper >= 0 && atKeeper <= 1) {
-            const z = T.MathUtils.lerp(
-              previousPassPosition.z,
-              ball.position.z,
-              atKeeper,
-            );
-            const y = T.MathUtils.lerp(
-              previousPassPosition.y,
-              ball.position.y,
-              atKeeper,
-            );
-            if (
-              Math.hypot((z - goalie.position.z) / 0.82, (y - 0.7) / 1.12) <= 1
-            ) {
-              ball.position.set(goalie.position.x, y, z);
-              shot.result = "Save";
-              curveContact = true;
-            }
+          const contact = goalie.visible && keeperContact(previousPassPosition, ball.position, goalie.position, shot.arcade ? .75 + (shot.keeperAbility ?? 80) / 200 : 1);
+          if (contact) {
+            ball.position.set(contact.x, contact.y, contact.z);
+            shot.result = "Save"; curveContact = true;
           }
           if (
             !enclosed &&
@@ -11960,6 +12195,7 @@ async function start() {
             curveContact = true;
           }
           if (
+            !shot.arcade &&
             !curveContact &&
             t === 1 &&
             Math.abs(ball.position.z) < rules.goal.halfWidth + 0.08 &&
@@ -11981,7 +12217,7 @@ async function start() {
         let shotBoard: "live" | "out" | "bounce" = "live";
         if (
           enclosed &&
-          (street || shot.result === "Wide" || (flightCurve && !curveContact))
+          (street || shot.result === "Wide" || ((flightCurve || shot.arcade) && !curveContact))
         ) {
           outVelocity
             .subVectors(ball.position, previousPassPosition)
@@ -11999,11 +12235,11 @@ async function start() {
         }
         const blocker =
           shotDirection !== attackSign
-            ? interceptPass(previousPassPosition, ball.position, players)
+            ? interceptPass(previousPassPosition, ball.position, players, -1, .6, shot.arcade ? 1.5 : .84)
             : blastFlying
               ? blastBlocker(previousPassPosition, ball.position)
-              : flightCurve || street
-                ? interceptPass(previousPassPosition, ball.position)
+              : flightCurve || shot.arcade || street
+                ? interceptPass(previousPassPosition, ball.position, opponents, -1, .6, shot.arcade ? 1.5 : .84)
                 : -1;
         if (canCollect()) keeperTouch();
         else if (blocker >= 0) {
@@ -12053,7 +12289,12 @@ async function start() {
             return;
           }
           if (shot.result !== "Goal") audio.nearGoal();
-          if (crossingDrill) {
+          if (freePractice) {
+            const result = shot.result;
+            ballOut((shot.targetX - shotStart.x) / shot.duration * .15, 0, 0);
+            el("shotResult").textContent = result.toUpperCase();
+            shot = null;
+          } else if (crossingDrill) {
             const distance = Math.hypot(fieldX - shotStart.x, shotStart.z),
               angle = Math.atan2(
                 Math.abs(shotStart.z),
@@ -12251,6 +12492,18 @@ async function start() {
                 showGoalCard();
                 startGoalScene();
               }
+            } else if (shot.arcade && shot.result === "Save" &&
+              Math.hypot(shot.arcade.velocity.x, shot.arcade.velocity.z + shot.arcade.acceleration.z * shotTime) < 24 + (shot.keeperAbility ?? 80) * .08) {
+              if (shotDirection === attackSign) startBlueBuild(ball.position.clone());
+              else {
+                keeperSeat = seats?.find(s => s.side === -1);
+                held = inFlight = false; blueCarrier = -1;
+                lastBlue = false; clearanceLoose = struckLoose = false;
+                vx = vz = reboundVY = 0;
+                homeKeeper.position.y = 0;
+                ball.position.set(homeKeeper.position.x + attackSign * .42, restingHeight, homeKeeper.position.z);
+                beginKeeperHold();
+              }
             } else {
               if (shot.result === "Save") audio.kick(0.13);
               else audio.play(shot.result === "Post" ? "post" : "bar", 0.48);
@@ -12286,9 +12539,14 @@ async function start() {
         resultTime -= dt;
       } else if (bluePass) {
         previousPassPosition.copy(ball.position);
-        bluePass.age += groundStep(dt, bluePass.age) * physics.ballSpeed;
+        bluePass.age += groundStep(dt, bluePass.age) * (bluePass.arcadeDelivery ? 1 : physics.ballSpeed);
         const t = Math.min(1, bluePass.age / bluePass.duration);
-        ball.position.lerpVectors(bluePass.start, bluePass.end, t);
+        if (bluePass.launchSpeed !== undefined && bluePass.deceleration !== undefined) {
+          const time=Math.min(bluePass.age,bluePass.duration);
+          const length=bluePass.start.distanceTo(bluePass.end);
+          const fraction=length>0?(bluePass.launchSpeed*time-.5*bluePass.deceleration*time*time)/length:1;
+          ball.position.lerpVectors(bluePass.start,bluePass.end,fraction);
+        } else ball.position.lerpVectors(bluePass.start, bluePass.end, t);
         ball.position.y += 4 * (bluePass.loft ?? 0) * t * (1 - t);
         const cut = interceptPass(previousPassPosition, ball.position, players);
         outVelocity
@@ -12309,13 +12567,13 @@ async function start() {
           reboundVY = outVelocity.y;
           clearanceLoose = struckLoose = true;
           audio.play("board", 0.42);
-        } else if (street && (blueContact === "out" || outsidePitch()))
+        } else if ((street || bluePass.arcadeDelivery) && (blueContact === "out" || outsidePitch()))
           ballOut(outVelocity.x, outVelocity.y, outVelocity.z);
         else if (bluePass.loft && claimAirball()) {
           /* Claimed in flight. */
         } else if (cut >= 0) winBack(cut, "INTERCEPTED");
         else if (
-          slippery &&
+          (slippery || bluePass.arcadeDelivery) &&
           t === 1 &&
           opponents[bluePass.receiver].sprite.position.distanceTo(
             ball.position,
@@ -12356,15 +12614,16 @@ async function start() {
               finish: "HALF-VOLLEY",
               until: performance.now() + airBallsProfile.halfVolleyMs,
             });
-            const buffer = [...airSeatShots.entries()].find(
-              ([, b]) => b.side === 1 && performance.now() <= b.expires,
-            );
+            claim(1, blueCarrier);
+            const buffer = bufferedShotFor(1, blueCarrier);
             if (buffer || !seats?.some((s) => s.side === 1)) {
               airIntents.set(actor, {
                 finish: "HALF-VOLLEY",
                 until: performance.now() + 1500,
               });
               if (buffer) {
+                strikeControlModes.set(actor, buffer[1].controlMode);
+                if (buffer[1].controlMode === "arcade") arcadeCurled.set(actor, !!buffer[1].curled);
                 airShotPower.set(
                   actor,
                   buffer[1].expires === Infinity
@@ -12484,26 +12743,6 @@ async function start() {
           vx *= drag;
           vz *= drag;
         }
-        if (curveLab && labBend && struckLoose) {
-          const bend = labBend;
-          const progress = Math.max(
-            0,
-            Math.min(
-              1,
-              ((ball.position.x - bend.x) * bend.dx +
-                (ball.position.z - bend.z) * bend.dz) /
-                bend.distance,
-            ),
-          );
-          // The bow peaks halfway out and returns to the original aiming line.
-          const offset =
-            progress === 1 ? 0 : bend.amplitude * Math.sin(Math.PI * progress);
-          const change = offset - bend.offset;
-          ball.position.x -= bend.dz * change;
-          ball.position.z += bend.dx * change;
-          bend.offset = offset;
-          if (progress === 1) labBend = null;
-        }
         let boardExit = false;
         if (enclosed) {
           outVelocity.set(vx, reboundVY, vz);
@@ -12591,6 +12830,7 @@ async function start() {
             if (
               charge?.action === "shot" ||
               queued?.action === "shot" ||
+              playground?.hasQueuedShot ||
               (rollingPass && collector !== lastSender) ||
               (tutorial &&
                 !isTutorialParticipant(
@@ -12680,13 +12920,23 @@ async function start() {
       updateSpin();
       camTarget.lerp(ball.position, 1 - Math.exp(-9 * dt));
     }
+    tryQueuedArcadeShot();
+    if (playground && !paused) {
+      playground.update(dt);
+      tryPlaygroundShot();
+    } else if (playground && paused) playground.cancelQueuedShot();
+    if (playground) camTarget.lerp(players[0].sprite.position, 1 - Math.exp(-9 * dt));
     const carryingKeeper =
       keeperGather > 0
         ? keeperActor()
         : keeperRestart?.blueBuild && !keeperRestart.goalKick
           ? awayGK
           : null;
-    ball.visible = shadow.visible = !carryingKeeper?.sprite.visible;
+    ball.visible = !carryingKeeper?.sprite.visible && !playground?.waiting;
+    shadow.visible =
+      ball.visible &&
+      (!topdeck ||
+        (overTopDeckRoof(ball.position) && ball.position.y >= restingHeight));
     if (!paused && !celebrating && !celebrationLab) {
       for (const goalie of street ? [] : [sean, awayGK]) {
         const homeSide = goalie === sean;
@@ -12740,6 +12990,20 @@ async function start() {
       targetRing.visible = true;
       targetRing.position.copy(keeperTeam()[outlet].sprite.position);
       targetRing.position.y = 0.04;
+    }
+    if (!paused && !shot && !inFlight && !bluePass && !crossingDrill && keeperGather<=0) {
+      const away=blueCarrier>=0;
+      const carrier=away?opponents[blueCarrier]:held?players[active]:null;
+      const seat=carrier?owner(away?1:-1,away?blueCarrier:active):undefined;
+      if (carrier && (seat || (!seats && !aiHome && !away)) && actorControlMode(carrier)==="arcade") {
+        const recipient=arcadeRecipient(carrier,away,"pass",seat);
+        if (recipient>=0) {targetRing.visible=true;targetRing.position.copy((away?opponents:players)[recipient].sprite.position);targetRing.position.y=.04;}
+      }
+    }
+    for (const actor of [...players,...opponents]) {
+      const previous=deliveryMotion.get(actor);
+      if(previous){previous.velocity.copy(actor.sprite.position).sub(previous.position).divideScalar(Math.max(dt,.001)).clampLength(0,12);previous.position.copy(actor.sprite.position);}
+      else deliveryMotion.set(actor,{position:actor.sprite.position.clone(),velocity:new T.Vector3()});
     }
     switchButton.disabled = !canSwitch();
     for (const { mesh, sprite } of contactShadows) {
@@ -13287,6 +13551,14 @@ async function start() {
           shot &&
           (shot.result === "Save" || shot.result === "Goal") &&
           actor === (shotDirection === attackSign ? awayGK : sean);
+        const playgroundThreat = actor === awayGK ? playground?.threat : undefined;
+        if (playgroundThreat) {
+          const lateral = playgroundThreat.position.z - actor.sprite.position.z;
+          const sheet = keeperDiveSheet(actor.maps[0], Math.abs(lateral) < 1);
+          showKeeperDive(actor.sprite, sheet,
+            (facing(0, Math.sign(lateral) || 1) + screenRotation() + 8) % 8,
+            Math.min(1, playgroundThreat.age / playgroundThreat.shot.duration), cinematicPlayerSize);
+        }
         if (activeDive) {
           const lateral = shot.targetZ - keeperStart;
           const quick = Math.abs(lateral) < 1;

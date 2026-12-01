@@ -1,0 +1,79 @@
+{
+  "source_sha256": "a00040849dd8a7d6ec685452036aded6398fdfe6bbe39b00e6bffbb4f31997f0",
+  "materials": [
+    {
+      "material": "Concrete used",
+      "objects": 179,
+      "resolution": 4096,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Edge Wear Plastic (Worn Blue Plastic)",
+      "objects": 6,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Aluminum",
+      "objects": 95,
+      "resolution": 4096,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Painted White Brick Wall",
+      "objects": 4,
+      "resolution": 4096,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Metal Panels",
+      "objects": 276,
+      "resolution": 4096,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "White brick Wall",
+      "objects": 3,
+      "resolution": 4096,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    }
+  ],
+  "texture_compression": {
+    "before_bytes": 222634828,
+    "after_bytes": 106370676,
+    "webp_images": 44,
+    "color_quality": 95,
+    "data_quality": 100,
+    "dimensions_preserved": true
+  }
+}

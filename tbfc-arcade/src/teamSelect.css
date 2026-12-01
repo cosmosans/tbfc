@@ -83,7 +83,7 @@
 .side-select .ts-match {
  --side-gap: clamp(4px, 1.5vw, 18px);
  --home-center: calc((100% - 2 * var(--side-gap)) * 7 / 38);
- --slot-height: 42px;
+ --slot-height: 74px;
  --team-offset: calc(84px + 1.5em + clamp(20px,4vw,48px));
  gap: var(--side-gap);
 }
@@ -117,16 +117,15 @@
  .side-badge { transition: left .28s ease-out, top .28s ease-out; }
 }
 
-.ts-foot button kbd.pad-hint{display:inline-flex;margin-right:.35em}
+.ts-foot button kbd.pad-hint{display:inline-flex;margin-inline:2px}
 
 /* Keep the complete menu in proportion with the current viewport. */
-#team-select .ts-wrap{zoom:var(--menu-scale,1)}
+#team-select .ts-wrap{--legend-parent-scale: var(--menu-scale, 1);
+  zoom: var(--legend-parent-scale)}
 
 #team-select .ts-kit{display:grid;justify-items:center;gap:3px;margin:7px auto 0;padding:3px 12px;background:#100e0be6;color:#fff1df;border:1px solid #624b3b;font:14px Upheaval,monospace;cursor:pointer}
 #team-select .ts-kit:disabled{cursor:default;border-color:transparent}
 #team-select .ts-kit img{height:clamp(28px,7vh,40px);width:auto;image-rendering:pixelated}
-/* Keep Team and Side Select legends at the main-menu legend size. */
-#team-select .ts-foot.controller-legend{zoom:min(1,calc(1.15 / var(--menu-scale,1)))}
 
 /* Beat the Clock keeps the opposing side CPU-only. */
 .side-select[data-beat-clock] .beat-side-error{text-align:center;color:#fff4df;background:#a92a24;padding:8px 12px;font:15px/1.2 Upheaval,monospace;margin:0 0 8px}
@@ -134,3 +133,12 @@
 .side-select[data-beat-clock] .beat-side-pulse{animation:beat-side-pulse .4s ease-out}
 @keyframes beat-side-pulse{50%{transform:scale(1.035)}}
 .side-select[data-beat-clock] .ts-next:disabled{opacity:.45;cursor:not-allowed}
+
+.side-control-mode {
+ position: absolute; top: calc(100% + 5px); left: 50%; transform: translateX(-50%);
+ width: max-content; padding: 4px 9px; border: 0; background: var(--player-color);
+ color: white; font: .66em/1.15 Upheaval, monospace; cursor: pointer; pointer-events: auto;
+}
+.side-control-mode:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.side-control-mode:disabled { opacity: .55; cursor: default; }
+#team-select .ts-control-mode:disabled { opacity: .45; cursor: default; }

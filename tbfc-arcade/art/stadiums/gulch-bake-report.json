@@ -1,50 +1,264 @@
 {
-  "source_sha256": "a3c3615f916a133bd035e0590a96d926a8cf3e3b1ad2c73eba1d77e57d20cdbe",
+  "source_sha256": "0f2c469415c6ff4f3f940a8e13c7540d52c8c97c5c1caba93d31b63d31a0848d",
   "materials": [
     {
       "material": "Rusted Corroded Iron",
       "objects": 32,
-      "resolution": 1024
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
     },
     {
       "material": "Rust.001",
       "objects": 4,
-      "resolution": 1024
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Rusty Iron (Old Iron)",
+      "objects": 5,
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
     },
     {
       "material": "Painted Rust Metal",
       "objects": 9,
-      "resolution": 1024
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
     },
     {
       "material": "Brown & Teal Rusted Metal",
       "objects": 4,
-      "resolution": 1024
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Brushed Black Metal",
+      "objects": 2,
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
     },
     {
       "material": "rubber_tiles",
       "objects": 1,
-      "resolution": 2048
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Iron Steel",
+      "objects": 11,
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
     },
     {
       "material": "Old concrete road scan",
-      "objects": 1,
-      "resolution": 2048
+      "objects": 19,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
     },
     {
       "material": "Concrete used",
-      "objects": 21,
-      "resolution": 2048
+      "objects": 26,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Black Steel",
+      "objects": 17,
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Natural Acacia Wood",
+      "objects": 16,
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Oak Wood",
+      "objects": 2,
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Stylized Weathered Wood Bark",
+      "objects": 239,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Wood Oak Golden 01",
+      "objects": 15,
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Shrub Leaves",
+      "objects": 36,
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Brick Wall Graffiti",
+      "objects": 6,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Clay roof tile black",
+      "objects": 10,
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Procedrual Dusty Cement wall",
+      "objects": 7,
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
     },
     {
       "material": "Rust",
       "objects": 27,
-      "resolution": 1024
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
     },
     {
-      "material": "Wood",
-      "objects": 238,
-      "resolution": 2048
+      "material": "Gravel.025",
+      "objects": 1,
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic",
+        "Emission Color"
+      ]
+    },
+    {
+      "material": "Brushed Machined Steel Metal",
+      "objects": 4,
+      "resolution": 1024,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "White tiles with graffiti and stickers",
+      "objects": 2,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
     }
-  ]
+  ],
+  "texture_compression": {
+    "before_bytes": 121179108,
+    "after_bytes": 81682000,
+    "lossless_webp_images": 69
+  }
 }

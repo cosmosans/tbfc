@@ -1,5 +1,24 @@
 import markup from "./loading.html?raw";
 import catalog from "./spriteCatalogData.json";
+import initialContent from "./loadingScreenData.json";
+import {
+  chooseLoadingContent,
+  loadingImageUrl,
+  type LoadingContent,
+  type LoadingImage,
+  type LoadingTip,
+} from "./loadingContent";
+import css from "./loading.css?inline";
+import arcadeLogo from "../../src/img/arcade-logo.png?url";
+import runnerSizes from "./loadingRunnerSizes.json";
+import {padBadge} from './screenUI';
+import {recentLoadingTips,rememberLoadingTip} from './loadingTipHistory';
+
+let content = initialContent as LoadingContent;
+export const setLoadingContent = (next: LoadingContent) => {
+  content = next;
+};
+export const getLoadingContent = () => structuredClone(content);
 
 const sheets = import.meta.glob<string>("./art/*-run.png", {
   eager: true,
@@ -15,18 +34,66 @@ const runners = burners.flatMap((player) => {
     file && catalog.dimensions[file as keyof typeof catalog.dimensions];
   const url = file && sheets[`./art/${file}`];
   return url && dimensions && dimensions.rows === 8
-    ? [{ name: player.name, url, ...dimensions }]
+    ? [
+        {
+          name: player.name,
+          url,
+          ...dimensions,
+          fit: runnerSizes[file as keyof typeof runnerSizes],
+        },
+      ]
     : [];
 });
 const loadingTemplate = document.createElement("template");
 loadingTemplate.innerHTML = markup;
 
-export function loadingScreen() {
+export function loadingReady(host:HTMLElement,onContinue:()=>void){
+  const activity=host.querySelector<HTMLElement>('.menu-loading-activity');
+  if(!activity)return;
+  const button=document.createElement('button');
+  button.type='button';button.className='menu-loading-continue';
+  button.innerHTML=`${padBadge('A')} Continue`;
+  let continued=false;
+  button.onclick=event=>{event.stopPropagation();if(continued)return;continued=true;onContinue()};
+  const legend=document.createElement('div');legend.className='controller-legend';legend.append(button);
+  activity.replaceChildren(legend);
+  host.querySelector('.menu-loading-tip-label')!.textContent='READY';
+  button.focus({preventScroll:true});
+}
+
+export function loadingScreen(
+  options: {
+    content?: LoadingContent;
+    image?: LoadingImage;
+    tip?: LoadingTip;
+    preview?: boolean;
+  } = {},
+) {
   const view = loadingTemplate.content.cloneNode(true) as DocumentFragment;
+  const style = document.createElement("style");
+  style.textContent = css;
+  view.prepend(style);
+  view.querySelector<HTMLImageElement>(".menu-loading-logo")!.src = arcadeLogo;
+  const chosen = chooseLoadingContent(options.content ?? content,Math.random,options.preview?[]:recentLoadingTips());
+  const image = options.image ?? chosen.image,
+    tip = options.tip ?? chosen.tip;
+  if(tip&&!options.preview)rememberLoadingTip(tip.id);
+  const photo = view.querySelector<HTMLImageElement>(".menu-loading-photo")!;
+  if (image) {
+    photo.src = loadingImageUrl(image.file);
+    photo.onerror = () => photo.remove();
+  } else photo.remove();
+  view.querySelector(".menu-loading-tip p")!.textContent =
+    tip?.text ?? "Get ready for kick-off.";
   const runner = runners[Math.floor(Math.random() * runners.length)];
-  const sprite = view.querySelector<HTMLElement>(".menu-loading-runner")!;
+  const holder = view.querySelector<HTMLElement>(".menu-loading-runner")!;
+  const sprite = document.createElement("div");
+  sprite.className = "menu-loading-runner-sheet";
+  holder.append(sprite);
   // Direction rows run clockwise from South; row 1 is South East.
-  sprite.dataset.player = runner.name;
+  holder.dataset.player = runner.name;
+  const fit = runner.fit ?? { scale: 1, x: 0, y: 0 };
+  sprite.style.transform = `translate(${fit.x}%,${fit.y}%) scale(${fit.scale})`;
   sprite.style.backgroundImage = `url("${runner.url}")`;
   sprite.style.setProperty("--run-columns", String(runner.columns));
   sprite.style.setProperty("--run-rows", String(runner.rows));

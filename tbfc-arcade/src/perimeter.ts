@@ -2,7 +2,9 @@
 export const boardX=23.5, boardZ=13.25, boardHeight=1, boardThickness=.14
 const radius=.18
 
-export function advanceOutBall(p:{x:number,y:number,z:number},v:{x:number,y:number,z:number},dt:number,schoolFence=false){
+export function advanceOutBall(p:{x:number,y:number,z:number},v:{x:number,y:number,z:number},dt:number,schoolFence=false,
+  floorAt?: (position: {x:number,z:number}, previousHeight: number) => number,
+){
   let hitBoard=false
   const old={x:p.x,y:p.y,z:p.z}
   p.x+=v.x*dt;p.z+=v.z*dt
@@ -25,11 +27,12 @@ export function advanceOutBall(p:{x:number,y:number,z:number},v:{x:number,y:numb
     p[axis]=sign*wall-(p[axis]-sign*wall)*.66
     v[axis]*=-.66;v[other]*=.89
   }
-  if(p.y<=radius){
-    p.y=radius
+  const restingY=(floorAt?.(p,old.y)??0)+radius
+  if(p.y<=restingY){
+    p.y=restingY
     v.y=v.y < -1.4 ? -v.y*.38 : 0
   }
-  const damping=Math.exp(-(p.y<=radius+.01?1.25:.18)*dt)
+  const damping=Math.exp(-(p.y<=restingY+.01?1.25:.18)*dt)
   v.x*=damping;v.z*=damping
   return hitBoard
 }

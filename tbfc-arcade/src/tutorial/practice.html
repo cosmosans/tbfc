@@ -6,7 +6,7 @@
     <nav class="ft-practice-choices" aria-label="Practice choices"></nav>
     <div class="picker-hints menu-legend controller-legend" data-menu-hints>
       <span><span data-glyph="Enter|A"></span> Select</span>
-      <button class="ft-plain-control" data-menu-back tabindex="-1">
+      <button data-menu-back tabindex="-1">
         <span data-glyph="Esc|B"></span> Back
       </button>
     </div>
@@ -15,11 +15,11 @@
 <template id="practice-chapter">
   <div class="ft-chapter-preview" aria-hidden="true" data-preview></div>
   <p class="ft-chapter-description" data-chapter-description></p>
-  <div class="ft-chapter-controls menu-legend controller-legend">
-    <button class="ft-plain-control" data-story>
+  <div class="menu-legend controller-legend">
+    <button data-story>
       <span data-glyph="Enter|A"></span> Start Story Here
     </button>
-    <button class="ft-plain-control" data-back tabindex="-1">
+    <button data-back tabindex="-1">
       <span data-glyph="Esc|B"></span> Back
     </button>
   </div>

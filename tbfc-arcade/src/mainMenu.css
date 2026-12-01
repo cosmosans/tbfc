@@ -54,27 +54,7 @@
 .menu-title h1 {
   line-height: 0.72;
 }
-/* Size the inline lockup as a unit, using its 144px desktop crest as 1em. */
-[data-screen="intro"] .menu-shell {
-  container-type: inline-size;
-}
-[data-screen="intro"] .menu-title {
-  font-size: min(144px, 26.6667cqw, 18dvh);
-  gap: 0.208333em;
-  text-align: left;
-  white-space: nowrap;
-}
-[data-screen="intro"] .menu-title img {
-  width: 2.5em;
-  flex: none;
-}
 
-[data-screen="intro"] .menu-title span {
-  font-size: 0.208333em;
-}
-[data-screen="intro"] .menu-title h1 {
-  font-size: 0.472222em;
-}
 [data-screen="menu"] .menu-title {
   width: min(48dvh, 250px, 66vw);
   margin-inline: auto;
@@ -134,28 +114,12 @@
   border-color: #ef864c;
   color: #fff7e5;
 }
-/* Quiet title-screen prompt; keyboard, controller and pointer share the entry action. */
-.menu-start-prompt {
-  text-align: center;
-  color: #fff3df;
-  display: block;
-  width: fit-content;
-  margin: 12px auto 0;
-  padding: 4px 10px;
-  background: #17100ed9;
-  border-radius: 3px;
-  font: 600 12px var(--ui-font);
-  color: #c1aca0;
-}
 .menu-shell button:focus-visible {
   outline: none;
 }
 /* Keep the banner outside the logo's shimmer mask. */
 .menu-title {
   flex-direction: column;
-}
-[data-screen="intro"] .menu-title {
-  gap: clamp(10px, 2vh, 18px);
 }
 .menu-logo {
   position: relative;
@@ -174,10 +138,6 @@
   letter-spacing: 0.3em;
   white-space: nowrap;
   text-shadow: 0 2px #56210e;
-}
-[data-screen="intro"] .menu-early-access {
-  font-size: clamp(12px, 2vw, 18px);
-  margin-top: -25px;
 }
 [data-screen="menu"] .menu-early-access {
   font-size: clamp(9px, 5cqw, 12px);
@@ -271,6 +231,7 @@ body:has(> .menu-broadcast) :is(#main-menu, #team-select, #lineup) {
 #main-menu .menu-ball-options {
   margin-inline: auto;
   gap: clamp(3px, 0.8dvh, 8px);
+  max-width: 520px !important;
 }
 #main-menu .menu-ball-options button {
   justify-content: center;
@@ -321,58 +282,14 @@ body:has(> .menu-broadcast) :is(#main-menu, #team-select, #lineup) {
 
 /* Keep the complete menu in proportion with the current viewport. */
 #main-menu .menu-shell {
-  zoom: var(--menu-scale, 1);
+  --legend-parent-scale: var(--menu-scale, 1);
+  zoom: var(--legend-parent-scale);
 }
 
-/* Keep the main legend at Career's compact scale on large displays. */
-#main-menu[data-screen="menu"] .controller-legend {
-  zoom: min(1, calc(1.15 / var(--menu-scale, 1)));
-}
-
-/* Keep Pam centered over black while the background match reaches its first frame. */
-#main-menu[data-screen="loading"] {
-  background: #000;
-}
-#main-menu[data-screen="loading"] .menu-shell {
-  display: grid;
-  place-items: center;
-  min-height: 0;
-}
-.menu-loading {
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  color: #ffad72;
-  font:
-    clamp(28px, 5dvh, 44px)/1 Upheaval,
-    monospace;
-  white-space: nowrap;
-}
-.menu-loading-runner {
-  --run-size: clamp(136px, 20dvh, 204px);
-  width: var(--run-size);
-  height: var(--run-size);
-  background-repeat: no-repeat;
-  background-size: calc(var(--run-size) * var(--run-columns))
-    calc(var(--run-size) * var(--run-rows));
-  background-position: 0 calc(-1 * var(--run-size));
-  image-rendering: pixelated;
-  animation: loading-run var(--run-duration) steps(var(--run-columns)) infinite;
-  margin-left: -30px;
-}
-@keyframes loading-run {
-  to {
-    background-position-x: calc(-1 * var(--run-size) * var(--run-columns));
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .menu-loading-runner {
-    animation: none;
-  }
-}
-.menu-loading strong {
-  font: inherit;
-}
+/* Loading and its Debug preview share the same full-viewport component. */
+body #main-menu[data-screen="loading"]{background:#101a22;overflow:hidden;display:block}
+#main-menu:is([data-screen="loading"],[data-screen="loadingWorkshop"])::before{display:none}
+#main-menu[data-screen="loading"] .menu-shell{width:100%;height:100%;padding:0;margin:0;display:block;zoom:1}
 
 #main-menu[data-screen="changeLog"] {
   display: block;
@@ -491,4 +408,16 @@ body:has(> .career-backdrop) :is(#career, #lineup, #team-select) {
 .menu-release-notes .change-tag--ui {
   color: #f8d893;
   background: #5b4825;
+}
+
+#main-menu [data-action="shootingMode"] {
+  gap: 0.65em;
+}
+#main-menu .shooting-controls {
+  max-width: 48rem;
+  margin: 0.75rem auto;
+  text-align: center;
+  font:
+    500 clamp(12px, 1.6vw, 16px)/1.5 system-ui,
+    sans-serif;
 }

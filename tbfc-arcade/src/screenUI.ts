@@ -22,7 +22,10 @@ export function reveal(root:HTMLElement,selector=':scope > *'){
   })
  }
  root.animate(masks,{duration:260})
- root.querySelectorAll<HTMLElement>(selector).forEach((el,i)=>el.animate(masks!,{duration:300,delay:i*72,fill:'backwards'}))
+ // The whole legend enters with the screen. Its interactive prompts share that timing.
+ const targets=Array.from(root.querySelectorAll<HTMLElement>(selector))
+  .filter(el=>!el.closest('.controller-legend'))
+ targets.forEach((el,i)=>el.animate(masks!,{duration:300,delay:i*72,fill:'backwards'}))
 }
 
 export function menuBumper(direction:'previous'|'next',label:string,attributes:string){

@@ -8,13 +8,16 @@ import { boardX, boardZ, boardHeight, boardThickness } from './perimeter'
 import * as T from 'three'
 import millUrl from '../art/stadiums/cotton-mill-lofts.glb?url'
 import topDeckUrl from '../art/stadiums/the-top-deck.glb?url'
+import {topDeckBallFloor} from './topDeckSurface'
+import {trainMetal} from './trainMetal'
 import westEndUrl from '../art/stadiums/stationsoccer-west-end.glb?url'
 import diamondUrl from '../art/stadiums/southside-diamond.glb?url'
 import parkUrl from '../art/stadiums/eastside-commons.glb?url'
 import schoolGroundUrl from '../art/stadiums/high-school-track.glb?url'
 import turfUrl from './art/ground/grass.jpg?url'
 
-export async function buildGrounds(scene:T.Scene, renderer:T.WebGLRenderer,settings:MatchSettings,homeClub:Club|null,venue:'standard'|'school'|'eastside'|'southside'|'westend'|'topdeck'|'mill'|'gulch'='standard',awayClub?:Club,trainSound=true) {
+export async function buildGrounds(scene:T.Scene, renderer:T.WebGLRenderer,settings:MatchSettings,homeClub:Club|null,venue:'standard'|'school'|'eastside'|'southside'|'westend'|'topdeck'|'mill'|'gulch'='standard',awayClub?:Club,trainSound=true,options:{environmentOnly?:boolean}={}) {
+  if(options.environmentOnly){homeClub=null;awayClub=undefined}
   const schoolGround=venue!=='standard',eastside=venue==='eastside'
   const night=settings.time==='Night',evening=settings.time==='Evening'
   const overcast=settings.weather!=='Sun'
@@ -57,6 +60,22 @@ export async function buildGrounds(scene:T.Scene, renderer:T.WebGLRenderer,setti
       if(!(object instanceof T.Mesh))return
       object.receiveShadow=true
       object.castShadow=true
+      if(venue==='westend'){
+        for(const material of Array.isArray(object.material)?object.material:[object.material]){
+          if(!(material instanceof T.MeshStandardMaterial))continue
+          trainMetal(material)
+          for(const texture of [material.map,material.normalMap,material.roughnessMap,material.metalnessMap]){
+            if(texture)texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
+          }
+        }
+      }
+      if(options.environmentOnly){
+        // Authored team banners also exist inside the environment models.
+        // Hide their material slots without hiding adjacent fences or buildings.
+        for(const material of Array.isArray(object.material)?object.material:[object.material]){
+          if(material.name.startsWith('Supporters print')||material.name==='Goal Dancers scarlet')material.visible=false
+        }
+      }
       if(venue==='mill' && object.material instanceof T.MeshStandardMaterial && object.material.name==='Mill floor • polished concrete'){
         const {map,roughnessMap}=object.material
         for(const texture of [map,roughnessMap]){
@@ -99,12 +118,14 @@ export async function buildGrounds(scene:T.Scene, renderer:T.WebGLRenderer,setti
     const {stadiumBallPhysics}=await import('./stadiumCollision')
     const street=venue==='topdeck'?(await import('./topDeckTraffic')).topDeckTraffic(scene,settings.time):null
     const setLighting=schoolLighting(scene,school.scene,renderer,fill,sun,setSkyTime,venue)
-    const setSchoolNight=(on:boolean)=>{setLighting.setNight(on);street?.setTime(on?'Night':'Evening')}
-    if(night||venue==='topdeck'&&evening)setSchoolNight(night)
-    const neighborhood=eastside?await (await import('./eastsideCrowd')).eastsideStreetLife(scene,school.scene,homeClub):null
+    if(night||venue==='topdeck'&&evening)setLighting.setNight(night)
+    const refreshReflections=venue==='westend'?(await import('./venueReflections')).venueReflections(scene,renderer):null
+    refreshReflections?.()
+    const setSchoolNight=(on:boolean)=>{setLighting.setNight(on);street?.setTime(on?'Night':'Evening');refreshReflections?.()}
+    const neighborhood=eastside?await (await import('./eastsideCrowd')).eastsideStreetLife(scene,school.scene,homeClub,!options.environmentOnly):null
     const traffic=neighborhood?.update??street?.update
     const updateTrain=venue==='westend'?await (await import('./westEndTrain')).westEndTrain(scene,school.scene,trainSound):null
-    return {updateTrain,introCar:neighborhood?.introCar,schoolLights:venue==='school'?setLighting:undefined,updateWeather:traffic?(dt:number)=>{updateWeather(dt);traffic(dt)}:updateWeather,setSchoolNight,advanceStadiumBall:stadiumBallPhysics(school.scene)}
+    return {updateTrain,introCar:neighborhood?.introCar,schoolLights:venue==='school'?setLighting:undefined,updateWeather:traffic?(dt:number)=>{updateWeather(dt);traffic(dt)}:updateWeather,setSchoolNight,advanceStadiumBall:stadiumBallPhysics(school.scene,venue==='topdeck'?topDeckBallFloor:undefined)}
   }
 
   const loader=new T.TextureLoader()

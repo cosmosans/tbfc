@@ -32,6 +32,11 @@ export function createChipBins(scene:T.Scene){
    out.copy(ball).addScaledVector(v,t)
   },
   get flying(){return flying},
+  get targetPosition(){return bins[target].position.clone()},
+  launchDelivery(ball:T.Vector3,to:{x:number;z:number},duration:number){
+   origin.copy(ball);velocity.set((to.x-ball.x)/duration,(rimHeight-ball.y)/duration+gravity*duration/2,(to.z-ball.z)/duration);
+   age=0;flying=true;judged=false;caughtBin=-1
+  },
   show(index:number){target=[0,1,2,1,2][index%5];group.visible=true;flying=false;bins.forEach((b,i)=>b.lip.material.color.setHex(i===target?0xffbd40:0x9ba7a0))},
   hide(){group.visible=false;flying=false},
   launch(ball:T.Vector3,aimX:number,aimZ:number,power:number){

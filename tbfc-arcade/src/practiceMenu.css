@@ -4,7 +4,7 @@
 .practice-shell p{margin:0 0 12px}
 .practice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .practice-menu button{color:inherit;background:#302820;border:2px solid #69543b;padding:6px;cursor:pointer}
-.practice-menu button:focus-visible,.practice-menu button:hover{outline:2px solid #ffc281;outline-offset:1px}
+.practice-menu button:focus-visible,.practice-menu button:hover:where(:not(.controller-legend button)){outline:2px solid #ffc281;outline-offset:1px}
 .practice-grid i{position:absolute;width:48px;height:48px;background-repeat:no-repeat;image-rendering:pixelated;z-index:1}
 .practice-grid.roster{grid-template-columns:repeat(auto-fit,minmax(98px,1fr))}
 .roster button{display:grid;justify-items:center}.roster i{position:static}.roster [aria-pressed=true]{background:#85502b;border-color:#ffc281}
@@ -34,4 +34,5 @@
 .practice-shell{display:flex;flex-direction:column;justify-content:center}.practice-shell .menu-legend{margin-top:0;padding:16px 0 0}
 
 /* Keep the complete menu in proportion with the current viewport. */
-.practice-menu .practice-shell{zoom:var(--menu-scale,1)}
+.practice-menu .practice-shell{--legend-parent-scale: var(--menu-scale, 1);
+  zoom: var(--legend-parent-scale)}

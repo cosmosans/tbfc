@@ -1,9 +1,19 @@
-"""Export the West End venue with its platform sign fitted for the game."""
+"""Import the authored West End and bake unsupported materials for the game.
+
+Run: Blender --background --factory-startup --python export_west_end.py
+The source is never saved or modified by this exporter.
+"""
 from pathlib import Path
 import bpy
+import hashlib
+import json
+import runpy
 from mathutils import Vector
 
-source = Path(bpy.data.filepath)
+ROOT = Path(__file__).resolve().parent
+source = ROOT / 'StationSoccer West End.blend'
+source_hash = hashlib.sha256(source.read_bytes()).hexdigest()
+bpy.ops.wm.open_mainfile(filepath=str(source))
 sign = bpy.data.collections['west-end-sign']
 label = next(obj for obj in sign.objects if obj.type == 'FONT')
 panel = sign.objects['Cube']
@@ -60,5 +70,37 @@ bpy.ops.object.select_all(action='DESELECT')
 label.select_set(True)
 bpy.context.view_layer.objects.active = label
 bpy.ops.object.convert(target='MESH')
+# Keep native image maps at their authored resolution. Only procedural graphs,
+# shader groups and combined bump networks need a new atlas.
+unsupported = {'Aluminum', 'Concrete used', 'Edge Wear Plastic (Worn Blue Plastic)',
+               'Metal Panels', 'Painted White Brick Wall', 'White brick Wall'}
+meshes = [obj for obj in bpy.context.scene.objects if obj.type == 'MESH'
+          and any(slot.name in unsupported for slot in obj.material_slots)]
+bpy.ops.object.select_all(action='DESELECT')
+for obj in meshes:
+    obj.hide_set(False)
+    obj.select_set(True)
+bpy.context.view_layer.objects.active = meshes[0]
+bpy.ops.object.make_single_user(type='SELECTED_OBJECTS', object=True, obdata=True, material=False)
+bpy.ops.object.convert(target='MESH')
+material_objects = {}
+for obj in meshes:
+    if not len(obj.data.polygons):
+        continue
+    for slot in obj.material_slots:
+        if slot.name in unsupported:
+            material_objects.setdefault(slot.material, []).append(obj)
+baker = runpy.run_path(str(ROOT / 'bake_venue_materials.py'))['bake_materials']
+report = baker(material_objects, ROOT / 'west-end-baked', source_hash,
+               hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+               {name:4096 for name in unsupported if name != 'Edge Wear Plastic (Worn Blue Plastic)'})
+
 stadium_output = source.with_name('stationsoccer-west-end.glb')
 exec((source.parent / 'export_school.py').read_text())
+
+compression = runpy.run_path(str(ROOT / 'compress_gulch_textures.py'))['compress_file'](stadium_output, color_quality=95, data_quality=100)
+assert hashlib.sha256(source.read_bytes()).hexdigest() == source_hash, 'Source changed during export'
+(ROOT / 'west-end-bake-report.json').write_text(json.dumps({
+    'source_sha256': source_hash, 'materials': report, 'texture_compression': compression,
+}, indent=2) + '\n')
+print('WEST_END_EXPORT_DONE', flush=True)

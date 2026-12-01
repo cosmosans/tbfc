@@ -1503,7 +1503,8 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
 }
 #career.cr-slots-open
   .cr-saves
-  button:is(:hover, :focus-visible, .house-cursor-hover) {
+  button:is(:hover, .house-cursor-hover),
+#career.cr-slots-open:not(.house-cursor-active) .cr-saves button:focus-visible {
   border-color: #ffad72;
   background: rgb(74 29 16 / 92%);
 }

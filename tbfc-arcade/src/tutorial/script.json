@@ -3,8 +3,8 @@
     "id": 0,
     "title": "Time to Burn",
     "description": "José, Jeremy, and Chris are at the park, and there’s room for one more. Step onto the pitch, stretch your legs, and find a camera view that feels like home.",
-    "prompt": "Move with {move}. Explore the pitch. Change camera with {camera}.",
-    "events": ["move", "camera"],
+    "prompt": "Move with {move}. Explore the pitch.",
+    "events": ["move"],
     "cast": ["José", "Jeremy", "Chris"],
     "intro": [
       {
@@ -21,11 +21,11 @@
       },
       {
         "speaker": "Chris",
-        "text": "I meant to tell you, you can click {camera} to change the camera if you want."
+        "text": "You can change your camera with Y in the pause menu. We’ll remember your view for next time."
       },
       {
         "speaker": "Chris",
-        "text": "Try a couple different views. Whatever feels right."
+        "text": "Find a view that feels right. Then stretch your legs."
       }
     ],
     "hint": [],
@@ -44,8 +44,7 @@
     },
     "instructions": [
       "Move with {move}.",
-      "Explore the pitch.",
-      "Change camera with {camera}."
+      "Explore the pitch."
     ]
   },
   {
