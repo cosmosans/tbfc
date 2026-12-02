@@ -340,12 +340,12 @@
     },
     {
       "id": "arcade-delivery-controls",
-      "text": "Arcade: point toward a teammate and tap A to pass, X to cross, or Y to play into space. Power is automatic; Passing still matters.",
+      "text": "In Arcade control mode, point toward a teammate and tap A to pass, X to cross, or Y to play into space.",
       "enabled": true
     },
     {
       "id": "classic-delivery-controls",
-      "text": "Classic keeps the original manual delivery controls. Choose your preferred mode with Y on Side Select; Street currently requires Classic.",
+      "text": "Classic mode keeps manual passing and shooting controls. Choose your preferred mode with Y on the Side Select screen.",
       "enabled": true
     }
   ]

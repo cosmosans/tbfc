@@ -10,7 +10,12 @@ import millUrl from '../art/stadiums/cotton-mill-lofts.glb?url'
 import topDeckUrl from '../art/stadiums/the-top-deck.glb?url'
 import {topDeckBallFloor} from './topDeckSurface'
 import {trainMetal} from './trainMetal'
-import westEndUrl from '../art/stadiums/stationsoccer-west-end.glb?url'
+import westEndPart1 from '../art/stadiums/deploy-parts/stationsoccer-west-end.1.part?url'
+import westEndPart2 from '../art/stadiums/deploy-parts/stationsoccer-west-end.2.part?url'
+import westEndPart3 from '../art/stadiums/deploy-parts/stationsoccer-west-end.3.part?url'
+import westEndPart4 from '../art/stadiums/deploy-parts/stationsoccer-west-end.4.part?url'
+import westEndPart5 from '../art/stadiums/deploy-parts/stationsoccer-west-end.5.part?url'
+import {loadSplitGlb} from './loadSplitGlb'
 import diamondUrl from '../art/stadiums/southside-diamond.glb?url'
 import parkUrl from '../art/stadiums/eastside-commons.glb?url'
 import schoolGroundUrl from '../art/stadiums/high-school-track.glb?url'
@@ -55,7 +60,9 @@ export async function buildGrounds(scene:T.Scene, renderer:T.WebGLRenderer,setti
 
   if(schoolGround){
     const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js')
-    const school=await new GLTFLoader().loadAsync(venue==='mill'?millUrl:venue==='topdeck'?topDeckUrl:venue==='westend'?westEndUrl:venue==='southside'?diamondUrl:eastside?parkUrl:schoolGroundUrl)
+    const school=venue==='westend'
+      ? await loadSplitGlb([westEndPart1,westEndPart2,westEndPart3,westEndPart4,westEndPart5])
+      : await new GLTFLoader().loadAsync(venue==='mill'?millUrl:venue==='topdeck'?topDeckUrl:venue==='southside'?diamondUrl:eastside?parkUrl:schoolGroundUrl)
     school.scene.traverse(object=>{
       if(!(object instanceof T.Mesh))return
       object.receiveShadow=true

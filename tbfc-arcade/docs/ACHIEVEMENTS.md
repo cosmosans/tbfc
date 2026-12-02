@@ -100,14 +100,14 @@ The table below is a snapshot of this rollout; `seed.json` plus the explicit liv
 | ACH-045           | Feeling Hot              | competitive   | —                              | Staged  |
 | ACH-046           | Turf Burner              | competitive   | —                              | Active  |
 | ACH-047           | Absolute Inferno         | competitive   | —                              | Active  |
-| ACH-048           | Fight Fire With Fire     | competitive   | —                              | Active  |
+| ACH-048           | Fire With Fire           | competitive   | —                              | Active  |
 | ACH-049           | Fire Extinguisher        | competitive   | —                              | Staged  |
 | ACH-050           | Physics is Phun          | competitive   | —                              | Active  |
 | ACH-051           | Don't Mind Me            | competitive   | —                              | Staged  |
 | ACH-054           | Liquid Football          | competitive   | —                              | Staged  |
 | ACH-056           | Frame Perfect            | competitive   | —                              | Staged  |
 | ACH-057           | It's Not Over            | competitive   | —                              | Active  |
-| ACH-058           | Istanbul                 | competitive   | —                              | Active  |
+| ACH-058           | Resurgens                | competitive   | —                              | Active  |
 | ACH-059           | Never Say Die            | competitive   | —                              | Active  |
 | ACH-061           | Giant Killer             | competitive   | —                              | Active  |
 | ACH-062           | I Didn't Hear No Bell    | competitive   | —                              | Active  |
@@ -124,7 +124,7 @@ The table below is a snapshot of this rollout; `seed.json` plus the explicit liv
 | ACH-076           | From Downtown            | modeSpecific  | longRange                      | Active  |
 | ACH-077           | No Trespassing           | modeSpecific  | longRange                      | Active  |
 | ACH-078           | Five Alive               | modeSpecific  | firstToFive                    | Active  |
-| ACH-079           | Small Sided, Big Heart   | modeSpecific  | street                         | Active  |
+| ACH-079           | Small Side, Big Heart    | modeSpecific  | street                         | Active  |
 | ACH-080           | Cool Under Pressure      | modeSpecific  | penaltyShootout                | Staged  |
 | ACH-081           | Matchday One             | participation | Season only                    | Active  |
 | ACH-082           | The Long Haul            | participation | Season only                    | Staged  |
@@ -137,7 +137,7 @@ The table below is a snapshot of this rollout; `seed.json` plus the explicit liv
 | ACH-091           | Who's Available Tonight? | competitive   | Season only                    | Staged  |
 | ACH-092           | Club Historian           | participation | Season only                    | Staged  |
 | ACH-094           | Agent of Chaos           | competitive   | —                              | Active  |
-| ACH-095           | Wrong Way, Mate          | competitive   | —                              | Active  |
+| ACH-095           | We Changed Sides?        | competitive   | —                              | Active  |
 | ACH-096           | Woodwork Enthusiast      | competitive   | —                              | Active  |
 | ACH-097           | Have a Word, Ref         | competitive   | —                              | Active  |
 | ACH-098           | Early Bath               | competitive   | —                              | Staged  |
@@ -147,7 +147,7 @@ The table below is a snapshot of this rollout; `seed.json` plus the explicit liv
 | ACH-103           | That Was Fun             | competitive   | —                              | Active  |
 | ACH-104           | Participation Trophy     | competitive   | —                              | Active  |
 | ACH-105           | Is This Thing On?        | modeSpecific  | penaltyShootout                | Staged  |
-| ACH-107           | Weather Enjoyer          | participation | —                              | Active  |
+| ACH-107           | Meteorologist            | participation | —                              | Active  |
 | ACH-108           | Night Shift              | participation | —                              | Active  |
 | ACH-109           | Tourist                  | participation | —                              | Active  |
 | ACH-110           | Frequent Flyer           | participation | —                              | Active  |

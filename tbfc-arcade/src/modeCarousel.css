@@ -138,7 +138,7 @@
   gap: 4px;
   align-items: center;
 }
-.kickoff-screen .mode-carousel-pip {
+:is(.kickoff-screen, #main-menu[data-screen="achievements"]) .mode-carousel-pip {
   position: relative;
   width: 17px;
   height: 24px;
@@ -179,7 +179,7 @@
 .mode-carousel-jump > span {
   margin-left: 4px;
 }
-.kickoff-screen .mode-carousel-jump > button {
+:is(.kickoff-screen, #main-menu[data-screen="achievements"]) .mode-carousel-jump > button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -194,7 +194,7 @@
   text-shadow: inherit;
   cursor: pointer;
 }
-.kickoff-screen .mode-carousel-jump > button:focus-visible {
+:is(.kickoff-screen, #main-menu[data-screen="achievements"]) .mode-carousel-jump > button:focus-visible {
   outline: 2px solid #ffad63;
   outline-offset: 2px;
 }

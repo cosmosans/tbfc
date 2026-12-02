@@ -1,6 +1,9 @@
 import * as T from 'three'
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import gulchUrl from '../art/stadiums/the-gulch.glb?url'
+import gulchPart1 from '../art/stadiums/deploy-parts/the-gulch.1.part?url'
+import gulchPart2 from '../art/stadiums/deploy-parts/the-gulch.2.part?url'
+import gulchPart3 from '../art/stadiums/deploy-parts/the-gulch.3.part?url'
+import gulchPart4 from '../art/stadiums/deploy-parts/the-gulch.4.part?url'
+import {loadSplitGlb} from './loadSplitGlb'
 import {streetArena} from './streetArena'
 import {stadiumBranding} from './stadiumBranding'
 import type {Club} from './opponentSquads'
@@ -9,7 +12,7 @@ import type {MatchSettings} from './matchSettings'
 /** Outdoor scenery is independent of the shared STREET collision specification. */
 export async function buildGulch(scene:T.Scene,renderer:T.WebGLRenderer,settings:MatchSettings,
  fill:T.HemisphereLight,sun:T.DirectionalLight,setSkyTime:(time:MatchSettings['time'])=>void,home?:Club|null,away?:Club){
- const {scene:model}=await new GLTFLoader().loadAsync(gulchUrl)
+ const {scene:model}=await loadSplitGlb([gulchPart1,gulchPart2,gulchPart3,gulchPart4])
  model.traverse(object=>{
   if(!(object instanceof T.Mesh))return
   object.castShadow=true;object.receiveShadow=true

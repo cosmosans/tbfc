@@ -1,3 +1,4 @@
+import "../modeCarousel.css";
 import { challengeBadges } from "./badges.ts";
 import { alertTiming, createAlertQueue } from "./alertQueue.ts";
 import { audio } from "../matchAudio.ts";
@@ -34,27 +35,30 @@ export function achievementsMarkup() {
   }
   const active = definitions.filter((d) => d.live),
     earned = active.filter((d) => state.unlocked[d.id]).length;
-  return `<h1 id="menu-title">Challenges</h1><div class="achievement-list" role="region" aria-label="Challenges" tabindex="0"><div class="achievement-summary"><p>${earned} / ${active.length} unlocked · Saved on this device</p>${error ? `<p role="alert">${escape(error)}</p>` : ""}<p>Challenges unlock as you earn them in eligible matches. Win and match-completion challenges are checked at full time. More challenges are in development.</p></div><div class="achievement-grid">${challengeCardsMarkup(active, state)}</div></div>`;
+  const pages = Array.from({length: Math.ceil(active.length / 12)}, (_, index) => `<div class="achievement-grid challenge-page" role="group" aria-roledescription="slide" aria-label="Page ${index + 1}" ${index ? "hidden" : ""}>${challengeCardsMarkup(active.slice(index * 12, index * 12 + 12), state)}</div>`);
+  return `<h1 id="menu-title">Challenges</h1><div class="achievement-list" role="region" aria-label="Challenges" tabindex="0"><div class="achievement-summary"><p>${earned} / ${active.length} unlocked · Saved on this device</p>${error ? `<p role="alert">${escape(error)}</p>` : ""}<p>Challenges unlock as you earn them in eligible matches. Win and match-completion challenges are checked at full time. More challenges are in development.</p></div><div class="challenge-carousel-viewport" aria-roledescription="carousel" aria-label="Challenge pages">${pages.join("")}</div><div class="mode-carousel-position"><div class="mode-carousel-pips" aria-label="Choose challenge page">${pages.map((_, index) => `<button type="button" class="mode-carousel-pip" data-challenge-page="${index}" aria-label="Page ${index + 1}" aria-current="${index === 0}"></button>`).join("")}</div><span class="mode-carousel-count" role="status" aria-live="polite">01 / ${String(pages.length).padStart(2, "0")}</span></div></div>`;
 }
 /** Shared card rendering for the catalog and the artwork preview. */
 export function challengeCardsMarkup(
   active: typeof definitions,
   state = emptyState(),
 ) {
+  const revealSecrets = typeof location !== "undefined" &&
+    ["localhost", "127.0.0.1", "[::1]", "::1"].includes(location.hostname);
   return active
     .map((d) => {
       const date = state.unlocked[d.id],
-        secret = d.hidden && !date;
+        secret = d.hidden && !date && !revealSecrets;
       const requirements = masteryRequirements[d.id];
       const progress = secret ? null : challengeProgress(d.id, state);
       const progressBar = progress
         ? `<div class="challenge-progress"><progress max="${progress.target}" value="${progress.current}" aria-label="${escape(d.name)} progress" aria-valuetext="${progress.current} of ${progress.target}${d.id === "EXP-053" ? " metres" : ""}"></progress><span class="challenge-progress-count" aria-hidden="true">${progress.current}/${progress.target}${d.id === "EXP-053" ? " m" : ""}</span></div>`
         : "";
-      const checklist = requirements
+      const checklist = requirements && !secret
         ? `<details class="challenge-requirements"><summary>Requirements ${requirements.filter((id) => state.unlocked[id]).length} / ${requirements.length}</summary><ul>${requirements.map((id) => `<li>${state.unlocked[id] ? "✓ " : ""}${escape(definitions.find((item) => item.id === id)!.name)}</li>`).join("")}</ul></details>`
         : "";
-      const badge = secret ? undefined : challengeBadges[d.id];
-      return `<section class="challenge-card ${date ? "unlocked" : "locked"}" data-challenge-id="${escape(d.id)}">${badge ? `<img class="challenge-card-badge" src="${badge}" alt="" width="96" height="96">` : ""}<div class="challenge-card-content"><h2>${secret ? "Secret challenge" : escape(d.name)}</h2><p>${secret ? "Explore the arcade to discover this challenge." : escape(d.condition)}</p>${checklist}${progressBar}</div></section>`;
+      const badge = challengeBadges[d.id];
+      return `<section class="challenge-card ${date ? "unlocked" : "locked"}${secret ? " secret" : ""}" data-challenge-id="${escape(d.id)}">${badge ? `<img class="challenge-card-badge" src="${badge}" alt="" width="96" height="96">` : ""}<div class="challenge-card-content"><h2>${secret ? "Secret challenge" : escape(d.name)}</h2><p>${secret ? "Explore the arcade to discover this challenge." : escape(d.condition)}</p>${checklist}${progressBar}</div></section>`;
     })
     .join("");
 }

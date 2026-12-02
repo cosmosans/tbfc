@@ -14,13 +14,19 @@
 }
 #main-menu[data-screen="achievements"] {
   display: block;
+  /* This container receives keyboard focus on entry, but is not a control. */
+  outline: none;
 }
 #main-menu[data-screen="achievements"] #menu-title {
   text-shadow: 2px 2px 2px #000000;
   color: var(--burner-orange);
 }
 #main-menu[data-screen="achievements"] .menu-shell {
+  --legend-parent-scale: 1;
   width: min(94vw, 1400px);
+  min-height: 100dvh;
+  box-sizing: border-box;
+  justify-content: center;
   zoom: 1;
   padding: 2rem 0;
 }
@@ -32,7 +38,7 @@
 }
 .achievement-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   text-align: left;
 }
@@ -43,7 +49,7 @@
   gap: 0.85rem;
   min-width: 0;
   padding: 1rem;
-  background: #161616;
+  background: rgb(0 0 0 / 75%);
   border: 2px solid #513728;
 }
 .challenge-card-content {
@@ -55,9 +61,11 @@
 }
 .achievement-grid h2 {
   margin: 0;
+  margin-bottom: -6px;
   font:
     1.25rem/1.15 Upheaval,
     monospace;
+  line-height: 0.8;
   color: var(--burner-orange);
   overflow-wrap: anywhere;
 }
@@ -99,7 +107,7 @@
   height: 1.8rem;
   border: 1px solid var(--burner-orange);
   border-radius: 0;
-  background: #161616;
+  background: #333;
   color: var(--burner-orange);
   accent-color: var(--burner-orange);
   overflow: hidden;
@@ -485,3 +493,40 @@
     height: 64px;
   }
 }
+
+/* Pages share Kick Off's position indicators and legend controls. */
+.challenge-page[hidden] { display: none; }
+.challenge-carousel-viewport { overflow: hidden; touch-action: pan-y; }
+.challenge-page { animation: challenge-page-enter 180ms ease-out; }
+@keyframes challenge-page-enter {
+  from { opacity: 0; transform: translateX(var(--page-enter, 24px)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.achievement-list .mode-carousel-position { margin: 1.25rem 0 0; }
+#main-menu[data-screen="achievements"] .ko-mode-legend {
+  flex: none;
+  margin-top: 0;
+  padding-top: 10px;
+}
+#main-menu[data-screen="achievements"] .ko-mode-legend > :is(button, span) {
+  padding: 0; border: 0; background: transparent; box-shadow: none;
+  font: inherit; color: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .challenge-page { animation: none; }
+}
+
+.challenge-empty { padding: 4rem 1rem; text-align: center; }
+
+/* Console-style navigation: the current-page pip communicates selection. */
+#main-menu[data-screen="achievements"] :focus {
+  outline: none !important;
+}
+#main-menu[data-screen="achievements"] .mode-carousel-pip:focus {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Unrevealed secrets retain their artwork as a monochrome teaser. */
+.challenge-card.secret .challenge-card-badge { filter: grayscale(1); }

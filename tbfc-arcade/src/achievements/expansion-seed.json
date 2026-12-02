@@ -12,11 +12,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -32,11 +28,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -52,11 +44,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -72,11 +60,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -92,11 +76,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -112,11 +92,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -132,11 +108,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -152,11 +124,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -172,11 +140,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -192,11 +156,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -212,11 +172,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -232,11 +188,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -252,11 +204,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -272,11 +220,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -292,11 +236,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -312,11 +252,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -332,11 +268,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -352,11 +284,7 @@
     "notes": " Verify gameplay instrumentation; define precise event/window.",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -372,11 +300,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -392,11 +316,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ],
+      "halfMinutes": [2, 3.5, 5],
       "seasonOnly": true
     }
   },
@@ -413,11 +333,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -433,11 +349,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -453,14 +365,8 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "modes": [
-        "classic"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["classic"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -476,14 +382,8 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "modes": [
-        "classic"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["classic"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -499,14 +399,8 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "modes": [
-        "classic"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["classic"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -522,14 +416,8 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "modes": [
-        "classic"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["classic"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -545,9 +433,7 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "street"
-      ]
+      "modes": ["street"]
     }
   },
   {
@@ -563,9 +449,7 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "street"
-      ]
+      "modes": ["street"]
     }
   },
   {
@@ -581,9 +465,7 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "street"
-      ]
+      "modes": ["street"]
     }
   },
   {
@@ -599,9 +481,7 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "street"
-      ]
+      "modes": ["street"]
     }
   },
   {
@@ -617,9 +497,7 @@
     "notes": " Verify gameplay instrumentation; define precise event/window. User confirmed a teammate may finish the rebound. Deferred pending authoritative rebound/possession tracking.",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "street"
-      ]
+      "modes": ["street"]
     }
   },
   {
@@ -635,9 +513,7 @@
     "notes": " Verify gameplay instrumentation; define precise event/window.",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "street"
-      ]
+      "modes": ["street"]
     }
   },
   {
@@ -653,14 +529,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "snowpocalypse"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["snowpocalypse"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -676,14 +546,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "snowpocalypse"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["snowpocalypse"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -699,14 +563,8 @@
     "notes": " Verify gameplay instrumentation; define precise event/window.",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "snowpocalypse"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["snowpocalypse"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -722,14 +580,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "snowpocalypse"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["snowpocalypse"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -745,14 +597,8 @@
     "notes": "User confirmed: human-controlled neutral-stick movement on ice only; exclude AI teammates, pauses and replays. Pitch units approximate metres.",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "snowpocalypse"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["snowpocalypse"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -768,14 +614,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "snowpocalypse"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["snowpocalypse"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -791,14 +631,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "snowpocalypse"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["snowpocalypse"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -814,14 +648,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "longRange"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["longRange"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -837,14 +665,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "longRange"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["longRange"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -860,14 +682,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "longRange"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["longRange"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -883,14 +699,8 @@
     "notes": "Clarify marked zone boundary and require at least one goal.",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "longRange"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["longRange"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -906,14 +716,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "longRange"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["longRange"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -929,9 +733,7 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "firstToFive"
-      ]
+      "modes": ["firstToFive"]
     }
   },
   {
@@ -947,9 +749,7 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "firstToFive"
-      ]
+      "modes": ["firstToFive"]
     }
   },
   {
@@ -965,9 +765,7 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "firstToFive"
-      ]
+      "modes": ["firstToFive"]
     }
   },
   {
@@ -983,14 +781,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "inferno"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["inferno"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -1006,14 +798,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "inferno"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["inferno"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -1029,14 +815,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "inferno"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["inferno"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -1052,14 +832,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "survival"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["survival"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -1075,14 +849,8 @@
     "notes": "Clean sheet applies to entire match.",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "survival"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["survival"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -1098,14 +866,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "survival"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["survival"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -1121,14 +883,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "airBalls"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["airBalls"],
+      "halfMinutes": [2, 3.5, 5]
     },
     "sourceName": "Frequent Flyer"
   },
@@ -1145,14 +901,8 @@
     "notes": " Merged into Air Traffic Control by user decision; no duplicate reward.",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "airBalls"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["airBalls"],
+      "halfMinutes": [2, 3.5, 5]
     },
     "aliasOf": "ACH-073"
   },
@@ -1169,14 +919,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "airBalls"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["airBalls"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -1192,14 +936,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "airBalls"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["airBalls"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -1215,14 +953,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "airBalls"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["airBalls"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -1238,14 +970,8 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "airBalls"
-      ],
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "modes": ["airBalls"],
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -1261,9 +987,7 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "penaltyShootout"
-      ]
+      "modes": ["penaltyShootout"]
     }
   },
   {
@@ -1279,9 +1003,7 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "penaltyShootout"
-      ]
+      "modes": ["penaltyShootout"]
     }
   },
   {
@@ -1297,9 +1019,7 @@
     "notes": " Verify shootout rules, roster eligibility and early termination.",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "penaltyShootout"
-      ]
+      "modes": ["penaltyShootout"]
     }
   },
   {
@@ -1315,9 +1035,7 @@
     "notes": " Verify shootout rules, roster eligibility and early termination.",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "penaltyShootout"
-      ]
+      "modes": ["penaltyShootout"]
     }
   },
   {
@@ -1333,9 +1051,7 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "penaltyShootout"
-      ]
+      "modes": ["penaltyShootout"]
     }
   },
   {
@@ -1351,9 +1067,7 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "penaltyShootout"
-      ]
+      "modes": ["penaltyShootout"]
     }
   },
   {
@@ -1369,9 +1083,7 @@
     "notes": " Deferred by user until Beat the Clock wins are defined.",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "beatTheClock"
-      ]
+      "modes": ["beatTheClock"]
     }
   },
   {
@@ -1387,9 +1099,7 @@
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "beatTheClock"
-      ]
+      "modes": ["beatTheClock"]
     }
   },
   {
@@ -1405,9 +1115,7 @@
     "notes": " Deferred by user until Beat the Clock wins are defined.",
     "policy": {
       "class": "modeSpecific",
-      "modes": [
-        "beatTheClock"
-      ]
+      "modes": ["beatTheClock"]
     }
   },
   {
@@ -1566,7 +1274,7 @@
     "sourceRow": 82,
     "category": "Mode Mastery",
     "name": "Arcade Royalty",
-    "condition": "Master every official competitive game mode in Turf Burners Arcade.",
+    "condition": "Master every game mode in Turf Burners Arcade.",
     "target": "All 10 official modes",
     "hidden": false,
     "status": "Approved",
@@ -1588,11 +1296,7 @@
     "notes": "",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   },
   {
@@ -1608,11 +1312,7 @@
     "notes": "I think this is achieved if a formation change ocurrs and a goal is conceded within the next 60 real world seconds User confirmed 60 seconds of active gameplay, excluding pauses, replays and menus.",
     "policy": {
       "class": "competitive",
-      "halfMinutes": [
-        2,
-        3.5,
-        5
-      ]
+      "halfMinutes": [2, 3.5, 5]
     }
   }
 ]

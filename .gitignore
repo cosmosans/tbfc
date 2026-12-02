@@ -1,5 +1,6 @@
 node_modules/
 dist/
+tbfc-arcade/art/stadiums/deploy-parts/
 *.tsbuildinfo
 .env
 .env.local

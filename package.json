@@ -4,7 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/split-stadium-assets.mjs",
     "dev": "vite --host 127.0.0.1",
+    "prebuild": "node scripts/split-stadium-assets.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "import:matchlog": "python3 scripts/import_matchlog.py",

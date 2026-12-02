@@ -1,5 +1,6 @@
-import {mountChallengePreview} from "./achievements/preview";
-import {achievementsMarkup} from "./achievements/ui";
+import { mountChallengeCarousel } from "./achievements/carousel";
+import { mountChallengePreview } from "./achievements/preview";
+import { achievementsMarkup } from "./achievements/ui";
 import { audio } from "./matchAudio";
 import { reveal, padBadge } from "./screenUI";
 import type { MenuMusic } from "./menuMusic";
@@ -115,6 +116,7 @@ export function mainMenu(
     | "menu"
     | "debug"
     | Extract<Destination, { kind: "matchIntro" }> = "menu",
+  requireStartupInput = false,
 ): Promise<Destination> {
   const debugMenuEnabled = ["localhost", "127.0.0.1", "[::1]"].includes(
     location.hostname,
@@ -133,6 +135,9 @@ export function mainMenu(
   return new Promise((resolve) => {
     let frame = 0;
     let controlsDialog: HTMLDialogElement | null = null;
+    let challengeCarousel:
+      | ReturnType<typeof mountChallengeCarousel>
+      | undefined;
     let closeChallengePreview: (() => void) | undefined;
     let closeLoadingWorkshop: (() => void) | undefined;
     let controllerStatus: HTMLElement | null = null;
@@ -165,13 +170,18 @@ export function mainMenu(
       return `<button data-action="${action}" aria-label="${label}" aria-pressed="${on}"><span>${label} <span class="menu-toggle-state">${on ? "On" : "Off"}</span></span></button>`;
     }
     function draw(next: typeof screen, returnFocus = "first") {
-      if ((next === "debug" || next === "challengePreview") && !debugMenuEnabled) next = "menu";
+      if (
+        (next === "debug" || next === "challengePreview") &&
+        !debugMenuEnabled
+      )
+        next = "menu";
       if (screen && screen !== "loading")
         audio.menu(next === "menu" ? "nav" : "success");
       closeChallengePreview?.();
       closeChallengePreview = undefined;
       closeLoadingWorkshop?.();
       closeLoadingWorkshop = undefined;
+      challengeCarousel = undefined;
       screen = next;
       root.dataset.screen = next;
       root.scrollTop = 0;
@@ -198,8 +208,12 @@ export function mainMenu(
       if (next === "introTime")
         shell.innerHTML = `<h1 id="menu-title">${stadiumName(introField)} Intro</h1><nav aria-label="Choose time of day">${introTimes.map((t) => `<button data-action="${t}">${t}</button>`).join("")}</nav>`;
       if (next === "changeLog") shell.innerHTML = changeLog;
-      if (next === "challengePreview") closeChallengePreview = mountChallengePreview(shell);
-      if (next === "achievements") shell.innerHTML = achievementsMarkup();
+      if (next === "challengePreview")
+        closeChallengePreview = mountChallengePreview(shell);
+      if (next === "achievements") {
+        shell.innerHTML = achievementsMarkup();
+        challengeCarousel = mountChallengeCarousel(shell);
+      }
       if (next === "settings")
         shell.innerHTML =
           '<h1 id="menu-title">Settings</h1><nav class="menu-ball-options" aria-label="Settings">' +
@@ -210,13 +224,18 @@ export function mainMenu(
       if (next !== "loading") {
         const canBack = next !== "menu";
         const isScrollingPage = next === "changeLog" || next === "achievements";
-        const backControl = canBack ? `<button data-action="back">${padBadge("B")} Back</button>` : "";
-        const navigationControls = isScrollingPage
-          ? `<span>${padBadge("LS")} Scroll</span>${backControl}`
-          : `${backControl}<span>${padBadge("LS")} Move</span><span>${padBadge("A")} Select</span>`;
+        const backControl = canBack
+          ? `<button data-action="back">${padBadge("B")} Back</button>`
+          : "";
+        const navigationControls =
+          next === "achievements"
+            ? `<span>${padBadge("LS")} Page / Scroll</span><span class="mode-carousel-jump"><button data-action="challenge-prev" aria-label="Jump back three challenge pages">${padBadge("LB")}</button><button data-action="challenge-next" aria-label="Jump forward three challenge pages">${padBadge("RB")}</button><span>Jump</span></span><button data-action="challenge-filter">${padBadge("Y")} <span data-challenge-filter-label>Filter • All Challenges</span></button>${backControl}`
+            : isScrollingPage
+              ? `<span>${padBadge("LS")} Scroll</span>${backControl}`
+              : `${backControl}<span>${padBadge("LS")} Move</span><span>${padBadge("A")} Select</span>`;
         shell.insertAdjacentHTML(
           "beforeend",
-          `<div class="menu-legend controller-legend" aria-label="Menu controls">${navigationControls}</div>`,
+          `<div class="menu-legend controller-legend ${next === "achievements" ? "ko-mode-legend" : ""}" aria-label="Menu controls">${navigationControls}</div>`,
         );
       }
       if (next === "menu")
@@ -225,13 +244,15 @@ export function mainMenu(
           '<small class="menu-controller" role="status"></small>',
         );
       controllerStatus = shell.querySelector(".menu-controller");
-      shell
-        .querySelector<HTMLButtonElement>(
-          returnFocus === "first"
-            ? "button:enabled"
-            : '[data-action="' + returnFocus + '"]',
-        )
-        ?.focus({ preventScroll: true });
+      if (next === "achievements") root.focus({ preventScroll: true });
+      else
+        shell
+          .querySelector<HTMLButtonElement>(
+            returnFocus === "first"
+              ? "button:enabled"
+              : '[data-action="' + returnFocus + '"]',
+          )
+          ?.focus({ preventScroll: true });
       if (next !== "loading")
         reveal(shell, ".menu-title img,.menu-title>div,:scope>h1,button");
       if (next === "menu") {
@@ -372,6 +393,15 @@ export function mainMenu(
             : "Off";
           break;
         }
+        case "challenge-filter":
+          challengeCarousel?.cycleFilter();
+          break;
+        case "challenge-prev":
+          challengeCarousel?.step(-3);
+          break;
+        case "challenge-next":
+          challengeCarousel?.step(3);
+          break;
         case "back":
           goBack();
           break;
@@ -415,6 +445,21 @@ export function mainMenu(
     }
     root.onkeydown = (e) => {
       if (screen === "loadingWorkshop") return;
+      if (screen === "achievements" && e.key.toLowerCase() === "y") {
+        e.preventDefault();
+        if (!e.repeat) challengeCarousel?.cycleFilter();
+        return;
+      }
+      if (
+        screen === "achievements" &&
+        ["ArrowLeft", "ArrowRight", "PageUp", "PageDown"].includes(e.key)
+      ) {
+        e.preventDefault();
+        challengeCarousel?.step(
+          e.key === "ArrowLeft" || e.key === "PageUp" ? -1 : 1,
+        );
+        return;
+      }
       if (screen === "loading") {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -429,7 +474,12 @@ export function mainMenu(
         e.preventDefault();
         return;
       }
-      if (screen === "challengePreview" && e.target instanceof HTMLSelectElement && e.key !== "Escape") return;
+      if (
+        screen === "challengePreview" &&
+        e.target instanceof HTMLSelectElement &&
+        e.key !== "Escape"
+      )
+        return;
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
         move(e.key === "ArrowUp" ? -1 : 1);
@@ -441,36 +491,51 @@ export function mainMenu(
           screen === "introWorkshop" ||
           screen === "introTime" ||
           screen === "challengePreview" ||
-          (screen === "changeLog" || screen === "achievements"))
+          screen === "changeLog" ||
+          screen === "achievements")
       ) {
         e.preventDefault();
         goBack();
       }
     };
     draw("loading");
-    const minimum = new Promise<void>((resolve) =>
-      setTimeout(resolve, Math.max(0, 1500 - (performance.now() - openedAt))),
-    );
-    void Promise.all([backdropReady, minimum]).then(() => {
-      if (!root.isConnected) return;
-      loadingComplete = true;
-      loadingAHeld = !!menuPad()?.buttons[0]?.pressed;
-      loadingReady(shell, () => {
-        if (screen !== "loading" || !loadingComplete) return;
-        loadingComplete = false;
-        // Start playback inside the Continue gesture, before entering the menu.
-        music.start();
-        if (typeof initialMenu === "object")
-          draw("introTime", initialMenu.time);
-        else draw(initialMenu);
+    const enterMenu = () => {
+      if (!root.isConnected || screen !== "loading") return;
+      loadingComplete = false;
+      music.start();
+      if (typeof initialMenu === "object") draw("introTime", initialMenu.time);
+      else draw(initialMenu);
+    };
+    if (requireStartupInput) {
+      const minimum = new Promise<void>((resolve) =>
+        setTimeout(resolve, Math.max(0, 1500 - (performance.now() - openedAt))),
+      );
+      void Promise.all([backdropReady, minimum]).then(() => {
+        if (!root.isConnected || screen !== "loading") return;
+        loadingComplete = true;
+        loadingAHeld = !!menuPad()?.buttons[0]?.pressed;
+        // Keep playback inside the initial Continue gesture.
+        loadingReady(shell, enterMenu);
       });
-    });
+    } else {
+      const timeout = setTimeout(
+        enterMenu,
+        Math.max(0, 2500 - (performance.now() - openedAt)),
+      );
+      void backdropReady.then(() => {
+        clearTimeout(timeout);
+        enterMenu();
+      });
+    }
     const confirm = (pad?: Gamepad) =>
       !!(pad?.buttons[0]?.pressed || pad?.buttons[9]?.pressed);
     const initial = menuPad();
     let held = confirm(initial),
       backHeld = !!initial?.buttons[1]?.pressed,
-      direction = "";
+      direction = "",
+      leftBumperHeld = !!initial?.buttons[4]?.pressed,
+      rightBumperHeld = !!initial?.buttons[5]?.pressed,
+      filterHeld = !!initial?.buttons[3]?.pressed;
     function poll() {
       if (screen === "loadingWorkshop") {
         frame = requestAnimationFrame(poll);
@@ -496,6 +561,19 @@ export function mainMenu(
         controllerStatus.textContent = padStatus;
       if (dir !== direction && (dir === "u" || dir === "d"))
         move(dir === "u" ? -1 : 1);
+      const leftBumper = !!pad?.buttons[4]?.pressed,
+        rightBumper = !!pad?.buttons[5]?.pressed;
+      const filterDown = !!pad?.buttons[3]?.pressed;
+      if (screen === "achievements") {
+        if (filterDown && !filterHeld) challengeCarousel?.cycleFilter();
+        if (leftBumper && !leftBumperHeld) challengeCarousel?.step(-3);
+        else if (rightBumper && !rightBumperHeld) challengeCarousel?.step(3);
+        else if (dir !== direction && dir === "l") challengeCarousel?.step(-1);
+        else if (dir !== direction && dir === "r") challengeCarousel?.step(1);
+      }
+      filterHeld = filterDown;
+      leftBumperHeld = leftBumper;
+      rightBumperHeld = rightBumper;
       direction = dir;
       const down = confirm(pad),
         back = !!pad?.buttons[1]?.pressed;
@@ -507,7 +585,8 @@ export function mainMenu(
           screen === "introWorkshop" ||
           screen === "introTime" ||
           screen === "challengePreview" ||
-          (screen === "changeLog" || screen === "achievements"))
+          screen === "changeLog" ||
+          screen === "achievements")
       )
         goBack();
       else if (down && !held)

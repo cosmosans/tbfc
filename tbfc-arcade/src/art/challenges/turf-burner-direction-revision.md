@@ -1,0 +1,5 @@
+# Turf Burner direction correction
+
+Edited with the built-in image generator; saved as `turf-burner.png`.
+
+Precise edit of this Turf Burner badge. Correct ONLY the shot direction in the central artwork so the ball is clearly GOING INTO the goal, not coming out. Move the single cream-and-black soccer ball to upper-right/center directly at the goal mouth in front of the net (around 60% canvas width, 43% height). The ball is the leading head of the projectile. Long red-orange-yellow pixel flames trail BEHIND it diagonally down-left into the lower-left interior (toward 30% width 67% height). Pointy flame tips must point down-left AWAY FROM the goal. Remove original ball at lower-left and remove original trail pointing up-right; replace with this reversed arrangement. Keep goal in upper right, green turf beneath, cream star, small bottom flame, exact orange shield frame, proportions, chunky pixel style, padding, opaque charcoal interior and transparent exterior unchanged. Exactly one soccer ball. No text.

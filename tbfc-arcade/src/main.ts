@@ -946,6 +946,7 @@ async function start() {
                 removeBackdrop.ready,
                 previewReturn ??
                   (history.state?.keeperDebug ? "debug" : "menu"),
+                !returning,
               );
     if (history.state?.kickoffMenu)
       history.replaceState({ ...history.state, kickoffMenu: false }, "");

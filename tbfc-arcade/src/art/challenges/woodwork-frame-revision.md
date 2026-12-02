@@ -1,0 +1,5 @@
+# Woodwork frame revision
+
+Edited with the built-in image generator. Final asset: `woodwork-enthusiast.png`.
+
+Precise edit to this approved Woodwork Enthusiast pixel-art badge. REMOVE the entire lower pointed orange V-shaped shield border connecting the bottoms of the two posts, and REMOVE the little orange flame at its point. Remove the dangling pointed dark area below the net too. Finish the net and dark interior with a clean simple horizontal lower edge at approximately the level of the bottom orange post caps; transparent space below. The outer silhouette should now read as a compact headphone-like arch/goalpost motif, NOT a pointed shield. Keep both orange post caps, cream goalposts, top orange arch, five crossbar marks, net, ball, cyan rebound arrow, orange impact burst, vibration marks and all other artwork unchanged. Preserve chunky pixel edges and exact canvas size/artwork scale. True alpha transparent exterior and newly emptied lower area, opaque remaining interior. Do not add any replacement border or ornament at bottom.
