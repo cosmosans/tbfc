@@ -12,10 +12,11 @@ const result=(extra={})=>({score:[5,0],clubs:['Turf Burners FC','Rival'],stars:[
 const goal=(extra={})=>({id:crypto.randomUUID(),team:0,playerTeam:0,player:'José',ownGoal:false,kind:'open',minute:5,points:1,...extra});
 const unlocked=(m,r=result(),s=storage())=>m.finish(s,r).unlocked;
 test('Approved expansion rows, stable missing IDs, alias and renamed stadiums',()=>{
- assert.equal(definitions.filter(d=>d.id.startsWith('EXP-')).length,81);
+ assert.equal(definitions.filter(d=>d.id.startsWith('EXP-')).length,79);
  assert.equal(new Set(definitions.map(d=>d.id)).size,definitions.length);
  assert.equal(definitions.find(d=>d.id==='EXP-089').live,false);
- assert.equal(definitions.find(d=>d.id==='EXP-088').name,'First Class');
+ assert.equal(definitions.find(d=>d.id==='EXP-088'),undefined);
+ assert.equal(definitions.find(d=>d.id==='EXP-ENERGIZER-BUNNY'),undefined);
  for(const [id,name] of Object.entries({eastside:'Parkside Player',school:'Friday Night Lights',mill:'King of the Mill',westend:'Station Soccer',southside:'Little League',topdeck:'High Riser',gulch:'Gulch Greatness'}))assert.equal(definitions.find(d=>d.id==='ACH-041-'+id).name,name);
  for(const d of definitions)if(d.status!=='Approved')assert.equal(d.live,false);
 });
@@ -72,7 +73,7 @@ test('Survival clean sheet covers the whole match and failure reward is excluded
 });
 test('Air Balls volleys exclude half-volleys and airborne BURN excludes penalties',()=>{
  const m=beginMatch(context('airBalls'));for(let i=0;i<3;i++)m.goal(goal({finish:'HALF-VOLLEY'}));m.goal(goal({finish:'PENALTY',burn:true}));const ids=unlocked(m);assert.ok(!ids.includes('EXP-090'));assert.ok(!ids.includes('EXP-094'));
- const good=beginMatch(context('airBalls'));for(let i=0;i<3;i++)good.goal(goal({finish:'VOLLEY',burn:true}));good.goal(goal({finish:'HEADER',header:true}));const awards=unlocked(good);for(const id of ['EXP-088','EXP-090','EXP-091','EXP-094'])assert.ok(awards.includes(id));
+ const good=beginMatch(context('airBalls'));for(let i=0;i<3;i++)good.goal(goal({finish:'VOLLEY',burn:true}));good.goal(goal({finish:'HEADER',header:true}));const awards=unlocked(good);for(const id of ['EXP-090','EXP-091','EXP-094'])assert.ok(awards.includes(id));
 });
 test('Shootout completion, true saves and sudden-death must-score use authoritative rules',()=>{
  const kicks=[{side:0,outcome:'Goal'},{side:1,outcome:'Save'},{side:0,outcome:'Goal'},{side:1,outcome:'Save'}];
@@ -95,4 +96,18 @@ test('Tactical Genius uses an actual formation change and a 60-second active-pla
   const m=beginMatch(context());m.formationChanged(0);m.advanceActiveTime(seconds);m.goal(goal({team:1,playerTeam:1}));assert.equal(unlocked(m).includes('EXP-141'),expected);
  }
  const unchanged=beginMatch(context());unchanged.advanceActiveTime(10);unchanged.goal(goal({team:1,playerTeam:1}));assert.ok(!unlocked(unchanged).includes('EXP-141'));
+});
+
+test('stale mastery definitions cannot crash a match or grant awards from retired saved unlocks',()=>{
+ const previous=masteryRequirements['EXP-116'];
+ try {
+  masteryRequirements['removed-mastery']=['EXP-038'];
+  masteryRequirements['EXP-116']=['removed-requirement'];
+  const s=storage(),state=emptyState();state.unlocked['removed-requirement']='2026-12-01';
+  s.setItem(storageKey,JSON.stringify(state));
+  assert.ok(!unlocked(beginMatch(context()),result(),s).includes('EXP-116'));
+ } finally {
+  delete masteryRequirements['removed-mastery'];
+  masteryRequirements['EXP-116']=previous;
+ }
 });

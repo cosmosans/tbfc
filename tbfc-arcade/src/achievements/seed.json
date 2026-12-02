@@ -170,25 +170,11 @@
     "id": "ACH-013",
     "sourceId": "ACH-013",
     "category": "Once a Burner",
-    "name": "We Are Turf Burners FC",
+    "name": "Any Given Thursday",
     "condition": "Win your first match as TBFC.",
     "hidden": false,
     "status": "Approved",
     "notes": "",
-    "policy": {
-      "class": "competitive",
-      "halfMinutes": [2, 3.5, 5]
-    }
-  },
-  {
-    "id": "ACH-014",
-    "sourceId": "ACH-014",
-    "category": "Once a Burner",
-    "name": "Everybody Eats",
-    "condition": "Score at least once with every Burner across your career.",
-    "hidden": false,
-    "status": "Approved",
-    "notes": "Don't include Sean in this",
     "policy": {
       "class": "competitive",
       "halfMinutes": [2, 3.5, 5]
@@ -241,7 +227,7 @@
     "sourceId": "ACH-018",
     "category": "Once a Burner",
     "name": "Friendship Goals",
-    "condition": "Score following a passing sequence involving five different teammates.",
+    "condition": "Score following a passing sequence involving 5 different teammates.",
     "hidden": false,
     "status": "Approved",
     "notes": "",
@@ -310,7 +296,7 @@
   {
     "id": "ACH-023",
     "sourceId": "ACH-023",
-    "category": "Player signatures",
+    "category": "Player Signatures",
     "name": "The Craftsman",
     "condition": "Score with a curled shot from Daniel.",
     "hidden": false,
@@ -324,7 +310,7 @@
   {
     "id": "ACH-024",
     "sourceId": "ACH-024",
-    "category": "Player signatures",
+    "category": "Player Signatures",
     "name": "Mexican Hat Trick",
     "condition": "Score three goals in one match with José.",
     "hidden": false,
@@ -338,7 +324,7 @@
   {
     "id": "ACH-025",
     "sourceId": "ACH-025",
-    "category": "Player signatures",
+    "category": "Player Signatures",
     "name": "Marathon Man",
     "condition": "Complete an entire match with Jeremy without substituting him.",
     "hidden": false,
@@ -349,40 +335,13 @@
       "halfMinutes": [2, 3.5, 5]
     }
   },
-  {
-    "id": "ACH-026",
-    "sourceId": "ACH-026",
-    "category": "Player signatures",
-    "name": "The Overlap",
-    "condition": "Assist a Meghan goal with Chris from the left flank.",
-    "hidden": false,
-    "status": "Review",
-    "notes": "Confirm player identity, condition and preferred title.",
-    "policy": {
-      "class": "competitive",
-      "halfMinutes": [2, 3.5, 5]
-    }
-  },
+
   {
     "id": "ACH-027",
     "sourceId": "ACH-027",
     "category": "Environmental",
-    "name": "Wrong Football",
-    "condition": "Kick the ball through the American football uprights.",
-    "hidden": true,
-    "status": "Approved",
-    "notes": "Verify stadium and event/trigger support.",
-    "policy": {
-      "class": "environmental",
-      "stadiums": ["school"]
-    }
-  },
-  {
-    "id": "ACH-028",
-    "sourceId": "ACH-028",
-    "category": "Environmental",
     "name": "Extra Point",
-    "condition": "Kick through the uprights from your own half.",
+    "condition": "Kick the ball through the American football uprights.",
     "hidden": true,
     "status": "Approved",
     "notes": "Verify stadium and event/trigger support.",
@@ -703,7 +662,7 @@
     "id": "ACH-046",
     "sourceId": "ACH-046",
     "category": "Arcade Madness",
-    "name": "Turf Burner",
+    "name": "Yikes, That's Hot",
     "condition": "Score your first BURN goal.",
     "hidden": false,
     "status": "Approved",
@@ -854,20 +813,6 @@
     }
   },
   {
-    "id": "ACH-057",
-    "sourceId": "ACH-057",
-    "category": "Against All Odds",
-    "name": "It's Not Over",
-    "condition": "Win after trailing by 2 goals.",
-    "hidden": false,
-    "status": "Approved",
-    "notes": "",
-    "policy": {
-      "class": "competitive",
-      "halfMinutes": [2, 3.5, 5]
-    }
-  },
-  {
     "id": "ACH-058",
     "sourceId": "ACH-058",
     "category": "Against All Odds",
@@ -997,7 +942,7 @@
     "id": "ACH-067",
     "sourceId": "ACH-067",
     "category": "Against All Odds",
-    "name": "Unbreachable",
+    "name": "Laundry Day",
     "condition": "Keep five clean sheets.",
     "hidden": false,
     "status": "Approved",
@@ -1423,7 +1368,7 @@
     "id": "ACH-097",
     "sourceId": "ACH-097",
     "category": "Ridiculous Ones",
-    "name": "Have a Word, Ref",
+    "name": "The Jerk",
     "condition": "Commit 5 fouls in one match.",
     "hidden": true,
     "status": "Approved",
@@ -1437,7 +1382,7 @@
     "id": "ACH-098",
     "sourceId": "ACH-098",
     "category": "Ridiculous Ones",
-    "name": "Early Bath",
+    "name": "Thursday Tough Guy",
     "condition": "Receive a yellow card in the first five minutes.",
     "hidden": true,
     "status": "Approved",
@@ -1451,7 +1396,7 @@
     "id": "ACH-099",
     "sourceId": "ACH-099",
     "category": "Ridiculous Ones",
-    "name": "Tactical Mastermind",
+    "name": "Who Brought the Whiteboard?",
     "condition": "Change formation five times in one match.",
     "hidden": true,
     "status": "Approved",
@@ -1480,7 +1425,7 @@
     "sourceId": "ACH-101",
     "category": "Ridiculous Ones",
     "name": "Ball Ball Ball",
-    "condition": "Kick the ball into touch ten times.",
+    "condition": "Kick the ball into touch 10 times.",
     "hidden": true,
     "status": "Approved",
     "notes": "",
@@ -1494,7 +1439,7 @@
     "sourceId": "ACH-102",
     "category": "Ridiculous Ones",
     "name": "Personal Space",
-    "condition": "Have the same player tackled five times.",
+    "condition": "Have the same player tackled 5 times.",
     "hidden": true,
     "status": "Approved",
     "notes": "",
@@ -1590,7 +1535,7 @@
     "sourceId": "ACH-109",
     "category": "Ridiculous Ones",
     "name": "Tourist",
-    "condition": "Play on all 6 classic pitches.",
+    "condition": "Play on all 6 Classic pitches.",
     "hidden": false,
     "status": "Approved",
     "notes": "Define eligible roster, modes or maps at release.",
@@ -1616,7 +1561,7 @@
     "sourceId": "ACH-111",
     "category": "Completionists",
     "name": "Back to School",
-    "condition": "Complete the Candler Park tutorial.",
+    "condition": "Complete the Practice tutorial.",
     "hidden": false,
     "status": "Approved",
     "notes": "",
@@ -1682,7 +1627,7 @@
     "id": "ACH-116",
     "sourceId": "ACH-116",
     "category": "Completionists",
-    "name": "The Ultimate Turf Burner",
+    "name": "Well Done",
     "condition": "Unlock every other achievement.",
     "hidden": false,
     "status": "Approved",

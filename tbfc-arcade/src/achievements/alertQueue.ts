@@ -1,5 +1,5 @@
-/** Shared animation timing: entrance, four-second readable hold, then exit. */
-export const alertTiming = {enter:900, hold:4000, exit:300} as const;
+/** Shared animation timing: entrance, 4.5-second hold, then exit. */
+export const alertTiming = {enter:900, hold:4500, exit:300} as const;
 export function createAlertQueue<T>(view:{show:(item:T)=>void; leave:()=>void; remove:()=>void},
   clock:{set:(fn:()=>void,ms:number)=>unknown; clear:(id:unknown)=>void}={
     set:(fn,ms)=>setTimeout(fn,ms), clear:id=>clearTimeout(id as ReturnType<typeof setTimeout>),

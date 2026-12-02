@@ -1,0 +1,11 @@
+# Inferno circular fire frames
+Built-in image generation.
+
+## welcome-to-hell
+Create Welcome to Hell soccer achievement badge in exact coarse chunky pixel art style of reference. NEW frame: a CIRCULAR ring of fire, round inner opening, thick black stair-step outline, vivid orange red and golden yellow chunky flame tongues around entire circumference. Balanced circular silhouette, scene contained within ring. NOT shield, no pointed bottom, no separate bottom flame emblem, no text. Center scene: imposing open black iron gates shaped like a soccer goal entrance to an infernal soccer pitch, a black-and-cream soccer ball in foreground, glowing lava cracks in dark turf, distant small goal beyond gates, dark plum sky and orange embers. Bold simple readable playful hell stadium, no people no gore. Match reference orange palette and blocky pixels. Transparent outside fire ring with comfortable margin all sides.
+
+## fireproof
+Reframe image1 ONLY. Replace its orange shield border and separate little bottom flame with the EXACT circular ring-of-fire frame from image2: same round opening proportions, black pixel outlines and red orange yellow flame tongues around whole circumference. Preserve image1 inner scene, characters/objects, colors and composition as closely as possible, fitting within circle. Image2 is FRAME reference only: do not copy gates, ball, stadium or other scene elements. Keep image1 chunky pixel art. No shield outline, no pointed bottom, no separate bottom emblem. Transparent exterior, entire fire ring visible with margin.
+
+## everything-is-fine
+Reframe image1 ONLY. Replace its orange shield border and separate little bottom flame with the EXACT circular ring-of-fire frame from image2: same round opening proportions, black pixel outlines and red orange yellow flame tongues around whole circumference. Preserve image1 inner scene, characters/objects, colors and composition as closely as possible, fitting within circle. Image2 is FRAME reference only: do not copy gates, ball, stadium or other scene elements. Keep image1 chunky pixel art. No shield outline, no pointed bottom, no separate bottom emblem. Transparent exterior, entire fire ring visible with margin.

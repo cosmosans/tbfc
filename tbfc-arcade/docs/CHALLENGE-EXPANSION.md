@@ -7,7 +7,7 @@ Source: `TBFC_Arcade_Achievements_Expansion (2).xlsx`, “Expansion Catalogue”
 - Preserve original `ACH-*` IDs and saves; the expansion has a separate `EXP-*` namespace. Missing source IDs become `EXP-JAN-MOONEY`, `EXP-ENERGIZER-BUNNY`, and `EXP-ROCKET-MAN`, retaining `?` as their source ID and the original worksheet row.
 - EXP-089 Head Office is merged into existing ACH-073 Air Traffic Control. It does not award twice and does not add a second mastery prerequisite.
 - EXP-088 is renamed First Class. The original stadium collection keeps Frequent Flyer.
-- EXP-107 Time Traveller and EXP-115 The 90-Second Club remain deferred until Beat the Clock's win condition is defined. EXP-111 Efficiency Expert is live and requires five attributed attacking goals, unlocking as the fifth goes in.
+- EXP-107 Time Traveller remains deferred until Beat the Clock's win condition is defined. EXP-111 Efficiency Expert is live and requires five attributed attacking goals, unlocking as the fifth goes in.
 - All 11 mastery challenges are included. Requirements are frozen explicitly in `src/achievements/mastery.ts`: approved, mode-specific, non-failure challenges from both catalogs. Classic mastery includes only entries explicitly labeled Classic (EXP-035 and EXP-038), not general competitive or player-signature challenges. Survival excludes Extinction Event; Penalty Shootout excludes Is This Thing On?; Review and Cut entries never become prerequisites.
 - Approved prerequisites that still need implementation remain in the mastery requirement lists. A mode cannot be mastered simply by finishing the subset currently live. Arcade Royalty requires all ten mode mastery rewards, and is evaluated after those rewards so completion can cascade on the same match result.
 - Chris, Meghan, and Jan's tackle signatures each require five tackles in one completed match with zero fouls by that player. Fouls by teammates do not disqualify the player's personal condition. These signatures require the named player on the human-controlled TBFC team.
@@ -118,7 +118,6 @@ Commands: `node --experimental-transform-types --test tbfc-arcade/tests/achievem
 | EXP-106 | The Specialist | Approved | Active |
 | EXP-107 | Time Traveller | Approved | Deferred |
 | EXP-111 | Efficiency Expert | Approved | Active |
-| EXP-115 | The 90-Second Club | Approved | Deferred |
 | EXP-116 | Football Traditionalist | Approved | Active |
 | EXP-117 | King of the Streets | Approved | Active |
 | EXP-118 | Ice King | Approved | Active |

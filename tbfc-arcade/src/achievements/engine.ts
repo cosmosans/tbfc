@@ -147,7 +147,8 @@ export function beginMatch(context: Context) {
         const unlocked:string[]=[];
         for(const d of definitions)if(d.live && candidates.has(d.id) && eligible(c,d.policy) && !next.unlocked[d.id]) {next.unlocked[d.id]=new Date().toISOString();unlocked.push(d.id);}
         for(const [id,requirements] of Object.entries(masteryRequirements)) {
-          const definition=definitions.find(d=>d.id===id)!;
+          const definition=definitions.find(d=>d.id===id);
+          if(!definition || requirements.some(required=>!definitions.some(d=>d.id===required)))continue;
           if(eligible(c,definition.policy) && requirements.length>0 && requirements.every(required=>!!next.unlocked[required]) && !next.unlocked[id]) {
             next.unlocked[id]=new Date().toISOString();unlocked.push(id);
           }

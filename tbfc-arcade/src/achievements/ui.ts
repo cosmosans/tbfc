@@ -25,6 +25,12 @@ export function indicatorElement(context: Context) {
   node.textContent = `${status.label} · ${status.reason}`;
   return node;
 }
+function isLocalChallengePreview() {
+  return (
+    typeof location !== "undefined" &&
+    ["localhost", "127.0.0.1", "[::1]", "::1"].includes(location.hostname)
+  );
+}
 export function achievementsMarkup() {
   let state = emptyState(),
     error = "";
@@ -33,20 +39,39 @@ export function achievementsMarkup() {
   } catch (e) {
     error = String(e);
   }
-  const active = definitions.filter((d) => d.live),
-    earned = active.filter((d) => state.unlocked[d.id]).length;
-  const pages = Array.from({length: Math.ceil(active.length / 12)}, (_, index) => `<div class="achievement-grid challenge-page" role="group" aria-roledescription="slide" aria-label="Page ${index + 1}" ${index ? "hidden" : ""}>${challengeCardsMarkup(active.slice(index * 12, index * 12 + 12), state)}</div>`);
-  return `<h1 id="menu-title">Challenges</h1><div class="achievement-list" role="region" aria-label="Challenges" tabindex="0"><div class="achievement-summary"><p>${earned} / ${active.length} unlocked · Saved on this device</p>${error ? `<p role="alert">${escape(error)}</p>` : ""}<p>Challenges unlock as you earn them in eligible matches. Win and match-completion challenges are checked at full time. More challenges are in development.</p></div><div class="challenge-carousel-viewport" aria-roledescription="carousel" aria-label="Challenge pages">${pages.join("")}</div><div class="mode-carousel-position"><div class="mode-carousel-pips" aria-label="Choose challenge page">${pages.map((_, index) => `<button type="button" class="mode-carousel-pip" data-challenge-page="${index}" aria-label="Page ${index + 1}" aria-current="${index === 0}"></button>`).join("")}</div><span class="mode-carousel-count" role="status" aria-live="polite">01 / ${String(pages.length).padStart(2, "0")}</span></div></div>`;
+  const live = definitions.filter((d) => d.live),
+    active = definitions.filter(
+      (d) => d.live || (isLocalChallengePreview() && d.status === "Approved"),
+    ),
+    stagedCount = active.length - live.length,
+    earned = live.filter((d) => state.unlocked[d.id]).length;
+  const categoryFilter = isLocalChallengePreview()
+    ? `<label class="challenge-category-filter">Category <select data-challenge-category-filter><option value="">All categories</option>${[
+        ...new Set(active.map((d) => d.category)),
+      ]
+        .sort((a, b) => a.localeCompare(b))
+        .map(
+          (category) =>
+            `<option value="${escape(category)}">${escape(category)}</option>`,
+        )
+        .join("")}</select></label><label class="challenge-implementation-filter"><input type="checkbox" data-challenge-implementation-filter> Needs Implementation</label>`
+    : "";
+  const pages = Array.from(
+    { length: Math.ceil(active.length / 12) },
+    (_, index) =>
+      `<div class="achievement-grid challenge-page" role="group" aria-roledescription="slide" aria-label="Page ${index + 1}" ${index ? "hidden" : ""}>${challengeCardsMarkup(active.slice(index * 12, index * 12 + 12), state)}</div>`,
+  );
+  return `<h1 id="menu-title">Challenges</h1><div class="achievement-list" role="region" aria-label="Challenges" tabindex="0"><div class="achievement-summary"><p>${earned} / ${live.length} unlocked · Saved on this device</p>${error ? `<p role="alert">${escape(error)}</p>` : ""}<p>Challenges unlock as you earn them in eligible matches. More challenges are in development.</p>${categoryFilter}</div><div class="challenge-carousel-viewport" aria-roledescription="carousel" aria-label="Challenge pages">${pages.join("")}</div><div class="mode-carousel-position"><div class="mode-carousel-pips" aria-label="Choose challenge page">${pages.map((_, index) => `<button type="button" class="mode-carousel-pip" data-challenge-page="${index}" aria-label="Page ${index + 1}" aria-current="${index === 0}"></button>`).join("")}</div><span class="mode-carousel-count" role="status" aria-live="polite">${pages.length ? 1 : 0} / ${pages.length}</span></div></div>`;
 }
 /** Shared card rendering for the catalog and the artwork preview. */
 export function challengeCardsMarkup(
   active: typeof definitions,
   state = emptyState(),
 ) {
-  const revealSecrets = typeof location !== "undefined" &&
-    ["localhost", "127.0.0.1", "[::1]", "::1"].includes(location.hostname);
+  const revealSecrets = isLocalChallengePreview();
   return active
     .map((d) => {
+      const inDevelopment = revealSecrets && d.status === "Approved" && !d.live;
       const date = state.unlocked[d.id],
         secret = d.hidden && !date && !revealSecrets;
       const requirements = masteryRequirements[d.id];
@@ -54,11 +79,12 @@ export function challengeCardsMarkup(
       const progressBar = progress
         ? `<div class="challenge-progress"><progress max="${progress.target}" value="${progress.current}" aria-label="${escape(d.name)} progress" aria-valuetext="${progress.current} of ${progress.target}${d.id === "EXP-053" ? " metres" : ""}"></progress><span class="challenge-progress-count" aria-hidden="true">${progress.current}/${progress.target}${d.id === "EXP-053" ? " m" : ""}</span></div>`
         : "";
-      const checklist = requirements && !secret
-        ? `<details class="challenge-requirements"><summary>Requirements ${requirements.filter((id) => state.unlocked[id]).length} / ${requirements.length}</summary><ul>${requirements.map((id) => `<li>${state.unlocked[id] ? "✓ " : ""}${escape(definitions.find((item) => item.id === id)!.name)}</li>`).join("")}</ul></details>`
-        : "";
+      const checklist =
+        requirements && !secret
+          ? `<details class="challenge-requirements"><summary>Requirements ${requirements.filter((id) => state.unlocked[id]).length} / ${requirements.length}</summary><ul>${requirements.map((id) => `<li>${state.unlocked[id] ? "✓ " : ""}${escape(definitions.find((item) => item.id === id)?.name ?? `Unavailable challenge (${id})`)}</li>`).join("")}</ul></details>`
+          : "";
       const badge = challengeBadges[d.id];
-      return `<section class="challenge-card ${date ? "unlocked" : "locked"}${secret ? " secret" : ""}" data-challenge-id="${escape(d.id)}">${badge ? `<img class="challenge-card-badge" src="${badge}" alt="" width="96" height="96">` : ""}<div class="challenge-card-content"><h2>${secret ? "Secret challenge" : escape(d.name)}</h2><p>${secret ? "Explore the arcade to discover this challenge." : escape(d.condition)}</p>${checklist}${progressBar}</div></section>`;
+      return `<section class="challenge-card ${date ? "unlocked" : "locked"}${secret ? " secret" : ""}${inDevelopment ? " in-development" : ""}" data-challenge-id="${escape(d.id)}" data-challenge-category="${escape(d.category ?? "")}" data-challenge-progress="${challengeProgress(d.id, state)?.percent ?? 0}" data-challenge-completed="${escape(date ?? "")}">${badge ? `<img class="challenge-card-badge" src="${badge}" alt="" width="96" height="96">` : ""}<div class="challenge-card-content"><h2>${secret ? "Secret challenge" : escape(d.name)}</h2><p>${secret ? "Explore the arcade to discover this challenge." : escape(d.condition)}</p>${inDevelopment ? `<span class="challenge-development-label">In development · Not yet earnable</span>` : ""}${checklist}${progressBar}</div></section>`;
     })
     .join("");
 }
@@ -122,6 +148,28 @@ export function createChallengeAlerts() {
   let frame = 0;
   let stopSound: (() => void) | undefined;
   const errors = new Set<string>();
+  function fitName() {
+    if (!host?.isConnected) return;
+    const name = host.querySelector<HTMLElement>(".challenge-complete-name");
+    const copy = name?.parentElement;
+    if (!name || !copy) return;
+    host.style.removeProperty("width");
+    name.style.removeProperty("font-size");
+    const fontSize = parseFloat(getComputedStyle(name).fontSize);
+    const measure = name.cloneNode(true) as HTMLElement;
+    measure.style.cssText =
+      "position:absolute;visibility:hidden;width:max-content;animation:none;white-space:nowrap";
+    copy.append(measure);
+    const naturalWidth = measure.offsetWidth;
+    measure.remove();
+    const inset = parseFloat(getComputedStyle(host).left) || 16;
+    const available = document.documentElement.clientWidth - inset * 2;
+    const desired = host.offsetWidth - copy.clientWidth + naturalWidth + 2;
+    host.style.width = `${Math.min(available, Math.max(host.offsetWidth, desired))}px`;
+    if (naturalWidth > copy.clientWidth) {
+      name.style.fontSize = `${(fontSize * (copy.clientWidth - 2)) / naturalWidth}px`;
+    }
+  }
   function promote() {
     if (!host?.isConnected || !host.childElementCount) return;
     // A manual popover stays above full-time/pause dialogs without taking focus.
@@ -131,6 +179,7 @@ export function createChallengeAlerts() {
     }
   }
   function remove() {
+    window.removeEventListener("resize", fitName);
     stopSound?.();
     stopSound = undefined;
     cancelAnimationFrame(frame);
@@ -149,6 +198,9 @@ export function createChallengeAlerts() {
       host.setAttribute("popover", "manual");
       document.body.append(host);
       appendUnlocks(host, item.id ? [item.id] : [], item.error);
+      const alertSection = host.querySelector(".achievement-results");
+      const alertBadge = host.querySelector(".challenge-unlock-badge");
+      if (alertSection && alertBadge) alertSection.prepend(alertBadge);
       if (!item.error) {
         const effects = document.createElement("div");
         effects.className = "challenge-burst-effects";
@@ -181,6 +233,9 @@ export function createChallengeAlerts() {
       }
       frame = requestAnimationFrame(() => {
         promote();
+        fitName();
+        window.addEventListener("resize", fitName);
+        void document.fonts.ready.then(fitName);
         if (!item.error) stopSound = audio.challengeUnlock();
       });
       observer = new MutationObserver((records) => {

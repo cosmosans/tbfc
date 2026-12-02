@@ -1,0 +1,31 @@
+# Batch 29 — player signatures
+
+Built-in image generation; regular frame reference derby-destroyer.png.
+
+## not-today
+
+References: sean-dive-long.png, headshots/sean.png
+
+Generate one TBFC soccer achievement badge. Image 1 is ONLY the regular frame/style reference; replace its person and action entirely. Image 2 is the actual named player's animation sprite sheet; choose ONE appropriate action pose, do not make a sheet. Image 3 is their face identity reference. Match actual sprite identity, hair, skin, glasses and kit faithfully. Chunky pixel art, large clean pixels, compact athletic sprite anatomy, NOT anime or exaggerated chibi. Exact orange shield silhouette with flat top clipped corners cream highlights, straight sides and pointed bottom, transparent exterior. No stars/laurels/title text. Scene continues all the way through triangular bottom valley behind a small orange flame with tight black outline, NO black footer or wedge. Large readable action subject, simple football scene. NOT TODAY: Sean, light skin short ginger hair, pink long-sleeved goalkeeper jersey, black shorts, pink socks and pale gloves, stretched horizontally in midair diving right with BOTH arms extended toward a soccer ball making a fingertip save near top right of goal. Use his actual fully extended diving animation. Goal net behind, green pitch below, soft purple twilight sky. Small clean scoreboard displaying 10 at top left to represent saves. No glasses. Turf through bottom tip.
+
+## rocket-man
+
+References: bjorn-kick.png, headshots/bjorn.png
+
+Generate one TBFC soccer achievement badge. Image 1 is ONLY the regular frame/style reference; replace its person and action entirely. Image 2 is the actual named player's animation sprite sheet; choose ONE appropriate action pose, do not make a sheet. Image 3 is their face identity reference. Match actual sprite identity, hair, skin, glasses and kit faithfully. Chunky pixel art, large clean pixels, compact athletic sprite anatomy, NOT anime or exaggerated chibi. Exact orange shield silhouette with flat top clipped corners cream highlights, straight sides and pointed bottom, transparent exterior. No stars/laurels/title text. Scene continues all the way through triangular bottom valley behind a small orange flame with tight black outline, NO black footer or wedge. Large readable action subject, simple football scene. ROCKET MAN: Bjorn matches his sprite and headshot, light skin sandy/light brown neatly side-swept hair and dark glasses, black/orange short-sleeved TBFC kit. Show him striking a powerful long-range shot from OUTSIDE the white penalty area line, ball rocketing diagonally toward a small distant goal with compact orange/yellow rocket exhaust trail. Bjorn prominent left/center in kicking follow-through; ball prominent upper right. Bright blue sky, green field. Follow supplied kick animation proportions and face; do not copy purple-haired frame character. Grass through bottom tip.
+
+## runway-closed
+
+References: chris-new-tackle.png, headshots/chris.png
+
+Generate one TBFC soccer achievement badge. Image 1 is ONLY the regular frame/style reference; replace its person and action entirely. Image 2 is the actual named player's animation sprite sheet; choose ONE appropriate action pose, do not make a sheet. Image 3 is their face identity reference. Match actual sprite identity, hair, skin, glasses and kit faithfully. Chunky pixel art, large clean pixels, compact athletic sprite anatomy, NOT anime or exaggerated chibi. Exact orange shield silhouette with flat top clipped corners cream highlights, straight sides and pointed bottom, transparent exterior. No stars/laurels/title text. Scene continues all the way through triangular bottom valley behind a small orange flame with tight black outline, NO black footer or wedge. Large readable action subject, simple football scene. RUNWAY CLOSED: Chris, light skin, tousled brown hair, black rectangular glasses, black/orange TBFC short-sleeved kit, black shorts with orange number 9, red socks. Show Chris in his actual standing/lunging tackle pose stepping across to win a soccer ball cleanly from a blue opponent's approaching boot, no sliding. Chris main large subject, opponent only partial leg at edge. Behind is green pitch with converging white lines suggesting runway and five small green check marks across upper sky, goal distant. Warm sunset sky. Keep recognizably Chris, not purple hair. Grass through bottom tip.
+
+## jan-mooney
+
+References: jan-new-tackle.png, headshots/jan.png
+
+Generate one TBFC soccer achievement badge. Image 1 is ONLY the regular frame/style reference; replace its person and action entirely. Image 2 is the actual named player's animation sprite sheet; choose ONE appropriate action pose, do not make a sheet. Image 3 is their face identity reference. Match actual sprite identity, hair, skin, glasses and kit faithfully. Chunky pixel art, large clean pixels, compact athletic sprite anatomy, NOT anime or exaggerated chibi. Exact orange shield silhouette with flat top clipped corners cream highlights, straight sides and pointed bottom, transparent exterior. No stars/laurels/title text. Scene continues all the way through triangular bottom valley behind a small orange flame with tight black outline, NO black footer or wedge. Large readable action subject, simple football scene. JAN MOONEY: Jan is medium brown skin with short squared black hair, black rectangular glasses, clean shaven, black/orange TBFC short-sleeved shirt, black shorts number 4, red socks and pink boots. Use actual Jan STANDING TACKLE animation: wide low planted stance, one leg reaching sideways to hook ball away, arms balancing. Show Jan large as the last defender in front of his own goal, tackling ball away from one cropped blue opponent at edge. Determined, compact athletic pixel sprite. A small cream shield motif above goal symbolizes last line of defense. Blue daytime sky, green grass extending through bottom tip. DO NOT substitute slide tackle, beard, light skin, brown hair or another character.
+
+## Final revisions
+
+Removed Jan’s shield and rays, Sean’s entire 10-save counter, and all five checks from Runway Closed, filling with existing sky. Jan’s legs corrected to opaque peach-pink full-length yoga leggings under shorts. All other elements preserved.

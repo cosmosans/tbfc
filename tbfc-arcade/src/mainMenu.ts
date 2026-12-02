@@ -212,7 +212,6 @@ export function mainMenu(
         closeChallengePreview = mountChallengePreview(shell);
       if (next === "achievements") {
         shell.innerHTML = achievementsMarkup();
-        challengeCarousel = mountChallengeCarousel(shell);
       }
       if (next === "settings")
         shell.innerHTML =
@@ -229,7 +228,7 @@ export function mainMenu(
           : "";
         const navigationControls =
           next === "achievements"
-            ? `<span>${padBadge("LS")} Page / Scroll</span><span class="mode-carousel-jump"><button data-action="challenge-prev" aria-label="Jump back three challenge pages">${padBadge("LB")}</button><button data-action="challenge-next" aria-label="Jump forward three challenge pages">${padBadge("RB")}</button><span>Jump</span></span><button data-action="challenge-filter">${padBadge("Y")} <span data-challenge-filter-label>Filter • All Challenges</span></button>${backControl}`
+            ? `<span>${padBadge("LS")} Page / Scroll</span><span class="mode-carousel-jump"><button data-action="challenge-prev" aria-label="Jump back three challenge pages">${padBadge("LB")}</button><button data-action="challenge-next" aria-label="Jump forward three challenge pages">${padBadge("RB")}</button><span>Jump</span></span><button data-action="challenge-filter">${padBadge("X")} <span data-challenge-filter-label>Filter • All Challenges</span></button><button data-action="challenge-sort">${padBadge("Y")} <span data-challenge-sort-label>Sort • NAME</span></button>${backControl}`
             : isScrollingPage
               ? `<span>${padBadge("LS")} Scroll</span>${backControl}`
               : `${backControl}<span>${padBadge("LS")} Move</span><span>${padBadge("A")} Select</span>`;
@@ -244,6 +243,9 @@ export function mainMenu(
           '<small class="menu-controller" role="status"></small>',
         );
       controllerStatus = shell.querySelector(".menu-controller");
+      // The carousel's initial sort updates the legend labels, so mount after
+      // the controls have been inserted into the shell.
+      if (next === "achievements") challengeCarousel = mountChallengeCarousel(shell);
       if (next === "achievements") root.focus({ preventScroll: true });
       else
         shell
@@ -393,6 +395,9 @@ export function mainMenu(
             : "Off";
           break;
         }
+        case "challenge-sort":
+          challengeCarousel?.cycleSort();
+          break;
         case "challenge-filter":
           challengeCarousel?.cycleFilter();
           break;
@@ -444,10 +449,15 @@ export function mainMenu(
       }
     }
     root.onkeydown = (e) => {
+      // Let the local category dropdown handle its native keyboard navigation.
+      if (e.target instanceof HTMLSelectElement && e.target.matches("[data-challenge-category-filter]")) return;
       if (screen === "loadingWorkshop") return;
-      if (screen === "achievements" && e.key.toLowerCase() === "y") {
+      if (screen === "achievements" && ["x", "y"].includes(e.key.toLowerCase())) {
         e.preventDefault();
-        if (!e.repeat) challengeCarousel?.cycleFilter();
+        if (!e.repeat) {
+          if (e.key.toLowerCase() === "x") challengeCarousel?.cycleFilter();
+          else challengeCarousel?.cycleSort();
+        }
         return;
       }
       if (
@@ -535,7 +545,8 @@ export function mainMenu(
       direction = "",
       leftBumperHeld = !!initial?.buttons[4]?.pressed,
       rightBumperHeld = !!initial?.buttons[5]?.pressed,
-      filterHeld = !!initial?.buttons[3]?.pressed;
+      filterHeld = !!initial?.buttons[2]?.pressed,
+      sortHeld = !!initial?.buttons[3]?.pressed;
     function poll() {
       if (screen === "loadingWorkshop") {
         frame = requestAnimationFrame(poll);
@@ -563,15 +574,18 @@ export function mainMenu(
         move(dir === "u" ? -1 : 1);
       const leftBumper = !!pad?.buttons[4]?.pressed,
         rightBumper = !!pad?.buttons[5]?.pressed;
-      const filterDown = !!pad?.buttons[3]?.pressed;
+      const filterDown = !!pad?.buttons[2]?.pressed;
+      const sortDown = !!pad?.buttons[3]?.pressed;
       if (screen === "achievements") {
         if (filterDown && !filterHeld) challengeCarousel?.cycleFilter();
+        if (sortDown && !sortHeld) challengeCarousel?.cycleSort();
         if (leftBumper && !leftBumperHeld) challengeCarousel?.step(-3);
         else if (rightBumper && !rightBumperHeld) challengeCarousel?.step(3);
         else if (dir !== direction && dir === "l") challengeCarousel?.step(-1);
         else if (dir !== direction && dir === "r") challengeCarousel?.step(1);
       }
       filterHeld = filterDown;
+      sortHeld = sortDown;
       leftBumperHeld = leftBumper;
       rightBumperHeld = rightBumper;
       direction = dir;

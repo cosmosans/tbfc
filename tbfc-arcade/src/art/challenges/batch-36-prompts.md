@@ -1,0 +1,23 @@
+# Batch 36 — Squad Chemistry
+
+Built-in image generation using existing badge style and player sprites.
+
+## from-the-back
+
+Sean ginger short hair light skin in PINK keeper kit and white gloves, bowling a single soccer ball underarm along grass out of his penalty area. Low dynamic crouched distribution pose with goal behind and open pitch ahead, twilight blue sky. Clear simple single character composition. Match image1 STRICTLY for coarse chunky pixel art, large square pixel clusters, thick stair-step black outlines, simple block eyes, compact game sprite anatomy. No anime or realistic detailed illustration. Regular orange shield flat top clipped corners cream highlights pointed bottom, transparent exterior. Grass/background fills bottom valley BEHIND tightly black outlined orange flame, no footer wedge. No text counters checks stars laurels speech bubbles. Character references following image1 define actual identities. Black orange TBFC kits red trim, short sleeves.
+
+## left-side-story
+
+Chris and Meghan sharing a confident fist bump on green pitch, one soccer ball between their feet. Chris tousled brown hair black glasses jersey shorts number9; Meghan blonde high bun. Both equally prominent, friendly football partnership, warm sunset behind distant goal. No arrows or hearts. Match image1 STRICTLY for coarse chunky pixel art, large square pixel clusters, thick stair-step black outlines, simple block eyes, compact game sprite anatomy. No anime or realistic detailed illustration. Regular orange shield flat top clipped corners cream highlights pointed bottom, transparent exterior. Grass/background fills bottom valley BEHIND tightly black outlined orange flame, no footer wedge. No text counters checks stars laurels speech bubbles. Character references following image1 define actual identities. Black orange TBFC kits red trim, short sleeves.
+
+## the-other-daniel
+
+Stubbs matching provided sprite and headshot: stocky build, short light brown side-part hair, light skin, no glasses. Passing a soccer ball with inside of boot, one arm extended directing teammates offscreen. Large readable full body single player composition, distant goal green pitch purple sky. No additional characters or diagrams. Match image1 STRICTLY for coarse chunky pixel art, large square pixel clusters, thick stair-step black outlines, simple block eyes, compact game sprite anatomy. No anime or realistic detailed illustration. Regular orange shield flat top clipped corners cream highlights pointed bottom, transparent exterior. Grass/background fills bottom valley BEHIND tightly black outlined orange flame, no footer wedge. No text counters checks stars laurels speech bubbles. Character references following image1 define actual identities. Black orange TBFC kits red trim, short sleeves.
+
+## no-main-character
+
+Five compact TBFC teammates standing shoulder to shoulder with arms over each other's shoulders, equally sized and equally important, simple distinct hairstyles and varied skin tones, mixed men and women. A single soccer ball foreground. Green pitch and simple distant stadium sunset. Team unity portrait no central hero, no trophy, no numbers. Match image1 STRICTLY for coarse chunky pixel art, large square pixel clusters, thick stair-step black outlines, simple block eyes, compact game sprite anatomy. No anime or realistic detailed illustration. Regular orange shield flat top clipped corners cream highlights pointed bottom, transparent exterior. Grass/background fills bottom valley BEHIND tightly black outlined orange flame, no footer wedge. No text counters checks stars laurels speech bubbles. Character references following image1 define actual identities. Black orange TBFC kits red trim, short sleeves.
+
+## you-get-a-goal
+
+Playful symbolic team generosity: three pairs of hands emerging from black/orange short sleeves, each holding out ONE black-and-cream soccer ball as a gift toward viewer, arranged clearly in triangle. Hands with varied skin tones. Simple green pitch bottom and deep teal sky background. No faces, no text, no bows, no arrows. Bold simple readable composition. Match image1 STRICTLY for coarse chunky pixel art, large square pixel clusters, thick stair-step black outlines, simple block eyes, compact game sprite anatomy. No anime or realistic detailed illustration. Regular orange shield flat top clipped corners cream highlights pointed bottom, transparent exterior. Grass/background fills bottom valley BEHIND tightly black outlined orange flame, no footer wedge. No text counters checks stars laurels speech bubbles. Character references following image1 define actual identities. Black orange TBFC kits red trim, short sleeves.

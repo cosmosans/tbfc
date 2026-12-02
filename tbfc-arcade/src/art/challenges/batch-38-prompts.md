@@ -1,0 +1,5 @@
+# Batch 38 — Is This Thing On?
+
+Built-in image generation; approved by user.
+
+Create TBFC achievement Is This Thing On? A single classic silver microphone mounted atop a straight thin black upright microphone stand, with a ROUND heavy disk base resting directly centered on the white football penalty spot. Show enough white painted penalty spot around edge of dark round base to make placement readable. A black microphone cable runs from microphone down stand and coils loosely across grass. Empty cream soccer goal behind stand, correctly aligned penalty area lines. Quiet deep plum nighttime stadium, lone cool spotlight illuminating mic and patch of emerald turf, humorous empty open-mic atmosphere. No people, soccer balls, text, musical notes or speech bubbles. Match reference's coarse chunky pixel art, thick stair-stepped outlines and simple shapes, NOT realistic rendering. Reference frame only: regular orange shield flat top clipped corners cream highlights, pointed bottom. Transparent outside. Field continues into bottom valley behind small tightly black-outlined orange flame, no footer wedge. No stars laurels counters.

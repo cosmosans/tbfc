@@ -5,7 +5,7 @@ import './preview.css';
 
 /** Uses the production result renderer, without invoking evaluators or persistence. */
 export function mountChallengePreview(shell:HTMLElement) {
-  const choices=definitions.filter(d=>d.live);
+  const choices=definitions.filter(d=>d.live || d.status === "Approved");
   let index=0;
   const alerts=createChallengeAlerts();
   shell.innerHTML=`<h1 id="menu-title">Challenge Preview</h1>
@@ -22,7 +22,7 @@ export function mountChallengePreview(shell:HTMLElement) {
       </nav>
     </div>
     <div class="challenge-preview-stage" aria-label="Badge card previews">
-      <div class="achievement-list"><div class="achievement-grid challenge-badge-preview-grid">${challengeCardsMarkup(badgePreviewIds.map(id=>choices.find(d=>d.id===id)!))}</div></div>
+      <div class="achievement-list"><div class="achievement-grid challenge-badge-preview-grid">${challengeCardsMarkup(choices.filter(d=>badgePreviewIds.includes(d.id)).sort((a,b)=>badgePreviewIds.indexOf(a.id)-badgePreviewIds.indexOf(b.id)))}</div></div>
       <p data-preview-empty>Choose a challenge and trigger its notification.</p>
     </div>`;
   for(const card of shell.querySelectorAll<HTMLElement>('[data-challenge-id]')) {

@@ -42,7 +42,6 @@ The menu shows only active approved entries, hides secret conditions until earne
 - Uprights and passing trains need authoritative stadium triggers; rooftop discoveries already use actual roof-fall physics.
 - Return Ticket needs kickoff-possession tracking. Don't Mind Me needs proof that the trajectory passed around a defender, not just curl input.
 - Season outcomes, streaks, attendance, promotion, tutorial completion, and active practice time need dedicated save-aware evaluators that exclude simulated fixtures. Do not infer these from historical aggregate stats.
-- Everybody Eats needs a frozen roster review: the current art/playable Burner pool is broader than the default squad. Sean must be excluded as instructed in the seed. Club collection achievements likewise need a reviewed release club list.
 - Maximum Survival disadvantage needs a precise minimum-team-size definition. Park the Bus needs a halftime lead/score timeline. Ultimate Turf Burner stays deferred until the final achievement dependency set is agreed.
 
 ## Validation
@@ -70,7 +69,6 @@ The table below is a snapshot of this rollout; `seed.json` plus the explicit liv
 | ACH-011           | Safe Hands               | competitive   | —                              | Staged  |
 | ACH-012           | Brick Wall               | competitive   | —                              | Active  |
 | ACH-013           | We Are Turf Burners FC   | competitive   | —                              | Active  |
-| ACH-014           | Everybody Eats           | competitive   | —                              | Staged  |
 | ACH-015           | Total Football           | competitive   | —                              | Active  |
 | ACH-018           | Friendship Goals         | competitive   | —                              | Staged  |
 | ACH-019           | Super Sub                | competitive   | —                              | Staged  |
@@ -80,8 +78,7 @@ The table below is a snapshot of this rollout; `seed.json` plus the explicit liv
 | ACH-023           | The Craftsman            | competitive   | —                              | Active  |
 | ACH-024           | Mexican Hat Trick        | competitive   | —                              | Active  |
 | ACH-025           | Marathon Man             | competitive   | —                              | Staged  |
-| ACH-027           | Wrong Football           | environmental | school                         | Staged  |
-| ACH-028           | Extra Point              | environmental | school                         | Staged  |
+| ACH-027           | Extra Point              | environmental | school                         | Staged  |
 | ACH-030           | That's a Liability       | environmental | topdeck                        | Active  |
 | ACH-031           | Air Mail                 | environmental | topdeck                        | Active  |
 | ACH-034           | Right on Schedule        | environmental | westend                        | Staged  |

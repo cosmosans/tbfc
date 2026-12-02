@@ -42,6 +42,14 @@
   gap: 1rem;
   text-align: left;
 }
+
+.challenge-card img {
+  filter: grayscale(100%);
+}
+
+.challenge-card.unlocked img {
+  filter: grayscale(0%);
+}
 .achievement-grid .challenge-card {
   display: flex;
   flex-direction: row;
@@ -175,6 +183,7 @@
 }
 .achievement-results .challenge-complete-description {
   margin: 0.35rem 0 0;
+  line-height: 16px;
 }
 
 /* Positioning and lifecycle only; the popup's existing visual styles stay above. */
@@ -213,7 +222,20 @@
     cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .challenge-alert-host:not(.is-error) .challenge-complete-name {
+  white-space: nowrap;
   animation: challenge-name-stamp var(--burst-enter) ease-out both;
+}
+.challenge-alert-host:not(.is-error) .challenge-complete-description {
+  /* The name finishes at --burst-enter, including its badge stagger. */
+  animation: challenge-description-fade 240ms ease-out var(--burst-enter) both;
+}
+@keyframes challenge-description-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 .challenge-burst-effects {
   position: absolute;
@@ -438,6 +460,7 @@
 @media (prefers-reduced-motion: reduce) {
   .challenge-alert-host .achievement-results,
   .challenge-alert-host .challenge-complete-name,
+  .challenge-alert-host .challenge-complete-description,
   .challenge-alert-host .challenge-unlock-badge {
     animation: none !important;
   }
@@ -483,6 +506,25 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.challenge-alert-host .achievement-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: center;
+}
+.challenge-alert-host .challenge-complete-items {
+  width: 100%;
+  min-width: 0;
+}
+.challenge-alert-host .challenge-complete-item.has-badge {
+  display: block;
+  margin-top: 0;
+  text-align: center;
+}
+.challenge-alert-host .challenge-unlock-badge {
+  flex: 0 0 auto;
+}
 @media (max-width: 420px) {
   .challenge-complete-item.has-badge {
     grid-template-columns: 64px minmax(0, 1fr);
@@ -495,28 +537,52 @@
 }
 
 /* Pages share Kick Off's position indicators and legend controls. */
-.challenge-page[hidden] { display: none; }
-.challenge-carousel-viewport { overflow: hidden; touch-action: pan-y; }
-.challenge-page { animation: challenge-page-enter 180ms ease-out; }
-@keyframes challenge-page-enter {
-  from { opacity: 0; transform: translateX(var(--page-enter, 24px)); }
-  to { opacity: 1; transform: translateX(0); }
+.challenge-page[hidden] {
+  display: none;
 }
-.achievement-list .mode-carousel-position { margin: 1.25rem 0 0; }
+.challenge-carousel-viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.challenge-page {
+  animation: challenge-page-enter 180ms ease-out;
+}
+@keyframes challenge-page-enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--page-enter, 24px));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.achievement-list .mode-carousel-position {
+  margin: 1.25rem 0 0;
+}
 #main-menu[data-screen="achievements"] .ko-mode-legend {
   flex: none;
   margin-top: 0;
   padding-top: 10px;
 }
 #main-menu[data-screen="achievements"] .ko-mode-legend > :is(button, span) {
-  padding: 0; border: 0; background: transparent; box-shadow: none;
-  font: inherit; color: inherit;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
 }
 @media (prefers-reduced-motion: reduce) {
-  .challenge-page { animation: none; }
+  .challenge-page {
+    animation: none;
+  }
 }
 
-.challenge-empty { padding: 4rem 1rem; text-align: center; }
+.challenge-empty {
+  padding: 4rem 1rem;
+  text-align: center;
+}
 
 /* Console-style navigation: the current-page pip communicates selection. */
 #main-menu[data-screen="achievements"] :focus {
@@ -529,4 +595,57 @@
 }
 
 /* Unrevealed secrets retain their artwork as a monochrome teaser. */
-.challenge-card.secret .challenge-card-badge { filter: grayscale(1); }
+.challenge-card.secret .challenge-card-badge {
+  filter: grayscale(1);
+}
+
+/* Local-only staged challenge status; eligibility remains controlled by the engine. */
+.challenge-development-label {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px dashed var(--burner-orange, #e0531d);
+  color: #ffd49b;
+  font-size: 0.85em;
+  line-height: 1.2;
+}
+
+.challenge-category-filter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.challenge-category-filter select {
+  max-width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--burner-orange);
+  border-radius: 0;
+  background: #171717;
+  color: #fff0d6;
+  font: inherit;
+}
+.challenge-category-filter select:focus-visible {
+  outline: 2px solid #ffcf81;
+  outline-offset: 3px;
+}
+.challenge-implementation-filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+.challenge-implementation-filter input {
+  width: 1.2em;
+  height: 1.2em;
+  accent-color: var(--burner-orange);
+}
+.challenge-implementation-filter input:focus-visible {
+  outline: 2px solid #ffcf81;
+  outline-offset: 3px;
+}

@@ -49,7 +49,6 @@ export const masteryRequirements: Record<string, readonly string[]> = {
   "EXP-123": [
     "ACH-072",
     "ACH-073",
-    "EXP-088",
     "EXP-090",
     "EXP-091",
     "EXP-094",
@@ -66,8 +65,7 @@ export const masteryRequirements: Record<string, readonly string[]> = {
   ],
   "EXP-125": [
     "EXP-107",
-    "EXP-111",
-    "EXP-115"
+    "EXP-111"
   ],
   "EXP-126": [
     "EXP-116",
