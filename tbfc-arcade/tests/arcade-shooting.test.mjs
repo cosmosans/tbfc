@@ -169,3 +169,18 @@ test('goal-mouth results use the physical endpoint for both goal sizes',()=>{
    assert.equal(arcadeGoalResult({x:21,y,z},half,height),result);
  }
 });
+
+test('Jose-level finishing converts clear six-metre chances against a strong keeper',()=>{
+ const totals={strong:0,weak:0};
+ for(let seed=0;seed<1000;seed++)for(const [key,rating] of [['strong',95],['weak',40]]){
+  const c=context({seed,origin:{x:15,y:.18,z:0},shooting:rating,finishing:rating,technique:rating,keeper:{x:19.6,z:0,ability:92}});
+  if(simulateFlight(calculateArcadeShot(c),c).outcome==='Goal')totals[key]++;
+ }
+ assert.ok(totals.strong>=480&&totals.strong<=650,JSON.stringify(totals));
+ assert.ok(totals.strong>totals.weak*2,JSON.stringify(totals));
+});
+test('close-range finishing uses corner space without changing the approved curve tuning',()=>{
+ const close=calculateArcadeShot(context({origin:{x:15,y:.18,z:0},shooting:95,finishing:95,keeper:{x:19.6,z:0,ability:92}}));
+ assert.ok(Math.abs(close.intendedTarget.z)>1.56);
+ assert.ok(Math.abs(close.intendedTarget.z)<1.86);
+});

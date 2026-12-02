@@ -1,3 +1,8 @@
+import {beginMatch} from "./achievements/engine";
+import {contextForRules} from "./achievements/eligibility";
+import {showChallengeAlerts} from "./achievements/ui";
+import { penaltyForFoul } from './matchFouls';
+import {outsideKeeperBox, keeperMustRelease, keeperDeliveryLoft} from "./keeperDistribution";
 import {planArcadeDelivery, selectDeliveryRecipient, DeliveryButtonLatch, type DeliveryKind} from "./arcadePassing";
 import { cameraView, cameraButton, readCamera, saveCamera, validCamera, type CameraId } from './matchCamera';
 import { initialControlMode, readPlayerControlMode, controlModeForSeat, matchControlMode, type ShootingMode } from "./shootingMode";
@@ -77,7 +82,7 @@ import {
 } from "./millBoards";
 import { CurveGesture, type CurveStrike } from "./burnCurve";
 import { arcadePlayground } from "./arcadePlayground";
-import { keeperCover, keeperDivePosition, keeperContact } from "./shootingKeeper";
+import { keeperCover, keeperDivePosition, arcadeKeeperPosition, keeperContact } from "./shootingKeeper";
 import "./menuScale";
 import { playPenalties } from "./penaltyArena";
 import {
@@ -1318,7 +1323,7 @@ async function start() {
                 rules.house?.snow ? "snowpocalypse" : rules.mode,
               );
         if (!selectedVenue) break;
-        seats = await selectSides(fixture, 0, rules.mode === "beatTheClock", undefined, rules.goalkeepers === 0);
+        seats = await selectSides(fixture, 0, rules.mode === "beatTheClock", undefined, rules.goalkeepers === 0, contextForRules(rules));
       } while (!seats && rules.goalkeepers !== 0);
       if (!seats || !selectedVenue) continue;
       if (rules.mode === "beatTheClock" && challengeSide(seats) === null) {
@@ -1682,6 +1687,20 @@ async function start() {
               : schoolGround
                 ? "school"
                 : "standard";
+  const achievementHumanTeams = () => seats === null ? (simulation || broadcast ? [] : [0]) : [...new Set(seats.map(s => s.side === -1 ? 0 : 1))];
+  const achievementDebug = curveLab || gulchDebug || stadiumTest || introTest || weatherTest || keeperTest || penaltyLab || burnLab || celebrationLab;
+  const achievementRulesSnapshot = JSON.stringify(rules);
+  const achievementSettingsSnapshot = JSON.stringify([settings.difficulty, settings.speed, settings.weather, settings.time]);
+  const achievementContext = () => contextForRules(rules, {
+    matchId: ticket ? `season:${ticket.career.id}:${ticket.career.season}:${ticket.career.round}` : crypto.randomUUID(),
+    mode: standalonePractice ? 'practice' : rules.mode, stadium:venue === 'standard' ? 'school' : venue,
+    difficulty:settings.difficulty, halfMinutes:rules.winCondition === 'timed' ? (rules.halfMinutes ?? ({5:5,10:3.5,20:2}[settings.speed])) : null,
+    controlStyles:seats?.map(s=>s.controlMode) ?? [soloControlMode], humanTeams:achievementHumanTeams(), aiTeams:[0,1].filter(t=>!achievementHumanTeams().includes(t)),
+    debug:achievementDebug, simulated:simulation, attract:broadcast, seasonSaveId:ticket?.career.id,
+  });
+  let achievementMatch = beginMatch(achievementContext());
+  let achievementEvent = 0;
+  const achievementRoofBalls = new WeakSet<object>();
   const introVenue =
     venue === "southside"
       ? "oldFourthWard"
@@ -2717,6 +2736,7 @@ async function start() {
       ...reserves,
     ].map((m) => [m.displayName, identity(m)]),
   );
+  const achievementStarters: [string[],string[]] = [homeSlots,awaySlots].map(slots=>slots.slice(0,rules.teamSize-rules.goalkeepers).map(p=>p.displayName)) as [string[],string[]];
   const careerBookings = new Set<string>();
   let careerFouledPlayer: string | undefined;
   const careerGoals: Report["goals"] = [];
@@ -2889,6 +2909,8 @@ async function start() {
         arcade?: ArcadeShot;
         keeperAbility?: number;
         airFinish?: AirFinish;
+        achievementPenalty?: boolean;
+        achievementBurn?: boolean;
         points?: number;
         origin?: { x: number; z: number };
       })
@@ -3776,6 +3798,27 @@ async function start() {
   let puntPower: number | null = null;
   let keeperGather = 0;
   let keeperHoldSeconds = 0;
+  let keeperReleaseProtection: {direction:number; remaining:number} | null = null;
+  function protectKeeperDistribution() {
+    if(street)return;
+    const direction=keeperGather>0?keeperDirection():keeperRestart?.blueBuild?-attackSign:
+      keeperRestart&&keeperRestart.age<.45?(keeperRestart.start.x>0?-1:1):keeperReleaseProtection?.direction;
+    if(direction===undefined)return;
+    const rivals=direction===attackSign?opponents:players;
+    for(const actor of rivals){
+      if(actor.penalty)continue;
+      const outside=outsideKeeperBox(actor.sprite.position,direction,fieldX);
+      if(!outside)continue;
+      actor.sprite.position.x=outside.x;actor.sprite.position.z=outside.z;
+      actor.velocity.set(0,0,0);snowVelocities.delete(actor);
+      if(actor.tackling){actor.tackling=false;actor.age=-1;}
+    }
+  }
+  function protectKeeperRelease(direction:number){
+    keeperReleaseProtection={direction,remaining:1.2};
+    protectKeeperDistribution();
+  }
+
   let keeperSeat: Seat | undefined;
   const keeperActor = () => (keeperSeat?.side === 1 ? awayGK : sean);
   const keeperTeam = () => (keeperSeat?.side === 1 ? opponents : players);
@@ -4148,6 +4191,10 @@ async function start() {
       return;
     }
     if (players[active]?.reactionTime > 0) return;
+    if (freeKick?.penaltyKick) {
+      if (!freeKick.blue && action === "shot") takeMatchPenalty();
+      return;
+    }
     if (freeKick && (freeKick.blue || freeKick.wait > 0)) return;
     if (
       celebrating ||
@@ -4733,6 +4780,7 @@ async function start() {
     showFullTime();
   }
   function reset(blue = false, afterGoal = false) {
+    keeperReleaseProtection=null;
     airSeatShots.clear();
     if (airBalls) {
       airLooseAttempt = null;
@@ -5018,6 +5066,9 @@ async function start() {
     wait: number;
     taker: number;
     victimName: string;
+    penaltyKick: boolean;
+    aim: number;
+    readyAge: number;
     fallAge: number;
   } | null = null;
   let kickSpot: T.Vector3 | null = null;
@@ -5102,11 +5153,13 @@ async function start() {
     const spot = victim.sprite.position.clone();
     spot.y = restingHeight;
     const taker = team.indexOf(victim);
+    const penaltyKick = penaltyForFoul(spot.x, spot.z, blue ? -attackSign : attackSign, rules.goalkeepers, standalonePractice);
     lastDelivery = null;
     homePasser = "";
     if (ticket && players.includes(victim))
       careerFouledPlayer = victim.displayName;
     facts.fouls[blue ? 0 : 1]++;
+    achievementMatch.action(`foul:${++achievementEvent}`,blue ? 0 : 1,offender.displayName,"fouls");
     lateChallenge(offender);
     if (offender.lateChallenges === 3) facts.yellow[blue ? 0 : 1]++;
     audio.play("whistle", 0.72);
@@ -5120,6 +5173,7 @@ async function start() {
       blue,
       taker,
       victimName: victim.displayName,
+      penaltyKick, aim: 0, readyAge: 0,
       fallAge: 0,
       wait: offender.penalty ? 2.1 : 1,
     };
@@ -5148,7 +5202,7 @@ async function start() {
     ball.position.copy(spot);
     feedbackActor = null;
     callout.hidden = true;
-    el("shotResult").textContent = offender.penalty
+    el("shotResult").textContent = penaltyKick ? "PENALTY · FOUL IN THE BOX" : offender.penalty
       ? `${callout.dataset.grade} · ${offender.name} · ${blue ? matchOpponent.name : homeLabel} FREE KICK`
       : "LATE TACKLE";
   }
@@ -5157,6 +5211,29 @@ async function start() {
     const { blue, taker, spot } = restart,
       team = blue ? opponents : players,
       sign = blue ? -attackSign : attackSign;
+    if (restart.penaltyKick) {
+      spot.set(sign * 15, restingHeight, 0);
+      ball.position.copy(spot);
+      kickSpot = spot;
+      // All outfield players stay behind the spot until the kick is struck.
+      for (const [side, actors] of [players, opponents].entries()) {
+        actors.forEach((actor, index) => {
+          if (actor === team[taker] || actor.penalty) return;
+          actor.sprite.position.set(sign * (12 - Math.floor(index / 5)), 0, (index % 5 - 2) * 2 + (side ? .5 : -.5));
+          actor.goal.copy(actor.sprite.position);
+        });
+      }
+      const goalie = blue ? homeKeeper : keeper;
+      goalie.position.set(sign * (fieldX - .6), 0, 0);
+      if (blue) blueCarrier = taker;
+      else active = ballPlayer = taker;
+      claim(blue ? 1 : -1, taker);
+      held = !blue;
+      team[taker].sprite.position.set(spot.x - sign * .48, 0, 0);
+      team[taker].face = sign === 1 ? 2 : 6;
+      el("shotResult").textContent = "PENALTY · AIM WITH STICK · TAP B TO SHOOT";
+      return;
+    }
     const foot = team[taker].sprite.position;
     foot.set(spot.x - sign * 0.48, 0, spot.z);
     team[taker].face = sign === 1 ? 2 : 6;
@@ -5220,6 +5297,25 @@ async function start() {
       duration: Math.max(0.2, end.distanceTo(spot) / 8),
     };
     el("shotResult").textContent = "";
+  }
+  function takeMatchPenalty() {
+    const restart = freeKick;
+    if (!restart?.penaltyKick || restart.wait > 0 || paused || squadOpen) return;
+    const actor = (restart.blue ? opponents : players)[restart.taker];
+    const direction = restart.blue ? -attackSign : attackSign;
+    const angle = Math.atan2(restart.aim - restart.spot.z, direction * fieldX - restart.spot.x);
+    ball.position.copy(restart.spot);
+    freeKick = null;
+    kickSpot = null;
+    phase = "play";
+    turnoverGrace = .65;
+    actor.age = .12;
+    actor.shooting = true;
+    if (airBalls) airIntents.set(actor, {finish: "PENALTY", until: performance.now() + 1500});
+    arcadeCurled.delete(actor);
+    launchArcadeMatchShot(actor, direction, false, angle);
+    if (shot) shot.achievementPenalty = true;
+    el("shotResult").textContent = "PENALTY";
   }
   function lateChallenge(actor: typeof sean) {
     actor.lateChallenges++;
@@ -5360,9 +5456,13 @@ async function start() {
     };
     keeper.position.set(start.x + attackSign * 0.45, 0, start.z);
     ball.position.copy(start);
+    protectKeeperDistribution();
     el("shotResult").textContent = goalKick ? "GOAL KICK" : "";
   }
   function releaseBlueBuild(start: T.Vector3) {
+    const goalKick=!!keeperRestart?.goalKick;
+    const pressured=players.some(p=>!p.penalty&&p.sprite.position.distanceTo(start)<8);
+    protectKeeperRelease(-attackSign);
     let best = -Infinity,
       receiver = -1;
     for (const [i, mate] of opponents.entries()) {
@@ -5401,12 +5501,15 @@ async function start() {
         age: 0,
         start,
         end: new T.Vector3(0, restingHeight, 0),
+        punt: true,
       };
       return;
     }
     const end = opponents[receiver].sprite.position.clone();
     end.y = restingHeight;
-    const long = keeperRestart?.goalKick || start.distanceTo(end) > 16;
+    const loft=keeperDeliveryLoft(start.distanceTo(end),goalKick,pressured);
+    const long=loft>2;
+    start=start.clone();start.y=.82;
     audio.kick(0.45);
     bluePass = {
       sender: awayGK.displayName,
@@ -5417,7 +5520,7 @@ async function start() {
       duration: long
         ? Math.max(2.1, start.distanceTo(end) / 10)
         : start.distanceTo(end) / 8,
-      loft: long ? 3.6 : 0,
+      loft,
     };
     keeperRestart = null;
     awayGK.face = facing(end.x - start.x, end.z - start.z);
@@ -5491,10 +5594,12 @@ async function start() {
   function beginKeeperHold() {
     keeperHoldSeconds = 0;
     keeperGather = 1;
+    protectKeeperDistribution();
     struckLoose = false;
     outlet = nearestEligible(keeperTeam(), keeperActor().sprite.position);
     if (outlet < 0) {
       keeperGather = 0;
+      protectKeeperRelease(keeperDirection());
       releaseLooseStrike(keeperDirection(), 0, 0.85);
       return;
     }
@@ -5516,6 +5621,9 @@ async function start() {
     );
   }
   function distributeKeeperBall(receiver: number, punt: boolean) {
+    protectKeeperRelease(keeperDirection());
+    const rivals=keeperDirection()===attackSign?opponents:players;
+    if(rivals.some(p=>!p.penalty&&p.sprite.position.distanceTo(ball.position)<8))punt=true;
     audio.kick(0.32);
     const goalie = keeperActor(),
       target = keeperTeam()[receiver].sprite.position;
@@ -5968,7 +6076,7 @@ async function start() {
       playerRatings[bios[actor.displayName]?.[0]]?.[index] ?? 75;
     return T.MathUtils.clamp(base * trainingFactor(actor.displayName, keeping ? "Keeping" : "Shooting", club), 0, 100);
   }
-  function launchArcadeMatchShot(actor: typeof sean, direction: number, blast: boolean) {
+  function launchArcadeMatchShot(actor: typeof sean, direction: number, blast: boolean, aimAngle?: number) {
     const away = direction !== attackSign, goalie = away ? homeKeeper : keeper;
     const defenders = (away ? players : opponents).filter(p => !p.penalty && p.sprite.visible);
     const rating = shootingRating(actor, false, away);
@@ -5990,7 +6098,7 @@ async function start() {
       origin: { ...ball.position }, goalX: direction * fieldX,
       halfWidth: rules.goal.halfWidth, goalHeight: rules.goal.height, pitchHalfWidth: fieldZ,
       shooting: rating, finishing: rating, technique: rating, stamina: actor.staminaCapacity,
-      facing: Math.atan2(dz, dx), speed: actor.moving ? (actor.sprintTime > 0 ? 6 : 4) : 0,
+      facing: aimAngle ?? Math.atan2(dz, dx), speed: actor.moving ? (actor.sprintTime > 0 ? 6 : 4) : 0,
       pressure: Math.min(1, defenders.reduce((n, p) => n + Math.max(0, 1 - p.sprite.position.distanceTo(actor.sprite.position) / 3), 0)),
       chemistry: !!lastDelivery && pairRating(away ? matchOpponent.name : home.name, lastDelivery.sender, actor.displayName, away ? undefined : ticket?.career.bonds) >= 70,
       burn: blast, keeper: goalie.visible ? { x: goalie.position.x, z: goalie.position.z, ability } : null,
@@ -6014,7 +6122,7 @@ async function start() {
     flight.velocity.y = (flight.actualTarget.y - flight.origin.y) / flight.duration - flight.acceleration.y * flight.duration / 2;
     shot = { result: arcadeGoalResult(flight.actualTarget, rules.goal.halfWidth, rules.goal.height),
       targetX: flight.actualTarget.x, targetZ: flight.actualTarget.z, duration: flight.duration,
-      arcade: flight, keeperAbility: ability, airFinish: finish,
+      arcade: flight, keeperAbility: ability, airFinish: finish, achievementBurn:blast,
       points: mysteryOn("doublePoints") ? 2 : goalValue(longRange ? "longRange" : rules.mode, ball.position.x, ball.position.z, direction),
       origin: { x: ball.position.x, z: ball.position.z } };
     shotDirection = direction;
@@ -6191,6 +6299,7 @@ async function start() {
       longShot || mysteryOn("shootOnSight"),
       house?.keeperFactor ?? (mysteryOn("theWall") ? 0.72 : 1),
     );
+    shot.achievementBurn = blast;
     shot.points = goalValue(
       mysteryOn("doublePoints")
         ? "doublePoints"
@@ -7051,6 +7160,7 @@ async function start() {
         mysteryOn("shootOnSight"),
       house?.keeperFactor ?? (mysteryOn("theWall") ? 0.72 : 1),
     );
+    shot.achievementBurn = blast;
     shot.points = goalValue(
       mysteryOn("doublePoints")
         ? "doublePoints"
@@ -7340,6 +7450,7 @@ async function start() {
     meters[1].pair = "";
     if (reason === "TACKLE WON") {
       facts.tackles[0]++;
+      achievementMatch.action(`tackle:${++achievementEvent}`,0,players[index].displayName,"tackles");
       tutorial?.record("tackleWon");
       if (tutorialTackler === players[index])
         tutorial?.record("playerTackleWon");
@@ -7578,6 +7689,7 @@ async function start() {
     snowVelocities.set(actor, velocity);
     const step = snowMotion(velocity, desired, dt, physics),
       pos = actor.sprite.position;
+    const previousX=pos.x, previousZ=pos.z;
     const x = pos.x + step.x,
       z = pos.z + step.z;
     pos.x = T.MathUtils.clamp(x, -runX, runX);
@@ -7585,6 +7697,13 @@ async function start() {
     if (pos.x !== x) velocity.x = 0;
     if (pos.z !== z) velocity.z = 0;
     actor.travel += Math.hypot(step.x, step.z);
+    if (rules.mode === "snowpocalypse" && phase === "play" && !paused && !squadOpen && !celebrating && !outBall && !keeperRestart && replay.cut < 0 && desired.x===0 && desired.z===0) {
+      const driver=seats?.find(seat=>teamActors(seat)[seat.actor]===actor);
+      const solo=!seats && !aiHome && actor===players[active];
+      const input=driver ? seatAim(driver) : solo ? readAim(menuPad()) : null;
+      if(input && Math.hypot(input[0],input[1])<=.24)
+        achievementMatch.slide(driver?.side===1 ? 1 : 0,Math.hypot(pos.x-previousX,pos.z-previousZ));
+    }
     actor.moving = Math.hypot(velocity.x, velocity.z) > 0.15;
   }
   function driveSeat(s: Seat, dt: number) {
@@ -7627,6 +7746,10 @@ async function start() {
   }
   function couchInput(s: Seat, index: number, down: boolean) {
     const source = "seat" + s.number + "-" + index;
+    if (freeKick?.penaltyKick) {
+      if (down && index === 1 && s.side === (freeKick.blue ? 1 : -1) && s.actor === freeKick.taker) takeMatchPenalty();
+      return;
+    }
     if (down && [0, 2, 3].includes(index))
       airSeatShots.delete(s.number);
     if (
@@ -8147,6 +8270,7 @@ async function start() {
         return;
       }
       if (choice === "simulate" && ticket) {
+        achievementMatch.abandon();
         const c = structuredClone(ticket.career);
         const report: Report = {
           score: [homeScore, awayScore],
@@ -8278,6 +8402,7 @@ async function start() {
         pause(false);
         return;
       }
+      if (result.shape !== current.shape) achievementMatch.formationChanged(managingAway ? 1 : 0);
       applyTeam(result.starters, result.bench);
       nameText.textContent = players[active].displayName;
       audio.menu("close");
@@ -8560,6 +8685,7 @@ async function start() {
         return controlModeForSeat(seat, !seats && side === -1 ? soloControlMode : matchControlDefault);
       }) as [ShootingMode, ShootingMode],
       pause: custom?.pause,
+      onKick: custom ? (kicks) => checkLiveChallenges(kicks) : undefined,
       keeperDiveSheet,
       names: [homeLabel, matchOpponent.name],
       crests: [home.crest, matchOpponent.crest],
@@ -8638,6 +8764,7 @@ async function start() {
       return actor;
     }
     async function startStandalone() {
+      achievementMatch = beginMatch(achievementContext());
       if (!penaltySelections) return;
       const teams = (await Promise.all(
         [0, 1].map(async (side) =>
@@ -8709,6 +8836,11 @@ async function start() {
       const summary = document.createElement("p");
       summary.textContent = `${home.name} ${final.score[0]} – ${final.score[1]} ${matchOpponent.name} · ${penaltyLength} KICKS${kicks.length > 2 * penaltyLength ? " · SUDDEN DEATH" : ""}`;
       panel.append(summary);
+      const achievementResult = achievementMatch.finish(localStorage, {
+        score:final.score,clubs:[home.name,matchOpponent.name],stars:[home.stars,matchOpponent.stars],starters:achievementStarters,
+        weather:settings.weather,time:settings.time,teamSize:rules.teamSize,targetScore:0,yellow:[0,0],fouls:[0,0],woodwork:[0,0],possession:[0,0],eliminations:[0,0],shootout:{kicks,first:(kicks[0]?.side ?? 0) as 0|1,limit:penaltyLength},
+      });
+      showChallengeAlerts(achievementResult.unlocked,achievementResult.error);
       const stats = document.createElement("p");
       const sideStats = (side: 0 | 1) => {
         const attempts = kicks.filter((k) => k.side === side);
@@ -9044,6 +9176,8 @@ async function start() {
       exitPractice();
       return;
     }
+    achievementMatch.abandon();
+    achievementMatch = beginMatch(achievementContext());
     goalEvent = null;
     audio.restartMatch();
     facts = newFacts();
@@ -9837,7 +9971,7 @@ async function start() {
     const player = players[active],
       pos = player.sprite.position;
     if (freeKick) {
-      if (!freeKick.blue && freeKick.wait === 0) {
+      if (!freeKick.penaltyKick && !freeKick.blue && freeKick.wait === 0) {
         press("pass", "auto");
         release("auto");
       }
@@ -10114,6 +10248,13 @@ async function start() {
       summary.querySelector("p")!.textContent =
         `SURVIVAL · ${home.name}: ${players.filter((p) => !p.penalty).length + 1} left, ${survivalHistory.filter((e) => e.side === 0).length} eliminated · ${matchOpponent.name}: ${opponents.filter((p) => !p.penalty).length + 1} left, ${survivalHistory.filter((e) => e.side === 1).length} eliminated. ${survivalHistory.map((e) => `${e.minute}′ ${e.name} eliminated (${e.team})`).join(" · ")}`;
     else summary.querySelector("p")!.remove();
+    const achievementResult = achievementMatch.finish(localStorage, {
+      score:[homeScore,awayScore],clubs:[home.name,matchOpponent.name],stars:[home.stars,matchOpponent.stars],
+      starters:achievementStarters,weather:settings.weather,time:settings.time,teamSize:rules.teamSize,targetScore:rules.targetScore,
+      yellow:facts.yellow,fouls:facts.fouls,woodwork,possession:facts.control,
+      eliminations:[0,1].map(side=>survivalHistory.filter(e=>e.side===side).length),
+    });
+    showChallengeAlerts(achievementResult.unlocked,achievementResult.error);
     document.body.append(summary);
     summary.showModal();
     const start = performance.now(),
@@ -10636,7 +10777,21 @@ async function start() {
       ],
     });
   }
+  function checkLiveChallenges(kicks?: Kick[]) {
+    const outcome = achievementMatch.checkLive(localStorage, {
+      score:[homeScore,awayScore],clubs:[home.name,matchOpponent.name],stars:[home.stars,matchOpponent.stars],
+      starters:achievementStarters,weather:settings.weather,time:settings.time,teamSize:rules.teamSize,targetScore:rules.targetScore,
+      yellow:facts.yellow,fouls:facts.fouls,woodwork,possession:facts.control,
+      eliminations:[0,1].map(side=>survivalHistory.filter(e=>e.side===side).length),
+      shootout:kicks ? {kicks,first:(kicks[0]?.side ?? 0) as 0|1,limit:penaltyLength} : undefined,
+    }, !!kicks);
+    showChallengeAlerts(outcome.unlocked,outcome.error);
+  }
   function tick(now: number) {
+    achievementMatch.invalidate({humanTeams:achievementHumanTeams()});
+    if (JSON.stringify(rules) !== achievementRulesSnapshot || JSON.stringify([settings.difficulty,settings.speed,settings.weather,settings.time]) !== achievementSettingsSnapshot)
+      achievementMatch.invalidate({gameplayModifier:'changed-rules'});
+    checkLiveChallenges();
     if (playIntro && !introStarted && !crossingDrill) {
       introStarted = true;
       intro = startIntro();
@@ -11010,7 +11165,10 @@ async function start() {
             : nearestEligible(team, keeperActor().sprite.position);
         keeperGather = 0;
         if (receiver >= 0) distributeKeeperBall(receiver, true);
-        else releaseLooseStrike(keeperDirection(), 0, 0.85);
+        else {
+          protectKeeperRelease(keeperDirection());
+          releaseLooseStrike(keeperDirection(), 0, 0.85);
+        }
       }
     }
     audio.state(paused || document.hidden, celebrating || replay.cut >= 0);
@@ -11110,6 +11268,18 @@ async function start() {
             freeKick.wait = 0;
         } else freeKick.wait = Math.max(0, freeKick.wait - elapsed);
         if (freeKick.wait === 0) prepareFreeKick();
+      } else if (freeKick.penaltyKick) {
+        const side = freeKick.blue ? 1 : -1;
+        const seat = owner(side, freeKick.taker);
+        const human = !!seat || (!seats && side === -1 && !aiHome);
+        if (human) {
+          const [, lateral] = seat ? seatAim(seat) : readAim(inputPad);
+          freeKick.aim = T.MathUtils.clamp(freeKick.aim + lateral * dt * 2.4, -1.8, 1.8);
+          el("shotResult").textContent = `PENALTY · ${freeKick.aim < -.3 ? "LEFT" : freeKick.aim > .3 ? "RIGHT" : "CENTRE"} · TAP B TO SHOOT`;
+        } else if ((freeKick.readyAge += dt) > 1.4) {
+          freeKick.aim = (Math.random() < .5 ? -1 : 1) * (1 + Math.random() * .65);
+          takeMatchPenalty();
+        }
       } else if (charge) {
         showPower(heldPower(charge.start));
         if (charge.action === "shot") {
@@ -11179,6 +11349,7 @@ async function start() {
       !celebrating &&
       phase === "play"
     ) {
+      if (!document.hidden && !squadOpen && replay.cut < 0) achievementMatch.advanceActiveTime(elapsed);
       if (!document.hidden && !outBall && !keeperRestart)
         for (const [side, m] of meters.entries()) {
           if (m.seconds <= 0) continue;
@@ -11786,6 +11957,9 @@ async function start() {
               : !held && lateTime > 0 && recentKicker !== blueCarrier
                 ? opponents[recentKicker]
                 : null;
+            const carrierVictim = isBlue ? (held ? players[ballPlayer] : null) : (blueCarrier >= 0 ? opponents[blueCarrier] : null);
+            const boxVictim = carrierVictim && penaltyForFoul(carrierVictim.sprite.position.x, carrierVictim.sprite.position.z, isBlue ? attackSign : -attackSign, rules.goalkeepers, standalonePractice) ? carrierVictim : null;
+            const foulVictim = latePlayer ?? boxVictim;
             if (
               playable &&
               ball.position.y < 0.85 &&
@@ -11802,15 +11976,16 @@ async function start() {
               audio.play("tackle", 0.4);
               if (isBlue) {
                 facts.tackles[1]++;
+                achievementMatch.action(`tackle:${++achievementEvent}`,1,actor.displayName,"tackles");
                 blueWins(blueIndex, matchOpponent.name + " TACKLE WON");
               } else winBack(players.indexOf(actor), "TACKLE WON");
             } else if (
-              latePlayer &&
-              reaches(latePlayer.sprite.position) &&
+              foulVictim &&
+              reaches(foulVictim.sprite.position) &&
               !reaches(ball.position)
             ) {
               if (!mysteryOn("noRules")) {
-                awardFreeKick(actor, latePlayer);
+                awardFreeKick(actor, foulVictim);
                 requestAnimationFrame(tick);
                 return;
               }
@@ -11845,6 +12020,12 @@ async function start() {
         }
         if (actor.age >= kickAnimationSeconds) actor.age = -1;
       }
+      if(keeperReleaseProtection){
+        keeperReleaseProtection.remaining-=dt;
+        if(keeperReleaseProtection.remaining<=0 || !outsideKeeperBox(ball.position,keeperReleaseProtection.direction,fieldX) || held || blueCarrier>=0 || shot || outBall)
+          keeperReleaseProtection=null;
+      }
+      protectKeeperDistribution();
       const canCollect = () =>
         !perfectPass &&
         rushing &&
@@ -11873,6 +12054,10 @@ async function start() {
             ball.position.y < restingHeight) &&
           ball.position.y > topDeckStreetY + restingHeight &&
           outBall.remaining > -4;
+        if (fallingFromRoof && !achievementRoofBalls.has(outBall)) {
+          achievementRoofBalls.add(outBall);
+          achievementMatch.roof(`roof:${++achievementEvent}`,outBall.blueRestart ? 0 : 1);
+        }
         if (outBall.remaining <= 0 && !fallingFromRoof) {
           if (celebrationLab) {
             resetLab();
@@ -11954,8 +12139,7 @@ async function start() {
           (o) => attackSign * o.sprite.position.x < -2,
         );
         if (
-          keeperRestart.age >= 0.85 &&
-          runners.length >= Math.min(2, forwards.length)
+          keeperMustRelease(keeperRestart.age, runners.length >= Math.min(2, forwards.length))
         )
           releaseBlueBuild(keeperRestart.start);
       } else if (keeperRestart) {
@@ -11969,7 +12153,10 @@ async function start() {
           taker.age = 0;
           taker.shooting = true;
         }
-        if (restart.age < 0.45 && restart.age + dt >= 0.45) audio.kick(0.75);
+        if (restart.age < 0.45 && restart.age + dt >= 0.45) {
+          protectKeeperRelease(restart.start.x>0?-1:1);
+          audio.kick(0.75);
+        }
         restart.age += dt;
         if (restart.age < 0.45) {
           ball.position.copy(restart.start);
@@ -12121,13 +12308,13 @@ async function start() {
           // Unmet assisted passes roll on. A through ball has already spent its momentum.
           vx =
             passKind === "through"
-              ? 0
+              ? arcadePassFlight ? passHeading.x * Math.max(0, launchSpeed-turfDeceleration*passDuration) : 0
               : ((passTarget.x - passStart.x) / passDuration) *
                 0.65 *
                 surfaceMomentum;
           vz =
             passKind === "through"
-              ? 0
+              ? arcadePassFlight ? passHeading.z * Math.max(0, launchSpeed-turfDeceleration*passDuration) : 0
               : ((passTarget.z - passStart.z) / passDuration) *
                 0.65 *
                 surfaceMomentum;
@@ -12145,8 +12332,7 @@ async function start() {
             const goalie = shotDirection === attackSign ? keeper : homeKeeper;
             const remaining = Math.max(0, (goalie.position.x - point.x) / flight.velocity.x);
             const reach = point.z + (flight.velocity.z + flight.acceleration.z * time) * remaining;
-            const pose = keeperDivePosition(keeperStartX, keeperStart, keeperStartX, reach,
-              Math.min(1, t * (.4 + (shot.keeperAbility ?? 80) / 160)), point.y, true);
+            const pose = arcadeKeeperPosition(keeperStartX, keeperStart, reach, time, point.y, shot.keeperAbility ?? 80);
             goalie.position.set(pose.x, pose.y, pose.z);
           }
         } else {
@@ -12330,6 +12516,7 @@ async function start() {
             {
               const side = shotDirection === attackSign ? 0 : 1;
               careerShots[side]++;
+              if (shot.result === "Save") achievementMatch.action(`save:${++achievementEvent}`,1-side,(side===0 ? awayGK : sean).displayName,"saves");
               if (longRange && shot.points === 2) longAttempts[side]++;
               if (
                 side === 0 &&
@@ -12416,6 +12603,17 @@ async function start() {
                 player: scorer?.displayName ?? "Team goal",
               };
               careerGoals.push(goalRecord);
+              const scoringTeam = shotDirection === attackSign ? 0 : 1;
+              const playerTeam = scorer && (players.includes(scorer) || scorer === sean) ? 0 : scorer && (opponents.includes(scorer) || scorer === awayGK) ? 1 : -1;
+              achievementMatch.goal({id:`goal:${++achievementEvent}`,team:scoringTeam,playerTeam,player:goalRecord.player,
+                assist:goalRecord.assist, ownGoal:playerTeam !== scoringTeam,
+                kind:shot.achievementPenalty ? 'penalty' : 'unknown',minute:(half-1)*25+matchSeconds/60,
+                points:longRange || mystery || house ? (shot.points ?? 1) : 1,
+                burn:shot.achievementBurn || flightCurve?.style === 'Fire Spiral',
+                bothBurn:meters[1-scoringTeam].value === 100,
+                curved:shot.arcade?.requestedType === 'Curled' || (!!flightCurve && flightCurve.style !== 'Fire Spiral'),
+                header:shot.airFinish === 'HEADER',finish:shot.airFinish,
+                outsideBox:shot.origin ? longRangeEligible(shot.origin.x,shot.origin.z,shotDirection) : undefined});
               const points =
                 longRange || mystery || house ? (shot.points ?? 1) : 1;
               goalValues.set(goalRecord, points);
@@ -12899,6 +13097,7 @@ async function start() {
           performance.now() - passCallAt > 1500)
       )
         clearPassCall();
+      protectKeeperDistribution();
       const controlled = keeperGather > 0 ? keeperActor() : players[active];
       if (nameText.textContent !== controlled.displayName)
         nameText.textContent = controlled.displayName;

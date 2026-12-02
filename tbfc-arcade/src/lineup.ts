@@ -1,3 +1,5 @@
+import {contextForRules} from "./achievements/eligibility";
+import {indicatorElement} from "./achievements/ui";
 import { renderMarkup } from "./templates/renderMarkup";
 import lineupPlayerNumberTemplate from "./templates/street/lineup-player-number.html?raw";
 import lineupQuitTemplate from "./templates/street/lineup-quit.html?raw";
@@ -580,6 +582,7 @@ export function selectLineup(
               : "",
         }),
       });
+      if (!match && progress) root.querySelector('.lu-wrap')!.append(indicatorElement(contextForRules(rules, {seasonSaveId:progress.id,difficulty:settings.difficulty,halfMinutes:({5:5,10:3.5,20:2}[settings.speed])})));
       const slideDuration = 340;
       root.querySelectorAll<HTMLElement>(".lu-marker").forEach((marker, i) => {
         const before = previous.find((p) => p.name === slots[i]);

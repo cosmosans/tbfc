@@ -1,5 +1,5 @@
 import { clamp, trajectoryPoint, type ArcadeShot, type Barrier, type Point, type ShotContext } from './arcadeShooting.ts';
-import { keeperContact, keeperCover, keeperDivePosition } from './shootingKeeper.ts';
+import { keeperContact, keeperCover, arcadeKeeperPosition } from './shootingKeeper.ts';
 export type Outcome = 'Goal' | 'Save' | 'Block' | 'Wide' | 'Woodwork' | 'In flight';
 export type ShotFlight = {
   shot: ArcadeShot; position: Point; velocity: Point; acceleration: Point; age: number;
@@ -23,10 +23,9 @@ export function stepKeeper(keeper: Point, threat: ShotFlight | undefined, dt: nu
   }
   threat.keeperStart ??= { ...keeper };
   const remaining = Math.max(0, (keeper.x - threat.position.x) / Math.max(.1, threat.velocity.x));
-  // Follow the evolving flight using the ordinary match dive response. No outcome roll.
+  // Follow the evolving flight using the shared Arcade reaction time. No outcome roll.
   const reach = threat.position.z + threat.velocity.z * remaining;
-  const t = clamp(threat.age / threat.shot.duration * (.4 + ability / 160));
-  const p = keeperDivePosition(threat.keeperStart.x, threat.keeperStart.z, homeX, reach, t, threat.position.y, true);
+  const p = arcadeKeeperPosition(threat.keeperStart.x, threat.keeperStart.z, reach, threat.age + dt, threat.position.y, ability);
   keeper.x = p.x; keeper.z = p.z; keeper.y = p.y;
 }
 export function stepFlight(b: ShotFlight, dt: number, world: Pick<ShotContext, 'goalX' | 'halfWidth' | 'goalHeight' | 'pitchHalfWidth' | 'obstacles'>, keeper: (Point & { ability: number }) | null) {

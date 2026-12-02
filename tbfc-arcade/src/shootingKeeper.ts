@@ -15,3 +15,13 @@ export function keeperContact(previous: Point, current: Point, keeper: {x: numbe
   const z = previous.z + (current.z - previous.z) * t, y = previous.y + (current.y - previous.y) * t;
   return Math.hypot((z - keeper.z) / (.82 * reach), (y - .7) / (1.12 * reach)) <= 1 ? { x: keeper.x, y, z } : null;
 }
+
+// Arcade keepers react in real seconds. Short shots must not grant the same
+// completed dive as a long flight simply because both have reached 80% progress.
+export function arcadeKeeperPosition(startX:number,startZ:number,targetZ:number,seconds:number,ballY:number,ability:number):Point {
+  const skill=clamp(ability/100);
+  const reacting=Math.max(0,seconds-(.25-.15*skill));
+  const travel=reacting*(1.8+1.8*skill);
+  const z=startZ+clamp(clamp(targetZ,-2,2)-startZ,-travel,travel);
+  return {x:startX,z,y:Math.min(.85,ballY*.65,reacting*2)};
+}

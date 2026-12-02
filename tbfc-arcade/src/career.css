@@ -43,6 +43,8 @@
   font-size: clamp(30px, 5vw, 52px);
   line-height: 1;
   margin-top: -10px;
+  text-shadow: 2px 2px 2px #000000;
+  color: var(--burner-orange);
 }
 #career h2 {
   font-size: 25px;
@@ -459,7 +461,7 @@ button {
 #career .cr-track i {
   display: block;
   height: 100%;
-  background: #f59255;
+  background: #e6612e;
   transform-origin: left;
 }
 #career .cr-setup .cr-roster {
@@ -737,7 +739,7 @@ button {
   font:
     calc(14px * var(--career-header-scale, 1))/0.85 Upheaval,
     monospace;
-  color: #ffab7b;
+  color: #ed7029;
   text-transform: uppercase;
 }
 #career .cr-hub-heading h1 {
@@ -1383,6 +1385,7 @@ body:has(> .career-backdrop) #career nav {
 }
 #career section.cr-panel h2 {
   margin-bottom: 0.55vw;
+  color: #e6612e;
   font-size: 1.35vw;
 }
 #career .cr-match-card {
@@ -1501,9 +1504,7 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
     border-color 120ms ease,
     background-color 120ms ease;
 }
-#career.cr-slots-open
-  .cr-saves
-  button:is(:hover, .house-cursor-hover),
+#career.cr-slots-open .cr-saves button:is(:hover, .house-cursor-hover),
 #career.cr-slots-open:not(.house-cursor-active) .cr-saves button:focus-visible {
   border-color: #ffad72;
   background: rgb(74 29 16 / 92%);

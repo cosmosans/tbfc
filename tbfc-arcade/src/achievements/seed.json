@@ -1,0 +1,1694 @@
+[
+  {
+    "id": "ACH-001",
+    "sourceId": "ACH-001",
+    "category": "Fundamentals",
+    "name": "Taste the Turf",
+    "condition": "Complete your first match.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "participation"
+    }
+  },
+  {
+    "id": "ACH-002",
+    "sourceId": "ACH-002",
+    "category": "Fundamentals",
+    "name": "Off the Mark",
+    "condition": "Score your first goal.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-003",
+    "sourceId": "ACH-003",
+    "category": "Fundamentals",
+    "name": "Finding Your Feet",
+    "condition": "Score 10 goals in open play.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-004",
+    "sourceId": "ACH-004",
+    "category": "Fundamentals",
+    "name": "Goal Machine",
+    "condition": "Score 100 career goals across all players.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-005",
+    "sourceId": "ACH-005",
+    "category": "Fundamentals",
+    "name": "Certified Baller",
+    "condition": "Score 300 career goals across all players.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-006",
+    "sourceId": "ACH-006",
+    "category": "Fundamentals",
+    "name": "From the Spot",
+    "condition": "Score your first penalty.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-007",
+    "sourceId": "ACH-007",
+    "category": "Fundamentals",
+    "name": "Bend It",
+    "condition": "Score directly from a free kick.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify rules and gameplay event support.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-008",
+    "sourceId": "ACH-008",
+    "category": "Fundamentals",
+    "name": "Three's Company",
+    "condition": "Score a hat-trick with one player.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-009",
+    "sourceId": "ACH-009",
+    "category": "Fundamentals",
+    "name": "Take a Bow",
+    "condition": "Score a volley.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-010",
+    "sourceId": "ACH-010",
+    "category": "Fundamentals",
+    "name": "Use Your Head",
+    "condition": "Score a header.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-011",
+    "sourceId": "ACH-011",
+    "category": "Fundamentals",
+    "name": "Safe Hands",
+    "condition": "Save a penalty.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-012",
+    "sourceId": "ACH-012",
+    "category": "Fundamentals",
+    "name": "Brick Wall",
+    "condition": "Win a match without conceding.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-013",
+    "sourceId": "ACH-013",
+    "category": "Once a Burner",
+    "name": "We Are Turf Burners FC",
+    "condition": "Win your first match as TBFC.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-014",
+    "sourceId": "ACH-014",
+    "category": "Once a Burner",
+    "name": "Everybody Eats",
+    "condition": "Score at least once with every Burner across your career.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Don't include Sean in this",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-015",
+    "sourceId": "ACH-015",
+    "category": "Once a Burner",
+    "name": "Total Football",
+    "condition": "Score with every starting outfield player in one match.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-016",
+    "sourceId": "ACH-016",
+    "category": "Once a Burner",
+    "name": "The Unlikely Hero",
+    "condition": "Score with your goalkeeper.",
+    "hidden": false,
+    "status": "Cut",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-017",
+    "sourceId": "ACH-017",
+    "category": "Once a Burner",
+    "name": "Full Chemistry",
+    "condition": "Max out the chemistry meter.",
+    "hidden": false,
+    "status": "Review",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-018",
+    "sourceId": "ACH-018",
+    "category": "Once a Burner",
+    "name": "Friendship Goals",
+    "condition": "Score following a passing sequence involving five different teammates.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-019",
+    "sourceId": "ACH-019",
+    "category": "Once a Burner",
+    "name": "Super Sub",
+    "condition": "Score within one in-game minute of being substituted on.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-020",
+    "sourceId": "ACH-020",
+    "category": "Once a Burner",
+    "name": "The Usual Suspects",
+    "condition": "Complete a hat-trick of assists with one player.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-021",
+    "sourceId": "ACH-021",
+    "category": "Once a Burner",
+    "name": "Squad Rotation",
+    "condition": "Win with every Burner having had at least one appearance during a season.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "seasonOnly": true,
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-022",
+    "sourceId": "ACH-022",
+    "category": "Once a Burner",
+    "name": "Club Legend",
+    "condition": "Complete three consecutive seasons with TBFC.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Same save file, 3 seasons completed in a row",
+    "policy": {
+      "class": "participation",
+      "seasonOnly": true
+    }
+  },
+  {
+    "id": "ACH-023",
+    "sourceId": "ACH-023",
+    "category": "Player signatures",
+    "name": "The Craftsman",
+    "condition": "Score a beautifully curled goal with Daniel Lee.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-024",
+    "sourceId": "ACH-024",
+    "category": "Player signatures",
+    "name": "Mexican Hat Trick",
+    "condition": "Score three goals in one match with José.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Confirm player identity, condition and preferred title.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-025",
+    "sourceId": "ACH-025",
+    "category": "Player signatures",
+    "name": "Marathon Man",
+    "condition": "Complete an entire match with Jeremy without substituting him.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Confirm player identity, condition and preferred title.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-026",
+    "sourceId": "ACH-026",
+    "category": "Player signatures",
+    "name": "The Overlap",
+    "condition": "Assist a Meghan goal with Chris from the left flank.",
+    "hidden": false,
+    "status": "Review",
+    "notes": "Confirm player identity, condition and preferred title.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-027",
+    "sourceId": "ACH-027",
+    "category": "Environmental",
+    "name": "Wrong Football",
+    "condition": "Kick the ball through the American football uprights.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "Verify stadium and event/trigger support.",
+    "policy": {
+      "class": "environmental",
+      "stadiums": ["school"]
+    }
+  },
+  {
+    "id": "ACH-028",
+    "sourceId": "ACH-028",
+    "category": "Environmental",
+    "name": "Extra Point",
+    "condition": "Kick through the uprights from your own half.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "Verify stadium and event/trigger support.",
+    "policy": {
+      "class": "environmental",
+      "stadiums": ["school"]
+    }
+  },
+  {
+    "id": "ACH-029",
+    "sourceId": "ACH-029",
+    "category": "Environmental",
+    "name": "Out of Your League",
+    "condition": "Kick the ball into the bleachers.",
+    "hidden": true,
+    "status": "Revise",
+    "notes": "Verify stadium and event/trigger support.",
+    "policy": {
+      "class": "competitive",
+      "stadiums": ["school"],
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-030",
+    "sourceId": "ACH-030",
+    "category": "Environmental",
+    "name": "That's a Liability",
+    "condition": "Kick the ball off the Midtown tower.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "Verify stadium and event/trigger support.",
+    "policy": {
+      "class": "environmental",
+      "stadiums": ["topdeck"]
+    }
+  },
+  {
+    "id": "ACH-031",
+    "sourceId": "ACH-031",
+    "category": "Environmental",
+    "name": "Air Mail",
+    "condition": "Kick three balls off the Midtown tower in one match.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "Verify stadium and event/trigger support.",
+    "policy": {
+      "class": "environmental",
+      "stadiums": ["topdeck"]
+    }
+  },
+  {
+    "id": "ACH-032",
+    "sourceId": "ACH-032",
+    "category": "Environmental",
+    "name": "Above It All",
+    "condition": "Score a winning goal at sunset.",
+    "hidden": true,
+    "status": "Cut",
+    "notes": "Verify stadium and event/trigger support.",
+    "policy": {
+      "class": "competitive",
+      "stadiums": ["topdeck"],
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-033",
+    "sourceId": "ACH-033",
+    "category": "Environmental",
+    "name": "Mind the Gap",
+    "condition": "Kick toward the railway and reach a designated environmental trigger.",
+    "hidden": true,
+    "status": "Cut",
+    "notes": "Verify stadium and event/trigger support.",
+    "policy": {
+      "class": "competitive",
+      "stadiums": ["westend"],
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-034",
+    "sourceId": "ACH-034",
+    "category": "Environmental",
+    "name": "Right on Schedule",
+    "condition": "Score while a train is passing.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "Verify stadium and event/trigger support.",
+    "policy": {
+      "class": "environmental",
+      "stadiums": ["westend"]
+    }
+  },
+  {
+    "id": "ACH-035",
+    "sourceId": "ACH-035",
+    "category": "Environmental",
+    "name": "Last Train Home",
+    "condition": "Score a stoppage-time winner at night.",
+    "hidden": true,
+    "status": "Cut",
+    "notes": "Verify stadium, night and stoppage-time event support.",
+    "policy": {
+      "class": "competitive",
+      "stadiums": ["westend"],
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-036",
+    "sourceId": "ACH-036",
+    "category": "Environmental",
+    "name": "Missed Connection",
+    "condition": "Hit both posts without scoring.",
+    "hidden": true,
+    "status": "Cut",
+    "notes": "Verify stadium and event/trigger support.",
+    "policy": {
+      "class": "competitive",
+      "stadiums": ["westend"],
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-037",
+    "sourceId": "ACH-037",
+    "category": "Environmental",
+    "name": "Express Service",
+    "condition": "Score within the opening 30 in-game seconds.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "Verify stadium and event/trigger support.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-038",
+    "sourceId": "ACH-038",
+    "category": "Environmental",
+    "name": "Return Ticket",
+    "condition": "Score immediately after the opposition scores, without losing possession.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "stadiums": ["westend"],
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-039",
+    "sourceId": "ACH-039",
+    "category": "Environmental",
+    "name": "Touch Grass",
+    "condition": "Spend 10 minutes in free practice.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify stadium and event/trigger support.",
+    "policy": {
+      "class": "training",
+      "stadiums": ["eastside"]
+    }
+  },
+  {
+    "id": "ACH-040",
+    "sourceId": "ACH-040",
+    "category": "Environmental",
+    "name": "Atlanta Summer",
+    "condition": "Win a match in the rain.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify stadium and event/trigger support.",
+    "policy": {
+      "class": "competitive",
+      "stadiums": ["eastside"],
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-041-eastside",
+    "sourceId": "ACH-041",
+    "category": "Environmental",
+    "name": "Parkside Player",
+    "condition": "Win 10 matches in Candler Park.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "stadiums": ["eastside"],
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-041-school",
+    "sourceId": "ACH-041",
+    "category": "Environmental",
+    "name": "Friday Night Lights",
+    "condition": "Win 10 matches in Grant Park.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "stadiums": ["school"],
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-041-mill",
+    "sourceId": "ACH-041",
+    "category": "Environmental",
+    "name": "King of the Mill",
+    "condition": "Win 10 matches in Cabbagetown.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "stadiums": ["mill"],
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-041-westend",
+    "sourceId": "ACH-041",
+    "category": "Environmental",
+    "name": "Station Soccer",
+    "condition": "Win 10 matches in West End.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "stadiums": ["westend"],
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-041-southside",
+    "sourceId": "ACH-041",
+    "category": "Environmental",
+    "name": "Little League",
+    "condition": "Win 10 matches in Old 4th Ward.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "stadiums": ["southside"],
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-041-topdeck",
+    "sourceId": "ACH-041",
+    "category": "Environmental",
+    "name": "High Riser",
+    "condition": "Win 10 matches in Midtown.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "stadiums": ["topdeck"],
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-041-gulch",
+    "sourceId": "ACH-041",
+    "category": "Environmental",
+    "name": "Gulch Greatness",
+    "condition": "Win 10 matches in The Gulch.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "modeSpecific",
+      "stadiums": ["gulch"],
+      "modes": ["street"]
+    }
+  },
+  {
+    "id": "ACH-042",
+    "sourceId": "ACH-042",
+    "category": "Environmental",
+    "name": "Heavy Metal",
+    "condition": "Hit the crossbar three times in one match.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "Verify stadium and event/trigger support.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-045",
+    "sourceId": "ACH-045",
+    "category": "Arcade Madness",
+    "name": "Feeling Hot",
+    "condition": "Activate Burn Mode for the first time.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-046",
+    "sourceId": "ACH-046",
+    "category": "Arcade Madness",
+    "name": "Turf Burner",
+    "condition": "Score your first BURN goal.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-047",
+    "sourceId": "ACH-047",
+    "category": "Arcade Madness",
+    "name": "Absolute Inferno",
+    "condition": "Score three BURN goals in one match.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-048",
+    "sourceId": "ACH-048",
+    "category": "Arcade Madness",
+    "name": "Fight Fire With Fire",
+    "condition": "Score a BURN goal while the opposition is also in BURN mode.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-049",
+    "sourceId": "ACH-049",
+    "category": "Arcade Madness",
+    "name": "Fire Extinguisher",
+    "condition": "Save an opposition BURN shot.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-050",
+    "sourceId": "ACH-050",
+    "category": "Arcade Madness",
+    "name": "Physics is Phun",
+    "condition": "Score with a curved shot.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-051",
+    "sourceId": "ACH-051",
+    "category": "Arcade Madness",
+    "name": "Don't Mind Me",
+    "condition": "Curve a shot around a defender and score.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-052",
+    "sourceId": "ACH-052",
+    "category": "Arcade Madness",
+    "name": "Ping Pong",
+    "condition": "Score after the ball rebounds off both posts.",
+    "hidden": false,
+    "status": "Cut",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-053",
+    "sourceId": "ACH-053",
+    "category": "Arcade Madness",
+    "name": "Thunderbolt",
+    "condition": "Score a maximum-power shot from outside the box.",
+    "hidden": false,
+    "status": "Cut",
+    "notes": "Define compatibility with one-touch Arcade controls.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-054",
+    "sourceId": "ACH-054",
+    "category": "Arcade Madness",
+    "name": "Liquid Football",
+    "condition": "Complete 20 consecutive passes without losing possession.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-055",
+    "sourceId": "ACH-055",
+    "category": "Arcade Madness",
+    "name": "Can't Touch This",
+    "condition": "Dribble past four opposition players in one possession.",
+    "hidden": false,
+    "status": "Cut",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-056",
+    "sourceId": "ACH-056",
+    "category": "Arcade Madness",
+    "name": "Frame Perfect",
+    "condition": "Score an airborne first-touch goal.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-057",
+    "sourceId": "ACH-057",
+    "category": "Against All Odds",
+    "name": "It's Not Over",
+    "condition": "Win after trailing by 2 goals.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-058",
+    "sourceId": "ACH-058",
+    "category": "Against All Odds",
+    "name": "Istanbul",
+    "condition": "Win after trailing by 3 goals.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-059",
+    "sourceId": "ACH-059",
+    "category": "Against All Odds",
+    "name": "Never Say Die",
+    "condition": "Equalize after being down by 2 goals.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify rules and gameplay event support.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-060",
+    "sourceId": "ACH-060",
+    "category": "Against All Odds",
+    "name": "Fergie Time",
+    "condition": "Score a winning goal in stoppage time.",
+    "hidden": false,
+    "status": "Cut",
+    "notes": "Verify rules and gameplay event support.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-061",
+    "sourceId": "ACH-061",
+    "category": "Against All Odds",
+    "name": "Giant Killer",
+    "condition": "Beat a team rated two stars higher than yours.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-062",
+    "sourceId": "ACH-062",
+    "category": "Against All Odds",
+    "name": "I Didn't Hear No Bell",
+    "condition": "Win after receiving a yellow card.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify rules and gameplay event support.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-063",
+    "sourceId": "ACH-063",
+    "category": "Against All Odds",
+    "name": "Park the Bus",
+    "condition": "Defend a one-goal lead for an entire half.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-064",
+    "sourceId": "ACH-064",
+    "category": "Against All Odds",
+    "name": "Smash and Grab",
+    "condition": "Win with fewer than 25% possession.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-065",
+    "sourceId": "ACH-065",
+    "category": "Against All Odds",
+    "name": "One Shot, One Kill",
+    "condition": "Win with exactly one shot.",
+    "hidden": false,
+    "status": "Cut",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-066",
+    "sourceId": "ACH-066",
+    "category": "Against All Odds",
+    "name": "The Great Escape",
+    "condition": "Save a penalty while leading by 1 goal.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-067",
+    "sourceId": "ACH-067",
+    "category": "Against All Odds",
+    "name": "Unbreachable",
+    "condition": "Keep five clean sheets.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-068",
+    "sourceId": "ACH-068",
+    "category": "Against All Odds",
+    "name": "Invincible",
+    "condition": "Finish a season undefeated.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "seasonOnly": true,
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-069",
+    "sourceId": "ACH-069",
+    "category": "House Rules",
+    "name": "House Party",
+    "condition": "Complete a match in every Kick Off mode.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Define eligible roster, modes or maps at release.",
+    "policy": {
+      "class": "participation",
+      "customParticipation": true
+    }
+  },
+  {
+    "id": "ACH-070",
+    "sourceId": "ACH-070",
+    "category": "House Rules",
+    "name": "King Me",
+    "condition": "Win a King of the Hill match.",
+    "hidden": false,
+    "status": "Retired mode",
+    "notes": "Preserved from brainstorm; mode removed.",
+    "policy": {
+      "class": "modeSpecific"
+    }
+  },
+  {
+    "id": "ACH-071",
+    "sourceId": "ACH-071",
+    "category": "House Rules",
+    "name": "Property Developer",
+    "condition": "Score a goal at maximum King of the Hill multiplier.",
+    "hidden": false,
+    "status": "Retired mode",
+    "notes": "Preserved from brainstorm; mode removed.",
+    "policy": {
+      "class": "modeSpecific"
+    }
+  },
+  {
+    "id": "ACH-072",
+    "sourceId": "ACH-072",
+    "category": "House Rules",
+    "name": "The Floor Is Lava",
+    "condition": "Win an Air Balls match without attempting a grounded shot.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "modeSpecific",
+      "modes": ["airBalls"]
+    }
+  },
+  {
+    "id": "ACH-073",
+    "sourceId": "ACH-073",
+    "category": "House Rules",
+    "name": "Air Traffic Control",
+    "condition": "Score three headers in an Air Balls match.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "modeSpecific",
+      "modes": ["airBalls"]
+    }
+  },
+  {
+    "id": "ACH-074",
+    "sourceId": "ACH-074",
+    "category": "House Rules",
+    "name": "Last Man Standing",
+    "condition": "Win Survival after losing four outfield players.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "modeSpecific",
+      "modes": ["survival"]
+    }
+  },
+  {
+    "id": "ACH-075",
+    "sourceId": "ACH-075",
+    "category": "House Rules",
+    "name": "Less Is More",
+    "condition": "Score while at maximum Survival player disadvantage.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "modeSpecific",
+      "modes": ["survival"]
+    }
+  },
+  {
+    "id": "ACH-076",
+    "sourceId": "ACH-076",
+    "category": "House Rules",
+    "name": "From Downtown",
+    "condition": "Score a doubled goal in Long Range.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "modeSpecific",
+      "modes": ["longRange"]
+    }
+  },
+  {
+    "id": "ACH-077",
+    "sourceId": "ACH-077",
+    "category": "House Rules",
+    "name": "No Trespassing",
+    "condition": "Win Long Range exclusively with goals from outside the box.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "modeSpecific",
+      "modes": ["longRange"]
+    }
+  },
+  {
+    "id": "ACH-078",
+    "sourceId": "ACH-078",
+    "category": "House Rules",
+    "name": "Five Alive",
+    "condition": "Win First to 5 without conceding.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "modeSpecific",
+      "modes": ["firstToFive"]
+    }
+  },
+  {
+    "id": "ACH-079",
+    "sourceId": "ACH-079",
+    "category": "House Rules",
+    "name": "Small Sided, Big Heart",
+    "condition": "Win a 3v3 match.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "modeSpecific",
+      "modes": ["street"]
+    }
+  },
+  {
+    "id": "ACH-080",
+    "sourceId": "ACH-080",
+    "category": "House Rules",
+    "name": "Cool Under Pressure",
+    "condition": "Convert every penalty in a winning shootout.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "modeSpecific",
+      "modes": ["penaltyShootout"]
+    }
+  },
+  {
+    "id": "ACH-081",
+    "sourceId": "ACH-081",
+    "category": "Road to Glory",
+    "name": "Matchday One",
+    "condition": "Play your first season fixture.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify season tracking and eligibility.",
+    "policy": {
+      "class": "participation",
+      "seasonOnly": true
+    }
+  },
+  {
+    "id": "ACH-082",
+    "sourceId": "ACH-082",
+    "category": "Road to Glory",
+    "name": "The Long Haul",
+    "condition": "Complete your first season.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify season tracking and eligibility.",
+    "policy": {
+      "class": "participation",
+      "seasonOnly": true
+    }
+  },
+  {
+    "id": "ACH-083",
+    "sourceId": "ACH-083",
+    "category": "Road to Glory",
+    "name": "Moving On Up",
+    "condition": "Earn your first promotion.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify season tracking and eligibility.",
+    "policy": {
+      "class": "competitive",
+      "seasonOnly": true,
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-084",
+    "sourceId": "ACH-084",
+    "category": "Road to Glory",
+    "name": "Started From the Bottom",
+    "condition": "Reach Division 5 from Beginners",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify season tracking and eligibility.",
+    "policy": {
+      "class": "competitive",
+      "seasonOnly": true,
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-085",
+    "sourceId": "ACH-085",
+    "category": "Road to Glory",
+    "name": "Champions",
+    "condition": "Finish a season in first place.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify season tracking and eligibility.",
+    "policy": {
+      "class": "competitive",
+      "seasonOnly": true,
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-086",
+    "sourceId": "ACH-086",
+    "category": "Road to Glory",
+    "name": "Dynasty",
+    "condition": "Win three consecutive league titles.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify season tracking and eligibility.",
+    "policy": {
+      "class": "competitive",
+      "seasonOnly": true,
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-087",
+    "sourceId": "ACH-087",
+    "category": "Road to Glory",
+    "name": "Golden Boot",
+    "condition": "Finish a season with the league's top scorer.",
+    "hidden": false,
+    "status": "Review",
+    "notes": "Verify season tracking and eligibility.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-088",
+    "sourceId": "ACH-088",
+    "category": "Road to Glory",
+    "name": "Golden Glove",
+    "condition": "Finish a season with the most clean sheets.",
+    "hidden": false,
+    "status": "Review",
+    "notes": "Verify season tracking and eligibility.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-089",
+    "sourceId": "ACH-089",
+    "category": "Road to Glory",
+    "name": "Fortress",
+    "condition": "Win every home match in a season.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify season tracking and eligibility.",
+    "policy": {
+      "class": "competitive",
+      "seasonOnly": true,
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-090",
+    "sourceId": "ACH-090",
+    "category": "Road to Glory",
+    "name": "Road Warriors",
+    "condition": "Win every away match in a season.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify season tracking and eligibility.",
+    "policy": {
+      "class": "competitive",
+      "seasonOnly": true,
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-091",
+    "sourceId": "ACH-091",
+    "category": "Road to Glory",
+    "name": "Who's Available Tonight?",
+    "condition": "Win a match despite at least three pre-match player absences.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify season tracking and eligibility.",
+    "policy": {
+      "class": "competitive",
+      "seasonOnly": true,
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-092",
+    "sourceId": "ACH-092",
+    "category": "Road to Glory",
+    "name": "Club Historian",
+    "condition": "Complete ten seasons.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Verify season tracking and eligibility.",
+    "policy": {
+      "class": "participation",
+      "seasonOnly": true
+    }
+  },
+  {
+    "id": "ACH-093",
+    "sourceId": "ACH-093",
+    "category": "Ridiculous Ones",
+    "name": "Calculated.",
+    "condition": "Score an accidental goal from a clearance.",
+    "hidden": true,
+    "status": "Cut",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-094",
+    "sourceId": "ACH-094",
+    "category": "Ridiculous Ones",
+    "name": "Agent of Chaos",
+    "condition": "Score an own goal.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-095",
+    "sourceId": "ACH-095",
+    "category": "Ridiculous Ones",
+    "name": "Wrong Way, Mate",
+    "condition": "Score two own goals in one match.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-096",
+    "sourceId": "ACH-096",
+    "category": "Ridiculous Ones",
+    "name": "Woodwork Enthusiast",
+    "condition": "Hit the woodwork five times in a match without scoring.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-097",
+    "sourceId": "ACH-097",
+    "category": "Ridiculous Ones",
+    "name": "Have a Word, Ref",
+    "condition": "Commit 5 fouls in one match.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "Verify rules and gameplay event support.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-098",
+    "sourceId": "ACH-098",
+    "category": "Ridiculous Ones",
+    "name": "Early Bath",
+    "condition": "Receive a yellow card in the first five minutes.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "Verify rules and gameplay event support.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-099",
+    "sourceId": "ACH-099",
+    "category": "Ridiculous Ones",
+    "name": "Tactical Mastermind",
+    "condition": "Change formation five times in one match.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-100",
+    "sourceId": "ACH-100",
+    "category": "Ridiculous Ones",
+    "name": "Card Collector",
+    "condition": "Receive a yellow card with every starting outfield player.",
+    "hidden": true,
+    "status": "Cut",
+    "notes": "Verify rules and gameplay event support.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-101",
+    "sourceId": "ACH-101",
+    "category": "Ridiculous Ones",
+    "name": "Ball Ball Ball",
+    "condition": "Kick the ball into touch ten times.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-102",
+    "sourceId": "ACH-102",
+    "category": "Ridiculous Ones",
+    "name": "Personal Space",
+    "condition": "Have the same player tackled five times.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-103",
+    "sourceId": "ACH-103",
+    "category": "Ridiculous Ones",
+    "name": "That Was Fun",
+    "condition": "Draw 0–0.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-104",
+    "sourceId": "ACH-104",
+    "category": "Ridiculous Ones",
+    "name": "Participation Trophy",
+    "condition": "Lose a match by ten goals.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-105",
+    "sourceId": "ACH-105",
+    "category": "Ridiculous Ones",
+    "name": "Is This Thing On?",
+    "condition": "Miss every penalty in a shootout.",
+    "hidden": true,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "modeSpecific",
+      "modes": ["penaltyShootout"]
+    }
+  },
+  {
+    "id": "ACH-106",
+    "sourceId": "ACH-106",
+    "category": "Ridiculous Ones",
+    "name": "Professional Time Waster",
+    "condition": "Maintain possession with your goalkeeper for 30 real seconds.",
+    "hidden": true,
+    "status": "Cut",
+    "notes": "",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-107",
+    "sourceId": "ACH-107",
+    "category": "Ridiculous Ones",
+    "name": "Weather Enjoyer",
+    "condition": "Play in every weather condition.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "participation"
+    }
+  },
+  {
+    "id": "ACH-108",
+    "sourceId": "ACH-108",
+    "category": "Ridiculous Ones",
+    "name": "Night Shift",
+    "condition": "Play ten matches at night.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "participation"
+    }
+  },
+  {
+    "id": "ACH-109",
+    "sourceId": "ACH-109",
+    "category": "Ridiculous Ones",
+    "name": "Tourist",
+    "condition": "Play on all 6 classic pitches.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Define eligible roster, modes or maps at release.",
+    "policy": {
+      "class": "participation"
+    }
+  },
+  {
+    "id": "ACH-110",
+    "sourceId": "ACH-110",
+    "category": "Ridiculous Ones",
+    "name": "Frequent Flyer",
+    "condition": "Play at every stadium in every time-of-day setting.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Define eligible roster, modes or maps at release.",
+    "policy": {
+      "class": "participation"
+    }
+  },
+  {
+    "id": "ACH-111",
+    "sourceId": "ACH-111",
+    "category": "Completionists",
+    "name": "Back to School",
+    "condition": "Complete the Candler Park tutorial.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "training"
+    }
+  },
+  {
+    "id": "ACH-112",
+    "sourceId": "ACH-112",
+    "category": "Completionists",
+    "name": "Training Ground Merchant",
+    "condition": "Complete every individual drill.",
+    "hidden": false,
+    "status": "Cut",
+    "notes": "",
+    "policy": {
+      "class": "training"
+    }
+  },
+  {
+    "id": "ACH-113",
+    "sourceId": "ACH-113",
+    "category": "Completionists",
+    "name": "Equal Opportunity",
+    "condition": "Win a match with every playable club.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Define eligible roster, modes or maps at release.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-114",
+    "sourceId": "ACH-114",
+    "category": "Completionists",
+    "name": "Know Your Enemy",
+    "condition": "Defeat every rival club as TBFC.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Define eligible roster, modes or maps at release.",
+    "policy": {
+      "class": "competitive",
+      "halfMinutes": [2, 3.5, 5]
+    }
+  },
+  {
+    "id": "ACH-115",
+    "sourceId": "ACH-115",
+    "category": "Completionists",
+    "name": "Arcade Addict",
+    "condition": "Complete 100 matches.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "",
+    "policy": {
+      "class": "participation"
+    }
+  },
+  {
+    "id": "ACH-116",
+    "sourceId": "ACH-116",
+    "category": "Completionists",
+    "name": "The Ultimate Turf Burner",
+    "condition": "Unlock every other achievement.",
+    "hidden": false,
+    "status": "Approved",
+    "notes": "Define eligible roster, modes or maps at release.",
+    "policy": {
+      "class": "participation"
+    }
+  }
+]

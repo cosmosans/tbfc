@@ -2,6 +2,7 @@ import {parkBeatAt} from './candlerParkIntro'
 import {millBeatAt,millSwitchTimes} from './cabbagetownIntro'
 import blast from './audio/burner-blast.wav?url'
 import burnReady from './audio/burn-mode-ready.mp3?url'
+import challengeUnlock from './audio/challenge-unlock.mp3?url'
 import keeperSave from './audio/keeper-save.wav?url'
 import post from './audio/post-hit.mp3?url'
 import cheer from './audio/goal-crowd-immediate.mp3?url'
@@ -22,7 +23,7 @@ import open from './audio/06_UI_Menu_Open.wav?url'
 import close from './audio/07_UI_Menu_Close.wav?url'
 
 type MenuCue='nav'|'success'|'open'|'close'
-const recordings={nearGoal1,nearGoal2,blast,burnReady,keeperSave,post,nav,success,open,close,stadium,goal,cheer,whistle,kick1,kick2,kick3,kick4,tackle}
+const recordings={nearGoal1,nearGoal2,blast,burnReady,challengeUnlock,keeperSave,post,nav,success,open,close,stadium,goal,cheer,whistle,kick1,kick2,kick3,kick4,tackle}
 type Impact='post'|'bar'|'board'|'bounce'|'net'
 export type IntroVenue='oldFourthWard'|'midtown'|'candlerPark'|'cabbagetown'|'grantPark'|'westend'|'generic'
 type IntroCue='diamondMix'|'midtownMix'|'parkAmbience'|'parkSong'|'millCity'|'millBeat'|'train'|'introBeat'|'introTraffic'|'grantPark'|'kachunk'
@@ -212,6 +213,22 @@ export class MatchAudio {
   source.buffer=buffer;source.connect(this.menuBus!)
   source.onended=()=>{source.disconnect();if(this.menuVoice===source)this.menuVoice=undefined}
   this.menuVoice=source;source.start()
+ }
+ challengeUnlock(){
+  const silent=()=>{}
+  if(this.muted||document.hidden)return silent
+  this.unlock()
+  const ctx=this.ctx,buffer=this.buffers.get('challengeUnlock')
+  if(!ctx||!buffer||ctx.state!=='running')return silent
+  const source=ctx.createBufferSource()
+  source.buffer=buffer
+  // UI bus stays audible over paused/full-time screens and follows SFX mute.
+  // Keep it separate from menuVoice so navigating does not cut off the fanfare.
+  source.connect(this.menuBus!)
+  let ended=false
+  source.onended=()=>{ended=true;source.disconnect()}
+  source.start()
+  return ()=>{if(!ended){ended=true;source.stop();source.disconnect()}}
  }
  goalFire(){
   this.play('goal',.14)

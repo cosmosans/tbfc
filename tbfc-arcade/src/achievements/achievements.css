@@ -1,0 +1,487 @@
+.achievement-eligibility {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #e8edf1;
+  max-width: 52rem;
+  margin: 0.65rem auto;
+  text-align: center;
+}
+.achievement-eligibility[data-state="enabled"] {
+  color: #9ce2ad;
+}
+.achievement-eligibility[data-state="limited"] {
+  color: #ffcf81;
+}
+#main-menu[data-screen="achievements"] {
+  display: block;
+}
+#main-menu[data-screen="achievements"] #menu-title {
+  text-shadow: 2px 2px 2px #000000;
+  color: var(--burner-orange);
+}
+#main-menu[data-screen="achievements"] .menu-shell {
+  width: min(94vw, 1400px);
+  zoom: 1;
+  padding: 2rem 0;
+}
+.achievement-list {
+  width: 100%;
+}
+.achievement-summary {
+  margin: 1rem 0 1.5rem;
+}
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  text-align: left;
+}
+.achievement-grid .challenge-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: 1rem;
+  background: #161616;
+  border: 2px solid #513728;
+}
+.challenge-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+  min-width: 0;
+}
+.achievement-grid h2 {
+  margin: 0;
+  font:
+    1.25rem/1.15 Upheaval,
+    monospace;
+  color: var(--burner-orange);
+  overflow-wrap: anywhere;
+}
+.achievement-list p {
+  font: 1rem/1.45 var(--ui-font);
+}
+.achievement-grid .challenge-card p {
+  margin: 0;
+  color: white;
+  font: 0.9rem/1.4 var(--ui-font);
+}
+.challenge-requirements {
+  display: none;
+  font: 0.875rem/1.5 var(--ui-font);
+}
+.challenge-progress {
+  position: relative;
+  margin-top: 0.4rem;
+  min-width: 0;
+}
+.challenge-progress-count {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 0.45rem;
+  color: white;
+  font:
+    1rem/1 Upheaval,
+    monospace;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.challenge-progress progress {
+  display: block;
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 1.8rem;
+  border: 1px solid var(--burner-orange);
+  border-radius: 0;
+  background: #161616;
+  color: var(--burner-orange);
+  accent-color: var(--burner-orange);
+  overflow: hidden;
+}
+.challenge-progress progress::-webkit-progress-bar {
+  background: #161616;
+}
+.challenge-progress progress::-webkit-progress-value {
+  background: var(--burner-orange);
+}
+.challenge-progress progress::-moz-progress-bar {
+  background: var(--burner-orange);
+}
+.challenge-requirements summary {
+  cursor: pointer;
+  color: #ffcf81;
+}
+.challenge-requirements ul {
+  padding-left: 1.2rem;
+}
+@media (max-width: 1200px) {
+  .achievement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .achievement-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.achievement-results {
+  margin: 1rem auto;
+  padding: 1.2rem;
+  border: 2px solid var(--burner-orange);
+  background: #161616;
+  color: white;
+  max-height: 12rem;
+  max-width: 380px;
+  overflow: auto;
+}
+.achievement-results h3 {
+  margin: 0 !important;
+  color: #ebebeb;
+  font-size: 0.8rem !important;
+  font-family: "Oxanium", monospace !important;
+  letter-spacing: 3px;
+}
+.achievement-results p {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.challenge-complete-heading {
+  text-transform: uppercase;
+}
+.challenge-complete-item + .challenge-complete-item {
+  margin-top: 1rem;
+}
+
+.challenge-complete-name {
+  display: block;
+  font-weight: bold;
+  font-size: 1.5rem;
+  font-family: "Upheaval", monospace;
+  color: var(--burner-orange);
+}
+.achievement-results .challenge-complete-description {
+  margin: 0.35rem 0 0;
+}
+
+/* Positioning and lifecycle only; the popup's existing visual styles stay above. */
+.challenge-alert-host {
+  position: fixed;
+  inset: auto 1rem 2rem;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  width: min(380px, calc(100vw - 2rem));
+  max-width: none;
+  overflow: visible;
+  background: transparent;
+  color: white;
+  z-index: 10000;
+  pointer-events: none;
+  text-align: center;
+  font-family: var(--ui-font);
+  opacity: 1;
+}
+.challenge-alert-host::backdrop {
+  background: transparent;
+  pointer-events: none;
+}
+.challenge-alert-host .achievement-results {
+  margin: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+}
+
+/* Burn Burst: a tight ignition, pixel sparks, then quiet drifting embers. */
+.challenge-alert-host:not(.is-error) .achievement-results {
+  animation: challenge-burst-reveal var(--burst-enter)
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.challenge-alert-host:not(.is-error) .challenge-complete-name {
+  animation: challenge-name-stamp var(--burst-enter) ease-out both;
+}
+.challenge-burst-effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.challenge-burst-effects::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 6px solid #ff7b13;
+  box-shadow:
+    0 0 10px #ff6a00,
+    inset 0 0 8px #ffb12e;
+  clip-path: polygon(
+    0 12%,
+    4% 12%,
+    4% 0,
+    12% 7%,
+    22% 0,
+    31% 7%,
+    43% 0,
+    52% 5%,
+    63% 0,
+    75% 7%,
+    87% 0,
+    96% 10%,
+    100% 10%,
+    100% 90%,
+    95% 90%,
+    95% 100%,
+    82% 94%,
+    70% 100%,
+    58% 94%,
+    46% 100%,
+    34% 94%,
+    20% 100%,
+    7% 94%,
+    0 100%
+  );
+  animation: challenge-flame-rim calc(var(--burst-enter) + 250ms) ease-out both;
+}
+.challenge-burst-effects::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 4px);
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  background: #fff2ab;
+  box-shadow:
+    0 0 0 4px #ff9b21,
+    0 0 18px 6px var(--burner-orange);
+  animation: challenge-ignition var(--burst-enter) ease-out both;
+}
+.challenge-burst-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  background: #ffc44e;
+  box-shadow: 0 0 4px var(--burner-orange);
+  animation: challenge-spark calc(var(--burst-enter) + 250ms)
+    cubic-bezier(0.1, 0.7, 0.3, 1) var(--spark-delay) both;
+}
+.challenge-burst-spark:nth-child(3n) {
+  background: #fff0a3;
+  width: 6px;
+  height: 3px;
+}
+.challenge-burst-ember {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 5px;
+  background: #ff9b21;
+  box-shadow: 0 0 4px var(--burner-orange);
+  animation: challenge-ember var(--ember-duration, 1700ms) ease-out
+    var(--ember-delay) infinite both;
+}
+.challenge-alert-host.is-leaving .achievement-results {
+  animation: challenge-burn-away var(--burst-exit) ease-in both;
+}
+.challenge-alert-host.is-leaving .challenge-burst-effects::before,
+.challenge-alert-host.is-leaving .challenge-burst-spark,
+.challenge-alert-host.is-leaving .challenge-burst-ember {
+  display: none;
+}
+.challenge-alert-host.is-leaving .challenge-burst-effects::after {
+  animation: challenge-final-spark var(--burst-exit) ease-out both;
+}
+@keyframes challenge-burst-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.08, 0.06);
+    clip-path: inset(40% 20%);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(0.65, 0.1);
+    clip-path: inset(0);
+  }
+  72% {
+    transform: scale(1.025, 1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0);
+  }
+}
+@keyframes challenge-name-stamp {
+  0%,
+  45% {
+    opacity: 0;
+    transform: translateY(-6px) scale(1.08);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(2px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes challenge-flame-rim {
+  0%,
+  10% {
+    opacity: 0;
+    transform: scale(0.2, 0.1);
+  }
+  45% {
+    opacity: 0.9;
+    transform: scale(1, 1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03, 1.2);
+  }
+}
+@keyframes challenge-ignition {
+  0% {
+    opacity: 0;
+    transform: scale(0.25) rotate(45deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.6) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.5, 0.1);
+  }
+}
+@keyframes challenge-spark {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--spark-x), var(--spark-y)) scale(0.25);
+  }
+}
+@keyframes challenge-ember {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px);
+  }
+  20% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--ember-drift), -30px) scale(0.4);
+  }
+}
+@keyframes challenge-burn-away {
+  0% {
+    opacity: 1;
+    clip-path: inset(0);
+    filter: brightness(1);
+  }
+  55% {
+    opacity: 1;
+    clip-path: inset(30% 25%);
+    filter: brightness(1.5);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(50%);
+    filter: brightness(2);
+  }
+}
+@keyframes challenge-final-spark {
+  0% {
+    opacity: 0;
+    transform: scale(1.5, 0.4);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.8) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(45deg);
+  }
+}
+/* Save failures stay visually calm; they are not a celebration. */
+.challenge-alert-host.is-error.is-leaving {
+  opacity: 0;
+  transition: opacity var(--burst-exit);
+}
+.challenge-alert-host.is-error .achievement-results {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .challenge-alert-host .achievement-results,
+  .challenge-alert-host .challenge-complete-name,
+  .challenge-alert-host .challenge-unlock-badge {
+    animation: none !important;
+  }
+  .challenge-burst-effects {
+    display: none;
+  }
+  .challenge-alert-host.is-leaving {
+    opacity: 0;
+  }
+}
+
+.challenge-card-badge {
+  display: block;
+  width: 96px;
+  height: 96px;
+  max-width: 30%;
+  flex: 0 0 auto;
+  object-fit: contain;
+  margin: 0;
+}
+.challenge-complete-item.has-badge {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+  margin-top: 0.65rem;
+}
+.challenge-unlock-badge {
+  display: block;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+.challenge-alert-host:not(.is-error) .challenge-unlock-badge {
+  animation: challenge-name-stamp calc(var(--burst-enter) - 120ms) ease-out both;
+}
+.challenge-alert-host:not(.is-error) .has-badge .challenge-complete-name {
+  animation-duration: calc(var(--burst-enter) - 120ms);
+  animation-delay: 120ms;
+}
+.challenge-complete-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 420px) {
+  .challenge-complete-item.has-badge {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .challenge-unlock-badge {
+    width: 64px;
+    height: 64px;
+  }
+}

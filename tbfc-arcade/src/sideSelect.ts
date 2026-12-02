@@ -1,3 +1,6 @@
+import {contextForRules, type Context} from "./achievements/eligibility"
+import {indicatorElement} from "./achievements/ui"
+import {classicRules} from "./matchRules"
 import { readPlayerControlMode, setPlayerControlMode, toggleControlMode, controlModeLabel, matchControlMode, type ShootingMode } from "./shootingMode"
 import sideLegendTemplate from './templates/street/side-legend.html?raw'
 import {renderMarkup} from './templates/renderMarkup'
@@ -13,7 +16,7 @@ const colors=['#e67732','#1987c4','#229621','#d62828','#9344ae','#168779']
 export function playerColor(number:number){return colors[(number-1)%colors.length]}
 
 export type Seat = { device:number; side:-1|1; number:number; actor:number; controlMode:ShootingMode }
-export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock=false, initialSeats?:readonly Seat[], classicOnly=false):Promise<Seat[]|null>{
+export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock=false, initialSeats?:readonly Seat[], classicOnly=false, achievementContext:Context=contextForRules(classicRules())):Promise<Seat[]|null>{
  const root=document.createElement('section')
  root.id='team-select'
  root.className='side-select'
@@ -76,6 +79,9 @@ export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock
   audio.menu('nav');paint()
  }
  function paint(){
+  root.querySelector('.achievement-eligibility')?.remove()
+  const humans:number[]=[...new Set([...sides.values()].filter(s=>s!==0).map(s=>s===-1?0:1))]
+  root.querySelector('.ts-wrap')!.append(indicatorElement({...achievementContext,humanTeams:humans,aiTeams:[0,1].filter(t=>!humans.includes(t))}))
   for(const [device,badge] of badges)if(!sides.has(device)){
    badge.remove();badges.delete(device)
   }

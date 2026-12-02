@@ -36,7 +36,7 @@
   </section>
 </template>
 <template id="options">
-  <div class="ft-pause-page">
+  <div class="ft-pause-page ft-pause-match">
     <section class="ft-options" aria-label="Tutorial Options">
       <h2>FIRST TOUCH · PAUSED</h2>
       <nav class="ft-pause-actions" aria-label="Pause Menu">
@@ -44,11 +44,12 @@
         <button data-open-chapters>Chapters</button>
         <button data-exit>Return to Practice</button>
       </nav>
+      <div class="picker-hints menu-legend controller-legend">
+        <span><span data-glyph="Arrows|LS"></span> Move</span>
+        <span><span data-glyph="Enter|A"></span> Select</span>
+        <span><span data-glyph="Esc|B"></span> Resume</span>
+      </div>
     </section>
-    <div class="picker-hints menu-legend controller-legend">
-      <span><span data-glyph="Enter|A"></span> Select</span>
-      <span><span data-glyph="Esc|B"></span> Resume</span>
-    </div>
   </div>
 </template>
 <template id="options-chapters">

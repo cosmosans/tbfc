@@ -2,7 +2,8 @@ import { renderMarkup } from "./templates/renderMarkup";
 import { mountModeCarousel } from "./modeCarousel";
 import modeLegendTemplate from "./templates/street/mode-legend.html?raw";
 import modeSelectTemplate from "./templates/street/mode-select.html?raw";
-import teamSizeDotTemplate from "./templates/street/team-size-dot.html?raw";
+import streetThreeArt from "./art/mode-cards/street-3v3.png";
+import streetFiveArt from "./art/mode-cards/street-5v5.png";
 import teamSizeCardTemplate from "./templates/street/team-size-card.html?raw";
 import teamSizeTemplate from "./templates/street/team-size.html?raw";
 import courtSwatchTemplate from "./templates/street/court-swatch.html?raw";
@@ -309,7 +310,7 @@ export function selectStreetSize(preferences = readStreetPreferences()) {
           renderMarkup(teamSizeCardTemplate, {
             n: n,
             selected: n === preferences.teamSize,
-            playerDots: teamSizeDotTemplate.slice(0, -1).repeat(n),
+            teamArt: n === 3 ? streetThreeArt : streetFiveArt,
             n_4: n,
             n_5: n,
             n_6: n,

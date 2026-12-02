@@ -68,7 +68,8 @@
   outline: 0;
   z-index: 2;
 }
-#lineup button:not(.lu-marker):where(:not(.controller-legend button)):focus::after {
+#lineup
+  button:not(.lu-marker):where(:not(.controller-legend button)):focus::after {
   content: "";
   position: absolute;
   inset: -4px;
@@ -119,7 +120,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #lineup button:not(.lu-marker):where(:not(.controller-legend button)):focus::after,
+  #lineup
+    button:not(.lu-marker):where(:not(.controller-legend button)):focus::after,
   .lu-portrait .lu-avatar {
     animation: none;
   }
@@ -127,7 +129,7 @@
 .lu-heading small,
 .lu-player small,
 .lu-bench small {
-  color: #ffab7b;
+  color: #ed7029;
   font-size: 14px;
 }
 .lu-form {
@@ -369,7 +371,7 @@
   margin: 4px 0;
 }
 .lu-details small {
-  color: #ffab7b;
+  color: #ed7029;
 }
 .lu-portrait {
   display: grid;
@@ -470,7 +472,7 @@
     monospace;
 }
 #lineup .lu-bench-head small {
-  color: #ffab7b;
+  color: #ed7029;
 }
 .lu-bench-head .lu-rule[hidden] {
   display: none;
@@ -693,6 +695,9 @@
   box-sizing: border-box;
   border: 1px solid var(--club);
   background: #080606;
+}
+#lu-chem-label {
+  margin-right: 32px;
 }
 .lu-chem-meter i {
   display: block;

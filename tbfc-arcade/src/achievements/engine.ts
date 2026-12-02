@@ -1,0 +1,165 @@
+import seed from './seed.json' with {type:'json'};
+import {expansionDefinitions, evaluateExpansion, freshPerformance} from './expansion.ts';
+import {masteryRequirements} from './mastery.ts';
+import type {AirFinish} from '../airBalls.ts';
+import type {Kick, Side} from '../shootoutRules.ts';
+import {eligible, invalidate, releaseModes, releaseStadiums, type Context, type Policy} from './eligibility.ts';
+
+export const storageKey = 'tbfc.achievements.v1';
+const liveIds = [1,2,4,5,6,8,12,13,15,23,24,30,31,37,40,41,46,47,48,50,57,58,59,61,62,64,67,69,73,74,76,77,78,79,81,94,95,96,97,103,104,107,108,109,110,115];
+export const definitions = [...seed.map(d => ({...d, policy:d.policy as Policy,
+  live:d.status === 'Approved' && liveIds.includes(Number(d.sourceId.slice(4)))})), ...expansionDefinitions];
+export type State = {version:1; counters:Record<string,number>; unlocked:Record<string,string>; processedMatches:Record<string,true>; liveCounters?:Record<string,Record<string,number>>};
+export type Storage = Pick<globalThis.Storage,'getItem'|'setItem'>;
+export const emptyState = (): State => ({version:1,counters:{},unlocked:{},processedMatches:{}});
+export function readState(storage: Storage): State {
+  const raw = storage.getItem(storageKey);
+  if (!raw) return emptyState();
+  const data = JSON.parse(raw) as State;
+  if (data.version !== 1 || !data.counters || !data.unlocked || !data.processedMatches ||
+    Object.values(data.counters).some(n => !Number.isFinite(n) || n < 0) ||
+    Object.values(data.unlocked).some(v => typeof v !== 'string') ||
+    Object.values(data.processedMatches).some(v => v !== true) ||
+    (data.liveCounters !== undefined && (!data.liveCounters || typeof data.liveCounters !== 'object' || Object.values(data.liveCounters).some(receipt => !receipt || typeof receipt !== 'object' || Object.values(receipt).some(n => !Number.isFinite(n) || n < 0))))) throw new Error('Challenge save could not be read. Existing progress has been preserved.');
+  return data;
+}
+export type Goal = {id:string; team:number; playerTeam:number; player:string; assist?:string; ownGoal:boolean; kind:'open'|'penalty'|'freeKick'|'unknown'; minute:number; points:number; burn?:boolean; bothBurn?:boolean; curved?:boolean; header?:boolean; finish?:AirFinish; outsideBox?:boolean};
+export type Result = {score:[number,number]; clubs:[string,string]; stars:[number,number]; starters:[string[],string[]]; weather:string; time:string; teamSize:number; targetScore:number; yellow:number[]; fouls:number[]; woodwork:number[]; possession:number[]; eliminations:number[]; shootout?:{kicks:Kick[];first:Side;limit:3|5|7}};
+// Only irreversible event conditions can unlock before the final whistle.
+// Wins, clean sheets, exact final scores, and a whole foul-free match wait.
+const immediateIds = new Set([
+  'ACH-002','ACH-004','ACH-005','ACH-006','ACH-008','ACH-015','ACH-023','ACH-024',
+  'ACH-030','ACH-031','ACH-037','ACH-046','ACH-047','ACH-048','ACH-050','ACH-059',
+  'ACH-073','ACH-076','ACH-094','ACH-095','ACH-097',
+  'EXP-ROCKET-MAN','EXP-011','EXP-018','EXP-043','EXP-044','EXP-053','EXP-054',
+  'EXP-055','EXP-057','EXP-059','EXP-061','EXP-088','EXP-090','EXP-091','EXP-094',
+  'EXP-099','EXP-105','EXP-111','EXP-141',
+]);
+const liveCounterKeys = new Set(['goals','exp:snow-slide-metres']);
+export function beginMatch(context: Context) {
+  const c:Context = structuredClone(context);
+  const goals:Goal[] = [], events = new Set<string>(), roof = [0,0];
+  const performance = freshPerformance();
+  let activeSeconds=0;
+  const formationChangedAt=[-Infinity,-Infinity];
+  let closed = false, dirty = false;
+  return {
+    context:c,
+    invalidate:(change:Parameters<typeof invalidate>[1]) => invalidate(c,change),
+    abandon:() => {closed=true;},
+    goal(g: Goal) {if (!closed && !c.replay && !events.has(g.id)) {dirty=true;events.add(g.id);goals.push({...g});performance.saveRuns[1-g.team]=0;
+      if(activeSeconds-formationChangedAt[1-g.team]<=60)performance.concededAfterFormation[1-g.team]=true;
+    }},
+    advanceActiveTime(seconds:number) {if(!closed && !c.replay && Number.isFinite(seconds) && seconds>0)activeSeconds+=seconds;},
+    formationChanged(team:number) {if(!closed && !c.replay && [0,1].includes(team))formationChangedAt[team]=activeSeconds;},
+    action(id:string, team:number, player:string, kind:'tackles'|'fouls'|'saves') {
+      if(closed || c.replay || ![0,1].includes(team) || events.has(id))return;
+      dirty=true;events.add(id);performance[kind][team][player]=(performance[kind][team][player]??0)+1;
+      if(kind==='saves')performance.bestSaveRuns[team]=Math.max(performance.bestSaveRuns[team],++performance.saveRuns[team]);
+    },
+    slide(team:number, metres:number) {
+      if(!closed && !c.replay && c.mode==='snowpocalypse' && c.humanTeams.includes(team) && Number.isFinite(metres) && metres>0){const before=performance.sliding[team];performance.sliding[team]+=metres;if(Math.floor(before)!==Math.floor(performance.sliding[team]))dirty=true;}
+    },
+    roof(id:string, team:number) {if (!closed && !c.replay && !events.has(id) && [0,1].includes(team)) {dirty=true;events.add(id);roof[team]++;}},
+    checkLive(storage: Storage, r: Result, force=false): {unlocked:string[]; saved:boolean; error?:string} {
+      if(!dirty && !force)return {unlocked:[],saved:true};
+      dirty=false;
+      return this.finish(storage,r,false);
+    },
+    finish(storage: Storage, r: Result, completed=true): {unlocked:string[]; saved:boolean; error?:string} {
+      if (closed) return {unlocked:[],saved:true};
+      try {
+        const next = structuredClone(readState(storage));
+        const before = JSON.stringify(next);
+        if (next.processedMatches[c.matchId]) {closed=true;return {unlocked:[],saved:true};}
+        const candidates = new Set<string>();
+        const offer = (id:number|string, condition=true) => {
+          const key=typeof id==='number'?`ACH-${String(id).padStart(3,'0')}`:id;
+          if(condition && (completed || immediateIds.has(key)))candidates.add(key);
+        };
+        const totals:Record<string,number>={};
+        const add = (key:string, n=1) => {
+          if(!completed && !liveCounterKeys.has(key))return next.counters[key]??0;
+          if(liveCounterKeys.has(key)) {
+            totals[key]=(totals[key]??0)+n;
+            const receipts=next.liveCounters??={};
+            const receipt=receipts[c.matchId]??={};
+            const delta=Math.max(0,totals[key]-(receipt[key]??0));
+            if(delta>0)receipt[key]=totals[key];
+            next.counters[key]=(next.counters[key]??0)+delta;
+            return next.counters[key]??0;
+          }
+          return next.counters[key]=(next.counters[key]??0)+n;
+        };
+        const count = (key:string) => next.counters[key]??0;
+        if (eligible(c,{class:'participation'})) {
+          offer(1);offer(115,add('matches')>=100);offer(81,!!c.seasonSaveId);
+          add(`weather:${r.weather}`);offer(107,['Sun','Clouds','Rain','Snow'].every(w=>count(`weather:${w}`)>0));
+          if(r.time==='Night')offer(108,add('night')>=10);
+          add(`stadium:${c.stadium}`);add(`visit:${c.stadium}:${r.time}`);
+          offer(109,releaseStadiums.every(s=>count(`stadium:${s}`)>0));
+          offer(110,[...releaseStadiums,'gulch'].every(s=>['Day','Evening','Night'].every(t=>count(`visit:${s}:${t}`)>0)));
+        }
+        if (eligible(c,{class:'participation',customParticipation:true}) && !c.seasonSaveId) {
+          add(`mode:${c.mode}`);offer(69,releaseModes.every(m=>count(`mode:${m}`)>0));
+        }
+        for (const team of c.humanTeams) {
+          evaluateExpansion(c,r,goals,team,performance,add,count,offer,completed);
+          const rival=1-team, win=r.score[team]>r.score[rival];
+          const attacking=goals.filter(g=>g.team===team && g.playerTeam===team && !g.ownGoal);
+          const own=goals.filter(g=>g.playerTeam===team && g.ownGoal);
+          if(eligible(c,{class:'environmental',stadiums:['topdeck']})) {offer(30,roof[team]>=1);offer(31,roof[team]>=3);}
+          if (eligible(c,{class:'competitive'})) {
+            const total=add('goals',attacking.length);
+            offer(2,total>=1);offer(4,total>=100);offer(5,total>=300);
+            offer(6,attacking.some(g=>g.kind==='penalty'));
+            const byPlayer=new Map<string,number>(), assists=new Map<string,number>();
+            for(const g of attacking) {byPlayer.set(g.player,(byPlayer.get(g.player)??0)+1);if(g.assist)assists.set(g.assist,(assists.get(g.assist)??0)+1);}
+            offer(8,[...byPlayer.values()].some(n=>n>=3));offer(20,[...assists.values()].some(n=>n>=3));
+            offer(24,r.clubs[team]==='Turf Burners FC' && (byPlayer.get('José')??0)>=3);
+            offer(15,r.starters[team].length>0 && r.starters[team].every(p=>byPlayer.has(p)));
+            offer(23,r.clubs[team]==='Turf Burners FC' && attacking.some(g=>g.player==='Daniel' && g.curved));
+            offer(50,attacking.some(g=>g.curved));
+            const burns=attacking.filter(g=>g.burn);offer(46,burns.length>0);offer(47,burns.length>=3);offer(48,burns.some(g=>g.bothBurn));
+            offer(37,attacking.some(g=>g.minute<=.5));offer(94,own.length>=1);offer(95,own.length>=2);
+            offer(96,r.woodwork[team]>=5 && r.score[team]===0);offer(97,r.fouls[team]>=5);
+            const score=[0,0];let deficit=0, equalized=false;
+            for(const g of goals){score[g.team]+=g.points;deficit=Math.max(deficit,score[rival]-score[team]);if(deficit>=2 && score[team]===score[rival])equalized=true;}
+            offer(59,equalized);offer(57,win && deficit>=2);offer(58,win && deficit>=3);
+            if(r.score[rival]===0)offer(67,add('cleanSheets')>=5);
+            offer(12,win && r.score[rival]===0);offer(13,win && r.clubs[team]==='Turf Burners FC');
+            offer(40,win && r.weather==='Rain' && c.stadium==='eastside');
+            if(win){offer(`ACH-041-${c.stadium}`,add(`wins:${c.stadium}`)>=10);}
+            offer(61,win && r.stars[rival]-r.stars[team]>=2);offer(62,win && r.yellow[team]>0);
+            const possession=r.possession[team]+r.possession[rival];offer(64,win && possession>0 && r.possession[team]/possession<.25);
+            offer(103,r.score[0]===0 && r.score[1]===0);offer(104,r.score[rival]-r.score[team]>=10);
+          }
+          if(eligible(c,{class:'modeSpecific'})) {
+            offer(73,c.mode==='airBalls' && attacking.filter(g=>g.header).length>=3);
+            offer(74,c.mode==='survival' && win && r.eliminations[team]>=4);
+            offer(76,c.mode==='longRange' && attacking.some(g=>g.points===2));
+            offer(77,c.mode==='longRange' && win && attacking.length>0 && attacking.length===goals.filter(g=>g.team===team).length && attacking.every(g=>g.points===2));
+            offer(78,c.mode==='firstToFive' && r.targetScore===5 && win && r.score[rival]===0);
+            offer(79,c.mode==='street' && r.teamSize===3 && win);
+            if(c.mode==='street' && c.stadium==='gulch' && win)offer('ACH-041-gulch',add('wins:gulch')>=10);
+          }
+        }
+        const unlocked:string[]=[];
+        for(const d of definitions)if(d.live && candidates.has(d.id) && eligible(c,d.policy) && !next.unlocked[d.id]) {next.unlocked[d.id]=new Date().toISOString();unlocked.push(d.id);}
+        for(const [id,requirements] of Object.entries(masteryRequirements)) {
+          const definition=definitions.find(d=>d.id===id)!;
+          if(eligible(c,definition.policy) && requirements.length>0 && requirements.every(required=>!!next.unlocked[required]) && !next.unlocked[id]) {
+            next.unlocked[id]=new Date().toISOString();unlocked.push(id);
+          }
+        }
+        // Each live award and its counter receipt commit together, so full time
+        // (or replaying a stable career fixture ID) cannot count the same goals twice.
+        if(completed){next.processedMatches[c.matchId]=true;delete next.liveCounters?.[c.matchId];}
+        const serialized=JSON.stringify(next);
+        if(serialized!==before)storage.setItem(storageKey,serialized);
+        if(completed)closed=true;
+        return {unlocked,saved:true};
+      } catch(error) {return {unlocked:[],saved:false,error:String(error)};}
+    },
+  };
+}

@@ -1,3 +1,4 @@
+import { loadingTipMarkup } from './loadingTipMarkup';
 import markup from "./loading.html?raw";
 import catalog from "./spriteCatalogData.json";
 import initialContent from "./loadingScreenData.json";
@@ -83,8 +84,8 @@ export function loadingScreen(
     photo.src = loadingImageUrl(image.file);
     photo.onerror = () => photo.remove();
   } else photo.remove();
-  view.querySelector(".menu-loading-tip p")!.textContent =
-    tip?.text ?? "Get ready for kick-off.";
+  view.querySelector(".menu-loading-tip p")!.innerHTML =
+    loadingTipMarkup(tip?.text ?? "Get ready for kick-off.");
   const runner = runners[Math.floor(Math.random() * runners.length)];
   const holder = view.querySelector<HTMLElement>(".menu-loading-runner")!;
   const sprite = document.createElement("div");

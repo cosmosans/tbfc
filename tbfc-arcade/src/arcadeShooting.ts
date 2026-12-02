@@ -74,7 +74,10 @@ export function calculateArcadeShot(c: ShotContext, tuning: ShootingTuning = def
   const random = seededRandom(c.seed), forward = Math.max(.1, c.goalX - c.origin.x);
   const distance = Math.hypot(forward, c.origin.z), angle = forward / distance;
   const { power, intendedPower, powerCapacity, powerError, launchSpeed } = automaticShotPower(c);
-  const lanes = [-.78, -.4, 0, .4, .78].map(f => {
+  // Composed close finishes use more of the goal rather than feeding the
+  // keeper the same inset lane at every distance. Keep a margin inside the posts.
+  const corner = .78 + .12 * clamp((10 - distance) / 5) * clamp(c.finishing / 100);
+  const lanes = [-corner, -.4, 0, .4, corner].map(f => {
     const z = f * c.halfWidth;
     const obstruction = c.obstacles.reduce((total, o) => {
       const t = (o.x - c.origin.x) / forward;

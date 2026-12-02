@@ -128,7 +128,6 @@
 }
 .menu-early-access {
   padding: 0.45em 1.6em 0.45em 1.9em;
-  transform: scale(0.5);
   color: #fff2dc;
   background: linear-gradient(100deg, #8c300d, #c64b14 50%, #8c300d);
   clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
@@ -141,7 +140,7 @@
 }
 [data-screen="menu"] .menu-early-access {
   font-size: clamp(9px, 5cqw, 12px);
-  margin-top: -15px;
+  margin-top: -5px;
 }
 /* Clip the light sweep to the illustrated logo, including its transparent edges. */
 .menu-logo {
@@ -287,9 +286,25 @@ body:has(> .menu-broadcast) :is(#main-menu, #team-select, #lineup) {
 }
 
 /* Loading and its Debug preview share the same full-viewport component. */
-body #main-menu[data-screen="loading"]{background:#101a22;overflow:hidden;display:block}
-#main-menu:is([data-screen="loading"],[data-screen="loadingWorkshop"])::before{display:none}
-#main-menu[data-screen="loading"] .menu-shell{width:100%;height:100%;padding:0;margin:0;display:block;zoom:1}
+body #main-menu[data-screen="loading"] {
+  background: #101a22;
+  overflow: hidden;
+  display: block;
+}
+#main-menu:is(
+    [data-screen="loading"],
+    [data-screen="loadingWorkshop"]
+  )::before {
+  display: none;
+}
+#main-menu[data-screen="loading"] .menu-shell {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  display: block;
+  zoom: 1;
+}
 
 #main-menu[data-screen="changeLog"] {
   display: block;

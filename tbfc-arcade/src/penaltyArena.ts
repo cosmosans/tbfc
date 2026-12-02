@@ -1,7 +1,6 @@
 import { initialControlMode, readPlayerControlMode, type ShootingMode } from "./shootingMode";
-import { calculateArcadeShot } from "./arcadeShooting";
+import { automaticShotPower } from "./arcadeShooting";
 import { showKeeperDive } from "./keeperDive";
-import { CurveGesture } from "./burnCurve";
 import rivalReady from "./art/rival-keeper-ready.png?url";
 import seanBounceSouth from "./art/sean-keeper-bounce.png?url";
 import seanBounceNorth from "./art/sean-keeper-bounce-north.png?url";
@@ -55,6 +54,7 @@ type Arena = {
   controllers?: [number | null, number | null];
   controlModes?: [ShootingMode, ShootingMode];
   pause?: (kicks: Kick[]) => Promise<boolean>;
+  onKick?: (kicks: Kick[]) => void;
 };
 const clamp = T.MathUtils.clamp;
 function frame(actor: Actor, mode: number, column: number, row: number) {
@@ -110,8 +110,6 @@ function keeperPose(a: Actor, pose: KeeperPose, face: number, time: number) {
 export function playPenalties(a: Arena) {
   const defaultMode = initialControlMode, soloMode = readPlayerControlMode(1);
   let arcade = defaultMode === "arcade";
-  let curled = false;
-  const shotAcceleration = new T.Vector3(0, -4, 0);
   function keeperTexture(url: string) {
     const texture = new T.TextureLoader().load(url);
     texture.magFilter = texture.minFilter = T.NearestFilter;
@@ -332,7 +330,7 @@ export function playPenalties(a: Arena) {
       return;
     }
     if (
-      !arcade && e.code === "KeyH" &&
+      e.code === "KeyH" &&
       (!a.controllers || a.controllers[side] === -1) &&
       shooting &&
       phase === "ready" &&
@@ -353,7 +351,6 @@ export function playPenalties(a: Arena) {
       keys.add(e.code);
       if (arcade && shooting && (!a.controllers || a.controllers[side] === -1) && phase === "ready" && !paused && cut < 0 && !e.repeat &&
           ["Space", "KeyB", "KeyK"].includes(e.code)) {
-        curled = keys.has("KeyC");
         phase = "run"; age = 0;
       }
     } else keys.delete(e.code);
@@ -373,7 +370,7 @@ export function playPenalties(a: Arena) {
       b.setPointerCapture(e.pointerId);
       keys.add(b.dataset.key!);
       if (arcade && b.dataset.key === "Space" && shooting && phase === "ready" && !paused && end.hidden && cut < 0) {
-        curled = false; phase = "run"; age = 0;
+        phase = "run"; age = 0;
       }
     };
     b.onlostpointercapture = () => keys.delete(b.dataset.key!);
@@ -418,7 +415,7 @@ export function playPenalties(a: Arena) {
   function updateLegend() {
     legend.hidden = phase !== "ready" || (!shooting && !defending);
     if (shooting)
-      legend.innerHTML = arcade ? `<span>${padBadge("B")} Tap to Shoot</span><span>${padBadge("RB")} + ${padBadge("B")} Curved Shot</span>` : `<span>${padBadge("LS")} Aim</span><span>${padBadge("B")} Charge Shot</span><span>${padBadge("RB")} <span class="pk-reticle-action">${reticleHidden ? "Show" : "Hide"} Reticle</span></span>`;
+      legend.innerHTML = `<span>${padBadge("LS")} Aim</span><span>${padBadge("B")} ${arcade ? "Tap to Shoot" : "Charge Shot"}</span><span>${padBadge("RB")} <span class="pk-reticle-action">${reticleHidden ? "Show" : "Hide"} Reticle</span></span>`;
     else if (defending)
       legend.innerHTML = `<span>${padBadge("LS")} Move</span><span>${padBadge("B")} Dive</span>`;
     else legend.replaceChildren();
@@ -439,10 +436,7 @@ export function playPenalties(a: Arena) {
     last = performance.now(),
     reaction = 0,
     orderOffset = [0, 0];
-  const curveGesture = new CurveGesture();
-  let curveRate = 0,
-    aimStartZ = 0,
-    aimStartY = 0;
+
   const velocity = new T.Vector3(),
     p = a.ball.position,
     cam = new T.Vector3(),
@@ -712,9 +706,6 @@ export function playPenalties(a: Arena) {
     p.set(15, 0.16, 0);
     a.ball.visible = true;
     a.ball.scale.setScalar(0.36);
-    curveRate = 0;
-    curled = false;
-    shotAcceleration.set(0, arcade ? -17 : -4, 0);
     phase = "ready";
     age = 0;
     dive = -1;
@@ -761,6 +752,7 @@ export function playPenalties(a: Arena) {
       kicker: kicker.displayName,
       keeper: keeper.displayName,
     });
+    a.onKick?.(kicks.map(kick => ({...kick})));
     board();
     phase = "result";
     age = 0;
@@ -845,18 +837,14 @@ export function playPenalties(a: Arena) {
     age = 0;
     if (arcade) {
       const rating = a.rating(kicker, false);
-      const shot = calculateArcadeShot({
+      const shot = automaticShotPower({
         origin: { x: p.x, y: p.y, z: p.z }, goalX: 21, halfWidth: goalHalfWidth,
         goalHeight, pitchHalfWidth: 12, shooting: rating, finishing: rating, technique: rating,
         stamina: kicker.staminaCapacity, facing: 0, speed: 0, pressure: 0, chemistry: false, burn: false,
         keeper: { x: keeper.sprite.position.x, z: keeper.sprite.position.z, ability: a.rating(keeper, true) },
-        obstacles: [], curled, seed: Math.random() * 0xffffffff >>> 0,
+        obstacles: [], curled: false, seed: Math.random() * 0xffffffff >>> 0,
       });
       power = shot.power;
-      velocity.set(shot.velocity.x, shot.velocity.y, shot.velocity.z);
-      shotAcceleration.set(shot.acceleration.x, shot.acceleration.y, shot.acceleration.z);
-      audio.state(false, false); audio.kick(power);
-      return;
     }
     const rating = a.rating(kicker, false),
       error =
@@ -874,21 +862,9 @@ export function playPenalties(a: Arena) {
     audio.kick(power);
   }
   function physics(dt: number) {
-    if (curveRate && !hitFrame) {
-      const angle = curveRate * dt,
-        c = Math.cos(angle),
-        s = Math.sin(angle);
-      const forward = velocity.x * c - velocity.z * s;
-      velocity.z = velocity.x * s + velocity.z * c;
-      velocity.x = forward;
-      curveRate *= Math.exp(-1.25 * dt);
-    }
     const prior = p.x;
     p.addScaledVector(velocity, dt);
-    if (arcade) {
-      p.addScaledVector(shotAcceleration, dt * dt / 2);
-      velocity.addScaledVector(shotAcceleration, dt);
-    } else velocity.y -= 4 * dt;
+    velocity.y -= 4 * dt;
     if (p.y < 0.13) {
       p.y = 0.13;
       velocity.y = Math.abs(velocity.y) * 0.3;
@@ -903,7 +879,6 @@ export function playPenalties(a: Arena) {
       if (lateral * lateral + vertical * vertical <= 1) {
         velocity.x *= -0.27;
         velocity.z += dir * 2;
-        if (arcade) shotAcceleration.set(0, -17, 0);
         resolve("Save");
         return;
       }
@@ -913,7 +888,6 @@ export function playPenalties(a: Arena) {
       const bar = Math.abs(p.y - 2) < 0.15 && Math.abs(p.z) <= 2.12;
       if (post || bar) {
         hitFrame = true;
-        if (arcade) shotAcceleration.set(0, -17, 0);
         audio.play(bar ? "bar" : "post", 0.85);
         const offset = bar ? p.y - 2 : Math.abs(p.z) - 2;
         velocity.x *= offset < -0.055 ? 0.42 : -0.42;
@@ -959,7 +933,7 @@ export function playPenalties(a: Arena) {
     pauseHeld = pauseDown;
     const hideDown = !!pad?.buttons[5]?.pressed;
     if (
-      !arcade && !paused &&
+      !paused &&
       cut < 0 &&
       phase === "ready" &&
       shooting &&
@@ -1079,24 +1053,9 @@ export function playPenalties(a: Arena) {
       }
       held = nav;
     } else {
-      if (phase === "ready" && shooting && arcade) {
-        if (down && !shotHeld) {
-          curled = !!pad?.buttons[5]?.pressed || keys.has("KeyC");
-          phase = "run"; age = 0;
-        }
-      } else if (phase === "ready" && shooting) {
-        if (down && !shotHeld) {
-          charging = true;
-          curveGesture.reset(0);
-          aimStartZ = z;
-          aimStartY = y;
-        }
-        if (charging && down) curveGesture.sample(x, -up, now);
-        if (charging && curveGesture.engaged) {
-          z = aimStartZ;
-          y = aimStartY;
-          aimReturnAge = -1;
-        } else if (Math.hypot(x, up) > 0.17) {
+      if (phase === "ready" && shooting) {
+        if (!arcade && down && !shotHeld) charging = true;
+        if (Math.hypot(x, up) > 0.17) {
           aimReturnAge = -1;
           z = clamp(z + x * dt * 2.4, -2.7, 2.7);
           y = clamp(y + up * dt * 1.9, 0.13, 2.65);
@@ -1109,10 +1068,6 @@ export function playPenalties(a: Arena) {
           aimReturnAge = Math.min(1, aimReturnAge + dt);
           z = T.MathUtils.lerp(aimReturnZ, 0, aimReturnAge);
           y = T.MathUtils.lerp(aimReturnY, 0.9, aimReturnAge);
-          if (charging) {
-            aimStartZ = z;
-            aimStartY = y;
-          }
         }
         if (charging) {
           power = clamp(power + dt * 0.88, 0.08, 1);
@@ -1125,10 +1080,7 @@ export function playPenalties(a: Arena) {
           goalHalfWidth - reticleRadius,
         );
         y = clamp(y, 0.13 + reticleRadius, goalHeight - reticleRadius);
-        if (charging && !down) {
-          const strike = curveGesture.finish(false);
-          curveRate = strike?.rate ?? 0;
-          if (strike) status.textContent = strike.style;
+        if ((arcade && down && !shotHeld) || (charging && !down)) {
           phase = "run";
           age = 0;
           charging = false;
@@ -1312,7 +1264,7 @@ export function playPenalties(a: Arena) {
       );
     else reticleOpacity = 0;
     reticle.material.opacity = reticleOpacity;
-    reticle.visible = !arcade && shooting && phase === "ready" && reticleOpacity > 0;
+    reticle.visible = shooting && phase === "ready" && reticleOpacity > 0;
     reticle.position.set(20.92, y, z);
     reticle.scale.setScalar(1 + 1.8 * power);
     legend.hidden = phase !== "ready" || (!shooting && !defending);

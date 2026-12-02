@@ -628,3 +628,54 @@ main.tutorial-session[data-paused] > .first-touch {
 .first-touch:has(.ft-pause-page) > .ft-lesson {
   visibility: hidden;
 }
+
+/* Practice uses the same compact, warm panel and action buttons as match pause. */
+.first-touch:has(.ft-pause-match)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0007;
+}
+.ft-pause-match {
+  width: min(620px, calc(100% - 32px));
+}
+.ft-pause-match .ft-options {
+  padding: 20px;
+  background: #181310f2;
+  color: #ffe5c9;
+  border: 2px solid #c27942;
+  text-align: center;
+  text-shadow: none;
+  gap: 12px;
+  overflow: auto;
+}
+.ft-pause-match .ft-options h2 {
+  margin: 6px 0;
+  color: inherit;
+  font: clamp(24px, 4vw, 42px) Upheaval, monospace;
+}
+.ft-pause-match .ft-pause-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+  overflow: visible;
+}
+.first-touch .ft-pause-match .ft-pause-actions button {
+  flex: 0 1 auto;
+  padding: 9px 14px;
+  margin: 3px;
+  border: 1px solid #bb7744;
+  border-radius: 0;
+  background: #302016;
+  color: #fff;
+  font: 19px Upheaval, monospace;
+}
+.first-touch .ft-pause-match .ft-pause-actions button:focus {
+  outline: 2px solid #ffad63;
+  outline-offset: 2px;
+}
+.ft-pause-match .menu-legend {
+  margin-top: 0;
+  flex-shrink: 0;
+}

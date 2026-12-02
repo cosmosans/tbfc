@@ -15,7 +15,7 @@ export const houseModifiers = [
   ["weakKeepers", "Weak Keepers"],
   ["superCurve", "Super Curve"],
   ["shootOnSight", "Enhanced Shooting"],
-  ["aerialAssist", "Forgiving Aerials"],
+  ["aerialAssist", "Enhanced Aerials"],
   ["superSprint", "Super Sprint"],
 ] as const;
 export type HouseModifier = (typeof houseModifiers)[number][0];

@@ -628,7 +628,9 @@ export function careerHub(
       scrollArea().scrollTop = previousScroll;
       // Keep keyboard events inside the screen without preselecting a save
       // underneath the independently positioned controller pointer.
-      (screen === "slots" && !focus ? shell : target)?.focus({ preventScroll: true });
+      (screen === "slots" && !focus ? shell : target)?.focus({
+        preventScroll: true,
+      });
       if (!cursor) cursor = menuCursor(root);
       if (screen === "hub" && state) showRecap(state);
     }
@@ -809,7 +811,7 @@ export function careerHub(
       if (a === "delete" && c) {
         const dialog = document.createElement("dialog");
         dialog.className = "cr-keypad cr-delete-dialog";
-        dialog.innerHTML = `<h2>Delete career?</h2><p>${c.player} · ${seasonName(c.season)} · ${division(c.division)} · Slot ${slot + 1}</p><p>This permanently deletes this career and its season history.</p><div class="menu-legend controller-legend">${btn("cancel-delete", hint("Esc", "B") + " Cancel")}${btn("confirm-delete", hint("Enter", "A") + " Delete")}</div>`;
+        dialog.innerHTML = `<h2>Delete career?</h2><p>This permanently deletes this career and its season history.</p><div class="menu-legend controller-legend">${btn("cancel-delete", hint("Esc", "B") + " Cancel")}${btn("confirm-delete", hint("Enter", "A") + " Delete")}</div>`;
         shell.append(dialog);
         dialog.showModal();
         dialog

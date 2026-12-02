@@ -42,10 +42,7 @@
       "arrivalNames": ["José", "Jeremy", "Chris"],
       "intention": "gather"
     },
-    "instructions": [
-      "Move with {move}.",
-      "Explore the pitch."
-    ]
+    "instructions": ["Move with {move}.", "Explore the pitch."]
   },
   {
     "id": 1,
@@ -436,7 +433,7 @@
     "id": 8,
     "title": "Have a Crack",
     "description": "Sean’s inviting you to take a shot, and Steven’s been waiting all afternoon to hear that. Pick your spot, find the right amount of power, and see whether Sean’s confidence survives a few attempts.",
-    "prompt": "Hold {shot}, aim with {move}, release to shoot. More power is not always more accurate.",
+    "prompt": "Hold {shot}, aim with {move}, and release to shoot. In Arcade mode, just tap {shot}.",
     "events": ["shot"],
     "cast": [
       "José",
@@ -504,7 +501,7 @@
     "id": 9,
     "title": "Bend It",
     "description": "Steven’s decided ordinary shots aren’t quite enough—time to put some bend on the ball. Learn to curl one toward the corner while Sean wonders why anyone thought teaching this was a good idea.",
-    "prompt": "While charging {shot}, sweep {move} in a quarter or half circle, then release to impart spin.",
+    "prompt": "While charging {shot}, sweep {move} in a quarter or half circle, then release to add spin. In Arcade mode, hold {curve} while pressing {shot}.",
     "events": ["curve"],
     "cast": [
       "José",
@@ -575,7 +572,7 @@
     "id": 10,
     "title": "Heating Up",
     "description": "José can feel the team starting to click, and Daniel wants to keep those passes flowing. Bring your teammates into the move, build up Burn, and finish the combination with something special.",
-    "prompt": "Connect passes between different teammates to build Burn. At full charge Burn activates automatically; shoot during its window for a special.",
+    "prompt": "Connect passes between different teammates to build BURN. At full charge, BURN activates automatically; shoot during its window for a special.",
     "events": ["special"],
     "cast": [
       "José",

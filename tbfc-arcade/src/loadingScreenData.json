@@ -18,6 +18,18 @@
       "name": "Old 4th Ward · Evening",
       "file": "capture-4dc65c2c-dbec-43fa-80b6-497768ed6e79.jpg",
       "enabled": true
+    },
+    {
+      "id": "a4d6c138-19dc-49ec-8c6c-05e076490895",
+      "name": "Midtown · Night",
+      "file": "capture-7ca19470-a34b-4e9e-9170-f0ffe1fd1b9f.jpg",
+      "enabled": true
+    },
+    {
+      "id": "8c2a1eb4-94be-4ede-a2d8-a775b68d63d8",
+      "name": "Midtown · Evening",
+      "file": "capture-fe5450e4-47c0-46ca-817c-8152f59b9cb0.jpg",
+      "enabled": true
     }
   ],
   "tips": [
@@ -133,7 +145,7 @@
     },
     {
       "id": "tip-f59a8756b4aa",
-      "text": "Build chemistry through passing combinations to unleash devastating Burn shots.",
+      "text": "Build chemistry through passing combinations to unleash devastating BURN shots.",
       "enabled": true
     },
     {

@@ -1,3 +1,5 @@
+import {mountChallengePreview} from "./achievements/preview";
+import {achievementsMarkup} from "./achievements/ui";
 import { audio } from "./matchAudio";
 import { reveal, padBadge } from "./screenUI";
 import type { MenuMusic } from "./menuMusic";
@@ -131,10 +133,11 @@ export function mainMenu(
   return new Promise((resolve) => {
     let frame = 0;
     let controlsDialog: HTMLDialogElement | null = null;
+    let closeChallengePreview: (() => void) | undefined;
     let closeLoadingWorkshop: (() => void) | undefined;
     let controllerStatus: HTMLElement | null = null;
-    let loadingComplete=false;
-    let loadingAHeld=false;
+    let loadingComplete = false;
+    let loadingAHeld = false;
     let screen:
       | "loading"
       | "menu"
@@ -143,6 +146,8 @@ export function mainMenu(
       | "introWorkshop"
       | "introTime"
       | "changeLog"
+      | "achievements"
+      | "challengePreview"
       | "loadingWorkshop";
     let introField: StadiumId =
       typeof initialMenu === "object" ? initialMenu.venue : "school";
@@ -160,9 +165,11 @@ export function mainMenu(
       return `<button data-action="${action}" aria-label="${label}" aria-pressed="${on}"><span>${label} <span class="menu-toggle-state">${on ? "On" : "Off"}</span></span></button>`;
     }
     function draw(next: typeof screen, returnFocus = "first") {
-      if (next === "debug" && !debugMenuEnabled) next = "menu";
+      if ((next === "debug" || next === "challengePreview") && !debugMenuEnabled) next = "menu";
       if (screen && screen !== "loading")
         audio.menu(next === "menu" ? "nav" : "success");
+      closeChallengePreview?.();
+      closeChallengePreview = undefined;
       closeLoadingWorkshop?.();
       closeLoadingWorkshop = undefined;
       screen = next;
@@ -170,9 +177,11 @@ export function mainMenu(
       root.scrollTop = 0;
       if (next === "loadingWorkshop") {
         shell.textContent = "Opening loading-screen editor…";
-        void import("./loadingWorkshop").then(({loadingWorkshop}) => {
+        void import("./loadingWorkshop").then(({ loadingWorkshop }) => {
           if (screen !== "loadingWorkshop" || !root.isConnected) return;
-          closeLoadingWorkshop = loadingWorkshop(shell, () => draw("debug", "loadingWorkshop"));
+          closeLoadingWorkshop = loadingWorkshop(shell, () =>
+            draw("debug", "loadingWorkshop"),
+          );
         });
         return;
       }
@@ -180,15 +189,17 @@ export function mainMenu(
       if (next === "menu")
         shell.innerHTML =
           title +
-          `<nav class="menu-ball-options" aria-label="Main menu"><button class="menu-kick" data-action="kick"><span>Kick Off</span></button><button data-action="career"><span>Career Mode</span></button><button class="menu-practice" data-action="practice"><span>Practice</span></button><button data-action="settings"><span>Settings</span></button>${debugMenuEnabled ? '<button data-action="debug"><span>Debug</span></button>' : ""}</nav>`;
+          `<nav class="menu-ball-options" aria-label="Main menu"><button class="menu-kick" data-action="kick"><span>Kick Off</span></button><button data-action="career"><span>Career Mode</span></button><button class="menu-practice" data-action="practice"><span>Practice</span></button><button data-action="achievements"><span>Challenges</span></button><button data-action="settings"><span>Settings</span></button>${debugMenuEnabled ? '<button data-action="debug"><span>Debug</span></button>' : ""}</nav>`;
       if (next === "debug")
         shell.innerHTML =
-          '<h1 id="menu-title">Debug</h1><nav aria-label="Debug"><button data-action="loadingWorkshop">Loading Screens</button><button data-action="gulchTest">The Gulch · 3v3</button><button data-action="spriteViewer">Sprite Viewer</button><button data-action="celebrations">Goal Celebrations</button><button data-action="introWorkshop">Match Intros</button><button data-action="weatherLab">Weather Playground</button><button data-action="curveLab">Arcade Shooting Playground</button><button data-action="penalties">Penalty Shootout Test</button><button data-action="burnLab">On Fire Scrimmage</button><button data-action="stadiumTest">Stadium Test</button></nav>';
+          '<h1 id="menu-title">Debug</h1><nav aria-label="Debug"><button data-action="challengePreview">Challenge Unlock Preview</button><button data-action="loadingWorkshop">Loading Screens</button><button data-action="spriteViewer">Sprite Viewer</button><button data-action="celebrations">Goal Celebrations</button><button data-action="introWorkshop">Match Intros</button><button data-action="weatherLab">Weather Playground</button><button data-action="curveLab">Shooting Playground</button></nav>';
       if (next === "introWorkshop")
         shell.innerHTML = `<h1 id="menu-title">Match Intros</h1><nav aria-label="Choose field">${grounds.map((g) => `<button data-action="${g.id}">${g.name}</button>`).join("")}</nav>`;
       if (next === "introTime")
         shell.innerHTML = `<h1 id="menu-title">${stadiumName(introField)} Intro</h1><nav aria-label="Choose time of day">${introTimes.map((t) => `<button data-action="${t}">${t}</button>`).join("")}</nav>`;
       if (next === "changeLog") shell.innerHTML = changeLog;
+      if (next === "challengePreview") closeChallengePreview = mountChallengePreview(shell);
+      if (next === "achievements") shell.innerHTML = achievementsMarkup();
       if (next === "settings")
         shell.innerHTML =
           '<h1 id="menu-title">Settings</h1><nav class="menu-ball-options" aria-label="Settings">' +
@@ -198,9 +209,14 @@ export function mainMenu(
           "</nav>";
       if (next !== "loading") {
         const canBack = next !== "menu";
+        const isScrollingPage = next === "changeLog" || next === "achievements";
+        const backControl = canBack ? `<button data-action="back">${padBadge("B")} Back</button>` : "";
+        const navigationControls = isScrollingPage
+          ? `<span>${padBadge("LS")} Scroll</span>${backControl}`
+          : `${backControl}<span>${padBadge("LS")} Move</span><span>${padBadge("A")} Select</span>`;
         shell.insertAdjacentHTML(
           "beforeend",
-          `<div class="menu-legend controller-legend" aria-label="Menu controls">${canBack ? `<button data-action="back">${padBadge("B")} Back</button>` : ""}<span>${padBadge("LS")} ${next === "changeLog" ? "Scroll" : "Move"}</span>${next === "changeLog" ? "" : `<span>${padBadge("A")} Select</span>`}</div>`,
+          `<div class="menu-legend controller-legend" aria-label="Menu controls">${navigationControls}</div>`,
         );
       }
       if (next === "menu")
@@ -232,6 +248,7 @@ export function mainMenu(
     function leave(destination: Destination) {
       audio.menu("success");
       cancelAnimationFrame(frame);
+      closeChallengePreview?.();
       root.remove();
       main.inert = false;
       resolve(destination);
@@ -321,7 +338,10 @@ export function mainMenu(
           dialog.className = "menu-controls-modal";
           dialog.setAttribute("aria-label", "Controller controls");
           dialog.innerHTML = `<div class="shooting-controls"><p>LS · Move &nbsp; LB · Change Player &nbsp; RT · Sprint</p><p>A · Pass &nbsp; B · Shoot &nbsp; X · Cross &nbsp; Y · Through Ball</p><p>Right stick · Select teammate &nbsp; Menu · Pause</p></div><p class="shooting-controls">ARCADE · Tap A to pass, X to cross/lob, Y for a through ball, or B to shoot. Power is automatic. RB + B adds shot curve. Tap B before contact to queue a finish.<br>CLASSIC · Keep the original delivery controls and manual charging. Hold B and sweep the stick for shot curve, then release.<br>Choose your preference on Side Select with Y. Street currently requires Classic controls.<br>CAMERA · Press Y in the pause menu to change your view. Your choice is remembered. Right stick click has no camera action.</p><div class="menu-legend controller-legend" aria-label="Controls navigation"><button data-action="close-controls">${padBadge("B")} Back</button></div>`;
-          dialog.addEventListener("cancel", (event) => { event.preventDefault(); goBack(); });
+          dialog.addEventListener("cancel", (event) => {
+            event.preventDefault();
+            goBack();
+          });
           shell.append(dialog);
           dialog.showModal();
           dialog.querySelector<HTMLButtonElement>("button")!.focus();
@@ -329,6 +349,12 @@ export function mainMenu(
         }
         case "close-controls":
           goBack();
+          break;
+        case "challengePreview":
+          draw("challengePreview");
+          break;
+        case "achievements":
+          draw("achievements");
           break;
         case "changeLog":
           draw("changeLog");
@@ -356,17 +382,21 @@ export function mainMenu(
         controlsDialog.close();
         controlsDialog.remove();
         controlsDialog = null;
-        shell.querySelector<HTMLButtonElement>('[data-action="controls"]')?.focus();
+        shell
+          .querySelector<HTMLButtonElement>('[data-action="controls"]')
+          ?.focus();
         return;
       }
-      if (screen === "changeLog") draw("settings", "changeLog");
+      if (screen === "challengePreview") draw("debug", "challengePreview");
+      else if (screen === "achievements") draw("menu", "achievements");
+      else if (screen === "changeLog") draw("settings", "changeLog");
       else if (screen === "introTime") draw("introWorkshop", introField);
       else if (screen === "introWorkshop") draw("debug", "introWorkshop");
       else draw("menu", screen);
     }
     function move(step: number) {
       if (controlsDialog) return;
-      if (screen === "changeLog") {
+      if (screen === "changeLog" || screen === "achievements") {
         root.scrollBy(0, step * root.clientHeight * 0.75);
         return;
       }
@@ -385,10 +415,13 @@ export function mainMenu(
     }
     root.onkeydown = (e) => {
       if (screen === "loadingWorkshop") return;
-      if(screen==='loading'){
-        if(e.key==='Enter'||e.key===' '){
+      if (screen === "loading") {
+        if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          if(!e.repeat&&loadingComplete)shell.querySelector<HTMLButtonElement>('.menu-loading-continue')?.click();
+          if (!e.repeat && loadingComplete)
+            shell
+              .querySelector<HTMLButtonElement>(".menu-loading-continue")
+              ?.click();
         }
         return;
       }
@@ -396,6 +429,7 @@ export function mainMenu(
         e.preventDefault();
         return;
       }
+      if (screen === "challengePreview" && e.target instanceof HTMLSelectElement && e.key !== "Escape") return;
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
         move(e.key === "ArrowUp" ? -1 : 1);
@@ -406,7 +440,8 @@ export function mainMenu(
           screen === "debug" ||
           screen === "introWorkshop" ||
           screen === "introTime" ||
-          screen === "changeLog")
+          screen === "challengePreview" ||
+          (screen === "changeLog" || screen === "achievements"))
       ) {
         e.preventDefault();
         goBack();
@@ -418,14 +453,15 @@ export function mainMenu(
     );
     void Promise.all([backdropReady, minimum]).then(() => {
       if (!root.isConnected) return;
-      loadingComplete=true;
-      loadingAHeld=!!menuPad()?.buttons[0]?.pressed;
-      loadingReady(shell,()=>{
-        if(screen!=='loading'||!loadingComplete)return;
-        loadingComplete=false;
+      loadingComplete = true;
+      loadingAHeld = !!menuPad()?.buttons[0]?.pressed;
+      loadingReady(shell, () => {
+        if (screen !== "loading" || !loadingComplete) return;
+        loadingComplete = false;
         // Start playback inside the Continue gesture, before entering the menu.
         music.start();
-        if (typeof initialMenu === "object") draw("introTime", initialMenu.time);
+        if (typeof initialMenu === "object")
+          draw("introTime", initialMenu.time);
         else draw(initialMenu);
       });
     });
@@ -436,16 +472,24 @@ export function mainMenu(
       backHeld = !!initial?.buttons[1]?.pressed,
       direction = "";
     function poll() {
-      if (screen === "loadingWorkshop") { frame = requestAnimationFrame(poll); return; }
+      if (screen === "loadingWorkshop") {
+        frame = requestAnimationFrame(poll);
+        return;
+      }
       const pad = menuPad(),
         dir = pad ? menuDirection(pad) : "";
       if (screen === "loading") {
-        const a=!!pad?.buttons[0]?.pressed;
-        if(loadingComplete&&a&&!loadingAHeld)shell.querySelector<HTMLButtonElement>('.menu-loading-continue')?.click();
-        loadingAHeld=a;
+        const a = !!pad?.buttons[0]?.pressed;
+        if (loadingComplete && a && !loadingAHeld)
+          shell
+            .querySelector<HTMLButtonElement>(".menu-loading-continue")
+            ?.click();
+        loadingAHeld = a;
         // Consume Continue so holding A cannot also select Kick Off.
-        held=confirm(pad);backHeld=!!pad?.buttons[1]?.pressed;direction=dir;
-        frame=requestAnimationFrame(poll);
+        held = confirm(pad);
+        backHeld = !!pad?.buttons[1]?.pressed;
+        direction = dir;
+        frame = requestAnimationFrame(poll);
         return;
       }
       if (controllerStatus && controllerStatus.textContent !== padStatus)
@@ -462,7 +506,8 @@ export function mainMenu(
           screen === "debug" ||
           screen === "introWorkshop" ||
           screen === "introTime" ||
-          screen === "changeLog")
+          screen === "challengePreview" ||
+          (screen === "changeLog" || screen === "achievements"))
       )
         goBack();
       else if (down && !held)
