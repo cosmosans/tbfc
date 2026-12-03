@@ -31,7 +31,7 @@ const immediateIds = new Set([
   'ACH-002','ACH-004','ACH-005','ACH-006','ACH-008','ACH-015','ACH-023','ACH-024',
   'ACH-030','ACH-031','ACH-037','ACH-046','ACH-047','ACH-048','ACH-050','ACH-059',
   'ACH-073','ACH-076','ACH-094','ACH-095','ACH-097',
-  'EXP-ROCKET-MAN','EXP-011','EXP-018','EXP-043','EXP-044','EXP-053','EXP-054',
+  'EXP-002','EXP-014','EXP-ROCKET-MAN','EXP-011','EXP-018','EXP-043','EXP-044','EXP-053','EXP-054',
   'EXP-055','EXP-057','EXP-059','EXP-061','EXP-088','EXP-090','EXP-091','EXP-094',
   'EXP-099','EXP-105','EXP-111','EXP-141',
 ]);
@@ -52,9 +52,11 @@ export function beginMatch(context: Context) {
     }},
     advanceActiveTime(seconds:number) {if(!closed && !c.replay && Number.isFinite(seconds) && seconds>0)activeSeconds+=seconds;},
     formationChanged(team:number) {if(!closed && !c.replay && [0,1].includes(team))formationChangedAt[team]=activeSeconds;},
-    action(id:string, team:number, player:string, kind:'tackles'|'fouls'|'saves') {
+    action(id:string, team:number, player:string, kind:'tackles'|'fouls'|'saves', humanTriggered=false) {
       if(closed || c.replay || ![0,1].includes(team) || events.has(id))return;
       dirty=true;events.add(id);performance[kind][team][player]=(performance[kind][team][player]??0)+1;
+      if(kind==='fouls')performance.humanTackleRuns[team][player]=0;
+      if(kind==='tackles' && humanTriggered){const run=(performance.humanTackleRuns[team][player]??0)+1;performance.humanTackleRuns[team][player]=run;performance.bestHumanTackleRuns[team][player]=Math.max(performance.bestHumanTackleRuns[team][player]??0,run);}
       if(kind==='saves')performance.bestSaveRuns[team]=Math.max(performance.bestSaveRuns[team],++performance.saveRuns[team]);
     },
     slide(team:number, metres:number) {

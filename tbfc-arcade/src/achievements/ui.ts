@@ -25,10 +25,42 @@ export function indicatorElement(context: Context) {
   node.textContent = `${status.label} · ${status.reason}`;
   return node;
 }
-function isLocalChallengePreview() {
+export const developerModeKey = "tbfc.developerMode";
+export const verifiedChallengesKey = "tbfc.verifiedChallenges";
+export function verifiedChallenges(): Record<string, true> {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(verifiedChallengesKey) ?? "{}",
+    );
+    return saved && typeof saved === "object" && !Array.isArray(saved)
+      ? saved
+      : {};
+  } catch {
+    return {};
+  }
+}
+export function challengeStatus(d: (typeof definitions)[number]) {
+  return d.developmentStatus === "Verified" || verifiedChallenges()[d.id]
+    ? "Verified"
+    : d.developmentStatus;
+}
+export function setChallengeVerified(id: string, verified: boolean) {
+  const saved = verifiedChallenges();
+  if (verified) saved[id] = true;
+  else delete saved[id];
+  try {
+    localStorage.setItem(verifiedChallengesKey, JSON.stringify(saved));
+    return true;
+  } catch {
+    return false;
+  }
+}
+export function isLocalChallengePreview() {
   return (
     typeof location !== "undefined" &&
-    ["localhost", "127.0.0.1", "[::1]", "::1"].includes(location.hostname)
+    ["localhost", "127.0.0.1", "[::1]", "::1"].includes(location.hostname) &&
+    (typeof localStorage === "undefined" ||
+      localStorage.getItem(developerModeKey) !== "off")
   );
 }
 export function achievementsMarkup() {
@@ -39,11 +71,14 @@ export function achievementsMarkup() {
   } catch (e) {
     error = String(e);
   }
-  const live = definitions.filter((d) => d.live),
-    active = definitions.filter(
-      (d) => d.live || (isLocalChallengePreview() && d.status === "Approved"),
+  const live = definitions.filter(
+      (d) => d.live && ["Testing", "Verified"].includes(challengeStatus(d)),
     ),
-    stagedCount = active.length - live.length,
+    active = definitions.filter((d) =>
+      isLocalChallengePreview()
+        ? d.live || d.status === "Approved"
+        : live.includes(d),
+    ),
     earned = live.filter((d) => state.unlocked[d.id]).length;
   const categoryFilter = isLocalChallengePreview()
     ? `<label class="challenge-category-filter">Category <select data-challenge-category-filter><option value="">All categories</option>${[
@@ -54,14 +89,16 @@ export function achievementsMarkup() {
           (category) =>
             `<option value="${escape(category)}">${escape(category)}</option>`,
         )
-        .join("")}</select></label><label class="challenge-implementation-filter"><input type="checkbox" data-challenge-implementation-filter> Needs Implementation</label>`
+        .join(
+          "",
+        )}</select></label><label class="challenge-category-filter">Status <select data-challenge-status-filter><option value="">All</option>${["Needs Implementation", "In Progress", "Testing", "Verified"].map((status) => `<option value="${status}">${status}</option>`).join("")}</select></label>`
     : "";
   const pages = Array.from(
     { length: Math.ceil(active.length / 12) },
     (_, index) =>
       `<div class="achievement-grid challenge-page" role="group" aria-roledescription="slide" aria-label="Page ${index + 1}" ${index ? "hidden" : ""}>${challengeCardsMarkup(active.slice(index * 12, index * 12 + 12), state)}</div>`,
   );
-  return `<h1 id="menu-title">Challenges</h1><div class="achievement-list" role="region" aria-label="Challenges" tabindex="0"><div class="achievement-summary"><p>${earned} / ${live.length} unlocked · Saved on this device</p>${error ? `<p role="alert">${escape(error)}</p>` : ""}<p>Challenges unlock as you earn them in eligible matches. More challenges are in development.</p>${categoryFilter}</div><div class="challenge-carousel-viewport" aria-roledescription="carousel" aria-label="Challenge pages">${pages.join("")}</div><div class="mode-carousel-position"><div class="mode-carousel-pips" aria-label="Choose challenge page">${pages.map((_, index) => `<button type="button" class="mode-carousel-pip" data-challenge-page="${index}" aria-label="Page ${index + 1}" aria-current="${index === 0}"></button>`).join("")}</div><span class="mode-carousel-count" role="status" aria-live="polite">${pages.length ? 1 : 0} / ${pages.length}</span></div></div>`;
+  return `<h1 id="menu-title">Challenges</h1><div class="achievement-list" role="region" aria-label="Challenges" tabindex="0"><div class="achievement-summary"><p>${earned} / ${live.length} Unlocked</p>${error ? `<p role="alert">${escape(error)}</p>` : ""}<p>Challenges unlock as you earn them in eligible matches. More challenges are in development.</p><div style="display:flex; align-items:center; gap:0.65rem;">${categoryFilter}</div></div><div class="challenge-carousel-viewport" aria-roledescription="carousel" aria-label="Challenge pages">${pages.join("")}</div><div class="mode-carousel-position"><div class="mode-carousel-pips" aria-label="Choose challenge page">${pages.map((_, index) => `<button type="button" class="mode-carousel-pip" data-challenge-page="${index}" aria-label="Page ${index + 1}" aria-current="${index === 0}"></button>`).join("")}</div><span class="mode-carousel-count" role="status" aria-live="polite">${pages.length ? 1 : 0} / ${pages.length}</span></div></div>`;
 }
 /** Shared card rendering for the catalog and the artwork preview. */
 export function challengeCardsMarkup(
@@ -84,7 +121,8 @@ export function challengeCardsMarkup(
           ? `<details class="challenge-requirements"><summary>Requirements ${requirements.filter((id) => state.unlocked[id]).length} / ${requirements.length}</summary><ul>${requirements.map((id) => `<li>${state.unlocked[id] ? "✓ " : ""}${escape(definitions.find((item) => item.id === id)?.name ?? `Unavailable challenge (${id})`)}</li>`).join("")}</ul></details>`
           : "";
       const badge = challengeBadges[d.id];
-      return `<section class="challenge-card ${date ? "unlocked" : "locked"}${secret ? " secret" : ""}${inDevelopment ? " in-development" : ""}" data-challenge-id="${escape(d.id)}" data-challenge-category="${escape(d.category ?? "")}" data-challenge-progress="${challengeProgress(d.id, state)?.percent ?? 0}" data-challenge-completed="${escape(date ?? "")}">${badge ? `<img class="challenge-card-badge" src="${badge}" alt="" width="96" height="96">` : ""}<div class="challenge-card-content"><h2>${secret ? "Secret challenge" : escape(d.name)}</h2><p>${secret ? "Explore the arcade to discover this challenge." : escape(d.condition)}</p>${inDevelopment ? `<span class="challenge-development-label">In development · Not yet earnable</span>` : ""}${checklist}${progressBar}</div></section>`;
+      const status = challengeStatus(d);
+      return `<section class="challenge-card ${date ? "unlocked" : "locked"}${secret ? " secret" : ""}${inDevelopment ? " in-development" : ""}" data-challenge-id="${escape(d.id)}" data-challenge-category="${escape(d.category ?? "")}"${revealSecrets ? ` data-challenge-status="${escape(status)}" data-challenge-base-status="${escape(d.developmentStatus)}"` : ""} data-challenge-progress="${challengeProgress(d.id, state)?.percent ?? 0}" data-challenge-completed="${escape(date ?? "")}">${badge ? `<img class="challenge-card-badge" src="${badge}" alt="" width="96" height="96">` : ""}<div class="challenge-card-content"><h2>${secret ? "Secret challenge" : escape(d.name)}</h2><p>${secret ? "Explore the arcade to discover this challenge." : escape(d.condition)}</p>${inDevelopment ? `<span class="challenge-development-label">In development · Not yet earnable</span>` : ""}${revealSecrets ? `<span class="challenge-development-status">Status: ${escape(status)}</span>${d.live && d.developmentStatus !== "Verified" ? `<label class="challenge-verify"><input type="checkbox" data-challenge-verify ${status === "Verified" ? "checked" : ""}> Verified</label>` : ""}` : ""}${checklist}${progressBar}</div></section>`;
     })
     .join("");
 }

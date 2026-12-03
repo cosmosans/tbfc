@@ -30,6 +30,8 @@ export type PlayerPerformance = {
   xpAfter: number;
 };
 export type Report = {
+  events?: { kind: "yellow" | "substitution"; minute: number; club: number; player: string; incoming?: string }[];
+  mode?: "burner" | "team" | "sim";
   recapPending?: boolean;
   xpEarned?: number;
   woodwork?: number[];
@@ -75,6 +77,7 @@ type LeagueRow = {
 type OtherLeague = { clubs: number[]; schedule: Game[][] };
 export type Week = { conditions: Conditions; events: Vote[]; sheet: Sheet };
 export type Career = {
+  careerType?: "team" | "player";
   upgrades?: Partial<Record<Attribute, number>>;
   leagueFormat?: 6;
   leagueClubs?: number[];
@@ -120,7 +123,6 @@ export type Career = {
   stats: Record<string, { apps: number; goals: number }>;
   xp: number;
   chaos: boolean;
-  simulate: boolean;
 };
 function roll(c: Career) {
   c.seed = (Math.imul(c.seed, 1664525) + 1013904223) >>> 0;
@@ -388,9 +390,10 @@ export function createCareer(
   women: Set<string>,
   clubs: number,
   chaos: boolean,
-  simulate: boolean,
+  careerType: "team" | "player" = "player",
 ): Career {
   const c: Career = {
+    careerType,
     version: 1,
     id: crypto.randomUUID(),
     revision: 0,
@@ -411,7 +414,6 @@ export function createCareer(
     stats: {},
     xp: 0,
     chaos,
-    simulate,
   };
   c.leagueFormat = 6;
   c.clubDivisions = seedCareerDivisions(division, seed) as Record<string, Tier>;

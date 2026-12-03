@@ -5,14 +5,14 @@
     "sourceRow": 4,
     "category": "Player Signatures",
     "name": "Runway Closed",
-    "condition": "Make five successful tackles in a match without committing a foul as Chris.",
+    "condition": "Make five consecutive human-controlled tackles as Chris without a foul.",
     "target": "Chris",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
-      "class": "competitive",
-      "halfMinutes": [2, 3.5, 5]
+      "class": "humanAction"
     }
   },
   {
@@ -25,6 +25,7 @@
     "target": "Meghan",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -41,6 +42,7 @@
     "target": "Jan",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -57,6 +59,7 @@
     "target": "Bjorn",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -73,6 +76,7 @@
     "target": "Steven",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -89,6 +93,7 @@
     "target": "",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -105,6 +110,7 @@
     "target": "",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -121,6 +127,7 @@
     "target": "José",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -137,6 +144,7 @@
     "target": "Sean",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -153,10 +161,10 @@
     "target": "Pam",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
-      "class": "competitive",
-      "halfMinutes": [2, 3.5, 5]
+      "class": "modeSpecific"
     }
   },
   {
@@ -169,6 +177,7 @@
     "target": "",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -185,6 +194,7 @@
     "target": "",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -201,6 +211,7 @@
     "target": "Mandy",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -217,6 +228,7 @@
     "target": "",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -233,6 +245,7 @@
     "target": "TBFC",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -249,6 +262,7 @@
     "target": "TBFC",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": " Verify gameplay instrumentation; define precise event/window.",
     "policy": {
       "class": "competitive",
@@ -265,6 +279,7 @@
     "target": "TBFC",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -281,6 +296,7 @@
     "target": "TBFC",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -298,6 +314,7 @@
     "target": "TBFC",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -314,6 +331,7 @@
     "target": "TBFC",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -330,6 +348,7 @@
     "target": "Classic",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -347,6 +366,7 @@
     "target": "Classic",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -364,6 +384,7 @@
     "target": "Classic",
     "hidden": false,
     "status": "Review",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -381,6 +402,7 @@
     "target": "Classic",
     "hidden": false,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -398,6 +420,7 @@
     "target": "STREET",
     "hidden": false,
     "status": "Review",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -414,6 +437,7 @@
     "target": "STREET",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -430,6 +454,7 @@
     "target": "STREET",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -446,6 +471,7 @@
     "target": "STREET",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -462,6 +488,7 @@
     "target": "STREET",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": " Verify gameplay instrumentation; define precise event/window. User confirmed a teammate may finish the rebound. Deferred pending authoritative rebound/possession tracking.",
     "policy": {
       "class": "modeSpecific",
@@ -478,6 +505,7 @@
     "target": "STREET",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": " Verify gameplay instrumentation; define precise event/window.",
     "policy": {
       "class": "modeSpecific",
@@ -494,6 +522,7 @@
     "target": "Snowpocalypse",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -511,6 +540,7 @@
     "target": "Snowpocalypse",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -528,6 +558,7 @@
     "target": "Snowpocalypse",
     "hidden": false,
     "status": "Review",
+    "developmentStatus": "Needs Implementation",
     "notes": " Verify gameplay instrumentation; define precise event/window.",
     "policy": {
       "class": "modeSpecific",
@@ -545,6 +576,7 @@
     "target": "Snowpocalypse",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -562,6 +594,7 @@
     "target": "Snowpocalypse",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "User confirmed: human-controlled neutral-stick movement on ice only; exclude AI teammates, pauses and replays. Pitch units approximate metres.",
     "policy": {
       "class": "modeSpecific",
@@ -579,6 +612,7 @@
     "target": "Snowpocalypse",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -596,6 +630,7 @@
     "target": "Snowpocalypse",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -613,6 +648,7 @@
     "target": "Long Range",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -630,6 +666,7 @@
     "target": "Long Range",
     "hidden": false,
     "status": "Review",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -647,6 +684,7 @@
     "target": "Long Range",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -664,6 +702,7 @@
     "target": "Long Range",
     "hidden": false,
     "status": "Review",
+    "developmentStatus": "Needs Implementation",
     "notes": "Clarify marked zone boundary and require at least one goal.",
     "policy": {
       "class": "modeSpecific",
@@ -681,6 +720,7 @@
     "target": "Long Range",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -698,6 +738,7 @@
     "target": "First to 5",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -714,6 +755,7 @@
     "target": "First to 5",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -730,6 +772,7 @@
     "target": "First to 5",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -746,6 +789,7 @@
     "target": "Inferno",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -763,6 +807,7 @@
     "target": "Inferno",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -780,6 +825,7 @@
     "target": "Inferno",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -797,6 +843,7 @@
     "target": "Survival",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -814,6 +861,7 @@
     "target": "Survival",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "Clean sheet applies to entire match.",
     "policy": {
       "class": "modeSpecific",
@@ -831,6 +879,7 @@
     "target": "Survival",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -848,6 +897,7 @@
     "target": "Air Balls",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": " Merged into Air Traffic Control by user decision; no duplicate reward.",
     "policy": {
       "class": "modeSpecific",
@@ -866,6 +916,7 @@
     "target": "Air Balls",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -883,6 +934,7 @@
     "target": "Air Balls",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -900,6 +952,7 @@
     "target": "Air Balls",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -917,6 +970,7 @@
     "target": "Air Balls",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -934,6 +988,7 @@
     "target": "Penalty Shootout",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -950,6 +1005,7 @@
     "target": "Penalty Shootout",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -966,6 +1022,7 @@
     "target": "Penalty Shootout",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": " Verify shootout rules, roster eligibility and early termination.",
     "policy": {
       "class": "modeSpecific",
@@ -982,6 +1039,7 @@
     "target": "Penalty Shootout",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": " Verify shootout rules, roster eligibility and early termination.",
     "policy": {
       "class": "modeSpecific",
@@ -998,6 +1056,7 @@
     "target": "Penalty Shootout",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -1014,6 +1073,7 @@
     "target": "Penalty Shootout",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -1030,6 +1090,7 @@
     "target": "Beat the Clock",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": " Deferred by user until Beat the Clock wins are defined.",
     "policy": {
       "class": "modeSpecific",
@@ -1046,6 +1107,7 @@
     "target": "Beat the Clock",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -1062,6 +1124,7 @@
     "target": "Classic",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": " Define approved mastery prerequisites; exclude failure achievements.",
     "policy": {
       "class": "participation"
@@ -1077,6 +1140,7 @@
     "target": "STREET",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": " Define approved mastery prerequisites; exclude failure achievements.",
     "policy": {
       "class": "participation"
@@ -1092,6 +1156,7 @@
     "target": "Snowpocalypse",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": " Define approved mastery prerequisites; exclude failure achievements.",
     "policy": {
       "class": "participation"
@@ -1107,6 +1172,7 @@
     "target": "Long Range",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": " Define approved mastery prerequisites; exclude failure achievements.",
     "policy": {
       "class": "participation"
@@ -1122,6 +1188,7 @@
     "target": "First to 5",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": " Define approved mastery prerequisites; exclude failure achievements.",
     "policy": {
       "class": "participation"
@@ -1137,6 +1204,7 @@
     "target": "Inferno",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": " Define approved mastery prerequisites; exclude failure achievements.",
     "policy": {
       "class": "participation"
@@ -1152,6 +1220,7 @@
     "target": "Survival",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": " Define approved mastery prerequisites; exclude failure achievements.",
     "policy": {
       "class": "participation"
@@ -1167,6 +1236,7 @@
     "target": "Air Balls",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": " Define approved mastery prerequisites; exclude failure achievements.",
     "policy": {
       "class": "participation"
@@ -1182,6 +1252,7 @@
     "target": "Penalty Shootout",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": " Define approved mastery prerequisites; exclude failure achievements.",
     "policy": {
       "class": "participation"
@@ -1197,6 +1268,7 @@
     "target": "Beat the Clock",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": " Define approved mastery prerequisites; exclude failure achievements.",
     "policy": {
       "class": "participation"
@@ -1212,6 +1284,7 @@
     "target": "All 10 official modes",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "Potential overlap with original catalogue or prior brainstorm; compare before approval. Define approved mastery prerequisites; exclude failure achievements. Name also proposed for D4 Arcade controls.",
     "policy": {
       "class": "participation"
@@ -1227,6 +1300,7 @@
     "target": "",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -1243,6 +1317,7 @@
     "target": "",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "I think this is achieved if a formation change ocurrs and a goal is conceded within the next 60 real world seconds User confirmed 60 seconds of active gameplay, excluding pauses, replays and menus.",
     "policy": {
       "class": "competitive",

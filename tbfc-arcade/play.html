@@ -239,6 +239,35 @@
         text-transform: uppercase;
         white-space: nowrap;
       }
+      .career-offscreen-marker {
+        position: absolute;
+        z-index: 8;
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        filter: drop-shadow(0 2px 3px #000);
+      }
+      .career-offscreen-marker[hidden] { display: none; }
+      .career-offscreen-marker img {
+        position: relative;
+        z-index: 1;
+        width: 30px;
+        height: 30px;
+        object-fit: cover;
+        image-rendering: pixelated;
+        border: 2px solid #ffbc78;
+        border-radius: 50%;
+        background: #1b100c;
+      }
+      .career-offscreen-arrow {
+        position: absolute;
+        inset: -5px;
+        background: #f47732;
+        clip-path: polygon(50% 0, 68% 30%, 59% 30%, 59% 52%, 41% 52%, 41% 30%, 32% 30%);
+      }
       #nameTrack {
         position: relative;
         background: #000;

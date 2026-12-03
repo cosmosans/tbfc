@@ -8,7 +8,7 @@ test('New careers seed six-team divisions by rating with stable variation',()=>{
  for(const division of ['beginners','d6','d5']){
   const seen=new Set()
   for(let seed=1;seed<=40;seed++){
-   const c=createCareer('Sean',division,seed,roster,women,6,true,true)
+   const c=createCareer('Sean',division,seed,roster,women,6,true)
    assert.equal(c.leagueClubs.length,6)
    assert.equal(new Set(c.leagueClubs).size,6)
    assert.equal(c.leagueClubs[0],0)
@@ -17,16 +17,16 @@ test('New careers seed six-team divisions by rating with stable variation',()=>{
    assert.equal(Object.values(c.clubDivisions).filter(tier=>tier===division).length,5)
    assert.equal(Object.values(c.otherLeagues).reduce((n,league)=>n+league.clubs.length,0),careerClubNames.length-6)
    assert.ok(Object.values(c.otherLeagues).every(league=>league.clubs.length<=6))
-   assert.deepEqual(createCareer('Sean',division,seed,roster,women,6,true,true).clubDivisions,c.clubDivisions)
+   assert.deepEqual(createCareer('Sean',division,seed,roster,women,6,true).clubDivisions,c.clubDivisions)
    seen.add(c.leagueClubs.slice(1).join(','))
   }
   assert.ok(seen.size>1)
  }
- for(let i=1;i<careerClubNames.length;i++)assert.equal(startingClubDivisions[careerClubNames[i]],careerClubStars[i]<=3?'beginners':careerClubStars[i]<=4?'d6':'d5')
+ for(let i=1;i<careerClubNames.length;i++)assert.equal(startingClubDivisions[careerClubNames[i]],careerClubNames[i]==='Cleatwood Mac'?'d6':careerClubStars[i]<=3?'beginners':careerClubStars[i]<=4?'d6':'d5')
 })
 test('Six-team career has six league weeks and two top-four playoff weeks',()=>{
  for(const mode of ['champion','stay','bottom','random']){
-  const c=createCareer('Sean','d6',123,roster,women,6,true,true)
+  const c=createCareer('Sean','d6',123,roster,women,6,true)
   for(let season=0;season<5;season++){
    assert.equal(new Set(c.schedule.slice(0,6).map((_,i)=>opponent({...c,round:i}))).size,5)
    for(let week=0;week<8;week++){
@@ -101,7 +101,7 @@ test('eight-week weather plans enforce seasonal minimums across years and seeds'
  assert.notDeepEqual(seasonConditions(1,4),seasonConditions(2,4))
 })
 test('career weather survives changing random state and save round trips',()=>{
- const c=createCareer('Sean','d6',123,roster,women,6,true,true)
+ const c=createCareer('Sean','d6',123,roster,women,6,true)
  const plan=structuredClone(c.seasonConditions), seed=c.seed
  assert.deepEqual(c.week.conditions,plan[0])
  for(let round=0;round<8;round++){

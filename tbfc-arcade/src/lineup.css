@@ -23,6 +23,11 @@
   gap: 10px;
   flex: 1;
 }
+
+.lu-bench {
+  margin-top: 4px;
+}
+
 .lu-heading {
   justify-content: space-between;
   border-bottom: 2px solid #872b26;
@@ -361,8 +366,8 @@
   grid-template-columns: minmax(0, 1.55fr) minmax(190px, 0.85fr);
 }
 .lu-details {
-  border: 2px solid #ca5126;
-  background: #191616;
+  border: 2px solid var(--burner-orange);
+  background: rgb(0 0 0 / 75%);
   padding: 12px 16px;
   align-self: start;
 }
@@ -424,35 +429,46 @@
 .lu-ratings {
   clear: both;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
   margin: 12px 0 2px;
   padding-top: 10px;
   border-top: 1px solid #49342d;
 }
 .lu-ratings > div {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 1fr auto;
-  align-items: baseline;
-  gap: 3px 6px;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 2px 8px;
+  border: 2px solid #e6612e;
+  background: #0e0b0a;
 }
 .lu-ratings dt {
-  color: #e4d3c9;
-  font: 600 12px var(--ui-font);
+  color: #fff3df;
+  font:
+    16px/1 "Upheaval",
+    sans-serif;
+  text-transform: uppercase;
 }
 .lu-ratings dd {
   margin: 0;
-  font-size: 18px;
-  line-height: 1;
+  font:
+    20px/1 "Upheaval",
+    sans-serif;
   color: #fff3df;
 }
 .lu-ratings i {
-  grid-column: 1/-1;
-  height: 3px;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: linear-gradient(
     to right,
-    #e8814a var(--rating),
-    #493a32 var(--rating)
+    #e6612e var(--rating),
+    #0e0b0a var(--rating)
   );
 }
 

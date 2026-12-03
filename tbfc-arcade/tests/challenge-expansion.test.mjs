@@ -12,7 +12,7 @@ const result=(extra={})=>({score:[5,0],clubs:['Turf Burners FC','Rival'],stars:[
 const goal=(extra={})=>({id:crypto.randomUUID(),team:0,playerTeam:0,player:'José',ownGoal:false,kind:'open',minute:5,points:1,...extra});
 const unlocked=(m,r=result(),s=storage())=>m.finish(s,r).unlocked;
 test('Approved expansion rows, stable missing IDs, alias and renamed stadiums',()=>{
- assert.equal(definitions.filter(d=>d.id.startsWith('EXP-')).length,79);
+ assert.equal(definitions.filter(d=>d.id.startsWith('EXP-')).length,77);
  assert.equal(new Set(definitions.map(d=>d.id)).size,definitions.length);
  assert.equal(definitions.find(d=>d.id==='EXP-089').live,false);
  assert.equal(definitions.find(d=>d.id==='EXP-088'),undefined);
@@ -21,7 +21,7 @@ test('Approved expansion rows, stable missing IDs, alias and renamed stadiums',(
  for(const d of definitions)if(d.status!=='Approved')assert.equal(d.live,false);
 });
 test('Signature tackles require the named player and no personal fouls in the entire match',()=>{
- for(const [name,id] of [['Chris','EXP-002'],['Meghan','EXP-003'],['Jan','EXP-JAN-MOONEY']]) {
+ for(const [name,id] of [['Meghan','EXP-003'],['Jan','EXP-JAN-MOONEY']]) {
   const m=beginMatch(context());for(let i=0;i<5;i++)m.action('t'+i,0,name,'tackles');m.action('t0',0,name,'tackles');
   assert.ok(unlocked(m).includes(id));
   const bad=beginMatch(context());for(let i=0;i<5;i++)bad.action('t'+i,0,name,'tackles');bad.action('f',0,name,'fouls');assert.ok(!unlocked(bad).includes(id));
@@ -111,3 +111,43 @@ test('stale mastery definitions cannot crash a match or grant awards from retire
   masteryRequirements['EXP-116']=previous;
  }
 });
+
+test('Derby Destroyer unlocks immediately for Pam headers across eligible modes, once only',()=>{
+ assert.equal(definitions.find(d=>d.id==='EXP-014').live,true);
+ for(const mode of ['classic','airBalls','snowpocalypse']) {
+  const s=storage(),m=beginMatch(context(mode));
+  m.goal(goal({player:'Pam',header:true,finish:'HEADER'}));
+  assert.ok(m.checkLive(s,result({score:[1,2]})).unlocked.includes('EXP-014'));
+  m.goal(goal({player:'Pam',header:true}));
+  assert.ok(!m.checkLive(s,result()).unlocked.includes('EXP-014'));
+  assert.ok(!m.finish(s,result()).unlocked.includes('EXP-014'));
+  assert.ok(readState(s).unlocked['EXP-014']);
+ }
+});
+test('Derby Destroyer rejects other finishes, players, own goals, opponents and ineligible matches',()=>{
+ for(const change of [{player:'Chris',header:true},{player:'Pam',header:false,finish:'VOLLEY'},{player:'Pam',header:true,ownGoal:true},{player:'Pam',header:true,team:1,playerTeam:1}]) {
+  const m=beginMatch(context());m.goal(goal(change));assert.ok(!unlocked(m).includes('EXP-014'));
+ }
+ for(const extra of [{debug:true},{replay:true},{simulated:true}]) {
+  const m=beginMatch(context('classic',extra));m.goal(goal({player:'Pam',header:true}));assert.ok(!unlocked(m).includes('EXP-014'));
+ }
+ const other=beginMatch(context());other.goal(goal({player:'Pam',header:true}));assert.ok(!unlocked(other,result({clubs:['Other','Rival']})).includes('EXP-014'));
+});
+
+ test('Runway Closed counts only human tackles, resets on fouls and unlocks live',()=>{
+ const m=beginMatch(context()),s=storage();
+ for(let i=0;i<8;i++)m.action('ai'+i,0,'Chris','tackles');
+ assert.ok(!m.checkLive(s,result()).unlocked.includes('EXP-002'));
+ for(let i=0;i<4;i++)m.action('h'+i,0,'Chris','tackles',true);
+ m.action('f',0,'Chris','fouls');
+ for(let i=0;i<4;i++)m.action('r'+i,0,'Chris','tackles',true);
+ assert.ok(!m.checkLive(s,result()).unlocked.includes('EXP-002'));
+ m.action('fifth',0,'Chris','tackles',true);
+ assert.ok(m.checkLive(s,result()).unlocked.includes('EXP-002'));
+ });
+ test('Runway Closed permits Kick Off and Career control modes but excludes mystery and AI',()=>{
+ for(const mode of ['classic','street','houseRules','airBalls','firstToFive'])for(const seasonSaveId of [undefined,'career']){
+ const m=beginMatch(context(mode,{seasonSaveId}));for(let i=0;i<5;i++)m.action('t'+i,0,'Chris','tackles',true);assert.ok(unlocked(m).includes('EXP-002'));
+ }
+ for(const extra of [{mode:'mysteryMatch'},{debug:true},{replay:true},{humanTeams:[1],aiTeams:[0]}]){const m=beginMatch(context('classic',extra));for(let i=0;i<5;i++)m.action('t'+i,0,'Chris','tackles',true);assert.ok(!unlocked(m).includes('EXP-002'));}
+ });

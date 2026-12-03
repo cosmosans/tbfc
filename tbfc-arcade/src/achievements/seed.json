@@ -7,6 +7,7 @@
     "condition": "Complete your first match.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "participation"
@@ -20,6 +21,7 @@
     "condition": "Score your first goal.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -34,6 +36,7 @@
     "condition": "Score 10 goals in open play.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -48,6 +51,7 @@
     "condition": "Score 100 career goals across all players.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -62,6 +66,7 @@
     "condition": "Score 300 career goals across all players.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -76,6 +81,7 @@
     "condition": "Score your first penalty.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -90,6 +96,7 @@
     "condition": "Score directly from a free kick.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify rules and gameplay event support.",
     "policy": {
       "class": "competitive",
@@ -104,6 +111,7 @@
     "condition": "Score a hat-trick with one player.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -118,6 +126,7 @@
     "condition": "Score a volley.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -132,6 +141,7 @@
     "condition": "Score a header.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -146,6 +156,7 @@
     "condition": "Save a penalty.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -160,6 +171,7 @@
     "condition": "Win a match without conceding.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -174,6 +186,7 @@
     "condition": "Win your first match as TBFC.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -188,6 +201,7 @@
     "condition": "Score with every starting outfield player in one match.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -202,6 +216,7 @@
     "condition": "Score with your goalkeeper.",
     "hidden": false,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -216,6 +231,7 @@
     "condition": "Max out the chemistry meter.",
     "hidden": false,
     "status": "Review",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -230,6 +246,7 @@
     "condition": "Score following a passing sequence involving 5 different teammates.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -244,6 +261,7 @@
     "condition": "Score within one in-game minute of being substituted on.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -258,6 +276,7 @@
     "condition": "Complete a hat-trick of assists with one player.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -272,6 +291,7 @@
     "condition": "Win with every Burner having had at least one appearance during a season.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -287,6 +307,7 @@
     "condition": "Complete three consecutive seasons with TBFC.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Same save file, 3 seasons completed in a row",
     "policy": {
       "class": "participation",
@@ -301,6 +322,7 @@
     "condition": "Score with a curled shot from Daniel.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -315,6 +337,7 @@
     "condition": "Score three goals in one match with José.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "Confirm player identity, condition and preferred title.",
     "policy": {
       "class": "competitive",
@@ -329,6 +352,7 @@
     "condition": "Complete an entire match with Jeremy without substituting him.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Confirm player identity, condition and preferred title.",
     "policy": {
       "class": "competitive",
@@ -344,6 +368,7 @@
     "condition": "Kick the ball through the American football uprights.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify stadium and event/trigger support.",
     "policy": {
       "class": "environmental",
@@ -358,6 +383,7 @@
     "condition": "Kick the ball into the bleachers.",
     "hidden": true,
     "status": "Revise",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify stadium and event/trigger support.",
     "policy": {
       "class": "competitive",
@@ -373,6 +399,7 @@
     "condition": "Kick the ball off the Midtown tower.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "Verify stadium and event/trigger support.",
     "policy": {
       "class": "environmental",
@@ -387,6 +414,7 @@
     "condition": "Kick three balls off the Midtown tower in one match.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "Verify stadium and event/trigger support.",
     "policy": {
       "class": "environmental",
@@ -401,6 +429,7 @@
     "condition": "Score a winning goal at sunset.",
     "hidden": true,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify stadium and event/trigger support.",
     "policy": {
       "class": "competitive",
@@ -416,6 +445,7 @@
     "condition": "Kick toward the railway and reach a designated environmental trigger.",
     "hidden": true,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify stadium and event/trigger support.",
     "policy": {
       "class": "competitive",
@@ -431,6 +461,7 @@
     "condition": "Score while a train is passing.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify stadium and event/trigger support.",
     "policy": {
       "class": "environmental",
@@ -445,6 +476,7 @@
     "condition": "Score a stoppage-time winner at night.",
     "hidden": true,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify stadium, night and stoppage-time event support.",
     "policy": {
       "class": "competitive",
@@ -460,6 +492,7 @@
     "condition": "Hit both posts without scoring.",
     "hidden": true,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify stadium and event/trigger support.",
     "policy": {
       "class": "competitive",
@@ -475,6 +508,7 @@
     "condition": "Score within the opening 30 in-game seconds.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "Verify stadium and event/trigger support.",
     "policy": {
       "class": "competitive",
@@ -489,6 +523,7 @@
     "condition": "Score immediately after the opposition scores, without losing possession.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -504,6 +539,7 @@
     "condition": "Spend 10 minutes in free practice.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify stadium and event/trigger support.",
     "policy": {
       "class": "training",
@@ -518,6 +554,7 @@
     "condition": "Win a match in the rain.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "Verify stadium and event/trigger support.",
     "policy": {
       "class": "competitive",
@@ -533,6 +570,7 @@
     "condition": "Win 10 matches in Candler Park.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -548,6 +586,7 @@
     "condition": "Win 10 matches in Grant Park.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -563,6 +602,7 @@
     "condition": "Win 10 matches in Cabbagetown.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -578,6 +618,7 @@
     "condition": "Win 10 matches in West End.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -593,6 +634,7 @@
     "condition": "Win 10 matches in Old 4th Ward.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -608,6 +650,7 @@
     "condition": "Win 10 matches in Midtown.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -623,6 +666,7 @@
     "condition": "Win 10 matches in The Gulch.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -638,6 +682,7 @@
     "condition": "Hit the crossbar three times in one match.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify stadium and event/trigger support.",
     "policy": {
       "class": "competitive",
@@ -652,6 +697,7 @@
     "condition": "Activate Burn Mode for the first time.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -666,6 +712,7 @@
     "condition": "Score your first BURN goal.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -680,6 +727,7 @@
     "condition": "Score three BURN goals in one match.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -694,6 +742,7 @@
     "condition": "Score a BURN goal while the opposition is also in BURN mode.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -708,6 +757,7 @@
     "condition": "Save an opposition BURN shot.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -722,6 +772,7 @@
     "condition": "Score with a curved shot.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -736,6 +787,7 @@
     "condition": "Curve a shot around a defender and score.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -750,6 +802,7 @@
     "condition": "Score after the ball rebounds off both posts.",
     "hidden": false,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -764,6 +817,7 @@
     "condition": "Score a maximum-power shot from outside the box.",
     "hidden": false,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "Define compatibility with one-touch Arcade controls.",
     "policy": {
       "class": "competitive",
@@ -778,6 +832,7 @@
     "condition": "Complete 20 consecutive passes without losing possession.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -792,6 +847,7 @@
     "condition": "Dribble past four opposition players in one possession.",
     "hidden": false,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -806,6 +862,7 @@
     "condition": "Score an airborne first-touch goal.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -820,6 +877,7 @@
     "condition": "Win after trailing by 3 goals.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -834,6 +892,7 @@
     "condition": "Equalize after being down by 2 goals.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "Verify rules and gameplay event support.",
     "policy": {
       "class": "competitive",
@@ -848,6 +907,7 @@
     "condition": "Score a winning goal in stoppage time.",
     "hidden": false,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify rules and gameplay event support.",
     "policy": {
       "class": "competitive",
@@ -862,6 +922,7 @@
     "condition": "Beat a team rated two stars higher than yours.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -876,6 +937,7 @@
     "condition": "Win after receiving a yellow card.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "Verify rules and gameplay event support.",
     "policy": {
       "class": "competitive",
@@ -890,6 +952,7 @@
     "condition": "Defend a one-goal lead for an entire half.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -904,6 +967,7 @@
     "condition": "Win with fewer than 25% possession.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -918,6 +982,7 @@
     "condition": "Win with exactly one shot.",
     "hidden": false,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -932,6 +997,7 @@
     "condition": "Save a penalty while leading by 1 goal.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -946,6 +1012,7 @@
     "condition": "Keep five clean sheets.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -960,6 +1027,7 @@
     "condition": "Finish a season undefeated.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -975,6 +1043,7 @@
     "condition": "Complete a match in every Kick Off mode.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "Define eligible roster, modes or maps at release.",
     "policy": {
       "class": "participation",
@@ -989,6 +1058,7 @@
     "condition": "Win a King of the Hill match.",
     "hidden": false,
     "status": "Retired mode",
+    "developmentStatus": "Needs Implementation",
     "notes": "Preserved from brainstorm; mode removed.",
     "policy": {
       "class": "modeSpecific"
@@ -1002,6 +1072,7 @@
     "condition": "Score a goal at maximum King of the Hill multiplier.",
     "hidden": false,
     "status": "Retired mode",
+    "developmentStatus": "Needs Implementation",
     "notes": "Preserved from brainstorm; mode removed.",
     "policy": {
       "class": "modeSpecific"
@@ -1015,6 +1086,7 @@
     "condition": "Win an Air Balls match without attempting a grounded shot.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -1029,6 +1101,7 @@
     "condition": "Score three headers in an Air Balls match.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -1043,6 +1116,7 @@
     "condition": "Win Survival after losing four outfield players.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -1057,6 +1131,7 @@
     "condition": "Score while at maximum Survival player disadvantage.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -1071,6 +1146,7 @@
     "condition": "Score a doubled goal in Long Range.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -1085,6 +1161,7 @@
     "condition": "Win Long Range exclusively with goals from outside the box.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -1099,6 +1176,7 @@
     "condition": "Win First to 5 without conceding.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -1113,6 +1191,7 @@
     "condition": "Win a 3v3 match.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -1127,6 +1206,7 @@
     "condition": "Convert every penalty in a winning shootout.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -1141,6 +1221,7 @@
     "condition": "Play your first season fixture.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
       "class": "participation",
@@ -1155,6 +1236,7 @@
     "condition": "Complete your first season.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
       "class": "participation",
@@ -1169,6 +1251,7 @@
     "condition": "Earn your first promotion.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
       "class": "competitive",
@@ -1184,6 +1267,7 @@
     "condition": "Reach Division 5 from Beginners",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
       "class": "competitive",
@@ -1199,6 +1283,7 @@
     "condition": "Finish a season in first place.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
       "class": "competitive",
@@ -1214,6 +1299,7 @@
     "condition": "Win three consecutive league titles.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
       "class": "competitive",
@@ -1229,6 +1315,7 @@
     "condition": "Finish a season with the league's top scorer.",
     "hidden": false,
     "status": "Review",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
       "class": "competitive",
@@ -1243,6 +1330,7 @@
     "condition": "Finish a season with the most clean sheets.",
     "hidden": false,
     "status": "Review",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
       "class": "competitive",
@@ -1257,6 +1345,7 @@
     "condition": "Win every home match in a season.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
       "class": "competitive",
@@ -1272,6 +1361,7 @@
     "condition": "Win every away match in a season.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
       "class": "competitive",
@@ -1287,6 +1377,7 @@
     "condition": "Win a match despite at least three pre-match player absences.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
       "class": "competitive",
@@ -1302,6 +1393,7 @@
     "condition": "Complete ten seasons.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
       "class": "participation",
@@ -1316,6 +1408,7 @@
     "condition": "Score an accidental goal from a clearance.",
     "hidden": true,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -1330,6 +1423,7 @@
     "condition": "Score an own goal.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -1344,6 +1438,7 @@
     "condition": "Score two own goals in one match.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -1358,6 +1453,7 @@
     "condition": "Hit the woodwork five times in a match without scoring.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -1372,6 +1468,7 @@
     "condition": "Commit 5 fouls in one match.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "Verify rules and gameplay event support.",
     "policy": {
       "class": "competitive",
@@ -1386,6 +1483,7 @@
     "condition": "Receive a yellow card in the first five minutes.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify rules and gameplay event support.",
     "policy": {
       "class": "competitive",
@@ -1400,6 +1498,7 @@
     "condition": "Change formation five times in one match.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -1414,6 +1513,7 @@
     "condition": "Receive a yellow card with every starting outfield player.",
     "hidden": true,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "Verify rules and gameplay event support.",
     "policy": {
       "class": "competitive",
@@ -1428,6 +1528,7 @@
     "condition": "Kick the ball into touch 10 times.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -1442,6 +1543,7 @@
     "condition": "Have the same player tackled 5 times.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -1456,6 +1558,7 @@
     "condition": "Draw 0–0.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -1470,6 +1573,7 @@
     "condition": "Lose a match by ten goals.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -1484,6 +1588,7 @@
     "condition": "Miss every penalty in a shootout.",
     "hidden": true,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -1498,6 +1603,7 @@
     "condition": "Maintain possession with your goalkeeper for 30 real seconds.",
     "hidden": true,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -1512,6 +1618,7 @@
     "condition": "Play in every weather condition.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "participation"
@@ -1525,6 +1632,7 @@
     "condition": "Play ten matches at night.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "participation"
@@ -1538,6 +1646,7 @@
     "condition": "Play on all 6 Classic pitches.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "Define eligible roster, modes or maps at release.",
     "policy": {
       "class": "participation"
@@ -1551,6 +1660,7 @@
     "condition": "Play at every stadium in every time-of-day setting.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "Define eligible roster, modes or maps at release.",
     "policy": {
       "class": "participation"
@@ -1564,6 +1674,7 @@
     "condition": "Complete the Practice tutorial.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "training"
@@ -1577,6 +1688,7 @@
     "condition": "Complete every individual drill.",
     "hidden": false,
     "status": "Cut",
+    "developmentStatus": "Needs Implementation",
     "notes": "",
     "policy": {
       "class": "training"
@@ -1590,6 +1702,7 @@
     "condition": "Win a match with every playable club.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Define eligible roster, modes or maps at release.",
     "policy": {
       "class": "competitive",
@@ -1604,6 +1717,7 @@
     "condition": "Defeat every rival club as TBFC.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Define eligible roster, modes or maps at release.",
     "policy": {
       "class": "competitive",
@@ -1618,6 +1732,7 @@
     "condition": "Complete 100 matches.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "participation"
@@ -1631,6 +1746,7 @@
     "condition": "Unlock every other achievement.",
     "hidden": false,
     "status": "Approved",
+    "developmentStatus": "Needs Implementation",
     "notes": "Define eligible roster, modes or maps at release.",
     "policy": {
       "class": "participation"

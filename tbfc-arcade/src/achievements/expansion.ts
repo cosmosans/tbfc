@@ -4,7 +4,7 @@ import {penaltyStakes, shootout} from '../shootoutRules.ts';
 import type {Goal, Result} from './engine.ts';
 
 const active = new Set(['EXP-002','EXP-003','EXP-JAN-MOONEY','EXP-ROCKET-MAN',
-  'EXP-011','EXP-015','EXP-018','EXP-029','EXP-033','EXP-038','EXP-042','EXP-043','EXP-044',
+  'EXP-011','EXP-014','EXP-015','EXP-018','EXP-029','EXP-033','EXP-038','EXP-042','EXP-043','EXP-044',
   'EXP-048','EXP-049','EXP-052','EXP-053','EXP-054','EXP-055','EXP-057','EXP-059','EXP-061',
   'EXP-067','EXP-070','EXP-071','EXP-072','EXP-075','EXP-077','EXP-079','EXP-083','EXP-086',
   'EXP-088','EXP-090','EXP-091','EXP-094','EXP-096','EXP-097','EXP-099','EXP-101','EXP-104',
@@ -13,10 +13,11 @@ export const expansionDefinitions = seed.map(d=>({...d,policy:d.policy as Policy
   live:d.status==='Approved' && (active.has(d.id) || d.category==='Mode Mastery')}));
 export const snowMasteryStadiums = ['school','westend','southside','eastside','topdeck'];
 export type Performance = {
+  humanTackleRuns:Record<string,number>[]; bestHumanTackleRuns:Record<string,number>[];
   tackles:Record<string,number>[]; fouls:Record<string,number>[]; saves:Record<string,number>[];
   saveRuns:number[]; bestSaveRuns:number[]; sliding:number[]; concededAfterFormation:boolean[];
 };
-export const freshPerformance = ():Performance=>({tackles:[{},{}],fouls:[{},{}],saves:[{},{}],saveRuns:[0,0],bestSaveRuns:[0,0],sliding:[0,0],concededAfterFormation:[false,false]});
+export const freshPerformance = ():Performance=>({humanTackleRuns:[{},{}],bestHumanTackleRuns:[{},{}],tackles:[{},{}],fouls:[{},{}],saves:[{},{}],saveRuns:[0,0],bestSaveRuns:[0,0],sliding:[0,0],concededAfterFormation:[false,false]});
 
 export function evaluateExpansion(c:Context,r:Result,goals:Goal[],team:number,stats:Performance,
   add:(key:string,n?:number)=>number,count:(key:string)=>number,offer:(id:string,condition?:boolean)=>void, completed=true) {
@@ -26,9 +27,10 @@ export function evaluateExpansion(c:Context,r:Result,goals:Goal[],team:number,st
   const score=[0,0];let deficit=0;
   for(const g of goals){score[g.team]+=g.points;deficit=Math.max(deficit,score[rival]-score[team]);}
   const award=(id:string,condition:boolean)=>offer(id,condition);
+  award('EXP-002',eligible(c,{class:'humanAction'}) && r.clubs[team]==='Turf Burners FC' && (stats.bestHumanTackleRuns[team].Chris??0)>=5);
   if(eligible(c,{class:'competitive'})) {
     if(r.clubs[team]==='Turf Burners FC') {
-      for(const [id,player] of [['EXP-002','Chris'],['EXP-003','Meghan'],['EXP-JAN-MOONEY','Jan']])
+      for(const [id,player] of [['EXP-003','Meghan'],['EXP-JAN-MOONEY','Jan']])
         award(id,(stats.tackles[team][player]??0)>=5 && !(stats.fouls[team][player]>0));
       award('EXP-ROCKET-MAN',attacking.some(g=>g.player==='Bjorn' && g.outsideBox===true));
       award('EXP-011',(stats.saves[team].Sean??0)>=10);
@@ -45,6 +47,7 @@ export function evaluateExpansion(c:Context,r:Result,goals:Goal[],team:number,st
     award('EXP-141',stats.concededAfterFormation[team]);
   }
   if(!eligible(c,{class:'modeSpecific'}))return;
+  award('EXP-014',r.clubs[team]==='Turf Burners FC' && attacking.some(g=>g.player==='Pam' && g.header===true));
   switch(c.mode) {
     case 'street': {
       award('EXP-042',win && clean);

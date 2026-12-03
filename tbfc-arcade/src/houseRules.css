@@ -29,6 +29,10 @@
   font:
     20px Upheaval,
     monospace;
+  color: #fff6ef;
+  font-size: 2.8vw;
+  line-height: 1;
+  text-shadow: 2px 2px #190702;
   margin: 0 0 14px;
 }
 .house-shell p {
@@ -55,13 +59,28 @@
   border: 2px solid #6b4438;
   padding: 12px;
   font:
-    16px Upheaval,
+    1.5rem Upheaval,
     monospace;
   cursor: pointer;
+  transition: background-color 120ms ease;
 }
 .house-shell button[aria-pressed="true"] {
   background: #bd4e25;
   border-color: #f9ad73;
+}
+.house-shell
+  button:not([aria-pressed="true"]):not(:disabled):is(
+    :hover,
+    .house-cursor-hover,
+    :focus-visible
+  ),
+.house-review
+  button:not([aria-pressed="true"]):not(:disabled):is(
+    :hover,
+    .house-cursor-hover,
+    :focus-visible
+  ) {
+  background: #78371f;
 }
 .house-shell button:focus-visible,
 .house-shell input:focus-visible,

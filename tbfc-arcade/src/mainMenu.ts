@@ -1,6 +1,6 @@
 import { mountChallengeCarousel } from "./achievements/carousel";
 import { mountChallengePreview } from "./achievements/preview";
-import { achievementsMarkup } from "./achievements/ui";
+import { achievementsMarkup, developerModeKey, isLocalChallengePreview } from "./achievements/ui";
 import { audio } from "./matchAudio";
 import { reveal, padBadge } from "./screenUI";
 import type { MenuMusic } from "./menuMusic";
@@ -163,7 +163,7 @@ export function mainMenu(
       '" alt="Turf Burners Arcade"></div><div class="menu-early-access">EARLY ACCESS</div></div>';
 
     function audioButton(
-      action: "music" | "sound",
+      action: "music" | "sound" | "developer-mode",
       label: string,
       on: boolean,
     ) {
@@ -218,6 +218,7 @@ export function mainMenu(
           '<h1 id="menu-title">Settings</h1><nav class="menu-ball-options" aria-label="Settings">' +
           audioButton("music", "Music", music.musicEnabled) +
           audioButton("sound", "Sound effects", music.soundEnabled) +
+          (debugMenuEnabled ? audioButton("developer-mode", "Developer Mode", isLocalChallengePreview()) : "") +
           '<button data-action="controls"><span>Controls</span></button><button data-action="changeLog"><span>Change log</span></button>' +
           "</nav>";
       if (next !== "loading") {
@@ -393,6 +394,15 @@ export function mainMenu(
           button.querySelector(".menu-toggle-state")!.textContent = on
             ? "On"
             : "Off";
+          break;
+        }
+        case "developer-mode": {
+          if (!debugMenuEnabled) break;
+          const on = !isLocalChallengePreview();
+          localStorage.setItem(developerModeKey, on ? "on" : "off");
+          button.setAttribute("aria-pressed", String(on));
+          button.querySelector(".menu-toggle-state")!.textContent = on ? "On" : "Off";
+          audio.menu("nav");
           break;
         }
         case "challenge-sort":

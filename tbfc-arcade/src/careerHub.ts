@@ -1,3 +1,8 @@
+import {
+  careerTimelineEntries,
+  careerSeasonPlayerStats,
+} from "./careerMatchEvents";
+import { rivalHeadshot } from "./rivalHeadshots";
 import jeremyTrophyLift from "./art/jeremy-trophy-lift.png?url";
 import bjornGoalStand from "./art/bjorn-goal-stand.png?url";
 import nelsonTrophyLift from "./art/nelson-trophy-lift.png?url";
@@ -24,6 +29,21 @@ import spider_jose_new_stand from "./art/spider-jose-new-stand.png?url";
 import pam_support from "./art/pam-support.png?url";
 import stubbs_new_goal_support from "./art/stubbs-new-goal-support.png?url";
 import spencer_idle from "./art/spencer-idle.png?url";
+import meghanRun from "./art/meghan-new-run.png?url";
+import pamRun from "./art/pam-run.png?url";
+import janRun from "./art/jan-new-run.png?url";
+import mandyRun from "./art/mandy-new-run.png?url";
+import jeremyRun from "./art/jeremy-new-run.png?url";
+import chrisRun from "./art/chris-new-run.png?url";
+import seanRun from "./art/sean-run.png?url";
+import stubbsRun from "./art/stubbs-new-run.png?url";
+import spencerRun from "./art/spencer-run.png?url";
+import joseRun from "./art/jose-run.png?url";
+import stevenRun from "./art/steven-new-run.png?url";
+import danielRun from "./art/daniel-new-run.png?url";
+import bjornRun from "./art/bjorn-run.png?url";
+import nelsonRun from "./art/nelson-run.png?url";
+import nadiaRun from "./art/nadia-new-run.png?url";
 import { audio } from "./matchAudio";
 import meghanHead from "./art/headshots/meghan.png?url";
 import bjornHead from "./art/headshots/bjorn.png?url";
@@ -86,6 +106,24 @@ import {
 import { deleteSlot, loadSlot, saveSlot } from "./careerStore";
 import { halfDurationLabel, type MatchSettings } from "./matchSettings";
 import css from "./career.css?inline";
+
+const playerRunSheets: Record<string, string> = {
+  Meghan: meghanRun,
+  Pam: pamRun,
+  Jan: janRun,
+  Mandy: mandyRun,
+  Jeremy: jeremyRun,
+  Chris: chrisRun,
+  Sean: seanRun,
+  Stubbs: stubbsRun,
+  Spencer: spencerRun,
+  José: joseRun,
+  Steven: stevenRun,
+  Daniel: danielRun,
+  Bjorn: bjornRun,
+  Nelson: nelsonRun,
+  Nadia: nadiaRun,
+};
 
 // Cell size includes transparent padding. Figure height is measured in the front-facing row.
 const ceremonySheets: Partial<
@@ -183,6 +221,7 @@ export const headshots: Partial<Record<string, string>> = {
 };
 
 export type Ticket = {
+  mode: "burner" | "team";
   career: Career;
   slot: number;
   lineup: Selection;
@@ -314,10 +353,14 @@ export function careerHub(
   main.inert = true;
   let slot = resume ?? 0,
     c: Career | null = null,
-    screen: "slots" | "setup" | "hub" = "slots",
+    screen: "slots" | "setup" | "hub" | "mode" = "slots",
+    fixtureMode: "burner" | "team" | "sim" = "team",
+    selectedPlayMode: "burner" | "team" | "sim" | undefined,
     tab = "My Career",
-    timer = 0,
     frame = 0;
+  let advancingWeek = false;
+  let pollSeen = new Set<string>();
+  let pollWeek = "";
   let cursor: ReturnType<typeof menuCursor> | undefined;
   const face = (n: string) =>
     headshots[n]
@@ -344,32 +387,49 @@ export function careerHub(
       : chatRow(line.slice(0, separator), line.slice(separator + 3), date);
   }
   const defaults = () => ({
+    careerType: "Player Career",
     player: roster[0],
     division: "d5",
     chaos: "Authentic",
-    sim: "Allowed",
     speed: "10",
   });
   let viewingUnread = 0;
   let chosen: Attribute | undefined;
   let setup = defaults();
-  const tabs = ["My Career", "Team Chat", "League table"];
+  const tabs = ["My Career", "Development", "Team Chat", "League table"];
   return new Promise((resolve) => {
     function leave(ticket: Ticket | null) {
-      clearTimeout(timer);
       cancelAnimationFrame(frame);
       cursor?.destroy();
       root.remove();
       main.inert = false;
       resolve(ticket);
     }
+    async function revealWeek() {
+      if (!c || advancingWeek) return;
+      advancingWeek = true;
+      const career = c;
+      draw();
+      try {
+        while (career.day < 5 && root.isConnected && c === career) {
+          await new Promise((resolve) => setTimeout(resolve, 850));
+          if (!root.isConnected || c !== career) return;
+          career.day++;
+          save();
+          draw();
+          const chatLog = shell.querySelector<HTMLElement>(".cr-chat-log");
+          if (chatLog) chatLog.scrollTop = chatLog.scrollHeight;
+        }
+      } finally {
+        advancingWeek = false;
+        if (root.isConnected && c === career) draw();
+      }
+    }
     function save() {
       bookRound(c!, careerRatings(c!));
       saveSlot(slot, c!);
     }
     function error(e: unknown) {
-      clearTimeout(timer);
-      timer = 0;
       shell.innerHTML = panel(
         "Career save",
         `<p class="cr-error"></p><div class="menu-legend controller-legend">${btn("back", hint("Esc", "B") + " Back to Main Menu")}</div>`,
@@ -377,13 +437,84 @@ export function careerHub(
       shell.querySelector("p")!.textContent = String(e);
     }
     function scrollArea() {
-      return root;
+      return shell.querySelector<HTMLElement>(".cr-timeline-scroll") ?? root;
+    }
+    function matchTimeline(s: Career, report: Career["reports"][number]) {
+      const clubs = careerClubs(s);
+      const escape = (value: string) =>
+        value.replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char]!,
+        );
+      const player = (name: string, club: number, assisted = false) => {
+        const portrait =
+          club === 0 ? headshots[name] : rivalHeadshot(clubs[club], name);
+        return `<span class="cr-event-person">${portrait ? `<img src="${portrait}" alt="">` : '<span class="cr-event-head-placeholder" aria-hidden="true"></span>'}<span>${assisted ? "Assisted by " : ""}<b>${escape(name)}</b></span></span>`;
+      };
+      const labels = {
+        goal: "Goal",
+        yellow: "Yellow card",
+        substitution: "Substitution",
+      };
+      const rows = careerTimelineEntries(report)
+        .map((event) => {
+          if (event.kind === "divider") {
+            const time = `${Math.floor(event.minute)}′`;
+            return `<li class="cr-timeline-divider"><strong>${event.label}</strong><time>${time}</time></li>`;
+          }
+          const details = `<div class="cr-event-detail">${player(event.player, event.club)}${event.kind === "substitution" ? `<small>OFF</small>${event.incoming ? player(event.incoming, event.club) + "<small>ON</small>" : ""}` : ""}</div>`;
+          const assist =
+            event.kind === "goal" && event.assist
+              ? `<div class="cr-event-assister">${player(event.assist, event.club, true)}</div>`
+              : "";
+          return `<li class="cr-event ${event.club === 0 ? "cr-event-home" : "cr-event-away"}" aria-label="${escape(clubs[event.club]?.name ?? "")} · ${labels[event.kind]} · ${event.minute} minutes"><div class="cr-event-marker"><span class="cr-event-icon cr-event-icon-${event.kind}" role="img" aria-label="${labels[event.kind]}"></span><time>${event.minute}′</time></div>${details}${assist}</li>`;
+        })
+        .join("");
+      return rows
+        ? `<ol class="cr-event-timeline" aria-label="Match timeline">${rows}</ol>`
+        : '<p class="cr-muted">No recorded match events.</p>';
+    }
+    function animateAttributes() {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const meters = Array.from(shell.querySelectorAll<HTMLElement>('.cr-attribute-tile[role="meter"]'));
+      if (!meters.length) return;
+      const items = meters.map(meter => ({
+        meter,
+        value: Number(meter.getAttribute("aria-valuenow")),
+        number: meter.querySelector("b")!,
+        fill: meter.querySelector<HTMLElement>(".cr-attribute-bar i")!,
+      }));
+      const start = performance.now();
+      function tick(now: number) {
+        if (!meters[0].isConnected) return;
+        const elapsed = Math.min(1, Math.max(0, (now - start) / 1250));
+        const eased = 1 - Math.pow(1 - elapsed, 4);
+        for (const item of items) {
+          item.number.textContent = String(Math.round(item.value * eased));
+          item.fill.style.transform = `scaleX(${item.value / 100 * eased})`;
+        }
+        if (elapsed < 1) requestAnimationFrame(tick);
+      }
+      tick(start);
     }
     function draw(focus = "") {
+      const weekKey = c ? `${slot}:${c.season}:${c.round}` : "";
+      if (weekKey !== pollWeek) {
+        pollSeen.clear();
+        pollWeek = weekKey;
+      }
       const previousScroll = scrollArea().scrollTop;
       const state = c;
       let content = "";
       let navigation = "";
+      let modeDialog = "";
       if (screen === "slots") {
         content = panel(
           "Career Saves",
@@ -421,28 +552,72 @@ export function careerHub(
           )
           .join("");
         const grid = roster
+          .filter(
+            (n) =>
+              setup.careerType !== "Player Career" ||
+              bios[n]?.[1] !== "Goalkeeper",
+          )
           .map(
             (n, i) =>
               `<button data-action="pick-player-${i}" data-field="player" value="${n}" aria-pressed="${setup.player === n}">${face(n)}${n}</button>`,
           )
           .join("");
+        const playerCareer = setup.careerType === "Player Career";
+        const careerDescription = `<div class="cr-career-description"><p class="${playerCareer ? "is-selected" : ""}" aria-hidden="${!playerCareer}">Choose your Burner and build their legacy. Develop their attributes through performances, track individual career statistics, and choose to play as your Burner, control the entire team, or simulate each match.</p><p class="${playerCareer ? "" : "is-selected"}" aria-hidden="${playerCareer}">Take charge of Turf Burners FC. Manage your squad, select your formations, control the entire team, and lead the club through multiple seasons in pursuit of trophies and promotion.</p></div>`;
         const settings =
+          choices("careerType", "Career Type", [
+            "Player Career",
+            "Manager Career",
+          ]) +
+          careerDescription +
           choices("division", "Starting Division", tiers) +
           choices("chaos", "Team Availability", ["Authentic", "Chaos"]) +
-          choices("sim", "Match Simulation", ["Allowed", "Disabled"]) +
           choices("speed", "Half Length", ["20", "10", "5"]);
         content =
           '<div class="cr-setup">' +
           panel(
             "Select Player",
-            `<div class="cr-hero" data-player="${setup.player}" style="background-image:url('${portraits[setup.player]}')"></div><h3>${setup.player}</h3><small>#${number} · ${position}</small><div class="cr-bars">${bars}</div>`,
+            `<div class="cr-roster">${grid}</div>`,
+            "cr-select-panel",
           ) +
+          '<div class="cr-setup-details">' +
           panel(
-            "Roster",
-            `<div class="cr-roster">${grid}</div><h2>Season Settings</h2>${settings}`,
+            "Player Info",
+            `<div class="cr-player-info-grid"><div class="cr-player-identity"><div class="cr-hero" data-player="${setup.player}" role="img" aria-label="${setup.player} running" style="background-image:url('${playerRunSheets[setup.player]}')"></div><h3>${setup.player}</h3><small>#${number} · ${position}</small></div><div class="cr-bars">${bars}</div></div>`,
+            "cr-player-info",
           ) +
-          "</div>";
-      } else if (state) {
+          panel("Season Settings", settings, "cr-season-settings") +
+          "</div></div>";
+      }
+      if (screen === "mode" && state) {
+        const playerCareer = state.careerType === "player";
+        const candidates = roster.filter(
+          (name) => bios[name]?.[1] !== "Goalkeeper",
+        );
+        const pick = (names: string[]) =>
+          names[Math.floor(Math.random() * names.length)];
+        const supporting = candidates.filter(
+          (name) => !playerCareer || name !== state.player,
+        );
+        const female = pick(
+          supporting.filter((name) => burnerEligibility.has(name)),
+        );
+        const male = pick(
+          supporting.filter((name) => !burnerEligibility.has(name)),
+        );
+        const third = pick(
+          candidates.filter((name) => name !== female && name !== male),
+        );
+        const trio = [female, male, third];
+        const leadIndex = Math.floor(Math.random() * trio.length);
+        const lead = playerCareer ? state.player : trio.splice(leadIndex, 1)[0];
+        const teammates = playerCareer ? [female, male] : trio;
+        const simulatedBurner = playerCareer ? state.player : pick(candidates);
+        const sprite = (name: string, pose: string) =>
+          `<span class="cr-mode-sprite ${pose}" style="background-image:url('${portraits[name]}')"></span>`;
+        modeDialog = `<dialog class="cr-play-dialog" data-mode-count="${playerCareer ? 3 : 2}" tabindex="-1" aria-labelledby="cr-play-title"><section class="cr-mode"><h1 id="cr-play-title">How will you play?</h1><div class="cr-mode-options" style="--mode-count:${playerCareer ? 3 : 2}">${playerCareer ? `<button data-action="mode-burner" aria-pressed="${selectedPlayMode === "burner"}"><span class="cr-mode-art" aria-hidden="true">${sprite(state.player, "cr-mode-lead")}</span><span><b>PLAY AS BURNER</b><small>Control ${state.player} exclusively.</small></span></button>` : ""}<button data-action="mode-team" aria-pressed="${selectedPlayMode === "team"}"><span class="cr-mode-art cr-mode-team-art" aria-hidden="true">${teammates.map((name, i) => sprite(name, `cr-mode-wing cr-mode-wing-${i}`)).join("")}${sprite(lead, "cr-mode-lead")}</span><span><b>PLAY AS TEAM</b><small>Control the entire Turf Burners squad.</small></span></button><button data-action="mode-sim" aria-pressed="${selectedPlayMode === "sim"}"><span class="cr-mode-art cr-mode-sim-art" aria-hidden="true">${sprite(simulatedBurner, "cr-mode-lead cr-mode-digital")}</span><span><b>SIMULATE MATCH</b><small>Advance to the final result.</small></span></button></div></section><div class="cr-help menu-legend controller-legend"><span>${hint("Arrows", "LS")} Cursor</span><span>${hint("Enter", "A")} Select</span><button data-action="menu-back">${hint("Esc", "B")} Back</button><button data-action="continue-mode" ${selectedPlayMode ? "" : "disabled"}>${padBadge("Menu")} Continue to Lineup</button></div></dialog>`;
+      }
+      if (state && (screen === "hub" || screen === "mode")) {
         const s = state,
           done = s.reports.length > s.round,
           gameIndex = s.schedule[s.round].findIndex((g) => !g.a || !g.b);
@@ -461,24 +636,16 @@ export function careerHub(
         }
         if (tab !== "Team Chat") viewingUnread = 0;
         const unread = tab === "Team Chat" ? viewingUnread : incoming;
-        navigation = `<nav class="cr-sections" aria-label="Career sections">${menuBumper("previous", "Previous career section", 'data-action="previous-tab"')}${tabs.map((t, i) => `<button data-action="tab${i}" aria-current="${t === tab ? "page" : "false"}">${t}${t === "Team Chat" && unread ? ` <span class="cr-unread" aria-label="${unread} unread messages">${unread}</span>` : ""}${t === "My Career" && availableUpgrades(s) ? " (+" + availableUpgrades(s) + ")" : ""}</button>`).join("")}${menuBumper("next", "Next career section", 'data-action="next-tab"')}</nav>`;
+        navigation = `<nav class="cr-sections" aria-label="Career sections">${menuBumper("previous", "Previous career section", 'data-action="previous-tab"')}${tabs.map((t, i) => `<button data-action="tab${i}" aria-current="${t === tab ? "page" : "false"}">${t === "Development" ? (s.careerType === "team" ? "Team Development" : "Player Development") : t}${t === "Team Chat" && unread ? ` <span class="cr-unread" aria-label="${unread} unread messages">${unread}</span>` : ""}${t === "My Career" && availableUpgrades(s) ? " (+" + availableUpgrades(s) + ")" : ""}</button>`).join("")}${menuBumper("next", "Next career section", 'data-action="next-tab"')}</nav>`;
         if (tab === "My Career") {
           content += weekStrip(s);
-          const title = stage(s.round, gameIndex).replace(
+          const title = !done ? "Next Match" : stage(s.round, gameIndex).replace(
             /^League/,
             done ? "Last Match" : "Next Match",
           );
           let actions = "",
             summary = "";
           if (done) {
-            summary = `<p>${report.simulatedFrom !== undefined ? "Remainder Simulated From " + Math.floor(report.simulatedFrom) + "′" : report.simulated ? "Simulated" : "Played"} · Shots ${report.shots.join(" – ")}${report.pens ? " · Penalties " + report.pens.join(" – ") : ""}</p>`;
-            summary +=
-              report.goals
-                .map(
-                  (g) =>
-                    `<div>${g.minute}′ · ${g.player} · ${careerClubs(c)[g.club].name}</div>`,
-                )
-                .join("") || "";
             if (s.round === 7) {
               const place = s.schedule[7].flatMap(outcome).indexOf(0) + 1;
               summary +=
@@ -489,27 +656,28 @@ export function careerHub(
                     ? "Fifth place"
                     : "Season complete · Place " + place) +
                 "</h2>";
-              actions = btn("season-wrap", "Season wrap-up", true);
-            } else actions = btn("next", "Continue to next week", true);
-          } else if (s.day === 5)
-            actions =
-              (s.simulate ? btn("simline", "Simulate") : "") +
-              btn("lineup", "Play match", true);
-          else
-            actions =
-              btn("advance", "Advance day", true) +
-              btn(
-                timer ? "stop" : "fast",
-                timer ? "Pause advance" : "Advance to matchday",
-              );
+              actions =
+                btn("match-timeline", "Match Timeline") +
+                btn("season-wrap", "Season wrap-up", true);
+            } else
+              actions =
+                btn("match-timeline", "Match Timeline") +
+                btn("next", "Advance to Next Week", true);
+          } else
+            actions = advancingWeek
+              ? "<button disabled>Advancing Week…</button>"
+              : btn("choose-mode", "Start Matchday", true);
           const buckets: Record<"Yes" | "No", string[]> = { Yes: [], No: [] };
           for (const name of roster) {
             const answer = visible
               .filter((event) => event.name === name)
               .at(-1)?.answer;
             if (answer === "Yes" || answer === "No" || answer === "Late") {
+              const pollKey = `${name}:${answer === "No" ? "No" : "Yes"}`;
+              const entering = !pollSeen.has(pollKey);
+              if (tab === "My Career") pollSeen.add(pollKey);
               buckets[answer === "No" ? "No" : "Yes"].push(
-                `<span role="img" aria-label="${name}" title="${name}">${face(name)}</span>`,
+                `<span class="${entering ? "cr-poll-enter" : ""}" role="img" aria-label="${name}" title="${name}">${face(name)}</span>`,
               );
             }
           }
@@ -530,12 +698,45 @@ export function careerHub(
             .join("");
           const training = panel(
             "Player development",
-            `<div class="cr-dev-profile"><span class="cr-dev-sprite" aria-hidden="true" style="background-image:url('${portraits[s.player]}')"></span><div><h3>${s.player}</h3><div class="cr-rating"><strong>Level ${1 + Math.floor(s.xp / 100)}</strong><b>${s.xp} XP</b><div class="cr-track"><i style="transform:scaleX(${(s.xp % 100) / 100})"></i></div></div><small>${100 - (s.xp % 100)} XP to next level</small></div></div>${credits ? "<p>" + credits + " upgrade" + (credits === 1 ? "" : "s") + " available</p>" : ""}<div class="cr-training">${choices}</div>${chosen ? btn("upgrade", "Improve " + chosen, true) : ""}`,
-            credits ? "cr-upgrade-ready" : "",
+            `<button class="cr-development-link" data-action="tab1" aria-label="Open Player Development"></button><div inert><div class="cr-dev-profile"><span class="cr-dev-sprite" aria-hidden="true" style="background-image:url('${portraits[s.player]}')"></span><div><h3>${s.player}</h3><div class="cr-rating"><strong>Level ${1 + Math.floor(s.xp / 100)}</strong><b>${s.xp} XP</b><div class="cr-track"><i style="transform:scaleX(${(s.xp % 100) / 100})"></i></div></div><small>${100 - (s.xp % 100)} XP to next level</small></div></div>${credits ? "<p>" + credits + " upgrade" + (credits === 1 ? "" : "s") + " available</p>" : ""}<div class="cr-training">${choices}</div>${chosen ? btn("upgrade", "Improve " + chosen, true) : ""}</div>`,
+            `cr-development-preview ${credits ? "cr-upgrade-ready" : ""}`,
           );
-          const dashboard = `<div class="cr-grid cr-dashboard"><aside>${training}</aside><div class="cr-dashboard-match">${panel(title, `${fixtureRow(s, s.round, gameIndex, false)}${summary}<div class="cr-actions">${actions}</div>`, "cr-match-card")}${done ? panel("Around the league", scores(s, s.round)) : panel("Matchday Poll", poll)}</div><div class="cr-dashboard-league">${s.round >= 6 && !done ? panel("Playoff Fixtures", scores(s, s.round)) : ""}${s.round >= 5 ? panel("Championship Bracket", championshipBracket(s)) : ""}${panel(s.round >= 6 ? "Final league table" : "League table", standings(s), "cr-league-card")}</div></div>`;
+          const previewMessages = [
+            ...s.chat.map(e => e.name === "Full Time" ? reactionRow(e.text, e.date) : chatRow(e.name, e.text, e.date, e.answer)),
+            ...visible.filter(e => e.message).sort((a, b) => a.day - b.day)
+              .map(e => chatRow(e.name, e.message, calendarDate(s, e.day), e.answer)),
+            ...(done && s.reaction ? s.reaction.split("\n").filter(Boolean).map(line => reactionRow(line, calendarDate(s, 5))) : []),
+          ].flatMap(markup => markup.split(/(?=<div class="msg">)/).filter(Boolean)).slice(-8);
+          const preview = previewMessages.join("").replace(/<div/g, "<span").replace(/<\/div>/g, "</span>").replace(/<p>/g, '<span class="cr-chat-preview-text">').replace(/<\/p>/g, "</span>");
+          const chatPreview = `<button class="cr-panel cr-chat-preview" data-action="tab2" aria-label="Open Team Chat"><span class="cr-chat-preview-title">Team Chat</span><span class="cr-chat-preview-messages">${preview || "No messages yet."}</span></button>`;
+          const dashboard = `<div class="cr-grid cr-dashboard"><aside>${panel(title, `${fixtureRow(s, s.round, gameIndex, false)}${summary}<div class="cr-actions">${actions}</div>`, "cr-match-card")}${training}</aside><div class="cr-dashboard-middle">${panel("Matchday Poll", poll)}${chatPreview}${done ? panel("Around the league", scores(s, s.round)) : ""}</div><div class="cr-dashboard-league">${s.round >= 6 && !done ? panel("Playoff Fixtures", scores(s, s.round)) : ""}${s.round >= 5 ? panel("Championship Bracket", championshipBracket(s)) : ""}${panel(s.round >= 6 ? "Final league table" : "League table", standings(s), "cr-league-card")}</div></div>`;
           content += dashboard;
           content += btn("delete", "Delete career");
+        } else if (tab === "Development") {
+          const manager = s.careerType === "team";
+          const names = manager ? roster : [s.player];
+          const rows = names
+            .map((name) => {
+              const stats = careerSeasonPlayerStats(s.reports, name);
+              return `<tr><th scope="row"><span class="cr-dev-table-player">${face(name)}${name}</span></th><td>${stats.appearances}</td><td>${stats.goals}</td><td>${stats.assists}</td><td>${stats.yellow}</td></tr>`;
+            })
+            .join("");
+          const seasonStats = `<div class="cr-development-table-wrap"><table class="cr-development-table"><thead><tr><th scope="col">Player</th><th scope="col">Appearances</th><th scope="col">Goals</th><th scope="col">Assists</th><th scope="col">Yellow Cards</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+          let attributes = "";
+          if (!manager) {
+            const base = playerRatings[bios[s.player][0]]!;
+            attributes = panel(
+              "Attributes",
+              `<div class="cr-attribute-tiles"><div class="cr-attribute-tile cr-attribute-player"><h3>${s.player}</h3><small>${bios[s.player][1]}</small><span class="cr-dev-sprite" style="background-image:url('${portraits[s.player]}')" aria-hidden="true"></span></div>${ratingLabels
+                .map((label, i) => {
+                  const value = careerRating(s, s.player, label, base[i]);
+                  const progress = Math.max(0, Math.min(100, value));
+                  return `<div class="cr-attribute-tile" role="meter" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span>${label}</span><b>${value}</b><div class="cr-attribute-bar" aria-hidden="true"><i style="--attribute-fill:${progress / 100}"></i></div></div>`;
+                })
+                .join("")}</div>`,
+            );
+          }
+          content = `<div class="cr-development">${attributes}${panel(manager ? "Season Stats" : "Season Stats", seasonStats)}</div>`;
         } else if (tab === "Team Chat") {
           function divider(date: string, season?: number, round?: number) {
             for (const entry of [s, ...s.history.slice().reverse()]) {
@@ -610,14 +811,27 @@ export function careerHub(
       const heading =
         screen === "slots"
           ? ""
-          : `<div class="cr-heading cr-hub-heading"><img src="${burners.crest}" alt=""><div><small>${burners.name}</small><h1>${screen === "setup" ? "New Career" : "Career Mode"}</h1></div>${screen === "hub" && state ? `<span class="cr-season-context">${seasonName(state.season)} · ${division(state.division)}</span>` : ""}</div>`;
-      shell.innerHTML = `${navigation ? `<header class="cr-hub-header">${heading}${navigation}</header><div class="cr-hub-content${tab === "Team Chat" ? " cr-chat-content" : ""}">${content}</div>` : screen === "setup" ? `<header class="cr-hub-header cr-setup-header">${heading}</header>${content}` : content}<div class="cr-help menu-legend controller-legend"><span>${hint("Arrows", "LS")} Cursor</span><span>${hint("Enter", "A")} Select</span><button data-action="menu-back">${hint("Esc", "B")} Back</button>${screen === "setup" ? `<button data-action="create">${padBadge("Menu")} Start Career</button>` : ""}</div>`;
+          : `<div class="cr-heading cr-hub-heading"><img src="${burners.crest}" alt=""><div><small>${burners.name}</small><h1>${screen === "setup" ? "New Career" : "Career Mode"}</h1></div>${(screen === "hub" || screen === "mode") && state ? `<span class="cr-season-context">${seasonName(state.season)} · ${division(state.division)}</span>` : ""}</div>`;
+      shell.innerHTML = `${navigation ? `<header class="cr-hub-header">${heading}${navigation}</header><div class="cr-hub-content${tab === "Team Chat" ? " cr-chat-content" : ""}">${content}</div>` : screen === "setup" || screen === "mode" ? `<header class="cr-hub-header cr-setup-header">${heading}</header>${content}` : content}<div class="cr-help menu-legend controller-legend"><span>${hint("Arrows", "LS")} Cursor</span><span>${hint("Enter", "A")} Select</span><button data-action="menu-back">${hint("Esc", "B")} Back</button>${screen === "setup" ? `<button data-action="create">${padBadge("Menu")} Start Career</button>` : ""}</div>`;
+      if (modeDialog) {
+        shell.insertAdjacentHTML("beforeend", modeDialog);
+        const dialog =
+          shell.querySelector<HTMLDialogElement>(".cr-play-dialog")!;
+        dialog.oncancel = (event) => {
+          event.preventDefault();
+          back();
+        };
+        dialog.showModal();
+      }
+      animateAttributes();
       const target = shell.querySelector<HTMLElement>(
         focus
           ? `[data-action="${focus}"]`
-          : screen === "hub"
-            ? '[aria-current="page"]'
-            : "button,select",
+          : screen === "mode"
+            ? '[data-action="mode-burner"]'
+            : screen === "hub"
+              ? '[aria-current="page"]'
+              : "button,select",
       );
       root.classList.toggle("cr-hub-open", Boolean(navigation));
       root.classList.toggle(
@@ -625,10 +839,16 @@ export function careerHub(
         Boolean(navigation) && tab === "Team Chat",
       );
       root.classList.toggle("cr-slots-open", screen === "slots");
+
       scrollArea().scrollTop = previousScroll;
       // Keep keyboard events inside the screen without preselecting a save
       // underneath the independently positioned controller pointer.
-      (screen === "slots" && !focus ? shell : target)?.focus({
+      (screen === "mode"
+        ? shell.querySelector<HTMLDialogElement>(".cr-play-dialog")
+        : screen === "slots" && !focus
+          ? shell
+          : target
+      )?.focus({
         preventScroll: true,
       });
       if (!cursor) cursor = menuCursor(root);
@@ -743,43 +963,35 @@ export function careerHub(
         else sprite.addEventListener("load", playFall, { once: true });
       }
     }
-    function advance() {
-      if (!c || c.day >= 5) return;
-      c.day++;
-      if (c.day === 5) {
-        clearTimeout(timer);
-        timer = 0;
-      }
-      save();
-      draw(c.day === 5 ? "lineup" : timer ? "stop" : "advance");
-      const current = shell.querySelector<HTMLElement>(
-        ".cr-week [aria-current=date]",
-      );
-      if (current && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const rollover = current === current.parentElement?.firstElementChild;
-        if (rollover)
-          current.parentElement?.animate([{ opacity: 0.4 }, { opacity: 1 }], {
-            duration: 260,
-          });
-        if (!rollover)
-          current.parentElement?.animate(
-            [
-              { transform: "translateX(-100%)" },
-              { transform: "translateX(0)" },
-            ],
-            { duration: 260, easing: "ease-out", pseudoElement: "::before" },
-          );
-      }
-    }
-    function tick() {
-      try {
-        advance();
-        if (timer) timer = window.setTimeout(tick, 320);
-      } catch (e) {
-        error(e);
-      }
-    }
     async function action(a: string) {
+      if (
+        advancingWeek &&
+        !a.startsWith("tab") &&
+        !["previous-tab", "next-tab", "menu-back", "back"].includes(a)
+      )
+        return;
+      if (a === "close-timeline") {
+        shell.querySelector<HTMLDialogElement>(".cr-timeline-dialog")?.close();
+        return;
+      }
+      if (a === "match-timeline" && c?.reports[c.round]) {
+        if (shell.querySelector(".cr-timeline-dialog")) return;
+        const dialog = document.createElement("dialog");
+        dialog.className = "cr-timeline-dialog";
+        dialog.setAttribute("aria-labelledby", "cr-timeline-title");
+        dialog.innerHTML = `<section class="cr-timeline-panel"><h2 id="cr-timeline-title">Match Timeline</h2><div class="cr-timeline-scroll" tabindex="0" aria-label="Scrollable match events">${matchTimeline(c, c.reports[c.round])}</div></section><div class="menu-legend controller-legend"><span>${padBadge("RS")} Scroll</span><button data-action="close-timeline">${hint("Esc", "B")} Back</button></div>`;
+        dialog.onclose = () => {
+          dialog.remove();
+          shell
+            .querySelector<HTMLButtonElement>('[data-action="match-timeline"]')
+            ?.focus({ preventScroll: true });
+        };
+        shell.append(dialog);
+        dialog.showModal();
+        dialog.querySelector<HTMLElement>(".cr-timeline-scroll")?.focus();
+        return;
+      }
+
       if (a === "season-wrap" && c) {
         showSeasonWrap(c);
         return;
@@ -800,14 +1012,6 @@ export function careerHub(
         leave(null);
         return;
       }
-      if (a === "stop") {
-        clearTimeout(timer);
-        timer = 0;
-        draw("fast");
-        return;
-      }
-      clearTimeout(timer);
-      timer = 0;
       if (a === "delete" && c) {
         const dialog = document.createElement("dialog");
         dialog.className = "cr-keypad cr-delete-dialog";
@@ -857,10 +1061,25 @@ export function careerHub(
           `[data-action="${a}"]`,
         )!;
         setup[b.dataset.field as keyof typeof setup] = b.value;
+        if (
+          setup.careerType === "Player Career" &&
+          bios[setup.player]?.[1] === "Goalkeeper"
+        )
+          setup.player = roster.find((n) => bios[n]?.[1] !== "Goalkeeper")!;
         for (const option of shell.querySelectorAll<HTMLButtonElement>(
           `[data-field="${b.dataset.field}"]`,
         )) {
           option.setAttribute("aria-pressed", String(option === b));
+        }
+        if (b.dataset.field === "careerType") {
+          draw(a);
+          return;
+        }
+        if (b.dataset.field === "player") {
+          audio.menu("success");
+          b.classList.remove("cr-bounce");
+          void b.offsetWidth;
+          b.classList.add("cr-bounce");
         }
         previewPlayer(setup.player);
         return;
@@ -875,7 +1094,7 @@ export function careerHub(
           burnerEligibility,
           6,
           value("chaos") === "Chaos",
-          value("sim") === "Allowed",
+          value("careerType") === "Player Career" ? "player" : "team",
         );
         c.speed = Number(value("speed")) as Career["speed"];
         save();
@@ -884,6 +1103,50 @@ export function careerHub(
         return;
       }
       if (!c) return;
+      if (a === "choose-mode") {
+        if (c.reports.length !== c.round) return;
+        if (c.day < 5) await revealWeek();
+        if (!root.isConnected || !c) return;
+        screen = "mode";
+        selectedPlayMode = undefined;
+        draw();
+        return;
+      }
+      if (["mode-burner", "mode-team", "mode-sim"].includes(a)) {
+        if (screen !== "mode" || c.day !== 5 || c.reports.length !== c.round)
+          return;
+        if (a === "mode-burner" && c.careerType !== "player") return;
+        selectedPlayMode =
+          a === "mode-sim" ? "sim" : a === "mode-burner" ? "burner" : "team";
+        audio.menu("success");
+        shell
+          .querySelectorAll<HTMLButtonElement>(".cr-mode-options button")
+          .forEach((button) => {
+            button.setAttribute(
+              "aria-pressed",
+              String(button.dataset.action === a),
+            );
+          });
+        const proceed = shell.querySelector<HTMLButtonElement>(
+          '[data-action="continue-mode"]',
+        );
+        if (proceed) proceed.disabled = false;
+        return;
+      }
+      if (a === "continue-mode") {
+        if (
+          screen !== "mode" ||
+          !selectedPlayMode ||
+          c.day !== 5 ||
+          c.reports.length !== c.round
+        )
+          return;
+        fixtureMode = selectedPlayMode;
+        audio.menu("success");
+        shell.querySelector<HTMLDialogElement>(".cr-play-dialog")?.close();
+        await action(fixtureMode === "sim" ? "simline" : "lineup");
+        return;
+      }
       if (a.startsWith("train-")) {
         chosen = ratingLabels[Number(a.slice(6))];
         draw("upgrade");
@@ -925,23 +1188,15 @@ export function careerHub(
         }
         return;
       }
-      if (a === "advance") {
-        advance();
-        return;
-      }
-      if (a === "fast") {
-        timer = window.setTimeout(tick, 200);
-        draw("stop");
-        return;
-      }
       if (a === "next" || a === "promote") {
         nextWeek(c, roster, burnerEligibility, a === "promote");
         save();
         scrollArea().scrollTop = 0;
-        draw();
+        await revealWeek();
         return;
       }
       if (a === "lineup" || a === "simline") {
+        const mode = screen === "mode" ? fixtureMode : "team";
         const fixture = { home: burners, away: careerClubs(c)[opponent(c)] },
           sheet = c.week.sheet;
         const eligible = Object.fromEntries(
@@ -971,13 +1226,34 @@ export function careerHub(
         root.hidden = false;
         main.inert = true;
         if (!lineup) {
-          draw(a);
+          draw(screen === "mode" ? `mode-${mode === "sim" ? "sim" : mode}` : a);
+          return;
+        }
+        if (mode === "burner" && lineup.starters[6] === c.player) {
+          window.alert(
+            `${c.player} cannot play goalkeeper in Player Career. Choose an outfield position or the bench.`,
+          );
+          draw("mode-burner");
           return;
         }
         c.week.sheet = lineup;
         if (a === "lineup") {
           save();
-          leave({ career: c, slot, lineup, fixture });
+          leave({
+            career: c,
+            slot,
+            lineup,
+            fixture,
+            mode: mode === "burner" ? "burner" : "team",
+          });
+          return;
+        }
+        if (
+          !window.confirm(
+            `Simulate ${burners.name} vs ${fixture.away.name} with this lineup?`,
+          )
+        ) {
+          draw("mode-sim");
           return;
         }
         const idx = lineup.starters.indexOf(c.player);
@@ -999,8 +1275,10 @@ export function careerHub(
           fixture.away.outfield,
           development,
         );
+        report.mode = "sim";
         finishRound(c, report, careerRatings(c));
         save();
+        screen = "hub";
         draw();
         animateTable();
       }
@@ -1030,7 +1308,8 @@ export function careerHub(
       const hero = shell.querySelector<HTMLElement>(".cr-hero");
       if (!hero || hero.dataset.player === name) return;
       hero.dataset.player = name;
-      hero.style.backgroundImage = `url('${portraits[name]}')`;
+      hero.style.backgroundImage = `url('${playerRunSheets[name]}')`;
+      hero.setAttribute("aria-label", `${name} running`);
       const panel = hero.closest(".cr-panel")!;
       const [number, position] = bios[name];
       panel.querySelector("h3")!.textContent = name;
@@ -1056,7 +1335,11 @@ export function careerHub(
     };
     function back() {
       const dialog = shell.querySelector("dialog");
-      if (dialog) dialog.close();
+      if (screen === "mode") {
+        dialog?.close();
+        screen = "hub";
+        draw("choose-mode");
+      } else if (dialog) dialog.close();
       else void action(screen === "slots" ? "back" : "slots").catch(error);
     }
     function changeTab(step: number) {
@@ -1113,7 +1396,25 @@ export function careerHub(
         ArrowLeft: "l",
         ArrowRight: "r",
       };
-      if (dirs[e.key]) {
+      const timeline = shell.querySelector<HTMLElement>(
+        ".cr-timeline-dialog[open] .cr-timeline-scroll",
+      );
+      if (
+        timeline &&
+        ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(
+          e.key,
+        )
+      ) {
+        e.preventDefault();
+        if (e.key === "Home" || e.key === "End")
+          timeline.scrollTop = e.key === "Home" ? 0 : timeline.scrollHeight;
+        else
+          timeline.scrollBy(
+            0,
+            (e.key === "ArrowUp" || e.key === "PageUp" ? -1 : 1) *
+              (e.key.startsWith("Page") ? timeline.clientHeight * 0.8 : 60),
+          );
+      } else if (dirs[e.key]) {
         e.preventDefault();
         move(dirs[e.key]);
       } else if (e.key === "Escape") {
@@ -1134,8 +1435,12 @@ export function careerHub(
       const p = menuPad(),
         d = p ? menuDirection(p) : "",
         pressed = buttons();
-      const freeCursor = !root.hidden && !shell.querySelector("dialog[open]");
-      cursor?.update(freeCursor ? p : undefined, now);
+      const openDialog = shell.querySelector<HTMLDialogElement>("dialog[open]");
+      const freeCursor =
+        !root.hidden &&
+        (!openDialog ||
+          openDialog.matches(".cr-play-dialog, .cr-timeline-dialog"));
+      cursor?.update(freeCursor ? p : undefined, now, openDialog ?? root);
       if (!root.hidden && p) {
         if (!freeCursor && d && (dir !== d || now >= repeatAt)) {
           move(d);
@@ -1151,8 +1456,10 @@ export function careerHub(
         if (pressed[1] && !previous[1]) back();
         if (pressed[2] && !previous[2]) changeTab(-1);
         if (pressed[3] && !previous[3]) changeTab(1);
-        if (pressed[4] && !previous[4] && screen === "setup")
-          void action("create").catch(error);
+        if (pressed[4] && !previous[4]) {
+          if (screen === "setup") void action("create").catch(error);
+          else if (screen === "mode") void action("continue-mode").catch(error);
+        }
         const scroll = p.axes[3] ?? 0;
         if (Math.abs(scroll) > 0.22) {
           const scrollTarget =

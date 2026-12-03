@@ -279,6 +279,8 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
+  max-width: 75vw;
+  align-self: anchor-center;
 }
 #career .cr-roster {
   display: grid;
@@ -289,8 +291,32 @@ button {
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 2px;
-  padding: 4px;
+  gap: 4px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 8px 4px;
+  font:
+    16px/1.1 Upheaval,
+    monospace;
+  color: #fff3d8;
+  background: #0e0b0a;
+  border: 2px solid #6b4438;
+  transition: background-color 120ms ease;
+}
+#career .cr-setup .cr-roster button[aria-pressed="true"] {
+  color: #fff3d8;
+  background: #bd4e25;
+  border-color: #f9ad73;
+}
+#career
+  .cr-setup
+  .cr-roster
+  button:not([aria-pressed="true"]):is(
+    :hover,
+    .house-cursor-hover,
+    :focus-visible
+  ) {
+  background: #78371f;
 }
 #career .cr-profile {
   display: flex;
@@ -321,24 +347,69 @@ button {
     20px Upheaval,
     monospace;
 }
-#career fieldset {
+#career .cr-setup fieldset {
   border: 0;
   padding: 0;
-  margin: 0 0 8px;
+  margin: 0 5px 22px;
 }
-#career legend {
-  font-weight: 600;
-  color: #e4b59c;
-  margin-bottom: 3px;
+#career .cr-setup legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font:
+    18px Upheaval,
+    monospace;
+  letter-spacing: 1.2px;
+  color: #fff3d8;
 }
 #career .cr-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
-#career .cr-options button {
-  flex: 1;
-  padding: 5px;
+#career .cr-setup .cr-options button {
+  flex: 1 1 100px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px;
+  font-weight: bold;
+  font-size: 1.5rem;
+  font-family: "Oxanium", sans-serif !important;
+  color: #fff3d8;
+  background: #0e0b0a;
+  border: 2px solid #6b4438;
+  transition: background-color 120ms ease;
+}
+#career .cr-setup .cr-options button[aria-pressed="true"] {
+  color: #fff3d8;
+  background: #bd4e25;
+  border-color: #f9ad73;
+}
+#career
+  .cr-setup
+  .cr-options
+  button:not([aria-pressed="true"]):is(
+    :hover,
+    .house-cursor-hover,
+    :focus-visible
+  ) {
+  background: #78371f;
+}
+#career .cr-career-description {
+  display: grid;
+  margin: -14px 5px 22px;
+  color: #cdbcae;
+}
+#career .cr-career-description p {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 1.5rem;
+  display: none;
+}
+#career .cr-career-description p.is-selected {
+  display: block;
+  font-family: var(--ui-font);
+  color: #cdbcae;
 }
 #career .cr-keypad {
   position: fixed;
@@ -448,15 +519,48 @@ button {
   gap: 10px;
   margin-top: 12px;
 }
+
 #career .cr-rating {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2px;
+  display: flex;
+  align-items: center;
+  position: relative;
 }
+
+#career .cr-player-info-grid .cr-rating span {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  text-transform: uppercase;
+  font-family: "Upheaval";
+  font-size: 1em;
+  top: 7px;
+  left: 10px;
+}
+
+#career .cr-player-info-grid .cr-rating b {
+  font-size: 2.25rem;
+  position: relative;
+  z-index: 1;
+  text-transform: uppercase;
+  font-family: "Upheaval";
+  font-size: 1.3em;
+  top: 6.5px;
+  right: 10px;
+}
+
+#career .cr-player-info-grid .cr-rating .cr-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.25em;
+  border: 2px solid #e6612e;
+}
+
 #career .cr-track {
   grid-column: 1/-1;
   height: 9px;
-  background: #402a20;
+  background: #0e0b0a;
 }
 #career .cr-track i {
   display: block;
@@ -1091,10 +1195,15 @@ button {
 #career .cr-recap article {
   box-sizing: border-box;
   width: min(100%, 700px);
-  padding: clamp(16px, 3vw, 36px);
-  background: #1d1511;
-  border-top: 4px solid #e17a41;
+  padding: 1vw;
+  border: 2px solid var(--burner-orange);
+  background: rgba(0, 0, 0, 0.75);
 }
+
+#career .cr-recap article dt {
+  font-size: 1rem;
+}
+
 #career .cr-recap h1 {
   margin: 4px 0 18px;
 }
@@ -1483,6 +1592,7 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   color: #fff6ef;
   font-size: 2.8vw;
   line-height: 1;
+  text-shadow: 2px 2px #190702;
 }
 #career.cr-slots-open .cr-saves {
   display: grid;
@@ -1510,17 +1620,16 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   background: rgb(74 29 16 / 92%);
 }
 #career.cr-slots-open .cr-saves button:not(:has(.cr-face))::before {
-  content: "+";
-  display: grid;
-  place-items: center;
-  width: 3.6vw;
-  height: 3.6vw;
+  content: "";
+  display: block;
+  width: 2vw;
+  height: 2vw;
+  flex: none;
   margin-bottom: 0.4vw;
   border: 0.12vw solid #b96946;
-  color: #ffb98b;
-  font:
-    3vw/1 Upheaval,
-    monospace;
+  background:
+    linear-gradient(#ffb98b, #ffb98b) center / 60% 16% no-repeat,
+    linear-gradient(#ffb98b, #ffb98b) center / 16% 60% no-repeat;
 }
 #career.cr-slots-open .cr-saves .cr-face,
 #career.cr-slots-open .cr-saves button:is(:hover, :focus) .cr-face {
@@ -1565,4 +1674,815 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
 }
 #career.cr-chat-open .cr-help {
   margin-top: 0;
+}
+#career .cr-mode {
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+#career.cr-mode-open .cr-shell {
+  justify-content: center;
+  align-items: center;
+}
+#career.cr-mode-open .cr-hub-header {
+  width: 100%;
+  margin-bottom: 24px;
+}
+#career.cr-mode-open .cr-help {
+  width: auto;
+  margin-top: 16px;
+}
+#career .cr-mode h1 {
+  margin: 5px 0 10px;
+  text-align: center;
+  color: #ffbf8b;
+  font-size: clamp(28px, 3.5vw, 40px);
+}
+#career .cr-mode-fixture {
+  margin-bottom: 8px;
+}
+#career .cr-mode-fixture .lb-row {
+  margin: 0;
+}
+#career .cr-mode-fixture .lb-side {
+  min-width: 0;
+  min-height: 64px;
+  font-size: clamp(14px, 1.3vw, 20px);
+}
+#career .cr-mode-fixture .lb-score small:empty {
+  display: none;
+}
+#career .cr-available {
+  margin: 8px 0;
+  padding: 7px 12px;
+  background: #173524;
+  border: 1px solid #3d9b5b;
+  color: #b8f4c7;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+#career .cr-mode-options {
+  display: grid;
+  gap: 7px;
+}
+#career .cr-mode-options button {
+  width: 100%;
+  min-height: 68px;
+  padding: 8px 14px;
+  display: grid;
+  grid-template-columns: 36px 1fr 20px;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  background: #0e0b0a;
+  border: 2px solid #6b4438;
+  border-radius: 0;
+  transition: background-color 120ms ease;
+}
+#career
+  .cr-mode-options
+  button:not([aria-pressed="true"]):is(
+    :hover,
+    .house-cursor-hover,
+    :focus-visible
+  ) {
+  background: #78371f;
+}
+#career .cr-mode-options button[aria-pressed="true"] {
+  background: #bd4e25;
+  border-color: #f9ad73;
+}
+
+#career .cr-play-dialog:focus {
+  outline: none;
+}
+#career .cr-play-dialog .cr-help button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#career .cr-mode-options b {
+  display: block;
+  font-size: 24px;
+  color: #fff3d8;
+}
+#career .cr-mode-options small {
+  display: block;
+  font:
+    1rem/1.35 Oxanium,
+    sans-serif;
+  color: #ebebeb;
+  margin-top: 5px;
+}
+#career .cr-mode-icon {
+  font-size: 24px;
+  text-align: center;
+  color: #f29a55;
+}
+@media (max-width: 640px) {
+  #career .cr-mode {
+    margin: 12px auto;
+  }
+  #career .cr-mode-fixture {
+    gap: 8px;
+  }
+  #career .cr-mode-fixture img {
+    width: 34px;
+    height: 34px;
+  }
+  #career .cr-mode-fixture strong {
+    font-size: 15px;
+  }
+  #career .cr-mode-options button {
+    min-height: 82px;
+    padding: 10px;
+    grid-template-columns: 34px 1fr 16px;
+    gap: 9px;
+  }
+  #career .cr-mode-options b {
+    font-size: 18px;
+  }
+}
+
+/* Fighting-game character selection. */
+#career .cr-setup {
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+#career .cr-setup > .cr-select-panel {
+  max-width: none;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+#career .cr-setup-details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8vw;
+}
+#career .cr-setup-details > .cr-panel {
+  max-width: none;
+  margin-bottom: 0;
+  flex: 1 0 auto;
+}
+#career .cr-setup .cr-roster {
+  min-width: 0;
+  /* Four square rows fit below the banner with room for the footer legend. */
+  width: min(100%, 64dvh);
+  margin: auto;
+  padding: 1dvh 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 1dvh, 22px);
+}
+#career .cr-setup .cr-roster button {
+  aspect-ratio: 1;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  gap: min(12px, 0.8dvh);
+  font-size: clamp(10px, 1.5dvh, 28px);
+}
+#career .cr-setup .cr-roster .cr-face {
+  width: min(8dvh, 110px);
+  height: min(8dvh, 110px);
+  background-size: 800% 100%;
+}
+#career .cr-player-info-grid {
+  display: grid;
+  grid-template-columns: minmax(140px, min(340px, 38%)) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 2vw, 32px);
+}
+#career .cr-player-identity {
+  min-width: 0;
+  text-align: center;
+}
+#career .cr-player-info .cr-hero {
+  width: 100%;
+  max-width: 340px;
+  margin: 8px auto;
+  background-size: 800% 800%;
+  background-position: 0 14.285714%;
+  background-repeat: no-repeat;
+}
+#career .cr-player-info h3,
+#career .cr-player-identity small {
+  display: block;
+  text-align: center;
+}
+#career .cr-player-info .cr-bars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  min-width: 0;
+  margin-top: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #career .cr-player-info .cr-hero {
+    animation: cr-player-run 650ms steps(8) infinite;
+  }
+}
+@keyframes cr-player-run {
+  /* Eight steps must cross eight cells; 100% spans only seven cell widths. */
+  to {
+    background-position-x: 114.285714%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #career .cr-roster button.cr-bounce {
+    animation: cr-select-bounce 420ms ease-out;
+  }
+}
+@keyframes cr-select-bounce {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.07) translateY(-4px);
+  }
+  65% {
+    transform: scale(0.98);
+  }
+}
+@media (max-width: 700px) {
+  #career .cr-setup {
+    grid-template-columns: 1fr;
+  }
+  #career .cr-player-info-grid {
+    grid-template-columns: minmax(120px, 35%) minmax(0, 1fr);
+  }
+}
+
+/* Match choices stay above the current Career hub. */
+#career .cr-play-dialog {
+  width: min(1120px, 90vw);
+  max-width: 90vw;
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  color: #fff3d8;
+  background: transparent;
+  border: 0;
+  overflow: auto;
+}
+#career .cr-play-dialog::backdrop {
+  background: rgb(0 0 0 / 62%);
+}
+#career .cr-play-dialog .cr-mode {
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  padding: clamp(20px, 2.5vw, 40px);
+  background: rgb(0 0 0 / 92%);
+  border: 2px solid #513728;
+}
+#career .cr-play-dialog h1 {
+  margin: 0 0 24px;
+}
+#career .cr-play-dialog .cr-mode-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+#career .cr-play-dialog .cr-mode-options button {
+  aspect-ratio: 1;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  text-align: center;
+}
+#career .cr-play-dialog .cr-mode-options button > span:last-child {
+  min-height: 85px;
+}
+#career .cr-mode-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(100px, 12vw, 190px);
+  flex: 1;
+  min-height: 100px;
+}
+#career .cr-mode-sprite {
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 1;
+  max-height: 100%;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  background-size: 800% 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  image-rendering: pixelated;
+}
+#career .cr-mode-lead {
+  z-index: 2;
+}
+#career .cr-mode-wing {
+  width: 65%;
+  bottom: 8%;
+}
+#career .cr-mode-wing-0 {
+  left: 25%;
+  background-position-x: 100%;
+}
+#career .cr-mode-wing-1 {
+  left: 75%;
+  background-position-x: 14.285714%;
+}
+#career .cr-mode-digital {
+  /* Tint the existing south-facing frame, preserving its transparent silhouette. */
+  filter: grayscale(1) sepia(1) saturate(5) hue-rotate(78deg)
+    drop-shadow(0 0 5px rgb(72 255 148 / 45%));
+  mask-image: repeating-linear-gradient(
+    to bottom,
+    #000 0 3px,
+    rgb(0 0 0 / 55%) 3px 4px
+  );
+}
+#career .cr-mode-digital::before,
+#career .cr-mode-digital::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-size: inherit;
+  background-position: inherit;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+#career .cr-mode-digital::before {
+  clip-path: inset(32% 0 55%);
+  animation: cr-sim-glitch 5.6s steps(1, end) infinite;
+}
+#career .cr-mode-digital::after {
+  opacity: 0.35;
+  clip-path: inset(100% 0 0);
+  animation: cr-sim-scan 3.8s linear infinite;
+}
+@keyframes cr-sim-glitch {
+  0%,
+  88%,
+  94%,
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  89%,
+  92% {
+    transform: translateX(4px);
+    opacity: 0.8;
+  }
+  90%,
+  93% {
+    transform: translateX(-3px);
+    opacity: 0.6;
+  }
+}
+@keyframes cr-sim-scan {
+  from {
+    clip-path: inset(0 0 97%);
+    filter: brightness(2);
+  }
+  to {
+    clip-path: inset(97% 0 0);
+    filter: brightness(2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #career .cr-mode-digital::before,
+  #career .cr-mode-digital::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+#career .cr-play-dialog .cr-help {
+  margin: 20px auto 0;
+  width: auto;
+  padding: 0;
+}
+@media (max-width: 640px) {
+  #career .cr-play-dialog .cr-mode {
+    padding: 12px;
+  }
+  #career .cr-play-dialog .cr-mode-options {
+    gap: 8px;
+  }
+  #career .cr-play-dialog .cr-mode-options button {
+    padding: 8px;
+  }
+  #career .cr-play-dialog .cr-mode-options b {
+    font-size: 14px;
+  }
+  #career .cr-play-dialog .cr-mode-options small {
+    font-size: 12px;
+  }
+}
+
+/* Shared event spine: home details mirror away details across the center. */
+#career .cr-event-timeline {
+  --event-size: 35px;
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+#career .cr-event-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: #f9ad73;
+}
+#career .cr-event {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--event-size) + 16px) minmax(
+      0,
+      1fr
+    );
+  align-items: start;
+  min-height: calc(var(--event-size) + 36px);
+  gap: 8px;
+  padding-bottom: 14px;
+}
+#career .cr-event-marker {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+#career .cr-event-marker time {
+  background: #ffd0a0;
+  color: #120c08;
+  z-index: 2;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  padding: 2px 5px;
+  font:
+    bold 14px Oxanium,
+    sans-serif;
+}
+#career .cr-event-icon {
+  display: block;
+  position: relative;
+  width: var(--event-size);
+  height: var(--event-size);
+  background-color: #0b0b09;
+  image-rendering: pixelated;
+}
+#career .cr-event-icon-goal {
+  background: url("./art/ball-spin.png") 0 0 / 3200% 400% no-repeat;
+}
+#career .cr-event-icon-substitution {
+  background: #0b0b09 url("./art/event-substitution.png") center / contain
+    no-repeat;
+}
+#career .cr-event-icon-yellow {
+  background: #0b0b09 url("./art/event-yellow-card.png") center / contain
+    no-repeat;
+}
+#career .cr-event-icon-assist {
+  background: #0b0b09 url("./art/event-assist.png") center / contain no-repeat;
+}
+#career .cr-event-detail {
+  grid-row: 1;
+  grid-column: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+#career .cr-event-home .cr-event-detail {
+  grid-column: 1;
+  align-items: flex-end;
+  text-align: right;
+}
+#career .cr-event-person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font:
+    400 clamp(12px, 1vw, 20px)/1.2 Oxanium,
+    sans-serif;
+  color: #ebebeb;
+}
+#career .cr-event-home .cr-event-person {
+  flex-direction: row-reverse;
+}
+#career .cr-event-person img,
+#career .cr-event-head-placeholder {
+  width: var(--event-size);
+  height: var(--event-size);
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex: none;
+}
+#career .cr-event-detail small {
+  font:
+    12px Oxanium,
+    sans-serif;
+  color: #cbbba9;
+}
+#career .cr-development {
+  width: 100%;
+}
+#career .cr-development-table-wrap {
+  overflow-x: auto;
+}
+#career .cr-development-table {
+  width: 100%;
+  border-collapse: collapse;
+  font:
+    1rem Oxanium,
+    sans-serif;
+}
+#career .cr-development-table th,
+#career .cr-development-table td {
+  padding: 20px;
+  border-bottom: 1px solid #513728;
+  text-align: center;
+  font-size: 1.5rem;
+}
+#career .cr-development-table th:first-child {
+  text-align: left;
+}
+#career .cr-dev-table-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#career .cr-development-table thead {
+  color: #f9ad73;
+}
+
+#career .cr-play-dialog .cr-mode-options {
+  grid-template-columns: repeat(var(--mode-count, 3), minmax(0, 1fr));
+}
+#career .cr-play-dialog[data-mode-count="2"] {
+  width: min(780px, 90vw);
+}
+#career dialog.cr-timeline-dialog {
+  box-sizing: border-box;
+  width: min(900px, 90vw);
+  max-height: 88dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ebebeb;
+  overflow: hidden;
+}
+#career dialog.cr-timeline-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+#career .cr-timeline-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding: clamp(16px, 2vw, 32px);
+  border: 2px solid #513728;
+  background: rgb(0 0 0 / 94%);
+}
+#career .cr-timeline-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+#career .cr-timeline-dialog h2 {
+  text-align: center;
+  color: var(--burner-orange);
+  margin: 0;
+}
+#career .cr-timeline-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 12px;
+}
+#career .cr-timeline-dialog .controller-legend {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  align-self: center;
+  width: 100%;
+  margin: 0;
+}
+#career .cr-timeline-divider {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0px 0 10px;
+  padding: 10px 8px;
+  border-block: 1px solid #e6612e;
+  background: #0b0b09;
+  text-align: center;
+}
+#career .cr-timeline-divider strong {
+  font:
+    bold clamp(12px, 1.2vw, 20px) Oxanium,
+    sans-serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #f9ad73;
+  background: #0b0b0b;
+}
+#career .cr-timeline-divider time {
+  font:
+    bold 14px Oxanium,
+    sans-serif;
+  color: #ebebeb;
+}
+
+#career .cr-event-assister {
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: end;
+  min-width: 0;
+  text-align: right;
+}
+#career .cr-event-assister .cr-event-person {
+  flex-direction: row-reverse;
+}
+#career .cr-event-home .cr-event-assister {
+  grid-column: 3;
+  justify-self: start;
+  text-align: left;
+}
+#career .cr-event-home .cr-event-assister .cr-event-person {
+  flex-direction: row;
+}
+
+#career .cr-poll-enter {
+  display: inline-block;
+  animation: cr-poll-bounce-in 400ms ease-out both;
+}
+@keyframes cr-poll-bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) translateY(12px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.18) translateY(-4px);
+  }
+  80% {
+    transform: scale(0.94) translateY(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #career .cr-poll-enter {
+    animation: none;
+  }
+}
+
+/* Player Development attribute ratings. */
+#career .cr-attribute-tiles {
+  display: flex;
+  gap: 1.4vw;
+  justify-content: center;
+}
+#career .cr-attribute-tile {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 8vw;
+  justify-content: center;
+  background: rgb(0 0 0 / 35%);
+  container-type: inline-size;
+}
+#career .cr-attribute-bar {
+  width: 100%;
+  height: clamp(6px, .65vw, 12px);
+  margin-top: 8px;
+  background: #333;
+}
+#career .cr-attribute-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--burner-orange, #e6612e);
+  transform: scaleX(var(--attribute-fill));
+  transform-origin: left;
+}
+#career .cr-attribute-tile > span:not(.cr-face),
+#career .cr-attribute-player h3 {
+  margin: 0;
+  color: var(--burner-orange, #e6612e);
+  font:
+    12cqi/1.2 "Upheaval",
+    sans-serif;
+  text-transform: uppercase;
+}
+#career .cr-attribute-tile > b {
+  color: #fff;
+  font:
+    45cqi/1 "Upheaval",
+    sans-serif;
+}
+#career .cr-attribute-player small {
+  margin-top: 3px;
+  color: #ebebeb;
+  font:
+    7cqi/1.2 Oxanium,
+    sans-serif;
+  text-transform: uppercase;
+}
+#career .cr-attribute-player .cr-dev-sprite {
+  width: 62%;
+  height: auto;
+  flex: none;
+  margin: 2% 0 0;
+  background-position: 0 0;
+  image-rendering: pixelated;
+}
+@media (max-width: 1000px) {
+  #career .cr-attribute-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  #career .cr-attribute-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+#career button.cr-chat-preview {
+  display: block;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0 0 .8vw;
+  padding: 1vw;
+  border: .1vw solid #513728;
+  background: rgb(7 8 7 / 83%);
+  color: #ebebeb;
+  text-align: left;
+  white-space: normal;
+  font: 400 clamp(12px, .85vw, 18px)/1.4 Oxanium, sans-serif;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+#career .cr-chat-preview-title {
+  display: block;
+  text-align: center;
+  margin-bottom: .55vw;
+  color: #e6612e;
+  font: 1.35vw/1.2 "Upheaval", sans-serif;
+}
+#career .cr-chat-preview-messages,
+#career .cr-chat-preview-text {
+  display: block;
+}
+#career .cr-chat-preview .msg > span:last-child { min-width: 0; }
+#career .cr-chat-preview .msg { overflow-wrap: anywhere; }
+#career .cr-chat-preview .msg:last-child { border-bottom: 0; }
+#career button.cr-chat-preview:is(:hover, :focus-visible, .house-cursor-hover) {
+  background: rgb(74 29 16 / 92%);
+  border-color: #ffad72;
+}
+#career .cr-dashboard-middle { min-width: 0; }
+
+#career .cr-development-preview {
+  position: relative;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+#career .cr-development-preview > button.cr-development-link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#career .cr-development-preview:has(.cr-development-link:is(:hover, :focus-visible, .house-cursor-hover)) {
+  background: rgb(74 29 16 / 92%);
+  border-color: #ffad72;
+}
+#career button[data-action="choose-mode"]:is(:hover, :focus-visible, .house-cursor-hover) {
+  background: #bd4e25;
+  border-color: #ffca97;
+  box-shadow: 0 0 0 2px #ffca97;
+  color: #fff;
 }

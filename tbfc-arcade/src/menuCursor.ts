@@ -35,7 +35,10 @@ export function menuCursor(root: HTMLElement) {
     return element && root.contains(element) ? element : null;
   };
   return {
-    update(pad: Gamepad | undefined, now: number) {
+    update(pad: Gamepad | undefined, now: number, surface: HTMLElement = root) {
+      // Native dialogs occupy the top layer; their cursor must live there too.
+      const host = surface instanceof HTMLDialogElement ? surface : document.body;
+      if (pointer.parentElement !== host) host.append(pointer);
       const dt = lastTime ? Math.min((now - lastTime) / 1000, .05) : 1 / 60;
       lastTime = now;
       if (!pad) {
@@ -63,7 +66,7 @@ export function menuCursor(root: HTMLElement) {
         x += ax / magnitude * speed * dt;
         y += ay / magnitude * speed * dt;
       }
-      const bounds = root.getBoundingClientRect();
+      const bounds = surface.getBoundingClientRect();
       x = Math.max(Math.max(0, bounds.left) + 2, Math.min(Math.min(innerWidth, bounds.right) - 2, x));
       y = Math.max(Math.max(0, bounds.top) + 2, Math.min(Math.min(innerHeight, bounds.bottom) - 2, y));
       pointer.style.transform = `translate(${x}px, ${y}px)`;

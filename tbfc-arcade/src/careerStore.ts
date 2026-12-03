@@ -7,6 +7,7 @@ export function loadSlot(slot:number):Career|null{
  if(!raw)return null
  const value=JSON.parse(raw.replaceAll('Peachy Puffs','Trash Pandas FC')) as Career
  if(value.version!==1||!Array.isArray(value.schedule)||!value.week||!value.id)throw Error('Unreadable career save')
+ delete (value as Career & {simulate?:boolean}).simulate
  value.clubDivisions={...startingClubDivisions,...value.clubDivisions} as Career['clubDivisions']
  // D4 was removed. Keep the season playable and preserve its results in D5.
  if((value.division as string)==='d4')value.division='d5'
@@ -22,6 +23,11 @@ export function loadSlot(slot:number):Career|null{
  if(!value.seasonConditions){
   const conditions=careerConditions(value)
   if(!value.reports[value.round])value.week.conditions=conditions
+ }
+ if(value.careerType==='player'){
+  const events=value.week.events.filter(event=>event.name===value.player)
+  if(!events.length)value.week.events.push({name:value.player,day:0,answer:'Yes',message:''})
+  else for(const event of events)if(event.answer!=='Yes'){event.answer='Yes';event.message=''}
  }
  varyMessages(value.week.events,value.seed,true)
  scheduleKickoffs(value)

@@ -1,5 +1,5 @@
 .achievement-eligibility {
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   color: #e8edf1;
   max-width: 52rem;
@@ -23,12 +23,87 @@
 }
 #main-menu[data-screen="achievements"] .menu-shell {
   --legend-parent-scale: 1;
-  width: min(94vw, 1400px);
+  width: min(96vw, 1800px);
   min-height: 100dvh;
   box-sizing: border-box;
   justify-content: center;
   zoom: 1;
   padding: 2rem 0;
+}
+@media (min-width: 1200px) and (min-height: 700px) {
+  #main-menu[data-screen="achievements"] .menu-shell {
+    height: 100dvh;
+    padding-block: 5rem;
+  }
+  #main-menu[data-screen="achievements"] .achievement-list {
+    display: flex;
+    flex: none;
+    min-height: 0;
+    flex-direction: column;
+  }
+  #main-menu[data-screen="achievements"] .achievement-summary {
+    flex: none;
+    margin: 0.5rem 0 1rem;
+  }
+  #main-menu[data-screen="achievements"] .challenge-carousel-viewport {
+    flex: none;
+    min-height: 0;
+  }
+  #main-menu[data-screen="achievements"] .challenge-page {
+    height: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+  }
+  #main-menu[data-screen="achievements"] .achievement-grid .challenge-card {
+    min-height: 0;
+    gap: clamp(0.7rem, 1.3dvh, 1.15rem);
+    padding: clamp(0.5rem, 1.1dvh, 0.85rem);
+    height: 6vw;
+  }
+  #main-menu[data-screen="achievements"] .challenge-card-badge {
+    width: clamp(80px, 12dvh, 160px);
+    height: clamp(80px, 12dvh, 160px);
+  }
+  #main-menu[data-screen="achievements"] .challenge-card-content {
+    gap: clamp(0.25rem, 0.6dvh, 0.5rem);
+  }
+  #main-menu[data-screen="achievements"] .achievement-grid h2 {
+    margin-block: 0;
+    font-size: clamp(1.15rem, 2.4dvh, 1.8rem);
+    line-height: 1.05;
+    text-shadow: 2px 2px #190702;
+    color: #a5a5a5;
+  }
+
+  .achievement-grid .unlocked h2 {
+    color: var(--burner-orange) !important;
+  }
+
+  #main-menu[data-screen="achievements"] .achievement-grid .challenge-card p {
+    font-size: clamp(0.9rem, 1.85dvh, 1.3rem);
+    line-height: 1.25;
+  }
+  #main-menu[data-screen="achievements"] .challenge-development-status,
+  #main-menu[data-screen="achievements"] .challenge-verify {
+    font-size: clamp(0.8rem, 1.5dvh, 1.05rem);
+    margin-top: 0.2rem;
+  }
+  #main-menu[data-screen="achievements"] .challenge-progress-count {
+    font-size: clamp(0.9rem, 1.6dvh, 1.15rem);
+  }
+  #main-menu[data-screen="achievements"]
+    .achievement-list
+    .mode-carousel-position {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 3.5rem;
+    margin: 0;
+  }
+  #main-menu[data-screen="achievements"] .ko-mode-legend {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 1rem;
+  }
 }
 .achievement-list {
   width: 100%;
@@ -67,16 +142,11 @@
   flex: 1;
   min-width: 0;
 }
-.achievement-grid h2 {
-  margin: 0;
-  margin-bottom: -6px;
-  font:
-    1.25rem/1.15 Upheaval,
-    monospace;
-  line-height: 0.8;
-  color: var(--burner-orange);
-  overflow-wrap: anywhere;
+
+.achievement-grid .challenge-card.unlocked {
+  border-color: #e6612d;
 }
+
 .achievement-list p {
   font: 1rem/1.45 var(--ui-font);
 }
@@ -632,20 +702,21 @@
   outline: 2px solid #ffcf81;
   outline-offset: 3px;
 }
-.challenge-implementation-filter {
-  display: flex;
+
+.challenge-development-status {
+  display: block;
+  margin-top: 0.75rem;
+  color: #ffcf81;
+  font-size: 0.75em;
+}
+.challenge-verify {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  margin-top: 1rem;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  color: #ffcf81;
   cursor: pointer;
 }
-.challenge-implementation-filter input {
-  width: 1.2em;
-  height: 1.2em;
+.challenge-verify input {
   accent-color: var(--burner-orange);
-}
-.challenge-implementation-filter input:focus-visible {
-  outline: 2px solid #ffcf81;
-  outline-offset: 3px;
 }

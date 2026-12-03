@@ -41,7 +41,7 @@
   min-height: 150px;
 }
 .menu-loading-logo {
-  width: clamp(120px, 14vw, 220px);
+  width: 10vw;
   height: auto;
   flex: none;
   filter: drop-shadow(0 3px 5px #0009);
@@ -55,16 +55,16 @@
 .menu-loading-tip-label {
   display: block;
   color: #f07b27;
-  font-size: 20px;
+  font-size: 30px;
   letter-spacing: 0.13em;
   margin-bottom: 5px;
   text-shadow: 2px 2px 2px #190702;
 }
 .menu-loading-tip p {
   margin: 0;
-  font:
-    clamp(18px, 2vw, 28px)/1.45 system-ui,
-    sans-serif;
+  color: white;
+  font: 24px/1.45 Oxanium, monospace;
+  text-shadow: 2px 2px 2px #190702;
   text-wrap: pretty;
 }
 .menu-loading-activity {
@@ -114,10 +114,10 @@
     width: clamp(76px, 20vw, 120px);
   }
   .menu-loading-tip p {
-    font-size: 16px;
+    font-size: 24px;
   }
   .menu-loading-tip-label {
-    font-size: 16px;
+    font-size: 24px;
   }
   .menu-loading-activity strong {
     font-size: 16px;
@@ -137,7 +137,7 @@
     --run-size: 64px;
   }
   .menu-loading-tip p {
-    font-size: 16px;
+    font-size: 24px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

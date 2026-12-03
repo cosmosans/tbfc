@@ -27,7 +27,7 @@ test('simulator stops on the deciding kick',()=>{
 })
 test('away club advances on live kicks with regulation statistics intact',()=>{
  const roster='Meghan Pam Jan Mandy Jeremy Chris Sean Stubbs José Steven Daniel Nelson Nadia'.split(' ')
- const c=createCareer('Sean','d5',123,roster,new Set(['Meghan','Pam','Jan','Mandy','Nadia']),8,true,true)
+ const c=createCareer('Sean','d5',123,roster,new Set(['Meghan','Pam','Jan','Mandy','Nadia']),8,true)
  c.schedule[0][0]={a:1,b:0,requiresWinner:true,kickoff:1200}
  c.schedule[0]=[c.schedule[0][0]]
  c.day=5
