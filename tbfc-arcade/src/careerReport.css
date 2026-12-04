@@ -1,0 +1,25 @@
+/* Full Report styles. Shared panel/type defaults still come from career.css. */
+#career .cr-report-stats {
+#career .cr-report-stats > div {
+#career .cr-report-stats b {
+#career .cr-individual-events {
+#career .cr-individual-events li {
+#career .cr-individual-events time {
+#career .cr-report-rating { display:flex; align-items:center; gap:20px; width:fit-content; padding:14px 20px; margin:16px 0; background:rgb(230 97 46 / 12%); border-left:3px solid #e6612e; }
+#career .cr-report-stars { display:flex; gap:8px; }
+#career .cr-report-star { display:block; position:relative; width:34px; height:34px; }
+#career .cr-report-star img { position:absolute; inset:0; width:34px; height:34px; image-rendering:pixelated; }
+#career .cr-report-star .cr-star-empty { opacity:.22; filter:grayscale(1); }
+#career .cr-report-star .cr-star-half { width:18px; }
+#career .cr-report-rating strong { font:32px Upheaval,sans-serif; color:#ffcea7; white-space:nowrap; }
+#career .cr-report-rating strong small { font:16px Oxanium,sans-serif; }
+
+/* Each metadata field is an independent element; separators follow their order. */
+#career .cr-report-fixture > span + span::before,
+#career .cr-report-summary > span + span::before { content: " · "; }
+#career .cr-report-empty { font-size:1.25rem; text-align:center; }
+/* Per-field examples:
+#career .cr-report-stat--passing-accuracy { ... }
+#career .cr-report-stat--distance-metres .cr-report-stat-value { ... }
+#career .cr-report-feedback--positive { ... }
+*/

@@ -1,5 +1,5 @@
-import ratingStar from "./art/career-rating-star.png?url";
-import ratingHalfStar from "./art/career-rating-half-star.png?url";
+import { careerReportTemplate } from "./careerReportTemplate";
+import reportCss from "./careerReport.css?inline";
 import { careerAudit } from "./careerAudit.ts";
 import { isLocalChallengePreview } from "./achievements/ui";
 import { careerBiography } from "./careerBiographies.ts";
@@ -322,16 +322,6 @@ function fixtureRow(
     careerClubs(c),
   );
 }
-function reportStars(stars: number | null) {
-  if (stars === null) return "";
-  return `<div class="cr-report-rating" role="img" aria-label="Match rating: ${stars} out of 5 stars"><span class="cr-report-stars" aria-hidden="true">${Array.from({length: 5}, (_, i) => `<span class="cr-report-star"><img class="cr-star-empty" src="${ratingStar}" alt="">${stars >= i + 1 ? `<img src="${ratingStar}" alt="">` : stars >= i + .5 ? `<img class="cr-star-half" src="${ratingHalfStar}" alt="">` : ""}</span>`).join("")}</span><strong aria-hidden="true">${stars.toFixed(1)} <small>/ 5</small></strong></div>`;
-}
-function reportStat(label: string, value: number | null) {
-  const distance = label === "Distance (metres)";
-  const title = distance ? "Distance (Miles)" : label.replace(/\b[a-z]/g, c => c.toUpperCase());
-  const display = value === null ? "N/A" : distance ? (value / 1609.344).toFixed(2) : `${value}${label === "Passing accuracy" ? "%" : ""}`;
-  return `<div><span>${title}</span><b>${display}</b></div>`;
-}
 function ordinal(n: number) {
   const mod = n % 100;
   return `${n}${mod >= 11 && mod <= 13 ? "th" : ({1: "st", 2: "nd", 3: "rd"} as Record<number, string>)[n % 10] ?? "th"}`;
@@ -416,7 +406,7 @@ export function careerHub(
   const root = document.createElement("div");
   root.id = "career";
   const style = document.createElement("style");
-  style.textContent = css;
+  style.textContent = css + "\n" + reportCss;
   root.append(style);
   const shell = document.createElement("div");
   shell.className = "cr-shell";
@@ -862,23 +852,7 @@ export function careerHub(
             );
           }
           const latest = s.reports.at(-1) ?? s.history.at(-1)?.reports.at(-1);
-          const report = latest?.individual;
-          const details = manager
-            ? ""
-            : panel(
-                "Last Match Report",
-                report
-                  ? `<p>Matchday ${latest?.context?.matchday ?? "—"} · ${latest?.context?.opponent ?? "Opponent"} · ${latest?.context?.date ?? ""} · ${latest?.score.join(" – ")} · ${latest && latest.score[0] > latest.score[1] ? "Win" : latest && latest.score[0] < latest.score[1] ? "Loss" : "Draw"}</p><p>${report.position} · ${report.label} · ${latest?.mode === "burner" ? "Play as Burner" : latest?.mode === "team" ? "Play as Team" : "Simulate Match"}${latest?.simulatedFrom !== undefined ? " · Simulated from " + Math.floor(latest.simulatedFrom) + "′" : ""}${!latest?.played.includes(s.player) ? " · Did not play" : ""}</p>${reportStars(report.stars)}<p>Goals, assists and events cover the whole fixture. Other statistics and the performance rating cover the played portion; unavailable statistics show N/A. Automatic development only credits your human-controlled actions.</p><div class="cr-report-stats">${Object.entries(
-                      report.stats,
-                    )
-                      .map(
-                        ([label, value]) => reportStat(label, value),
-                      )
-                      .join(
-                        "",
-                      )}</div><h3>Your Match Events</h3>${report.events.length ? `<ol class="cr-individual-events" aria-label="Your match events">${report.events.map((event) => `<li><time>${event.minute}′</time><span class="cr-event-icon cr-event-icon-${event.kind === "Assist" ? "assist" : event.kind === "Yellow card" ? "yellow" : "goal"}" aria-hidden="true"></span><strong>${event.kind}</strong>${event.related ? `<span>${event.kind === "Goal" ? "Assisted by" : "Goal scored by"} ${event.related}</span>` : ""}</li>`).join("")}</ol>` : "<p>No individual events recorded.</p>"}${report.feedback.map((line, i) => `<h3>${i === 0 ? "What Went Well" : "Development Opportunity"}</h3><p>${line}</p>`).join("")}`
-                  : '<p style="font-size: 1.25rem; text-align: center;">Your first finalized match report will appear here.</p>',
-              );
+          const details = manager ? "" : careerReportTemplate(latest, s.player);
           content = `<div class="cr-development">${attributes}${details}${panel("Season Stats", seasonStats)}${!manager && isLocalChallengePreview() ? btn("export-career-audit", "Export Career Audit") : ""}</div>`;
         } else if (tab === "Team Chat") {
           function divider(date: string, season?: number, round?: number) {
