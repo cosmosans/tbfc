@@ -29,6 +29,7 @@ export type Destination =
   | { kind: "matchIntro"; venue: StadiumId; time: (typeof introTimes)[number] }
   | "weatherLab"
   | "keeperLab"
+  | "proCameraMatch"
   | "curveLab"
   | "spriteViewer";
 
@@ -202,7 +203,7 @@ export function mainMenu(
           `<nav class="menu-ball-options" aria-label="Main menu"><button class="menu-kick" data-action="kick"><span>Kick Off</span></button><button data-action="career"><span>Career Mode</span></button><button class="menu-practice" data-action="practice"><span>Practice</span></button><button data-action="achievements"><span>Challenges</span></button><button data-action="settings"><span>Settings</span></button>${debugMenuEnabled ? '<button data-action="debug"><span>Debug</span></button>' : ""}</nav>`;
       if (next === "debug")
         shell.innerHTML =
-          '<h1 id="menu-title">Debug</h1><nav aria-label="Debug"><button data-action="challengePreview">Challenge Unlock Preview</button><button data-action="loadingWorkshop">Loading Screens</button><button data-action="spriteViewer">Sprite Viewer</button><button data-action="celebrations">Goal Celebrations</button><button data-action="introWorkshop">Match Intros</button><button data-action="weatherLab">Weather Playground</button><button data-action="curveLab">Shooting Playground</button></nav>';
+          '<h1 id="menu-title">Debug</h1><nav aria-label="Debug"><button data-action="challengePreview">Challenge Unlock Preview</button><button data-action="loadingWorkshop">Loading Screens</button><button data-action="spriteViewer">Sprite Viewer</button><button data-action="celebrations">Goal Celebrations</button><button data-action="introWorkshop">Match Intros</button><button data-action="weatherLab">Weather Playground</button><button data-action="curveLab">Shooting Playground</button><button data-action="proCameraMatch">Pro Camera Match</button></nav>';
       if (next === "introWorkshop")
         shell.innerHTML = `<h1 id="menu-title">Match Intros</h1><nav aria-label="Choose field">${grounds.map((g) => `<button data-action="${g.id}">${g.name}</button>`).join("")}</nav>`;
       if (next === "introTime")
@@ -336,6 +337,9 @@ export function mainMenu(
           break;
         case "weatherLab":
           leave("weatherLab");
+          break;
+        case "proCameraMatch":
+          leave("proCameraMatch");
           break;
         case "curveLab":
           leave("curveLab");

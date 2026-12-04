@@ -1,9 +1,10 @@
+import {finalizeIndividual, type MatchEvidence, type IndividualReport} from "./careerPerformance.ts";
 import { milestoneChat } from "./careerMilestones.ts";
 import { matchConversation } from "./careerConversation.ts";
 import { bios } from "./lineupRoles.ts";
-import { playerRatings } from "./playerRatings.ts";
+import { playerRatings, ratingLabels } from "./playerRatings.ts";
 import { shootout, simulatePenalties, type Kick } from "./shootoutRules.ts";
-import type { Attribute } from "./careerDevelopment";
+import { careerRating, initializeDevelopment, developmentConfig, type DevelopmentState, type AttributeValues, type Attribute } from "./careerDevelopment.ts";
 import { varyMessages } from "./careerPhrases.ts";
 import {
   careerLeagueIndices,
@@ -20,7 +21,7 @@ export type Sheet = {
   starters: string[];
   bench: string[];
 };
-type Goal = { assist?: string; minute: number; club: number; player: string };
+type Goal = { simulated?: boolean; ownGoal?: boolean; assist?: string; minute: number; club: number; player: string };
 export type PlayerPerformance = {
   name: string;
   goals: number;
@@ -30,10 +31,16 @@ export type PlayerPerformance = {
   xpAfter: number;
 };
 export type Report = {
+  context?: {opponent:string;date:string;matchday?:number};
+  xpPresented?: boolean;
+  growthPresented?: boolean;
+  evidence?: MatchEvidence;
+  individual?: IndividualReport;
   events?: { kind: "yellow" | "substitution"; minute: number; club: number; player: string; incoming?: string }[];
   mode?: "burner" | "team" | "sim";
   recapPending?: boolean;
   xpEarned?: number;
+  experience?: {before:number;after:number;completion:number;appearance:number;goals:number;result:number;divisionMultiplier:number};
   woodwork?: number[];
   fouledPlayer?: string;
   bookedPlayers?: string[];
@@ -78,7 +85,8 @@ type OtherLeague = { clubs: number[]; schedule: Game[][] };
 export type Week = { conditions: Conditions; events: Vote[]; sheet: Sheet };
 export type Career = {
   careerType?: "team" | "player";
-  upgrades?: Partial<Record<Attribute, number>>;
+  development?: DevelopmentState;
+  attributes?: Partial<Record<Attribute, number>>;
   leagueFormat?: 6;
   leagueClubs?: number[];
   clubDivisions?: Record<string, Tier>;
@@ -392,6 +400,7 @@ export function createCareer(
   chaos: boolean,
   careerType: "team" | "player" = "player",
 ): Career {
+  if(careerType === "player") division = "beginners";
   const c: Career = {
     careerType,
     version: 1,
@@ -415,6 +424,7 @@ export function createCareer(
     xp: 0,
     chaos,
   };
+  initializeDevelopment(c, Object.fromEntries(ratingLabels.map((label,i)=>[label,playerRatings[bios[player]?.[0]]?.[i]??75])) as AttributeValues, `tbfc:${bios[player]?.[0]}`);
   c.leagueFormat = 6;
   c.clubDivisions = seedCareerDivisions(division, seed) as Record<string, Tier>;
   c.leagueClubs = careerLeagueIndices(division, c.clubDivisions);
@@ -497,6 +507,7 @@ export function simulateMatch(
     for (let k = 0; k < count; k++) {
       const names = i ? rivals : c.week.sheet.starters.slice(0, 6);
       goals.push({
+        simulated:true,
         club: i ? rival : 0,
         minute: 1 + Math.floor(roll(c) * 50),
         player: names[Math.floor(roll(c) * names.length)],
@@ -538,6 +549,7 @@ export function simulateRemainder(
         continue;
       report.score[side]++;
       report.goals.push({
+        simulated:true,
         minute: m,
         club: side === 0 ? 0 : rival,
         player: squad[Math.floor(roll(c) * squad.length)],
@@ -611,12 +623,8 @@ export function finishRound(c: Career, report: Report, ratings: number[]) {
       const name = keeping
         ? starters.at(-1)!
         : starters[index % starters.length];
-      return (
-        (playerRatings[bios[name]?.[0]]?.[keeping ? 5 : 2] ?? 75) +
-        (name === c.player
-          ? (c.upgrades?.[keeping ? "Keeping" : "Shooting"] ?? 0)
-          : 0)
-      );
+      return careerRating(c, name, keeping ? "Tackling" : "Finishing",
+        playerRatings[bios[name]?.[0]]?.[keeping ? 2 : 3] ?? 75);
     };
     g.kicks =
       ours && report.kicks
@@ -679,7 +687,7 @@ export function finishRound(c: Career, report: Report, ratings: number[]) {
     const stats = (c.stats[name] ??= { apps: 0, goals: 0 });
     stats.apps++;
     stats.goals += report.goals.filter(
-      (g) => g.club === 0 && g.player === name,
+      (g) => !g.ownGoal && g.club === 0 && g.player === name,
     ).length;
   }
   for (let i = 0; i < c.week.sheet.starters.length; i++) {
@@ -690,13 +698,20 @@ export function finishRound(c: Career, report: Report, ratings: number[]) {
   }
   const [f, a] = report.pens ?? report.score;
   const xpBefore = c.xp;
-  c.xp +=
-    10 +
+  // Watching through full time completes a match; simulating any remainder does not.
+  const completionXp = !report.simulated && report.mode !== "sim" && report.simulatedFrom === undefined ? 10 : 0;
+  c.xp += Math.round(developmentConfig.xpDivision[c.division] * (
+    completionXp +
     Number(report.played.includes(c.player)) * 10 +
-    report.goals.filter((g) => g.club === 0 && g.player === c.player).length *
+    report.goals.filter((g) => !g.ownGoal && g.club === 0 && g.player === c.player).length *
       5 +
-    (f > a ? 5 : 0);
+    (f > a ? 5 : 0)));
   report.xpEarned = c.xp - xpBefore;
+  report.experience={before:xpBefore,after:c.xp,completion:completionXp,appearance:Number(report.played.includes(c.player))*10,
+    goals:report.goals.filter(g=>!g.ownGoal&&g.club===0&&g.player===c.player).length*5,
+    result:f>a?5:0,divisionMultiplier:developmentConfig.xpDivision[c.division]};
+  report.context={matchday:c.round+1,opponent:careerClubNames[c.leagueClubs?.[opponent(c)]??opponent(c)],date:calendarDate(c,5)};
+  finalizeIndividual(c,report);
   report.recapPending = true;
   c.reaction = matchConversation(
     report,

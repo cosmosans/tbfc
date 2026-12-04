@@ -16,12 +16,16 @@ const colors=['#e67732','#1987c4','#229621','#d62828','#9344ae','#168779']
 export function playerColor(number:number){return colors[(number-1)%colors.length]}
 
 export type Seat = { device:number; side:-1|1; number:number; actor:number; controlMode:ShootingMode }
-export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock=false, initialSeats?:readonly Seat[], classicOnly=false, achievementContext:Context=contextForRules(classicRules())):Promise<Seat[]|null>{
+export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock=false, initialSeats?:readonly Seat[], classicOnly=false, achievementContext:Context=contextForRules(classicRules()), lockSides=false):Promise<Seat[]|null>{
  const root=document.createElement('section')
  root.id='team-select'
  root.className='side-select'
  if(beatTheClock)root.dataset.beatClock=''
  root.innerHTML=`<style>${css}</style><div class="ts-wrap"><h1>Side Select</h1>${beatTheClock?'<p class="beat-side-error" role="alert" hidden>BEAT THE CLOCK REQUIRES ALL HUMAN PLAYERS ON THE SAME TEAM.</p>':''}<div class="ts-match"></div>${renderMarkup(sideLegendTemplate, {backHint:padBadge("B"),moveHint:padBadge("LS"),continueHint:padBadge("A"),modeHint:padBadge("Y")})}</div>`
+ if(lockSides){
+  root.querySelector('.ts-foot > span')!.textContent='Request a substitution before changing sides or watching.'
+  root.querySelector('.ts-match')!.setAttribute('aria-label','Side assignments locked. Control modes can still be changed.')
+ }
  const modeLegend=root.querySelector<HTMLButtonElement>('.ts-control-mode')!
  modeLegend.disabled=classicOnly
  if(classicOnly)modeLegend.title='Street uses Classic controls while Arcade shooting is being balanced for matches without goalkeepers.'
@@ -57,6 +61,7 @@ export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock
  layer.className='side-badges'
  grid.append(layer)
  function choose(device:number,side:number){
+  if(lockSides)return
   if(device===-1&&suggestedPad!==null)sides.set(suggestedPad,0)
   if(device===-1||device===suggestedPad)suggestedPad=null
   if(beatTheClock&&side&&[...sides].filter(([id,assigned])=>id!==device&&assigned!==0).length>=2){
@@ -132,6 +137,10 @@ export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock
     reject();return
    }
    done=true;cancelAnimationFrame(frame);removeEventListener('keydown',key);root.remove()
+   if(lockSides&&initialSeats){
+    resolve(back?null:initialSeats.map(seat=>({...seat,controlMode:matchControlMode(modes.get(seat.device)??seat.controlMode,classicOnly)})))
+    return
+   }
    resolve(back?null:[...sides].flatMap(([device,side])=>side?[{device,side:side as -1|1,number:numbers.get(device)!,actor:-1,controlMode:matchControlMode(modes.get(device)!,classicOnly)}]:[]))
   }
   function move(id:number,dir:number){choose(id,Math.max(-1,Math.min(1,(sides.get(id)??0)+dir)));paint()}
@@ -149,10 +158,11 @@ export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock
   }
   function poll(){
    const pads=Array.from(navigator.getGamepads?.()??[]).filter((p):p is Gamepad=>!!p)
-   for(const id of sides.keys())if(id>=0&&!pads.some(p=>p.index===id)){sides.delete(id);held.delete(id);paint()}
+   for(const id of sides.keys())if(!lockSides&&id>=0&&!pads.some(p=>p.index===id)){sides.delete(id);held.delete(id);paint()}
    for(const p of pads){
     const cmd=command(p)
     if(!sides.has(p.index)){
+     if(lockSides){held.set(p.index,cmd);continue}
      const firstPad=!beatTheClock&&sides.size===1&&sides.get(-1)===0
      sides.set(p.index,firstPad?-1:0)
      if(firstPad)suggestedPad=p.index

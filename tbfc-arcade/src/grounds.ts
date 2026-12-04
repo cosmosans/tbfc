@@ -32,7 +32,7 @@ export async function buildGrounds(scene:T.Scene, renderer:T.WebGLRenderer,setti
   sun.position.set(27,evening?5:night?11:24,-16)
   const {updateWeather:updateSky,setSkyTime}=matchSky(scene,settings,sun,venue==='topdeck',venue==='mill')
   let updateFlags:((dt:number)=>void)|void
-  const updateWeather=(dt:number)=>{updateSky(dt);updateFlags?.(dt)}
+  const updateWeather=(dt:number)=>{updateSky(dt);if(typeof updateFlags === "function")updateFlags(dt)}
   if(!schoolGround&&(night||evening)){
    for(const x of [-22,22]){
     const lamp=new T.PointLight(0xe8f3ff,night?230:100,90,1.4)

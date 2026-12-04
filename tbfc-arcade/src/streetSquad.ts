@@ -1,9 +1,5 @@
 import { playerRatings } from "./playerRatings.ts";
-import { barelyRatings } from "./barelyRatings.ts";
-import { netRatings } from "./netRatings.ts";
-import { grassRatings } from "./grassRatings.ts";
-import { crossbarRatings } from "./crossbarRatings.ts";
-import { goalDiggerRatings } from "./goalDiggerRatings.ts";
+import { opponentAttributes } from "./opponentAttributes.ts";
 import { bios } from "./lineupRoles.ts";
 import { pairRating } from "./lineupChemistry.ts";
 import { streetFormations, type StreetShape } from "./matchRules.ts";
@@ -13,14 +9,7 @@ export function squadRatings(
   name: string,
 ): readonly number[] | undefined {
   if (club === "Turf Burners FC") return playerRatings[bios[name]?.[0]];
-  const tables: Record<string, Record<string, readonly number[]>> = {
-    "Barely United": barelyRatings,
-    "Net Six & Chill": netRatings,
-    "Grass Assassins": grassRatings,
-    "Crossbar Cowboys": crossbarRatings,
-    "Goal Diggers": goalDiggerRatings,
-  };
-  return tables[club]?.[name];
+  return opponentAttributes[club]?.[name]?.ratings;
 }
 export const category = (role: string) =>
   /B$|Defender/.test(role) ? "DEF" : /M$|Midfielder/.test(role) ? "MID" : "ATT";
@@ -38,7 +27,7 @@ export function suitability(club: Club, name: string, role: string) {
     natural = naturalCategory(club, name),
     ratings = squadRatings(club.name, name);
   if (natural === c) return 100;
-  if (ratings) return ratings[c === "DEF" ? 3 : c === "MID" ? 1 : 2];
+  if (ratings) return ratings[c === "DEF" ? 2 : c === "MID" ? 0 : 3];
   return natural ? 55 : 65;
 }
 // Exhaustive assignment is tiny (at most 5!) and keeps every selected player.
@@ -80,7 +69,7 @@ export function autoStreet(club: Club, names: string[], shape: StreetShape) {
         const score = (n: string) =>
           suitability(club, n, role) +
           (squadRatings(club.name, n)
-            ?.slice(0, 5)
+            ?.slice(0, 6)
             .reduce((a, b) => a + b, 0) ?? 0) /
             50 +
           (picked.length

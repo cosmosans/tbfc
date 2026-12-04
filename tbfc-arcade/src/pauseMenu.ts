@@ -33,7 +33,7 @@ export function pauseMenu(home:Club,away:Club,goals:number[],period:number,secon
   function draw(){
    section.innerHTML=confirming?
     '<h3>Simulate Rest of Match?</h3><p>The AI will finish both teams’ remaining time. Your score and match events will count, and the final result will be saved before returning to Central.</p>'+button('simulate','Simulate Rest of Match'):
-    requesting?'<h3>Request Sub</h3><p>Your Burner will leave the pitch and a teammate will take their place.</p>'+button('watch','Watch Rest of Match')+button('ask','Simulate Rest of Match'):
+    requesting?'<h3>Request Sub</h3><p>Your Burner will leave the pitch and a teammate will take their place. Watch From Sideline switches you straight into Spectator while the AI plays on, or you can simulate the remaining time. While watching, Pause → Y cycles cameras, including Spectator (LS walk, RS look).</p>'+button('watch','Watch From Sideline')+button('ask','Simulate Rest of Match'):
     (canQuit?button('quit',practice?'Quit Practice':'Quit Match'):'')+(canSim&&(!canRequestSub||canRequestOn)?button('ask','Simulate Rest of Match'):'')+(canSides?button('sides','Side Select'):'')+(canSub?button('squad','Manage Subs'):'')+(canRequestSub?button('request-sub','Request Sub'):'')
    if(playground && !confirming){
     const panel=document.createElement('fieldset')

@@ -66,13 +66,13 @@ test('Save and shootout event challenges can unlock before the match ends',()=>{
  const live=pk.checkLive(s,result({shootout:{kicks,first:0,limit:5}}),true);
  assert.ok(live.unlocked.includes('EXP-099'));assert.equal(live.unlocked.includes('EXP-097'),false);
 });
-test('Alert queue gives each award a four-second hold after entry, exits, and cancels timers when cleared',()=>{
+test('Alert queue gives each award a 4.5-second hold after entry, exits, and cancels timers when cleared',()=>{
  let now=0,id=0;const timers=new Map(),events=[];
  const clock={set(fn,ms){timers.set(++id,{at:now+ms,fn});return id;},clear(id){timers.delete(id);}};
  const advance=ms=>{const end=now+ms;while(true){const next=[...timers].sort((a,b)=>a[1].at-b[1].at)[0];if(!next||next[1].at>end)break;now=next[1].at;timers.delete(next[0]);next[1].fn();}now=end;};
  const q=createAlertQueue({show:item=>events.push(['show',item,now]),leave:()=>events.push(['leave',now]),remove:()=>events.push(['remove',now])},clock);
- q.push(['one','two']);advance(4899);assert.deepEqual(events,[['show','one',0]]);
- advance(1);assert.deepEqual(events.at(-1),['leave',4900]);advance(300);
- assert.deepEqual(events.at(-1),['show','two',5200]);advance(4900);assert.deepEqual(events.at(-1),['leave',10100]);
- q.clear();advance(10000);assert.equal(timers.size,0);assert.deepEqual(events.at(-1),['remove',10100]);
+ q.push(['one','two']);advance(5399);assert.deepEqual(events,[['show','one',0]]);
+ advance(1);assert.deepEqual(events.at(-1),['leave',5400]);advance(300);
+ assert.deepEqual(events.at(-1),['show','two',5700]);advance(5400);assert.deepEqual(events.at(-1),['leave',11100]);
+ q.clear();advance(10000);assert.equal(timers.size,0);assert.deepEqual(events.at(-1),['remove',11100]);
 });

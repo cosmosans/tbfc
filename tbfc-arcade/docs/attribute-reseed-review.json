@@ -1,0 +1,1514 @@
+[
+  {
+    "table": "playerRatings",
+    "player": "1",
+    "old": [
+      82,
+      78,
+      76,
+      86,
+      80,
+      92
+    ],
+    "new": [
+      78,
+      82,
+      92,
+      76,
+      79,
+      80
+    ],
+    "reason": "Dedicated keeper: Tackling preserves former Keeping ability."
+  },
+  {
+    "table": "playerRatings",
+    "player": "3",
+    "old": [
+      79,
+      83,
+      78,
+      88,
+      92,
+      66
+    ],
+    "new": [
+      83,
+      79,
+      88,
+      78,
+      81,
+      92
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "4",
+    "old": [
+      73,
+      79,
+      72,
+      85,
+      81,
+      50
+    ],
+    "new": [
+      79,
+      73,
+      85,
+      72,
+      76,
+      81
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "5",
+    "old": [
+      83,
+      86,
+      80,
+      82,
+      78,
+      76
+    ],
+    "new": [
+      86,
+      83,
+      82,
+      80,
+      84,
+      78
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "6",
+    "old": [
+      83,
+      83,
+      89,
+      90,
+      95,
+      50
+    ],
+    "new": [
+      83,
+      83,
+      90,
+      89,
+      84,
+      95
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "7",
+    "old": [
+      78,
+      88,
+      81,
+      84,
+      76,
+      60
+    ],
+    "new": [
+      88,
+      78,
+      84,
+      81,
+      83,
+      76
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "8",
+    "old": [
+      75,
+      79,
+      86,
+      82,
+      80,
+      55
+    ],
+    "new": [
+      79,
+      75,
+      82,
+      86,
+      79,
+      80
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "9",
+    "old": [
+      89,
+      80,
+      75,
+      88,
+      86,
+      60
+    ],
+    "new": [
+      80,
+      89,
+      88,
+      75,
+      82,
+      86
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "10",
+    "old": [
+      94,
+      90,
+      88,
+      76,
+      96,
+      55
+    ],
+    "new": [
+      90,
+      94,
+      76,
+      88,
+      91,
+      96
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "11",
+    "old": [
+      78,
+      80,
+      80,
+      79,
+      76,
+      78
+    ],
+    "new": [
+      80,
+      78,
+      79,
+      80,
+      79,
+      76
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "12",
+    "old": [
+      86,
+      82,
+      84,
+      79,
+      76,
+      60
+    ],
+    "new": [
+      82,
+      86,
+      79,
+      84,
+      84,
+      76
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "13",
+    "old": [
+      77,
+      89,
+      80,
+      81,
+      78,
+      60
+    ],
+    "new": [
+      89,
+      77,
+      81,
+      80,
+      83,
+      78
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "15",
+    "old": [
+      80,
+      89,
+      92,
+      81,
+      79,
+      72
+    ],
+    "new": [
+      89,
+      80,
+      81,
+      92,
+      86,
+      79
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "16",
+    "old": [
+      81,
+      79,
+      81,
+      84,
+      98,
+      50
+    ],
+    "new": [
+      79,
+      81,
+      84,
+      81,
+      80,
+      98
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "17",
+    "old": [
+      86,
+      82,
+      84,
+      79,
+      76,
+      78
+    ],
+    "new": [
+      82,
+      86,
+      79,
+      84,
+      84,
+      76
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "27",
+    "old": [
+      82,
+      93,
+      95,
+      86,
+      82,
+      94
+    ],
+    "new": [
+      93,
+      82,
+      86,
+      95,
+      90,
+      82
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "playerRatings",
+    "player": "47",
+    "old": [
+      75,
+      79,
+      72,
+      85,
+      81,
+      50
+    ],
+    "new": [
+      79,
+      75,
+      85,
+      72,
+      76,
+      81
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "barelyRatings",
+    "player": "Vaughn",
+    "old": [
+      72,
+      80,
+      64,
+      78,
+      81,
+      92
+    ],
+    "new": [
+      80,
+      72,
+      92,
+      64,
+      74,
+      81
+    ],
+    "reason": "Dedicated keeper: Tackling preserves former Keeping ability."
+  },
+  {
+    "table": "barelyRatings",
+    "player": "Asher",
+    "old": [
+      86,
+      82,
+      88,
+      72,
+      86,
+      48
+    ],
+    "new": [
+      82,
+      86,
+      72,
+      88,
+      85,
+      86
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "barelyRatings",
+    "player": "Zuri",
+    "old": [
+      91,
+      85,
+      84,
+      76,
+      89,
+      42
+    ],
+    "new": [
+      85,
+      91,
+      76,
+      84,
+      87,
+      89
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "barelyRatings",
+    "player": "Maren",
+    "old": [
+      80,
+      90,
+      82,
+      78,
+      84,
+      50
+    ],
+    "new": [
+      90,
+      80,
+      78,
+      82,
+      85,
+      84
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "barelyRatings",
+    "player": "Beck",
+    "old": [
+      82,
+      79,
+      78,
+      89,
+      88,
+      54
+    ],
+    "new": [
+      79,
+      82,
+      89,
+      78,
+      80,
+      88
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "barelyRatings",
+    "player": "Tobin",
+    "old": [
+      78,
+      84,
+      81,
+      90,
+      86,
+      57
+    ],
+    "new": [
+      84,
+      78,
+      90,
+      81,
+      81,
+      86
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "barelyRatings",
+    "player": "Pax",
+    "old": [
+      88,
+      81,
+      87,
+      74,
+      83,
+      44
+    ],
+    "new": [
+      81,
+      88,
+      74,
+      87,
+      85,
+      83
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "barelyRatings",
+    "player": "Wren",
+    "old": [
+      84,
+      87,
+      79,
+      82,
+      85,
+      49
+    ],
+    "new": [
+      87,
+      84,
+      82,
+      79,
+      84,
+      85
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "barelyRatings",
+    "player": "Steph",
+    "old": [
+      82,
+      83,
+      86,
+      80,
+      88,
+      55
+    ],
+    "new": [
+      83,
+      82,
+      80,
+      86,
+      83,
+      88
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "barelyRatings",
+    "player": "Hale",
+    "old": [
+      77,
+      80,
+      76,
+      88,
+      91,
+      61
+    ],
+    "new": [
+      80,
+      77,
+      88,
+      76,
+      78,
+      91
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "barelyRatings",
+    "player": "Micah",
+    "old": [
+      85,
+      84,
+      83,
+      77,
+      82,
+      52
+    ],
+    "new": [
+      84,
+      85,
+      77,
+      83,
+      84,
+      82
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "netRatings",
+    "player": "Baxter",
+    "old": [
+      73,
+      75,
+      70,
+      77,
+      79,
+      85
+    ],
+    "new": [
+      75,
+      73,
+      85,
+      70,
+      73,
+      79
+    ],
+    "reason": "Dedicated keeper: Tackling preserves former Keeping ability."
+  },
+  {
+    "table": "netRatings",
+    "player": "Gabe",
+    "old": [
+      83,
+      79,
+      81,
+      77,
+      80,
+      48
+    ],
+    "new": [
+      79,
+      83,
+      77,
+      81,
+      81,
+      80
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "netRatings",
+    "player": "Talia",
+    "old": [
+      79,
+      84,
+      76,
+      82,
+      83,
+      50
+    ],
+    "new": [
+      84,
+      79,
+      82,
+      76,
+      81,
+      83
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "netRatings",
+    "player": "Orion",
+    "old": [
+      81,
+      76,
+      84,
+      74,
+      80,
+      46
+    ],
+    "new": [
+      76,
+      81,
+      74,
+      84,
+      79,
+      80
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "netRatings",
+    "player": "Noelle",
+    "old": [
+      77,
+      82,
+      79,
+      85,
+      81,
+      51
+    ],
+    "new": [
+      82,
+      77,
+      85,
+      79,
+      80,
+      81
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "netRatings",
+    "player": "Beckett",
+    "old": [
+      84,
+      78,
+      82,
+      75,
+      79,
+      47
+    ],
+    "new": [
+      78,
+      84,
+      75,
+      82,
+      81,
+      79
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "netRatings",
+    "player": "Trey",
+    "old": [
+      80,
+      81,
+      78,
+      83,
+      82,
+      49
+    ],
+    "new": [
+      81,
+      80,
+      83,
+      78,
+      80,
+      82
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "netRatings",
+    "player": "Zelda",
+    "old": [
+      76,
+      84,
+      77,
+      82,
+      84,
+      52
+    ],
+    "new": [
+      84,
+      76,
+      82,
+      77,
+      80,
+      84
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "netRatings",
+    "player": "Calvin",
+    "old": [
+      82,
+      75,
+      83,
+      79,
+      78,
+      50
+    ],
+    "new": [
+      75,
+      82,
+      79,
+      83,
+      79,
+      78
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "netRatings",
+    "player": "Mabel",
+    "old": [
+      78,
+      83,
+      75,
+      84,
+      82,
+      53
+    ],
+    "new": [
+      83,
+      78,
+      84,
+      75,
+      80,
+      82
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "netRatings",
+    "player": "Wesley",
+    "old": [
+      81,
+      77,
+      80,
+      80,
+      85,
+      54
+    ],
+    "new": [
+      77,
+      81,
+      80,
+      80,
+      79,
+      85
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "grassRatings",
+    "player": "Moss",
+    "old": [
+      75,
+      78,
+      73,
+      79,
+      82,
+      87
+    ],
+    "new": [
+      78,
+      75,
+      87,
+      73,
+      76,
+      82
+    ],
+    "reason": "Dedicated keeper: Tackling preserves former Keeping ability."
+  },
+  {
+    "table": "grassRatings",
+    "player": "Kade",
+    "old": [
+      85,
+      79,
+      84,
+      76,
+      84,
+      48
+    ],
+    "new": [
+      79,
+      85,
+      76,
+      84,
+      82,
+      84
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "grassRatings",
+    "player": "Briar",
+    "old": [
+      81,
+      84,
+      82,
+      78,
+      86,
+      51
+    ],
+    "new": [
+      84,
+      81,
+      78,
+      82,
+      83,
+      86
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "grassRatings",
+    "player": "Thorne",
+    "old": [
+      79,
+      77,
+      76,
+      87,
+      83,
+      54
+    ],
+    "new": [
+      77,
+      79,
+      87,
+      76,
+      78,
+      83
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "grassRatings",
+    "player": "Fern",
+    "old": [
+      82,
+      85,
+      80,
+      81,
+      84,
+      50
+    ],
+    "new": [
+      85,
+      82,
+      81,
+      80,
+      83,
+      84
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "grassRatings",
+    "player": "Rook",
+    "old": [
+      78,
+      80,
+      75,
+      86,
+      85,
+      55
+    ],
+    "new": [
+      80,
+      78,
+      86,
+      75,
+      78,
+      85
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "grassRatings",
+    "player": "Vex",
+    "old": [
+      86,
+      78,
+      85,
+      77,
+      81,
+      47
+    ],
+    "new": [
+      78,
+      86,
+      77,
+      85,
+      82,
+      81
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "grassRatings",
+    "player": "Ivy",
+    "old": [
+      83,
+      82,
+      81,
+      79,
+      87,
+      49
+    ],
+    "new": [
+      82,
+      83,
+      79,
+      81,
+      82,
+      87
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "grassRatings",
+    "player": "Knox",
+    "old": [
+      80,
+      79,
+      78,
+      85,
+      82,
+      53
+    ],
+    "new": [
+      79,
+      80,
+      85,
+      78,
+      79,
+      82
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "grassRatings",
+    "player": "Sage",
+    "old": [
+      79,
+      86,
+      80,
+      80,
+      83,
+      52
+    ],
+    "new": [
+      86,
+      79,
+      80,
+      80,
+      82,
+      83
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "grassRatings",
+    "player": "Jett",
+    "old": [
+      87,
+      76,
+      83,
+      74,
+      85,
+      46
+    ],
+    "new": [
+      76,
+      87,
+      74,
+      83,
+      81,
+      85
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "crossbarRatings",
+    "player": "Colt",
+    "old": [
+      78,
+      82,
+      75,
+      86,
+      87,
+      91
+    ],
+    "new": [
+      82,
+      78,
+      91,
+      75,
+      79,
+      87
+    ],
+    "reason": "Dedicated keeper: Tackling preserves former Keeping ability."
+  },
+  {
+    "table": "crossbarRatings",
+    "player": "Boone",
+    "old": [
+      88,
+      82,
+      87,
+      80,
+      86,
+      48
+    ],
+    "new": [
+      82,
+      88,
+      80,
+      87,
+      85,
+      86
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "crossbarRatings",
+    "player": "Sadie",
+    "old": [
+      85,
+      88,
+      84,
+      83,
+      87,
+      53
+    ],
+    "new": [
+      88,
+      85,
+      83,
+      84,
+      86,
+      87
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "crossbarRatings",
+    "player": "Wade",
+    "old": [
+      86,
+      79,
+      85,
+      88,
+      84,
+      49
+    ],
+    "new": [
+      79,
+      86,
+      88,
+      85,
+      83,
+      84
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "crossbarRatings",
+    "player": "Mae",
+    "old": [
+      83,
+      89,
+      82,
+      86,
+      88,
+      54
+    ],
+    "new": [
+      89,
+      83,
+      86,
+      82,
+      86,
+      88
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "crossbarRatings",
+    "player": "Dusty",
+    "old": [
+      90,
+      82,
+      88,
+      79,
+      83,
+      47
+    ],
+    "new": [
+      82,
+      90,
+      79,
+      88,
+      86,
+      83
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "crossbarRatings",
+    "player": "Hank",
+    "old": [
+      81,
+      84,
+      80,
+      90,
+      89,
+      57
+    ],
+    "new": [
+      84,
+      81,
+      90,
+      80,
+      82,
+      89
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "crossbarRatings",
+    "player": "Jolene",
+    "old": [
+      86,
+      87,
+      85,
+      82,
+      90,
+      52
+    ],
+    "new": [
+      87,
+      86,
+      82,
+      85,
+      86,
+      90
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "crossbarRatings",
+    "player": "Levi",
+    "old": [
+      89,
+      80,
+      87,
+      84,
+      85,
+      50
+    ],
+    "new": [
+      80,
+      89,
+      84,
+      87,
+      85,
+      85
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "crossbarRatings",
+    "player": "Cassidy",
+    "old": [
+      84,
+      86,
+      83,
+      89,
+      86,
+      55
+    ],
+    "new": [
+      86,
+      84,
+      89,
+      83,
+      85,
+      86
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "crossbarRatings",
+    "player": "Travis",
+    "old": [
+      87,
+      83,
+      88,
+      81,
+      88,
+      51
+    ],
+    "new": [
+      83,
+      87,
+      81,
+      88,
+      85,
+      88
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "goalDiggerRatings",
+    "player": "Dax",
+    "old": [
+      59,
+      64,
+      56,
+      66,
+      69,
+      75
+    ],
+    "new": [
+      64,
+      59,
+      75,
+      56,
+      61,
+      69
+    ],
+    "reason": "Dedicated keeper: Tackling preserves former Keeping ability."
+  },
+  {
+    "table": "goalDiggerRatings",
+    "player": "Rhett",
+    "old": [
+      70,
+      65,
+      68,
+      60,
+      67,
+      40
+    ],
+    "new": [
+      65,
+      70,
+      60,
+      68,
+      67,
+      67
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "goalDiggerRatings",
+    "player": "Gemma",
+    "old": [
+      66,
+      72,
+      63,
+      67,
+      69,
+      43
+    ],
+    "new": [
+      72,
+      66,
+      67,
+      63,
+      68,
+      69
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "goalDiggerRatings",
+    "player": "Milo",
+    "old": [
+      69,
+      64,
+      71,
+      61,
+      65,
+      38
+    ],
+    "new": [
+      64,
+      69,
+      61,
+      71,
+      67,
+      65
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "goalDiggerRatings",
+    "player": "Piper",
+    "old": [
+      65,
+      70,
+      66,
+      69,
+      68,
+      44
+    ],
+    "new": [
+      70,
+      65,
+      69,
+      66,
+      67,
+      68
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "goalDiggerRatings",
+    "player": "Otis",
+    "old": [
+      62,
+      63,
+      60,
+      73,
+      72,
+      47
+    ],
+    "new": [
+      63,
+      62,
+      73,
+      60,
+      62,
+      72
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "goalDiggerRatings",
+    "player": "Beau",
+    "old": [
+      72,
+      67,
+      69,
+      59,
+      64,
+      39
+    ],
+    "new": [
+      67,
+      72,
+      59,
+      69,
+      69,
+      64
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "goalDiggerRatings",
+    "player": "Tori",
+    "old": [
+      67,
+      71,
+      65,
+      66,
+      70,
+      45
+    ],
+    "new": [
+      71,
+      67,
+      66,
+      65,
+      68,
+      70
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "goalDiggerRatings",
+    "player": "Calder",
+    "old": [
+      64,
+      66,
+      62,
+      71,
+      68,
+      46
+    ],
+    "new": [
+      66,
+      64,
+      71,
+      62,
+      64,
+      68
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "goalDiggerRatings",
+    "player": "Willa",
+    "old": [
+      68,
+      69,
+      67,
+      64,
+      71,
+      42
+    ],
+    "new": [
+      69,
+      68,
+      64,
+      67,
+      68,
+      71
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  },
+  {
+    "table": "goalDiggerRatings",
+    "player": "Jory",
+    "old": [
+      71,
+      62,
+      70,
+      63,
+      66,
+      41
+    ],
+    "new": [
+      62,
+      71,
+      63,
+      70,
+      67,
+      66
+    ],
+    "reason": "Preserves established specialties; Dribbling blends technical passing, pace and finishing."
+  }
+]

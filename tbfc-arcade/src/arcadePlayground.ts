@@ -1,3 +1,5 @@
+import { mountThursdayCameraTuner } from './thursdayCameraTuner';
+import type { ThursdayTuning } from './thursdayNightCamera';
 import { readPlayerControlMode } from "./shootingMode";
 import * as T from 'three';
 import { ArcadeShotBuffer, calculateArcadeShot, pairedComparison, defaultTuning, trajectoryPoint, type ArcadeShot, type Barrier, type ShotContext, type ShootingTuning } from './arcadeShooting';
@@ -13,6 +15,9 @@ type Hooks = {
   replenish: () => void; ready: () => boolean; resetPlayer: (x: number, z: number) => void;
   feedAerial: () => void; exit: () => void; feedback: (outcome: string, position: {x: number; y: number; z: number}) => void;
   tracking: () => number;
+  cameraTuning: ThursdayTuning;
+  cameraCoordinates: () => object;
+  cameraPreview: (enabled: boolean) => void;
 };
 // The box edge is x=16.6; one compact wall sits three metres outside it.
 const formations: Record<string, [number, number][]> = {
@@ -27,13 +32,30 @@ export function arcadePlayground(h: Hooks) {
   panel.innerHTML = `<header><strong>ARCADE SHOOTING PLAYGROUND</strong><button data-exit>Back to Debug</button></header>
     <p>Move freely · Tap K / B to shoot or queue a finish · C + K / RB + B to curl · R / View to reset</p>
     <div class="arcade-presets"><label>Practice <select data-preset></select></label><button data-reset>Reset preset</button></div>
+    <details open class="arcade-camera-preview"><summary>Thursday Night · camera prototype</summary>
+    <div class="arcade-actions"><button type="button" data-camera-preview aria-pressed="false">Try Thursday Night</button></div>
+    <p class="arcade-note">Debug only. Camera stays on your shooter. The camera keeps a fixed orientation through possession changes and halftime. Move with the stick to test the view.</p></details>
     <details><summary>Tuning & analysis</summary><div class="arcade-controls"></div><div class="arcade-actions"></div>
     <p class="arcade-note">Overrides are temporary. Finishing and technique default to the existing Shooting rating. Batches use frozen conditions; calculator estimates are not recorded as goals. Power is automatic in both systems. Curve sweet spot sets bend at 65% power; stronger strikes scale from there. Legacy uses the original targeting calculator with the same physical flight world.</p></details>
     <output class="arcade-summary" aria-live="polite"></output><details class="arcade-analysis" hidden><summary>Last shot analysis</summary><pre></pre></details>
     <details class="arcade-history"><summary>Shot history & statistics</summary><pre data-stats></pre><select data-history aria-label="Inspect shot history"></select><pre data-record></pre></details>`;
   h.parent.append(panel);
+  let cameraPreview = false;
+  const cameraButton = panel.querySelector<HTMLButtonElement>('[data-camera-preview]')!;
+  function updateCameraPreview(focusPitch = true) {
+    cameraButton.textContent = cameraPreview ? 'Use regular camera' : 'Try Thursday Night';
+    cameraButton.setAttribute('aria-pressed', String(cameraPreview));
+    h.cameraPreview(cameraPreview);
+    if (focusPitch) h.parent.querySelector<HTMLCanvasElement>('canvas')?.focus({preventScroll:true});
+  }
+  cameraButton.onclick = () => { cameraPreview = !cameraPreview; updateCameraPreview(); };
+  const refreshCameraCoordinates = mountThursdayCameraTuner(panel.querySelector('.arcade-camera-preview')!, h.cameraTuning, h.cameraCoordinates, () => {
+    cameraPreview = true; updateCameraPreview(false);
+  });
+
+
   const controls = panel.querySelector<HTMLElement>('.arcade-controls')!;
-  const actions = panel.querySelector<HTMLElement>('.arcade-actions')!;
+  const actions = panel.querySelector<HTMLElement>('.arcade-controls + .arcade-actions')!;
   const summary = panel.querySelector<HTMLOutputElement>('.arcade-summary')!;
   const stats = panel.querySelector<HTMLElement>('[data-stats]')!;
   const inspection = panel.querySelector<HTMLElement>('[data-record]')!;
@@ -234,6 +256,7 @@ export function arcadePlayground(h: Hooks) {
   let accumulator=0, overlayClock=0;
   let threat: ShotFlight | undefined;
   function update(dt:number) {
+    refreshCameraCoordinates();
     h.keeper.visible=settings.keeper;
     const foot=h.playerPosition();
     for(const o of obstacles) {

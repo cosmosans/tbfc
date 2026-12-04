@@ -655,11 +655,9 @@ export function selectLineup(
           ? playerRatings[number]?.map((base, i) =>
               careerRating(progress, name, ratingLabels[i], base),
             )
-          : street
-            ? squadRatings(home.name, name)
-            : undefined;
+          : squadRatings(home.name, name);
       const stats = ratings
-        ? `<dl class="lu-ratings" aria-label="Player ratings out of 100">${ratingLabels
+        ? `<dl class="lu-ratings" aria-label="Player ratings out of 99">${ratingLabels
             .map(
               (label, i) =>
                 `<div><dt>${label}</dt><dd>${ratings[i]}</dd><i aria-hidden="true" style="--rating:${ratings[i]}%"></i></div>`,

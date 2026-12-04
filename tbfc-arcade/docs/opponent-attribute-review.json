@@ -1,0 +1,3753 @@
+[
+  {
+    "club": "Fleet Feet FC",
+    "id": "club:1:player:1",
+    "name": "Aaron",
+    "role": "ATT",
+    "teamStars": 2.5,
+    "old": null,
+    "new": [
+      69,
+      76,
+      67,
+      78,
+      74,
+      70
+    ],
+    "mean": 72.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Fleet Feet FC",
+    "id": "club:1:player:2",
+    "name": "Ellis",
+    "role": "ATT",
+    "teamStars": 2.5,
+    "old": null,
+    "new": [
+      70,
+      74,
+      67,
+      78,
+      79,
+      73
+    ],
+    "mean": 73.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Fleet Feet FC",
+    "id": "club:1:player:3",
+    "name": "Oscar",
+    "role": "ATT",
+    "teamStars": 2.5,
+    "old": null,
+    "new": [
+      74,
+      79,
+      67,
+      79,
+      76,
+      75
+    ],
+    "mean": 75.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Fleet Feet FC",
+    "id": "club:1:player:4",
+    "name": "Noor",
+    "role": "DEF",
+    "teamStars": 2.5,
+    "old": null,
+    "new": [
+      71,
+      71,
+      83,
+      70,
+      72,
+      75
+    ],
+    "mean": 73.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Fleet Feet FC",
+    "id": "club:1:player:5",
+    "name": "Remy",
+    "role": "MID",
+    "teamStars": 2.5,
+    "old": null,
+    "new": [
+      82,
+      69,
+      70,
+      74,
+      80,
+      75
+    ],
+    "mean": 75.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Fleet Feet FC",
+    "id": "club:1:player:6",
+    "name": "Lena",
+    "role": "DEF",
+    "teamStars": 2.5,
+    "old": null,
+    "new": [
+      75,
+      69,
+      78,
+      68,
+      71,
+      75
+    ],
+    "mean": 72.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Fleet Feet FC",
+    "id": "club:1:player:7",
+    "name": "Jules",
+    "role": "MID",
+    "teamStars": 2.5,
+    "old": null,
+    "new": [
+      76,
+      72,
+      76,
+      74,
+      76,
+      75
+    ],
+    "mean": 74.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Fleet Feet FC",
+    "id": "club:1:player:8",
+    "name": "Theo",
+    "role": "MID",
+    "teamStars": 2.5,
+    "old": null,
+    "new": [
+      80,
+      72,
+      75,
+      75,
+      74,
+      75
+    ],
+    "mean": 75.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Fleet Feet FC",
+    "id": "club:1:player:9",
+    "name": "Mina",
+    "role": "MID",
+    "teamStars": 2.5,
+    "old": null,
+    "new": [
+      81,
+      72,
+      70,
+      74,
+      78,
+      75
+    ],
+    "mean": 75.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Fleet Feet FC",
+    "id": "club:1:player:10",
+    "name": "Cole",
+    "role": "MID",
+    "teamStars": 2.5,
+    "old": null,
+    "new": [
+      80,
+      73,
+      76,
+      72,
+      74,
+      75
+    ],
+    "mean": 75.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Fleet Feet FC",
+    "id": "club:1:player:11",
+    "name": "Robin",
+    "role": "GK",
+    "teamStars": 2.5,
+    "old": null,
+    "new": [
+      73,
+      65,
+      87,
+      63,
+      61,
+      70
+    ],
+    "mean": 69.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "One Kick Wonders",
+    "id": "club:2:player:1",
+    "name": "Marcus",
+    "role": "ATT",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      68,
+      77,
+      66,
+      75,
+      71,
+      70
+    ],
+    "mean": 71.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "One Kick Wonders",
+    "id": "club:2:player:2",
+    "name": "Luca",
+    "role": "ATT",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      71,
+      73,
+      66,
+      73,
+      71,
+      71
+    ],
+    "mean": 70.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "One Kick Wonders",
+    "id": "club:2:player:3",
+    "name": "Nico",
+    "role": "ATT",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      66,
+      74,
+      65,
+      78,
+      71,
+      71
+    ],
+    "mean": 70.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "One Kick Wonders",
+    "id": "club:2:player:4",
+    "name": "Avery",
+    "role": "DEF",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      68,
+      66,
+      77,
+      67,
+      65,
+      74
+    ],
+    "mean": 69.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "One Kick Wonders",
+    "id": "club:2:player:5",
+    "name": "Quinn",
+    "role": "MID",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      75,
+      72,
+      71,
+      68,
+      73,
+      74
+    ],
+    "mean": 72.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "One Kick Wonders",
+    "id": "club:2:player:6",
+    "name": "Idris",
+    "role": "DEF",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      69,
+      66,
+      80,
+      63,
+      65,
+      74
+    ],
+    "mean": 69.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "One Kick Wonders",
+    "id": "club:2:player:7",
+    "name": "Tessa",
+    "role": "MID",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      76,
+      67,
+      67,
+      71,
+      73,
+      76
+    ],
+    "mean": 71.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "One Kick Wonders",
+    "id": "club:2:player:8",
+    "name": "Ezra",
+    "role": "MID",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      77,
+      69,
+      70,
+      72,
+      74,
+      75
+    ],
+    "mean": 72.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "One Kick Wonders",
+    "id": "club:2:player:9",
+    "name": "June",
+    "role": "MID",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      75,
+      69,
+      73,
+      72,
+      77,
+      75
+    ],
+    "mean": 73.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "One Kick Wonders",
+    "id": "club:2:player:10",
+    "name": "Otto",
+    "role": "MID",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      75,
+      70,
+      71,
+      67,
+      72,
+      75
+    ],
+    "mean": 71.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "One Kick Wonders",
+    "id": "club:2:player:11",
+    "name": "Devon",
+    "role": "GK",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      68,
+      62,
+      85,
+      57,
+      59,
+      71
+    ],
+    "mean": 67.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Goal Dancers FC",
+    "id": "club:3:player:1",
+    "name": "Julian",
+    "role": "ATT",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      77,
+      81,
+      69,
+      84,
+      82,
+      73
+    ],
+    "mean": 77.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Goal Dancers FC",
+    "id": "club:3:player:2",
+    "name": "Bruno",
+    "role": "ATT",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      71,
+      79,
+      66,
+      82,
+      78,
+      76
+    ],
+    "mean": 75.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Goal Dancers FC",
+    "id": "club:3:player:3",
+    "name": "Elena",
+    "role": "ATT",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      71,
+      77,
+      65,
+      81,
+      82,
+      78
+    ],
+    "mean": 75.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Goal Dancers FC",
+    "id": "club:3:player:4",
+    "name": "Arlo",
+    "role": "DEF",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      73,
+      73,
+      85,
+      72,
+      72,
+      79
+    ],
+    "mean": 75.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Goal Dancers FC",
+    "id": "club:3:player:5",
+    "name": "Simone",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      80,
+      77,
+      73,
+      72,
+      80,
+      81
+    ],
+    "mean": 77.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Goal Dancers FC",
+    "id": "club:3:player:6",
+    "name": "Rio",
+    "role": "DEF",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      78,
+      75,
+      84,
+      67,
+      75,
+      77
+    ],
+    "mean": 76.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Goal Dancers FC",
+    "id": "club:3:player:7",
+    "name": "Naya",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      78,
+      71,
+      73,
+      76,
+      78,
+      79
+    ],
+    "mean": 75.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Goal Dancers FC",
+    "id": "club:3:player:8",
+    "name": "Victor",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      82,
+      74,
+      78,
+      74,
+      77,
+      79
+    ],
+    "mean": 77.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Goal Dancers FC",
+    "id": "club:3:player:9",
+    "name": "Toby",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      83,
+      77,
+      72,
+      74,
+      81,
+      79
+    ],
+    "mean": 77.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Goal Dancers FC",
+    "id": "club:3:player:10",
+    "name": "Dani",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      84,
+      71,
+      77,
+      73,
+      80,
+      79
+    ],
+    "mean": 77.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Goal Dancers FC",
+    "id": "club:3:player:11",
+    "name": "Alexis",
+    "role": "GK",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      76,
+      67,
+      86,
+      64,
+      68,
+      77
+    ],
+    "mean": 73.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Inter Your Mom",
+    "id": "club:4:player:1",
+    "name": "Kieran",
+    "role": "ATT",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      71,
+      79,
+      69,
+      82,
+      79,
+      76
+    ],
+    "mean": 76.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Inter Your Mom",
+    "id": "club:4:player:2",
+    "name": "Jasper",
+    "role": "ATT",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      74,
+      77,
+      68,
+      84,
+      82,
+      77
+    ],
+    "mean": 77.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Inter Your Mom",
+    "id": "club:4:player:3",
+    "name": "Freya",
+    "role": "ATT",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      73,
+      79,
+      71,
+      81,
+      79,
+      77
+    ],
+    "mean": 76.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Inter Your Mom",
+    "id": "club:4:player:4",
+    "name": "Ada",
+    "role": "DEF",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      73,
+      74,
+      82,
+      71,
+      73,
+      82
+    ],
+    "mean": 75.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Inter Your Mom",
+    "id": "club:4:player:5",
+    "name": "Miles",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      82,
+      73,
+      73,
+      77,
+      76,
+      80
+    ],
+    "mean": 76.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Inter Your Mom",
+    "id": "club:4:player:6",
+    "name": "Ruben",
+    "role": "DEF",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      73,
+      70,
+      79,
+      66,
+      75,
+      78
+    ],
+    "mean": 73.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Inter Your Mom",
+    "id": "club:4:player:7",
+    "name": "Holly",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      83,
+      75,
+      74,
+      71,
+      78,
+      76
+    ],
+    "mean": 76.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Inter Your Mom",
+    "id": "club:4:player:8",
+    "name": "Alex",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      81,
+      77,
+      78,
+      73,
+      78,
+      76
+    ],
+    "mean": 77.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Inter Your Mom",
+    "id": "club:4:player:9",
+    "name": "Isaac",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      83,
+      76,
+      72,
+      71,
+      80,
+      77
+    ],
+    "mean": 76.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Inter Your Mom",
+    "id": "club:4:player:10",
+    "name": "Nora",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      83,
+      77,
+      78,
+      77,
+      77,
+      76
+    ],
+    "mean": 78.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Inter Your Mom",
+    "id": "club:4:player:11",
+    "name": "Morgan",
+    "role": "GK",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      77,
+      65,
+      85,
+      59,
+      64,
+      72
+    ],
+    "mean": 70.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Whiff City FC",
+    "id": "club:5:player:1",
+    "name": "Parmesan",
+    "role": "ATT",
+    "teamStars": 4.0,
+    "old": null,
+    "new": [
+      77,
+      81,
+      73,
+      84,
+      85,
+      77
+    ],
+    "mean": 79.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Whiff City FC",
+    "id": "club:5:player:2",
+    "name": "Swiss",
+    "role": "ATT",
+    "teamStars": 4.0,
+    "old": null,
+    "new": [
+      82,
+      82,
+      74,
+      87,
+      84,
+      79
+    ],
+    "mean": 81.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Whiff City FC",
+    "id": "club:5:player:3",
+    "name": "Cheddar",
+    "role": "ATT",
+    "teamStars": 4.0,
+    "old": null,
+    "new": [
+      81,
+      87,
+      76,
+      86,
+      85,
+      81
+    ],
+    "mean": 82.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Whiff City FC",
+    "id": "club:5:player:4",
+    "name": "Gouda",
+    "role": "DEF",
+    "teamStars": 4.0,
+    "old": null,
+    "new": [
+      81,
+      76,
+      87,
+      72,
+      79,
+      87
+    ],
+    "mean": 80.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Whiff City FC",
+    "id": "club:5:player:5",
+    "name": "Cal",
+    "role": "MID",
+    "teamStars": 4.0,
+    "old": null,
+    "new": [
+      88,
+      79,
+      82,
+      76,
+      83,
+      84
+    ],
+    "mean": 82.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Whiff City FC",
+    "id": "club:5:player:6",
+    "name": "Brie",
+    "role": "DEF",
+    "teamStars": 4.0,
+    "old": null,
+    "new": [
+      82,
+      78,
+      88,
+      75,
+      76,
+      82
+    ],
+    "mean": 80.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Whiff City FC",
+    "id": "club:5:player:7",
+    "name": "Dara",
+    "role": "MID",
+    "teamStars": 4.0,
+    "old": null,
+    "new": [
+      89,
+      76,
+      83,
+      76,
+      84,
+      82
+    ],
+    "mean": 81.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Whiff City FC",
+    "id": "club:5:player:8",
+    "name": "Taj",
+    "role": "MID",
+    "teamStars": 4.0,
+    "old": null,
+    "new": [
+      85,
+      78,
+      83,
+      80,
+      83,
+      84
+    ],
+    "mean": 82.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Whiff City FC",
+    "id": "club:5:player:9",
+    "name": "Benji",
+    "role": "MID",
+    "teamStars": 4.0,
+    "old": null,
+    "new": [
+      89,
+      78,
+      82,
+      79,
+      81,
+      82
+    ],
+    "mean": 81.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Whiff City FC",
+    "id": "club:5:player:10",
+    "name": "Lark",
+    "role": "MID",
+    "teamStars": 4.0,
+    "old": null,
+    "new": [
+      84,
+      76,
+      83,
+      79,
+      81,
+      82
+    ],
+    "mean": 80.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Whiff City FC",
+    "id": "club:5:player:11",
+    "name": "Ash",
+    "role": "GK",
+    "teamStars": 4.0,
+    "old": null,
+    "new": [
+      78,
+      71,
+      89,
+      64,
+      70,
+      79
+    ],
+    "mean": 75.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Trash Pandas FC",
+    "id": "club:6:player:1",
+    "name": "Silas",
+    "role": "ATT",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      87,
+      88,
+      78,
+      91,
+      86,
+      85
+    ],
+    "mean": 85.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Trash Pandas FC",
+    "id": "club:6:player:2",
+    "name": "Emery",
+    "role": "ATT",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      84,
+      92,
+      78,
+      91,
+      86,
+      87
+    ],
+    "mean": 86.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Trash Pandas FC",
+    "id": "club:6:player:3",
+    "name": "Lola",
+    "role": "ATT",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      86,
+      92,
+      75,
+      90,
+      86,
+      83
+    ],
+    "mean": 85.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Trash Pandas FC",
+    "id": "club:6:player:4",
+    "name": "Dario",
+    "role": "DEF",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      82,
+      81,
+      92,
+      77,
+      81,
+      90
+    ],
+    "mean": 83.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Trash Pandas FC",
+    "id": "club:6:player:5",
+    "name": "Tariq",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      91,
+      86,
+      83,
+      85,
+      89,
+      90
+    ],
+    "mean": 87.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Trash Pandas FC",
+    "id": "club:6:player:6",
+    "name": "Bea",
+    "role": "DEF",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      82,
+      83,
+      91,
+      81,
+      80,
+      90
+    ],
+    "mean": 84.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Trash Pandas FC",
+    "id": "club:6:player:7",
+    "name": "Mara",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      89,
+      84,
+      83,
+      87,
+      86,
+      87
+    ],
+    "mean": 86.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Trash Pandas FC",
+    "id": "club:6:player:8",
+    "name": "Felix",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      89,
+      82,
+      85,
+      85,
+      90,
+      91
+    ],
+    "mean": 87.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Trash Pandas FC",
+    "id": "club:6:player:9",
+    "name": "Nina",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      92,
+      87,
+      82,
+      82,
+      86,
+      87
+    ],
+    "mean": 86.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Trash Pandas FC",
+    "id": "club:6:player:10",
+    "name": "Max",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      93,
+      81,
+      83,
+      82,
+      87,
+      90
+    ],
+    "mean": 86.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Trash Pandas FC",
+    "id": "club:6:player:11",
+    "name": "Jude",
+    "role": "GK",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      87,
+      75,
+      99,
+      72,
+      79,
+      82
+    ],
+    "mean": 82.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Shooting Stars FC",
+    "id": "club:7:player:1",
+    "name": "Malik",
+    "role": "ATT",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      81,
+      89,
+      77,
+      94,
+      87,
+      82
+    ],
+    "mean": 85.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Shooting Stars FC",
+    "id": "club:7:player:2",
+    "name": "Riley",
+    "role": "ATT",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      81,
+      86,
+      75,
+      90,
+      91,
+      87
+    ],
+    "mean": 85.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Shooting Stars FC",
+    "id": "club:7:player:3",
+    "name": "Sasha",
+    "role": "ATT",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      85,
+      89,
+      76,
+      91,
+      87,
+      87
+    ],
+    "mean": 85.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Shooting Stars FC",
+    "id": "club:7:player:4",
+    "name": "Andre",
+    "role": "DEF",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      82,
+      83,
+      89,
+      80,
+      84,
+      90
+    ],
+    "mean": 84.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Shooting Stars FC",
+    "id": "club:7:player:5",
+    "name": "Val",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      94,
+      87,
+      88,
+      83,
+      89,
+      87
+    ],
+    "mean": 88.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Shooting Stars FC",
+    "id": "club:7:player:6",
+    "name": "Leo",
+    "role": "DEF",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      83,
+      82,
+      93,
+      76,
+      82,
+      87
+    ],
+    "mean": 83.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Shooting Stars FC",
+    "id": "club:7:player:7",
+    "name": "Kai",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      90,
+      85,
+      82,
+      81,
+      89,
+      87
+    ],
+    "mean": 85.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Shooting Stars FC",
+    "id": "club:7:player:8",
+    "name": "Iris",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      88,
+      82,
+      83,
+      81,
+      91,
+      91
+    ],
+    "mean": 86.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Shooting Stars FC",
+    "id": "club:7:player:9",
+    "name": "Rowan",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      88,
+      82,
+      86,
+      87,
+      87,
+      91
+    ],
+    "mean": 86.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Shooting Stars FC",
+    "id": "club:7:player:10",
+    "name": "Cleo",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      94,
+      85,
+      83,
+      85,
+      88,
+      90
+    ],
+    "mean": 87.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Shooting Stars FC",
+    "id": "club:7:player:11",
+    "name": "Casey",
+    "role": "GK",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      85,
+      76,
+      97,
+      69,
+      73,
+      86
+    ],
+    "mean": 81.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Orange Slices",
+    "id": "club:8:player:1",
+    "name": "Finn",
+    "role": "ATT",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      69,
+      74,
+      65,
+      74,
+      77,
+      67
+    ],
+    "mean": 71.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Orange Slices",
+    "id": "club:8:player:2",
+    "name": "Zane",
+    "role": "ATT",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      66,
+      75,
+      66,
+      77,
+      72,
+      67
+    ],
+    "mean": 70.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Orange Slices",
+    "id": "club:8:player:3",
+    "name": "Blake",
+    "role": "ATT",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      70,
+      72,
+      66,
+      78,
+      77,
+      69
+    ],
+    "mean": 72.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Orange Slices",
+    "id": "club:8:player:4",
+    "name": "Omar",
+    "role": "DEF",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      69,
+      66,
+      76,
+      65,
+      67,
+      71
+    ],
+    "mean": 69.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Orange Slices",
+    "id": "club:8:player:5",
+    "name": "Inez",
+    "role": "MID",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      75,
+      66,
+      68,
+      69,
+      71,
+      71
+    ],
+    "mean": 70.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Orange Slices",
+    "id": "club:8:player:6",
+    "name": "Rory",
+    "role": "DEF",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      72,
+      65,
+      77,
+      66,
+      68,
+      71
+    ],
+    "mean": 69.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Orange Slices",
+    "id": "club:8:player:7",
+    "name": "Asha",
+    "role": "MID",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      77,
+      70,
+      73,
+      68,
+      75,
+      71
+    ],
+    "mean": 72.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Orange Slices",
+    "id": "club:8:player:8",
+    "name": "Hugo",
+    "role": "MID",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      78,
+      69,
+      69,
+      70,
+      71,
+      71
+    ],
+    "mean": 71.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Orange Slices",
+    "id": "club:8:player:9",
+    "name": "Nell",
+    "role": "MID",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      73,
+      69,
+      71,
+      68,
+      73,
+      71
+    ],
+    "mean": 70.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Orange Slices",
+    "id": "club:8:player:10",
+    "name": "Eli",
+    "role": "MID",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      74,
+      72,
+      70,
+      66,
+      76,
+      77
+    ],
+    "mean": 72.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Orange Slices",
+    "id": "club:8:player:11",
+    "name": "Drew",
+    "role": "GK",
+    "teamStars": 2.0,
+    "old": null,
+    "new": [
+      71,
+      61,
+      80,
+      56,
+      63,
+      66
+    ],
+    "mean": 66.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Onsider Trading FC",
+    "id": "club:9:player:1",
+    "name": "Brooks",
+    "role": "ATT",
+    "teamStars": 3.5,
+    "old": null,
+    "new": [
+      80,
+      85,
+      71,
+      85,
+      82,
+      77
+    ],
+    "mean": 80.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Onsider Trading FC",
+    "id": "club:9:player:2",
+    "name": "Sterling",
+    "role": "ATT",
+    "teamStars": 3.5,
+    "old": null,
+    "new": [
+      78,
+      85,
+      71,
+      81,
+      79,
+      78
+    ],
+    "mean": 78.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Onsider Trading FC",
+    "id": "club:9:player:3",
+    "name": "Margo",
+    "role": "ATT",
+    "teamStars": 3.5,
+    "old": null,
+    "new": [
+      74,
+      83,
+      72,
+      83,
+      79,
+      75
+    ],
+    "mean": 77.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Onsider Trading FC",
+    "id": "club:9:player:4",
+    "name": "Graham",
+    "role": "DEF",
+    "teamStars": 3.5,
+    "old": null,
+    "new": [
+      77,
+      74,
+      83,
+      71,
+      76,
+      84
+    ],
+    "mean": 77.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Onsider Trading FC",
+    "id": "club:9:player:5",
+    "name": "Penny",
+    "role": "MID",
+    "teamStars": 3.5,
+    "old": null,
+    "new": [
+      84,
+      77,
+      76,
+      74,
+      81,
+      81
+    ],
+    "mean": 78.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Onsider Trading FC",
+    "id": "club:9:player:6",
+    "name": "Miles",
+    "role": "DEF",
+    "teamStars": 3.5,
+    "old": null,
+    "new": [
+      81,
+      77,
+      84,
+      72,
+      75,
+      79
+    ],
+    "mean": 78.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Onsider Trading FC",
+    "id": "club:9:player:7",
+    "name": "Ellis",
+    "role": "MID",
+    "teamStars": 3.5,
+    "old": null,
+    "new": [
+      85,
+      80,
+      78,
+      80,
+      83,
+      79
+    ],
+    "mean": 80.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Onsider Trading FC",
+    "id": "club:9:player:8",
+    "name": "Sloane",
+    "role": "MID",
+    "teamStars": 3.5,
+    "old": null,
+    "new": [
+      87,
+      75,
+      77,
+      77,
+      81,
+      85
+    ],
+    "mean": 80.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Onsider Trading FC",
+    "id": "club:9:player:9",
+    "name": "Reid",
+    "role": "MID",
+    "teamStars": 3.5,
+    "old": null,
+    "new": [
+      83,
+      75,
+      81,
+      75,
+      79,
+      84
+    ],
+    "mean": 79.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Onsider Trading FC",
+    "id": "club:9:player:10",
+    "name": "Harper",
+    "role": "MID",
+    "teamStars": 3.5,
+    "old": null,
+    "new": [
+      85,
+      80,
+      76,
+      75,
+      85,
+      83
+    ],
+    "mean": 80.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Onsider Trading FC",
+    "id": "club:9:player:11",
+    "name": "Ledger",
+    "role": "GK",
+    "teamStars": 3.5,
+    "old": null,
+    "new": [
+      75,
+      70,
+      89,
+      63,
+      70,
+      79
+    ],
+    "mean": 74.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Barely United",
+    "id": "club:10:player:1",
+    "name": "Asher",
+    "role": "ATT",
+    "teamStars": 4.5,
+    "old": [
+      86,
+      82,
+      88,
+      72,
+      86,
+      48
+    ],
+    "new": [
+      82,
+      86,
+      72,
+      88,
+      85,
+      86
+    ],
+    "mean": 83.17,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Barely United",
+    "id": "club:10:player:2",
+    "name": "Zuri",
+    "role": "ATT",
+    "teamStars": 4.5,
+    "old": [
+      91,
+      85,
+      84,
+      76,
+      89,
+      42
+    ],
+    "new": [
+      85,
+      91,
+      76,
+      84,
+      87,
+      89
+    ],
+    "mean": 85.33,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Barely United",
+    "id": "club:10:player:3",
+    "name": "Maren",
+    "role": "ATT",
+    "teamStars": 4.5,
+    "old": [
+      80,
+      90,
+      82,
+      78,
+      84,
+      50
+    ],
+    "new": [
+      90,
+      80,
+      78,
+      82,
+      85,
+      84
+    ],
+    "mean": 83.17,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Barely United",
+    "id": "club:10:player:4",
+    "name": "Beck",
+    "role": "DEF",
+    "teamStars": 4.5,
+    "old": [
+      82,
+      79,
+      78,
+      89,
+      88,
+      54
+    ],
+    "new": [
+      79,
+      82,
+      89,
+      78,
+      80,
+      88
+    ],
+    "mean": 82.67,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Barely United",
+    "id": "club:10:player:5",
+    "name": "Tobin",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": [
+      78,
+      84,
+      81,
+      90,
+      86,
+      57
+    ],
+    "new": [
+      84,
+      78,
+      90,
+      81,
+      81,
+      86
+    ],
+    "mean": 83.33,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Barely United",
+    "id": "club:10:player:6",
+    "name": "Pax",
+    "role": "DEF",
+    "teamStars": 4.5,
+    "old": [
+      88,
+      81,
+      87,
+      74,
+      83,
+      44
+    ],
+    "new": [
+      81,
+      88,
+      74,
+      87,
+      85,
+      83
+    ],
+    "mean": 83.0,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Barely United",
+    "id": "club:10:player:7",
+    "name": "Wren",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": [
+      84,
+      87,
+      79,
+      82,
+      85,
+      49
+    ],
+    "new": [
+      87,
+      84,
+      82,
+      79,
+      84,
+      85
+    ],
+    "mean": 83.5,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Barely United",
+    "id": "club:10:player:8",
+    "name": "Steph",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": [
+      82,
+      83,
+      86,
+      80,
+      88,
+      55
+    ],
+    "new": [
+      83,
+      82,
+      80,
+      86,
+      83,
+      88
+    ],
+    "mean": 83.67,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Barely United",
+    "id": "club:10:player:9",
+    "name": "Hale",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": [
+      77,
+      80,
+      76,
+      88,
+      91,
+      61
+    ],
+    "new": [
+      80,
+      77,
+      88,
+      76,
+      78,
+      91
+    ],
+    "mean": 81.67,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Barely United",
+    "id": "club:10:player:10",
+    "name": "Micah",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": [
+      85,
+      84,
+      83,
+      77,
+      82,
+      52
+    ],
+    "new": [
+      84,
+      85,
+      77,
+      83,
+      84,
+      82
+    ],
+    "mean": 82.5,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Barely United",
+    "id": "club:10:player:11",
+    "name": "Vaughn",
+    "role": "GK",
+    "teamStars": 4.5,
+    "old": [
+      72,
+      80,
+      64,
+      78,
+      81,
+      92
+    ],
+    "new": [
+      80,
+      72,
+      92,
+      64,
+      74,
+      81
+    ],
+    "mean": 77.17,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Atlético Espresso",
+    "id": "club:11:player:1",
+    "name": "Marco",
+    "role": "ATT",
+    "teamStars": 4.5,
+    "old": null,
+    "new": [
+      83,
+      89,
+      78,
+      90,
+      89,
+      82
+    ],
+    "mean": 85.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Atlético Espresso",
+    "id": "club:11:player:2",
+    "name": "Giovanni",
+    "role": "ATT",
+    "teamStars": 4.5,
+    "old": null,
+    "new": [
+      79,
+      86,
+      78,
+      91,
+      86,
+      85
+    ],
+    "mean": 84.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Atlético Espresso",
+    "id": "club:11:player:3",
+    "name": "Lucía",
+    "role": "ATT",
+    "teamStars": 4.5,
+    "old": null,
+    "new": [
+      79,
+      85,
+      74,
+      92,
+      84,
+      82
+    ],
+    "mean": 82.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Atlético Espresso",
+    "id": "club:11:player:4",
+    "name": "Dante",
+    "role": "DEF",
+    "teamStars": 4.5,
+    "old": null,
+    "new": [
+      81,
+      82,
+      91,
+      78,
+      81,
+      86
+    ],
+    "mean": 83.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Atlético Espresso",
+    "id": "club:11:player:5",
+    "name": "Carmen",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": null,
+    "new": [
+      86,
+      84,
+      83,
+      80,
+      84,
+      87
+    ],
+    "mean": 84.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Atlético Espresso",
+    "id": "club:11:player:6",
+    "name": "Enzo",
+    "role": "DEF",
+    "teamStars": 4.5,
+    "old": null,
+    "new": [
+      86,
+      81,
+      92,
+      79,
+      81,
+      84
+    ],
+    "mean": 83.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Atlético Espresso",
+    "id": "club:11:player:7",
+    "name": "Sofía",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": null,
+    "new": [
+      91,
+      79,
+      83,
+      80,
+      89,
+      85
+    ],
+    "mean": 84.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Atlético Espresso",
+    "id": "club:11:player:8",
+    "name": "Elio",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": null,
+    "new": [
+      86,
+      82,
+      82,
+      83,
+      88,
+      84
+    ],
+    "mean": 84.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Atlético Espresso",
+    "id": "club:11:player:9",
+    "name": "Inés",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": null,
+    "new": [
+      89,
+      80,
+      80,
+      79,
+      90,
+      84
+    ],
+    "mean": 83.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Atlético Espresso",
+    "id": "club:11:player:10",
+    "name": "Pietro",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": null,
+    "new": [
+      89,
+      84,
+      82,
+      80,
+      88,
+      84
+    ],
+    "mean": 84.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Atlético Espresso",
+    "id": "club:11:player:11",
+    "name": "Matteo",
+    "role": "GK",
+    "teamStars": 4.5,
+    "old": null,
+    "new": [
+      79,
+      72,
+      94,
+      71,
+      73,
+      82
+    ],
+    "mean": 78.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Grass Assassins",
+    "id": "club:12:player:1",
+    "name": "Kade",
+    "role": "ATT",
+    "teamStars": 4.0,
+    "old": [
+      85,
+      79,
+      84,
+      76,
+      84,
+      48
+    ],
+    "new": [
+      79,
+      85,
+      76,
+      84,
+      82,
+      84
+    ],
+    "mean": 81.67,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Grass Assassins",
+    "id": "club:12:player:2",
+    "name": "Briar",
+    "role": "ATT",
+    "teamStars": 4.0,
+    "old": [
+      81,
+      84,
+      82,
+      78,
+      86,
+      51
+    ],
+    "new": [
+      84,
+      81,
+      78,
+      82,
+      83,
+      86
+    ],
+    "mean": 82.33,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Grass Assassins",
+    "id": "club:12:player:3",
+    "name": "Thorne",
+    "role": "ATT",
+    "teamStars": 4.0,
+    "old": [
+      79,
+      77,
+      76,
+      87,
+      83,
+      54
+    ],
+    "new": [
+      77,
+      79,
+      87,
+      76,
+      78,
+      83
+    ],
+    "mean": 80.0,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Grass Assassins",
+    "id": "club:12:player:4",
+    "name": "Fern",
+    "role": "DEF",
+    "teamStars": 4.0,
+    "old": [
+      82,
+      85,
+      80,
+      81,
+      84,
+      50
+    ],
+    "new": [
+      85,
+      82,
+      81,
+      80,
+      83,
+      84
+    ],
+    "mean": 82.5,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Grass Assassins",
+    "id": "club:12:player:5",
+    "name": "Rook",
+    "role": "MID",
+    "teamStars": 4.0,
+    "old": [
+      78,
+      80,
+      75,
+      86,
+      85,
+      55
+    ],
+    "new": [
+      80,
+      78,
+      86,
+      75,
+      78,
+      85
+    ],
+    "mean": 80.33,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Grass Assassins",
+    "id": "club:12:player:6",
+    "name": "Vex",
+    "role": "DEF",
+    "teamStars": 4.0,
+    "old": [
+      86,
+      78,
+      85,
+      77,
+      81,
+      47
+    ],
+    "new": [
+      78,
+      86,
+      77,
+      85,
+      82,
+      81
+    ],
+    "mean": 81.5,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Grass Assassins",
+    "id": "club:12:player:7",
+    "name": "Ivy",
+    "role": "MID",
+    "teamStars": 4.0,
+    "old": [
+      83,
+      82,
+      81,
+      79,
+      87,
+      49
+    ],
+    "new": [
+      82,
+      83,
+      79,
+      81,
+      82,
+      87
+    ],
+    "mean": 82.33,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Grass Assassins",
+    "id": "club:12:player:8",
+    "name": "Knox",
+    "role": "MID",
+    "teamStars": 4.0,
+    "old": [
+      80,
+      79,
+      78,
+      85,
+      82,
+      53
+    ],
+    "new": [
+      79,
+      80,
+      85,
+      78,
+      79,
+      82
+    ],
+    "mean": 80.5,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Grass Assassins",
+    "id": "club:12:player:9",
+    "name": "Sage",
+    "role": "MID",
+    "teamStars": 4.0,
+    "old": [
+      79,
+      86,
+      80,
+      80,
+      83,
+      52
+    ],
+    "new": [
+      86,
+      79,
+      80,
+      80,
+      82,
+      83
+    ],
+    "mean": 81.67,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Grass Assassins",
+    "id": "club:12:player:10",
+    "name": "Jett",
+    "role": "MID",
+    "teamStars": 4.0,
+    "old": [
+      87,
+      76,
+      83,
+      74,
+      85,
+      46
+    ],
+    "new": [
+      76,
+      87,
+      74,
+      83,
+      81,
+      85
+    ],
+    "mean": 81.0,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Grass Assassins",
+    "id": "club:12:player:11",
+    "name": "Moss",
+    "role": "GK",
+    "teamStars": 4.0,
+    "old": [
+      75,
+      78,
+      73,
+      79,
+      82,
+      87
+    ],
+    "new": [
+      78,
+      75,
+      87,
+      73,
+      76,
+      82
+    ],
+    "mean": 78.5,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Net Six & Chill",
+    "id": "club:13:player:1",
+    "name": "Gabe",
+    "role": "ATT",
+    "teamStars": 3.5,
+    "old": [
+      83,
+      79,
+      81,
+      77,
+      80,
+      48
+    ],
+    "new": [
+      79,
+      83,
+      77,
+      81,
+      81,
+      80
+    ],
+    "mean": 80.17,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Net Six & Chill",
+    "id": "club:13:player:2",
+    "name": "Talia",
+    "role": "ATT",
+    "teamStars": 3.5,
+    "old": [
+      79,
+      84,
+      76,
+      82,
+      83,
+      50
+    ],
+    "new": [
+      84,
+      79,
+      82,
+      76,
+      81,
+      83
+    ],
+    "mean": 80.83,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Net Six & Chill",
+    "id": "club:13:player:3",
+    "name": "Orion",
+    "role": "ATT",
+    "teamStars": 3.5,
+    "old": [
+      81,
+      76,
+      84,
+      74,
+      80,
+      46
+    ],
+    "new": [
+      76,
+      81,
+      74,
+      84,
+      79,
+      80
+    ],
+    "mean": 79.0,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Net Six & Chill",
+    "id": "club:13:player:4",
+    "name": "Noelle",
+    "role": "DEF",
+    "teamStars": 3.5,
+    "old": [
+      77,
+      82,
+      79,
+      85,
+      81,
+      51
+    ],
+    "new": [
+      82,
+      77,
+      85,
+      79,
+      80,
+      81
+    ],
+    "mean": 80.67,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Net Six & Chill",
+    "id": "club:13:player:5",
+    "name": "Beckett",
+    "role": "MID",
+    "teamStars": 3.5,
+    "old": [
+      84,
+      78,
+      82,
+      75,
+      79,
+      47
+    ],
+    "new": [
+      78,
+      84,
+      75,
+      82,
+      81,
+      79
+    ],
+    "mean": 79.83,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Net Six & Chill",
+    "id": "club:13:player:6",
+    "name": "Trey",
+    "role": "DEF",
+    "teamStars": 3.5,
+    "old": [
+      80,
+      81,
+      78,
+      83,
+      82,
+      49
+    ],
+    "new": [
+      81,
+      80,
+      83,
+      78,
+      80,
+      82
+    ],
+    "mean": 80.67,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Net Six & Chill",
+    "id": "club:13:player:7",
+    "name": "Zelda",
+    "role": "MID",
+    "teamStars": 3.5,
+    "old": [
+      76,
+      84,
+      77,
+      82,
+      84,
+      52
+    ],
+    "new": [
+      84,
+      76,
+      82,
+      77,
+      80,
+      84
+    ],
+    "mean": 80.5,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Net Six & Chill",
+    "id": "club:13:player:8",
+    "name": "Calvin",
+    "role": "MID",
+    "teamStars": 3.5,
+    "old": [
+      82,
+      75,
+      83,
+      79,
+      78,
+      50
+    ],
+    "new": [
+      75,
+      82,
+      79,
+      83,
+      79,
+      78
+    ],
+    "mean": 79.33,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Net Six & Chill",
+    "id": "club:13:player:9",
+    "name": "Mabel",
+    "role": "MID",
+    "teamStars": 3.5,
+    "old": [
+      78,
+      83,
+      75,
+      84,
+      82,
+      53
+    ],
+    "new": [
+      83,
+      78,
+      84,
+      75,
+      80,
+      82
+    ],
+    "mean": 80.33,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Net Six & Chill",
+    "id": "club:13:player:10",
+    "name": "Wesley",
+    "role": "MID",
+    "teamStars": 3.5,
+    "old": [
+      81,
+      77,
+      80,
+      80,
+      85,
+      54
+    ],
+    "new": [
+      77,
+      81,
+      80,
+      80,
+      79,
+      85
+    ],
+    "mean": 80.33,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Net Six & Chill",
+    "id": "club:13:player:11",
+    "name": "Baxter",
+    "role": "GK",
+    "teamStars": 3.5,
+    "old": [
+      73,
+      75,
+      70,
+      77,
+      79,
+      85
+    ],
+    "new": [
+      75,
+      73,
+      85,
+      70,
+      73,
+      79
+    ],
+    "mean": 75.83,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Crossbar Cowboys",
+    "id": "club:14:player:1",
+    "name": "Boone",
+    "role": "ATT",
+    "teamStars": 4.5,
+    "old": [
+      88,
+      82,
+      87,
+      80,
+      86,
+      48
+    ],
+    "new": [
+      82,
+      88,
+      80,
+      87,
+      85,
+      86
+    ],
+    "mean": 84.67,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Crossbar Cowboys",
+    "id": "club:14:player:2",
+    "name": "Sadie",
+    "role": "ATT",
+    "teamStars": 4.5,
+    "old": [
+      85,
+      88,
+      84,
+      83,
+      87,
+      53
+    ],
+    "new": [
+      88,
+      85,
+      83,
+      84,
+      86,
+      87
+    ],
+    "mean": 85.5,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Crossbar Cowboys",
+    "id": "club:14:player:3",
+    "name": "Wade",
+    "role": "ATT",
+    "teamStars": 4.5,
+    "old": [
+      86,
+      79,
+      85,
+      88,
+      84,
+      49
+    ],
+    "new": [
+      79,
+      86,
+      88,
+      85,
+      83,
+      84
+    ],
+    "mean": 84.17,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Crossbar Cowboys",
+    "id": "club:14:player:4",
+    "name": "Mae",
+    "role": "DEF",
+    "teamStars": 4.5,
+    "old": [
+      83,
+      89,
+      82,
+      86,
+      88,
+      54
+    ],
+    "new": [
+      89,
+      83,
+      86,
+      82,
+      86,
+      88
+    ],
+    "mean": 85.67,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Crossbar Cowboys",
+    "id": "club:14:player:5",
+    "name": "Dusty",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": [
+      90,
+      82,
+      88,
+      79,
+      83,
+      47
+    ],
+    "new": [
+      82,
+      90,
+      79,
+      88,
+      86,
+      83
+    ],
+    "mean": 84.67,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Crossbar Cowboys",
+    "id": "club:14:player:6",
+    "name": "Hank",
+    "role": "DEF",
+    "teamStars": 4.5,
+    "old": [
+      81,
+      84,
+      80,
+      90,
+      89,
+      57
+    ],
+    "new": [
+      84,
+      81,
+      90,
+      80,
+      82,
+      89
+    ],
+    "mean": 84.33,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Crossbar Cowboys",
+    "id": "club:14:player:7",
+    "name": "Jolene",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": [
+      86,
+      87,
+      85,
+      82,
+      90,
+      52
+    ],
+    "new": [
+      87,
+      86,
+      82,
+      85,
+      86,
+      90
+    ],
+    "mean": 86.0,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Crossbar Cowboys",
+    "id": "club:14:player:8",
+    "name": "Levi",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": [
+      89,
+      80,
+      87,
+      84,
+      85,
+      50
+    ],
+    "new": [
+      80,
+      89,
+      84,
+      87,
+      85,
+      85
+    ],
+    "mean": 85.0,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Crossbar Cowboys",
+    "id": "club:14:player:9",
+    "name": "Cassidy",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": [
+      84,
+      86,
+      83,
+      89,
+      86,
+      55
+    ],
+    "new": [
+      86,
+      84,
+      89,
+      83,
+      85,
+      86
+    ],
+    "mean": 85.5,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Crossbar Cowboys",
+    "id": "club:14:player:10",
+    "name": "Travis",
+    "role": "MID",
+    "teamStars": 4.5,
+    "old": [
+      87,
+      83,
+      88,
+      81,
+      88,
+      51
+    ],
+    "new": [
+      83,
+      87,
+      81,
+      88,
+      85,
+      88
+    ],
+    "mean": 85.33,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Crossbar Cowboys",
+    "id": "club:14:player:11",
+    "name": "Colt",
+    "role": "GK",
+    "teamStars": 4.5,
+    "old": [
+      78,
+      82,
+      75,
+      86,
+      87,
+      91
+    ],
+    "new": [
+      82,
+      78,
+      91,
+      75,
+      79,
+      87
+    ],
+    "mean": 82.0,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Goal Diggers",
+    "id": "club:15:player:1",
+    "name": "Rhett",
+    "role": "ATT",
+    "teamStars": 2.5,
+    "old": [
+      70,
+      65,
+      68,
+      60,
+      67,
+      40
+    ],
+    "new": [
+      65,
+      70,
+      60,
+      68,
+      67,
+      67
+    ],
+    "mean": 66.17,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Goal Diggers",
+    "id": "club:15:player:2",
+    "name": "Gemma",
+    "role": "ATT",
+    "teamStars": 2.5,
+    "old": [
+      66,
+      72,
+      63,
+      67,
+      69,
+      43
+    ],
+    "new": [
+      72,
+      66,
+      67,
+      63,
+      68,
+      69
+    ],
+    "mean": 67.5,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Goal Diggers",
+    "id": "club:15:player:3",
+    "name": "Milo",
+    "role": "ATT",
+    "teamStars": 2.5,
+    "old": [
+      69,
+      64,
+      71,
+      61,
+      65,
+      38
+    ],
+    "new": [
+      64,
+      69,
+      61,
+      71,
+      67,
+      65
+    ],
+    "mean": 66.17,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Goal Diggers",
+    "id": "club:15:player:4",
+    "name": "Piper",
+    "role": "DEF",
+    "teamStars": 2.5,
+    "old": [
+      65,
+      70,
+      66,
+      69,
+      68,
+      44
+    ],
+    "new": [
+      70,
+      65,
+      69,
+      66,
+      67,
+      68
+    ],
+    "mean": 67.5,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Goal Diggers",
+    "id": "club:15:player:5",
+    "name": "Otis",
+    "role": "MID",
+    "teamStars": 2.5,
+    "old": [
+      62,
+      63,
+      60,
+      73,
+      72,
+      47
+    ],
+    "new": [
+      63,
+      62,
+      73,
+      60,
+      62,
+      72
+    ],
+    "mean": 65.33,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Goal Diggers",
+    "id": "club:15:player:6",
+    "name": "Beau",
+    "role": "DEF",
+    "teamStars": 2.5,
+    "old": [
+      72,
+      67,
+      69,
+      59,
+      64,
+      39
+    ],
+    "new": [
+      67,
+      72,
+      59,
+      69,
+      69,
+      64
+    ],
+    "mean": 66.67,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Goal Diggers",
+    "id": "club:15:player:7",
+    "name": "Tori",
+    "role": "MID",
+    "teamStars": 2.5,
+    "old": [
+      67,
+      71,
+      65,
+      66,
+      70,
+      45
+    ],
+    "new": [
+      71,
+      67,
+      66,
+      65,
+      68,
+      70
+    ],
+    "mean": 67.83,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Goal Diggers",
+    "id": "club:15:player:8",
+    "name": "Calder",
+    "role": "MID",
+    "teamStars": 2.5,
+    "old": [
+      64,
+      66,
+      62,
+      71,
+      68,
+      46
+    ],
+    "new": [
+      66,
+      64,
+      71,
+      62,
+      64,
+      68
+    ],
+    "mean": 65.83,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Goal Diggers",
+    "id": "club:15:player:9",
+    "name": "Willa",
+    "role": "MID",
+    "teamStars": 2.5,
+    "old": [
+      68,
+      69,
+      67,
+      64,
+      71,
+      42
+    ],
+    "new": [
+      69,
+      68,
+      64,
+      67,
+      68,
+      71
+    ],
+    "mean": 67.83,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Goal Diggers",
+    "id": "club:15:player:10",
+    "name": "Jory",
+    "role": "MID",
+    "teamStars": 2.5,
+    "old": [
+      71,
+      62,
+      70,
+      63,
+      66,
+      41
+    ],
+    "new": [
+      62,
+      71,
+      63,
+      70,
+      67,
+      66
+    ],
+    "mean": 66.5,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Goal Diggers",
+    "id": "club:15:player:11",
+    "name": "Dax",
+    "role": "GK",
+    "teamStars": 2.5,
+    "old": [
+      59,
+      64,
+      56,
+      66,
+      69,
+      75
+    ],
+    "new": [
+      64,
+      59,
+      75,
+      56,
+      61,
+      69
+    ],
+    "mean": 64.0,
+    "reason": "Retained authored player specialties; dedicated keeper uses former Keeping for Tackling. Dribbling seeded from technical profile."
+  },
+  {
+    "club": "Cleatwood Mac",
+    "id": "club:16:player:1",
+    "name": "Lindsey",
+    "role": "ATT",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      71,
+      81,
+      67,
+      79,
+      82,
+      77
+    ],
+    "mean": 76.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Cleatwood Mac",
+    "id": "club:16:player:2",
+    "name": "Rhiannon",
+    "role": "ATT",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      76,
+      79,
+      70,
+      83,
+      78,
+      76
+    ],
+    "mean": 77.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Cleatwood Mac",
+    "id": "club:16:player:3",
+    "name": "Mick",
+    "role": "ATT",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      73,
+      82,
+      70,
+      79,
+      77,
+      78
+    ],
+    "mean": 76.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Cleatwood Mac",
+    "id": "club:16:player:4",
+    "name": "Stevie",
+    "role": "DEF",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      74,
+      71,
+      83,
+      68,
+      73,
+      80
+    ],
+    "mean": 74.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Cleatwood Mac",
+    "id": "club:16:player:5",
+    "name": "Rafe",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      83,
+      77,
+      76,
+      72,
+      79,
+      82
+    ],
+    "mean": 78.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Cleatwood Mac",
+    "id": "club:16:player:6",
+    "name": "Kit",
+    "role": "DEF",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      76,
+      76,
+      84,
+      67,
+      73,
+      77
+    ],
+    "mean": 75.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Cleatwood Mac",
+    "id": "club:16:player:7",
+    "name": "Christine",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      80,
+      74,
+      74,
+      71,
+      77,
+      82
+    ],
+    "mean": 76.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Cleatwood Mac",
+    "id": "club:16:player:8",
+    "name": "Des",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      83,
+      76,
+      78,
+      77,
+      80,
+      77
+    ],
+    "mean": 78.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Cleatwood Mac",
+    "id": "club:16:player:9",
+    "name": "Goldie",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      83,
+      71,
+      75,
+      77,
+      76,
+      77
+    ],
+    "mean": 76.5,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Cleatwood Mac",
+    "id": "club:16:player:10",
+    "name": "Lyle",
+    "role": "MID",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      78,
+      75,
+      78,
+      76,
+      77,
+      82
+    ],
+    "mean": 77.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Cleatwood Mac",
+    "id": "club:16:player:11",
+    "name": "Flint",
+    "role": "GK",
+    "teamStars": 3.0,
+    "old": null,
+    "new": [
+      75,
+      65,
+      89,
+      64,
+      67,
+      76
+    ],
+    "mean": 72.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Sweeper Creepers FC",
+    "id": "club:17:player:1",
+    "name": "Bram",
+    "role": "ATT",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      86,
+      89,
+      77,
+      89,
+      86,
+      88
+    ],
+    "mean": 85.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Sweeper Creepers FC",
+    "id": "club:17:player:2",
+    "name": "Lenore",
+    "role": "ATT",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      84,
+      91,
+      77,
+      94,
+      89,
+      88
+    ],
+    "mean": 87.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Sweeper Creepers FC",
+    "id": "club:17:player:3",
+    "name": "Salem",
+    "role": "ATT",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      87,
+      90,
+      77,
+      88,
+      91,
+      87
+    ],
+    "mean": 86.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Sweeper Creepers FC",
+    "id": "club:17:player:4",
+    "name": "Sybil",
+    "role": "DEF",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      83,
+      85,
+      89,
+      80,
+      81,
+      92
+    ],
+    "mean": 85.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Sweeper Creepers FC",
+    "id": "club:17:player:5",
+    "name": "Edgar",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      88,
+      84,
+      85,
+      81,
+      91,
+      86
+    ],
+    "mean": 85.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Sweeper Creepers FC",
+    "id": "club:17:player:6",
+    "name": "Corbin",
+    "role": "DEF",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      85,
+      83,
+      93,
+      81,
+      81,
+      87
+    ],
+    "mean": 85.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Sweeper Creepers FC",
+    "id": "club:17:player:7",
+    "name": "Elvira",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      88,
+      83,
+      82,
+      87,
+      87,
+      89
+    ],
+    "mean": 86.0,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Sweeper Creepers FC",
+    "id": "club:17:player:8",
+    "name": "Victor",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      91,
+      82,
+      85,
+      84,
+      91,
+      88
+    ],
+    "mean": 86.83,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Sweeper Creepers FC",
+    "id": "club:17:player:9",
+    "name": "Agatha",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      93,
+      81,
+      86,
+      87,
+      89,
+      88
+    ],
+    "mean": 87.33,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Sweeper Creepers FC",
+    "id": "club:17:player:10",
+    "name": "Vincent",
+    "role": "MID",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      90,
+      81,
+      84,
+      87,
+      88,
+      87
+    ],
+    "mean": 86.17,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  },
+  {
+    "club": "Sweeper Creepers FC",
+    "id": "club:17:player:11",
+    "name": "Graves",
+    "role": "GK",
+    "teamStars": 5.0,
+    "old": null,
+    "new": [
+      85,
+      79,
+      99,
+      74,
+      78,
+      87
+    ],
+    "mean": 83.67,
+    "reason": "New individual profile for a formerly team-rating-only player; role specialization and fixed variation preserve team difficulty tier."
+  }
+]

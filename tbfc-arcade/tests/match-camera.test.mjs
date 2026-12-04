@@ -37,3 +37,21 @@ test('camera preference survives new matches and multiplayer fallback',async()=>
   assert.equal(readCamera(false),'end');
  }finally{if(previous)Object.defineProperty(globalThis,'localStorage',previous);else delete globalThis.localStorage;}
 });
+test('Spectator requires explicit eligibility and never appears in normal or multiplayer menus',()=>{
+ assert.ok(!availableCameras(false).some(c=>c.id==='spectator'));
+ assert.ok(availableCameras(false,true).some(c=>c.id==='spectator'));
+ assert.ok(!availableCameras(true,true).some(c=>c.id==='spectator'));
+ assert.equal(validCamera('spectator',false),'sideline');
+ assert.equal(validCamera('spectator',false,true),'spectator');
+ assert.equal(validCamera('spectator',true,true),'sideline');
+});
+test('Spectator cannot overwrite a saved match camera or load into another match',async()=>{
+ const {readCamera,saveCamera}=await import('../src/matchCamera.ts');
+ let saved='broadcast';
+ const previous=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+ Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:()=>saved,setItem:(_,value)=>{saved=value;}}});
+ try{
+  saveCamera('spectator');assert.equal(saved,'broadcast');
+  saved='spectator';assert.equal(readCamera(false),'sideline');
+ }finally{if(previous)Object.defineProperty(globalThis,'localStorage',previous);else delete globalThis.localStorage;}
+});

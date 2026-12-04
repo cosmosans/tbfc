@@ -39,3 +39,16 @@ test('simulation divider preserves the handoff time and sorts among events', asy
   assert.equal(entries[3].label,'Simulation Started');
   assert.deepEqual(careerTimelineEntries({...report,simulated:true}).slice(0,2).map(e => [e.minute,e.label]), [[0,'Kick Off'],[0,'Simulation Started']]);
 });
+
+
+const {careerSidesLocked}=await import('../src/careerMatchEvents.ts');
+test('Burner side assignments unlock only after substitution off and relock on return',()=>{
+ const off=[{kind:'substitution',minute:20,club:0,player:'José',incoming:'Chris'}];
+ assert.equal(careerSidesLocked('burner','José',['José'],[]),true);
+ assert.equal(careerSidesLocked('burner','José',['Chris'],[]),true);
+ assert.equal(careerSidesLocked('burner','José',['Chris'],off),false);
+ assert.equal(careerSidesLocked('burner','José',['José'],off),true);
+ assert.equal(careerSidesLocked('burner','José',['Chris'],[{...off[0],club:1}]),true);
+ assert.equal(careerSidesLocked('team','José',['José'],[]),false);
+ assert.equal(careerSidesLocked(undefined,undefined,[],[]),false);
+});

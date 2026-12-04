@@ -1,3 +1,6 @@
+import {careerAudit} from "./careerAudit.ts";
+import {isLocalChallengePreview} from "./achievements/ui";
+import {careerBiography} from "./careerBiographies.ts";
 import {
   careerTimelineEntries,
   careerSeasonPlayerStats,
@@ -76,10 +79,10 @@ import {
 } from "./lineup";
 import { lineupChemistry } from "./lineupChemistry";
 import {
-  availableUpgrades,
   careerRating,
-  spendUpgrade,
-  type Attribute,
+  careerTitle,
+  developmentThreshold,
+  developmentConfig,
 } from "./careerDevelopment";
 import { playerRatings, ratingLabels } from "./playerRatings";
 import { menuPad, menuDirection } from "./menuPad";
@@ -235,6 +238,17 @@ const btn = (action: string, label: string, primary = false) =>
   `<button data-action="${action}" class="${primary ? "primary" : ""}">${label}</button>`;
 const panel = (title: string, body: string, extraClass = "") =>
   `<section class="cr-panel${extraClass ? " " + extraClass : ""}"><h2>${title}</h2>${body}</section>`;
+function nextDevelopmentBar(c:Career,label:typeof ratingLabels[number],report=c.reports.at(-1)) {
+  const value=c.attributes?.[label]??c.development?.start[label]??0;
+  const progress=c.development?.progress[label]??0;
+  const fraction=value===99?1:Math.min(1,progress/developmentThreshold(value));
+  const change=report?.individual?.changes?.[label];
+  const animate=change&&change.earned>0&&!report?.growthPresented;
+  const before=change?(change.progressBefore??progress)/(change.thresholdBefore??developmentThreshold(value)):fraction;
+  const gains=value===99?0:(change?.after??value)-(change?.before??value);
+  const segments=developmentConfig.pacing.notchesPerPoint;
+  return `<div class="cr-next-development"><div class="cr-next-progress" role="progressbar" aria-label="${label} progress to ${value===99?'maximum':value+1}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(fraction*100)}" style="--segments:${segments}" ${animate?`data-progress-before="${before}" data-progress-after="${fraction}" data-progress-gains="${gains}"`:''}><i style="transform:scaleX(${fraction})"></i></div><small>${value===99?'MAX':change?.earned?`+${change.earned} ${change.earned===1?'Notch':'Notches'} last match`:''}</small></div>`;
+}
 function scores(c: Career, week: number) {
   return c.schedule[week].map((_, i) => fixtureRow(c, week, i)).join("");
 }
@@ -253,6 +267,8 @@ function fixtureRow(
       g.score,
       g.pens ? "FINAL · " + g.pens.join("–") + " PENS" : "FINAL",
       label,
+      "vs",
+      careerClubs(c),
     );
   return scoreRow(
     g.a,
@@ -261,6 +277,7 @@ function fixtureRow(
     calendarDate({ ...c, round: week }, 5),
     label,
     kickoffTime(g.kickoff!),
+    careerClubs(c),
   );
 }
 const weekDays = ["Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu"];
@@ -394,7 +411,6 @@ export function careerHub(
     speed: "10",
   });
   let viewingUnread = 0;
-  let chosen: Attribute | undefined;
   let setup = defaults();
   const tabs = ["My Career", "Development", "Team Chat", "League table"];
   return new Promise((resolve) => {
@@ -481,27 +497,32 @@ export function careerHub(
         ? `<ol class="cr-event-timeline" aria-label="Match timeline">${rows}</ol>`
         : '<p class="cr-muted">No recorded match events.</p>';
     }
-    function animateAttributes() {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const meters = Array.from(shell.querySelectorAll<HTMLElement>('.cr-attribute-tile[role="meter"]'));
-      if (!meters.length) return;
-      const items = meters.map(meter => ({
-        meter,
-        value: Number(meter.getAttribute("aria-valuenow")),
-        number: meter.querySelector("b")!,
-        fill: meter.querySelector<HTMLElement>(".cr-attribute-bar i")!,
-      }));
-      const start = performance.now();
-      function tick(now: number) {
-        if (!meters[0].isConnected) return;
-        const elapsed = Math.min(1, Math.max(0, (now - start) / 1250));
-        const eased = 1 - Math.pow(1 - elapsed, 4);
-        for (const item of items) {
-          item.number.textContent = String(Math.round(item.value * eased));
-          item.fill.style.transform = `scaleX(${item.value / 100 * eased})`;
+    function animateAttributes(scope:ParentNode=shell,report=c?.reports.at(-1)??c?.history.at(-1)?.reports.at(-1)) {
+      const tiles=Array.from(scope.querySelectorAll<HTMLElement>('[data-growth-before]'));
+      const progressBars=Array.from(scope.querySelectorAll<HTMLElement>('[data-progress-before]'));
+      if((!tiles.length&&!progressBars.length)||!c)return;
+      if(!report||report.growthPresented)return;
+      report.growthPresented=true;
+      save(); // Persist presentation state before any animation can be interrupted.
+      if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+      const start=performance.now();
+      const tick=(now:number)=>{
+        if(!(tiles[0]??progressBars[0]).isConnected)return;
+        const t=Math.min(1,(now-start)/1250),ease=1-Math.pow(1-t,4);
+        for(const tile of tiles){
+          const before=Number(tile.dataset.growthBefore),after=Number(tile.dataset.growthAfter);
+          const value=before+(after-before)*ease;
+          tile.querySelector('b')!.textContent=String(Math.round(value));
+
         }
-        if (elapsed < 1) requestAnimationFrame(tick);
-      }
+        for(const bar of progressBars){
+          const before=Number(bar.dataset.progressBefore),after=Number(bar.dataset.progressAfter),gains=Number(bar.dataset.progressGains);
+          const total=before+(gains+after-before)*ease;
+          const fraction=t===1?after:Math.min(1,total>=1?total%1:total);
+          bar.querySelector<HTMLElement>('i')!.style.transform=`scaleX(${fraction})`;
+        }
+        if(t<1)requestAnimationFrame(tick);
+      };
       tick(start);
     }
     function draw(focus = "") {
@@ -570,7 +591,7 @@ export function careerHub(
             "Manager Career",
           ]) +
           careerDescription +
-          choices("division", "Starting Division", tiers) +
+          (playerCareer ? "<p>Starting Division · Beginners</p>" : choices("division", "Starting Division", tiers)) +
           choices("chaos", "Team Availability", ["Authentic", "Chaos"]) +
           choices("speed", "Half Length", ["20", "10", "5"]);
         content =
@@ -583,7 +604,7 @@ export function careerHub(
           '<div class="cr-setup-details">' +
           panel(
             "Player Info",
-            `<div class="cr-player-info-grid"><div class="cr-player-identity"><div class="cr-hero" data-player="${setup.player}" role="img" aria-label="${setup.player} running" style="background-image:url('${playerRunSheets[setup.player]}')"></div><h3>${setup.player}</h3><small>#${number} · ${position}</small></div><div class="cr-bars">${bars}</div></div>`,
+            `<div class="cr-player-info-grid"><div class="cr-player-identity"><div class="cr-hero" data-player="${setup.player}" role="img" aria-label="${setup.player} running" style="background-image:url('${playerRunSheets[setup.player]}')"></div><h3>${setup.player}</h3><small>#${number} · ${position}</small></div><div class="cr-bars">${playerCareer ? `<h3>${careerBiography(setup.player).archetype}</h3><p>${careerBiography(setup.player).text}</p><p>${careerBiography(setup.player).tags.join(" · ")}</p>` : bars}</div></div>`,
             "cr-player-info",
           ) +
           panel("Season Settings", settings, "cr-season-settings") +
@@ -636,7 +657,7 @@ export function careerHub(
         }
         if (tab !== "Team Chat") viewingUnread = 0;
         const unread = tab === "Team Chat" ? viewingUnread : incoming;
-        navigation = `<nav class="cr-sections" aria-label="Career sections">${menuBumper("previous", "Previous career section", 'data-action="previous-tab"')}${tabs.map((t, i) => `<button data-action="tab${i}" aria-current="${t === tab ? "page" : "false"}">${t === "Development" ? (s.careerType === "team" ? "Team Development" : "Player Development") : t}${t === "Team Chat" && unread ? ` <span class="cr-unread" aria-label="${unread} unread messages">${unread}</span>` : ""}${t === "My Career" && availableUpgrades(s) ? " (+" + availableUpgrades(s) + ")" : ""}</button>`).join("")}${menuBumper("next", "Next career section", 'data-action="next-tab"')}</nav>`;
+        navigation = `<nav class="cr-sections" aria-label="Career sections">${menuBumper("previous", "Previous career section", 'data-action="previous-tab"')}${tabs.map((t, i) => `<button data-action="tab${i}" aria-current="${t === tab ? "page" : "false"}">${t === "Development" ? (s.careerType === "team" ? "Team Development" : "Player Development") : t}${t === "Team Chat" && unread ? ` <span class="cr-unread" aria-label="${unread} unread messages">${unread}</span>` : ""}</button>`).join("")}${menuBumper("next", "Next career section", 'data-action="next-tab"')}</nav>`;
         if (tab === "My Career") {
           content += weekStrip(s);
           const title = !done ? "Next Match" : stage(s.round, gameIndex).replace(
@@ -687,19 +708,17 @@ export function careerHub(
                 `<div class="cr-vote-group"><b>${answer}</b><div>${heads.join("")}</div></div>`,
             )
             .join("");
-          const base = playerRatings[bios[s.player][0]]!,
-            credits = availableUpgrades(s);
+          const base = playerRatings[bios[s.player][0]]!;
           const choices = ratingLabels
             .map((stat, i) => {
-              const value = careerRating(s, s.player, stat, base[i]),
-                canSpend = credits > 0 && value < 100;
-              return `<button data-action="train-${i}" ${canSpend ? "" : "disabled"} aria-pressed="${stat === chosen}"><span>${stat}</span><b>${value}${canSpend ? " → " + Math.min(100, value + 2) : ""}</b><span class="cr-track" aria-hidden="true"><i style="transform:scaleX(${value / 100})"></i></span></button>`;
+              const value = careerRating(s, s.player, stat, base[i]);
+              return `<div class="cr-attribute-summary"><span>${stat}</span><b>${value}</b><span class="cr-track" aria-hidden="true"><i style="transform:scaleX(${value / 100})"></i></span></div>`;
             })
             .join("");
           const training = panel(
             "Player development",
-            `<button class="cr-development-link" data-action="tab1" aria-label="Open Player Development"></button><div inert><div class="cr-dev-profile"><span class="cr-dev-sprite" aria-hidden="true" style="background-image:url('${portraits[s.player]}')"></span><div><h3>${s.player}</h3><div class="cr-rating"><strong>Level ${1 + Math.floor(s.xp / 100)}</strong><b>${s.xp} XP</b><div class="cr-track"><i style="transform:scaleX(${(s.xp % 100) / 100})"></i></div></div><small>${100 - (s.xp % 100)} XP to next level</small></div></div>${credits ? "<p>" + credits + " upgrade" + (credits === 1 ? "" : "s") + " available</p>" : ""}<div class="cr-training">${choices}</div>${chosen ? btn("upgrade", "Improve " + chosen, true) : ""}</div>`,
-            `cr-development-preview ${credits ? "cr-upgrade-ready" : ""}`,
+            `<button class="cr-development-link" data-action="tab1" aria-label="Open Player Development"></button><div inert><div class="cr-dev-profile"><span class="cr-dev-sprite" aria-hidden="true" style="background-image:url('${portraits[s.player]}')"></span><div><h3>${s.player}</h3><small>${careerTitle(s.xp)}</small><div class="cr-rating"><strong>Level ${1 + Math.floor(s.xp / 100)}</strong><b>${s.xp} XP</b><div class="cr-track"><i style="transform:scaleX(${(s.xp % 100) / 100})"></i></div></div><small>${100 - (s.xp % 100)} XP to next level</small></div></div><div class="cr-training">${choices}</div></div>`,
+            "cr-development-preview",
           );
           const previewMessages = [
             ...s.chat.map(e => e.name === "Full Time" ? reactionRow(e.text, e.date) : chatRow(e.name, e.text, e.date, e.answer)),
@@ -726,17 +745,23 @@ export function careerHub(
           if (!manager) {
             const base = playerRatings[bios[s.player][0]]!;
             attributes = panel(
-              "Attributes",
-              `<div class="cr-attribute-tiles"><div class="cr-attribute-tile cr-attribute-player"><h3>${s.player}</h3><small>${bios[s.player][1]}</small><span class="cr-dev-sprite" style="background-image:url('${portraits[s.player]}')" aria-hidden="true"></span></div>${ratingLabels
+              "Career Growth",
+              `<div class="cr-attribute-tiles"><div class="cr-attribute-tile cr-attribute-player"><h3>${s.player}</h3><small>#${bios[s.player][0]} · ${bios[s.player][1]}</small><small>${careerTitle(s.xp)} · Level ${1+Math.floor(s.xp/100)}</small><small>${s.xp} XP · ${100-s.xp%100} to next level</small><span class="cr-dev-sprite" style="background-image:url('${portraits[s.player]}')" aria-hidden="true"></span></div>${ratingLabels
                 .map((label, i) => {
                   const value = careerRating(s, s.player, label, base[i]);
-                  const progress = Math.max(0, Math.min(100, value));
-                  return `<div class="cr-attribute-tile" role="meter" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span>${label}</span><b>${value}</b><div class="cr-attribute-bar" aria-hidden="true"><i style="--attribute-fill:${progress / 100}"></i></div></div>`;
+                  const start = s.development?.start[label] ?? value;
+                  const delta = Math.max(0,value-start);
+                  const progress = s.development?.progress[label] ?? 0;
+                  return `<div class="cr-attribute-tile" ${s.reports.at(-1)?.growthPresented!==true && s.reports.at(-1)?.individual?.changes?.[label]?.after!==s.reports.at(-1)?.individual?.changes?.[label]?.before ? `data-growth-before="${s.reports.at(-1)?.individual?.changes?.[label]?.before??value}" data-growth-after="${value}" data-growth-start="${start}"` : ''}><span>${label}</span><b>${value}</b><small>+${delta} since career start</small>${(()=>{const change=s.reports.at(-1)?.individual?.changes?.[label];return change&&change.after>change.before?`<small class="cr-latest-gain">+${change.after-change.before} last match</small>`:''})()}${nextDevelopmentBar(s,label)}</div>`;
                 })
                 .join("")}</div>`,
             );
           }
-          content = `<div class="cr-development">${attributes}${panel(manager ? "Season Stats" : "Season Stats", seasonStats)}</div>`;
+          const latest = s.reports.at(-1) ?? s.history.at(-1)?.reports.at(-1);
+          const report = latest?.individual;
+          const details = manager ? "" : panel("Last Match Report", report ?
+            `<p>Matchday ${latest?.context?.matchday??"—"} · ${latest?.context?.opponent??"Opponent"} · ${latest?.context?.date??""} · ${latest?.score.join(" – ")} · ${latest&&latest.score[0]>latest.score[1]?"Win":latest&&latest.score[0]<latest.score[1]?"Loss":"Draw"}</p><p>${report.position} · ${report.label}${report.stars===null?'':` · ${report.stars} / 5 stars`} · ${latest?.mode==='burner'?'Play as Burner':latest?.mode==='team'?'Play as Team':'Simulate Match'}${latest?.simulatedFrom!==undefined?' · Simulated from '+Math.floor(latest.simulatedFrom)+'′':''}${!latest?.played.includes(s.player)?' · Did not play':''}</p><p>Goals, assists and events cover the whole fixture. Other statistics and the performance rating cover the played portion; unavailable statistics show N/A. Automatic development only credits your human-controlled actions.</p><div class="cr-report-stats">${Object.entries(report.stats).map(([label,value])=>`<div><span>${label}</span><b>${value??'N/A'}${label==='Passing accuracy'&&value!==null?'%':''}</b></div>`).join('')}</div><h3>Your Match Events</h3>${report.events.length?`<ol class="cr-individual-events" aria-label="Your match events">${report.events.map(event=>`<li><time>${event.minute}′</time><span class="cr-event-icon cr-event-icon-${event.kind==='Assist'?'assist':event.kind==='Yellow card'?'yellow':'goal'}" aria-hidden="true"></span><strong>${event.kind}</strong>${event.related?`<span>${event.kind==='Goal'?'Assisted by':'Goal scored by'} ${event.related}</span>`:''}</li>`).join('')}</ol>`:'<p>No individual events recorded.</p>'}${report.feedback.map((line,i)=>`<h3>${i===0?"What Went Well":"Development Opportunity"}</h3><p>${line}</p>`).join('')}` : '<p>Your first finalized match report will appear here.</p>');
+          content = `<div class="cr-development">${attributes}${details}${panel("Season Stats", seasonStats)}${!manager&&isLocalChallengePreview()?btn("export-career-audit","Export Career Audit"):""}</div>`;
         } else if (tab === "Team Chat") {
           function divider(date: string, season?: number, round?: number) {
             for (const entry of [s, ...s.history.slice().reverse()]) {
@@ -823,7 +848,7 @@ export function careerHub(
         };
         dialog.showModal();
       }
-      animateAttributes();
+      if(!state?.reports.at(-1)?.recapPending)animateAttributes();
       const target = shell.querySelector<HTMLElement>(
         focus
           ? `[data-action="${focus}"]`
@@ -862,7 +887,7 @@ export function careerHub(
       dialog.setAttribute("aria-labelledby", "cr-recap-title");
       const personal = report.performance;
       const goals = report.goals.filter(
-        (g) => !g.club && g.player === s.player,
+        (g) => !g.ownGoal && !g.club && g.player === s.player,
       ).length;
       const stats = [
         ["Goals", goals],
@@ -871,7 +896,6 @@ export function careerHub(
       ];
       const game = s.schedule[s.round].find((g) => g.a === 0 || g.b === 0)!;
       const teams = careerClubs(s);
-      const credits = availableUpgrades(s);
       const mode =
         report.simulatedFrom !== undefined
           ? "Simulated from " + Math.floor(report.simulatedFrom) + "′"
@@ -883,9 +907,10 @@ export function careerHub(
         <div class="cr-recap-player"><span class="cr-dev-sprite" style="background-image:url('${portraits[s.player]}')"></span><div><small>${report.played.includes(s.player) ? bios[s.player][1] : "Did not play"}</small><h2>${s.player}</h2></div></div>
         <dl>${stats.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>
         ${report.simulated ? "<small>Assists and passes aren’t tracked in a full simulation.</small>" : report.simulatedFrom !== undefined ? "<small>Assists and passes cover the played portion.</small>" : ""}
-        <div class="cr-recap-xp"><b>+${report.xpEarned} XP</b><span>Level ${1 + Math.floor(s.xp / 100)} · ${s.xp} total XP</span><progress max="100" value="${s.xp % 100}" aria-label="Level progress"></progress>
-        <strong>${credits ? credits + (credits === 1 ? " upgrade available" : " upgrades available") : 100 - (s.xp % 100) + " XP to next level"}</strong></div>
-        <div class="menu-legend controller-legend">${btn("dismiss-recap", hint("Enter", "A") + (s.round === 7 ? " Season Wrap-Up" : " Continue to My Career"))}</div></article>`;
+        ${s.careerType!=='team'&&report.individual?.changes?`<section class="cr-recap-development"><h3>Development this match</h3><div>${ratingLabels.map(label=>{const change=report.individual!.changes![label];return `<div><strong>${label} · ${change?.after??s.attributes?.[label]}</strong>${change&&change.after>change.before?`<small class="cr-latest-gain">+${change.after-change.before}</small>`:''}${nextDevelopmentBar(s,label,report)}</div>`}).join('')}</div></section>`:''}
+        <div class="cr-recap-xp"><b>+${report.xpEarned} XP</b><span>${careerTitle(s.xp)} · Level ${1 + Math.floor(s.xp / 100)} · ${s.xp} total XP</span><progress max="100" value="${s.xp % 100}" aria-label="Level progress"></progress>
+        <strong>${100 - (s.xp % 100)} XP to next level</strong></div>
+        <div class="menu-legend controller-legend">${s.careerType!=="team"?btn("open-performance","View Full Report"):""}${btn("dismiss-recap", hint("Enter", "A") + (s.round === 7 ? " Season Wrap-Up" : " Continue to My Career"))}</div></article>`;
       shell.append(dialog);
       dialog.onclose = () => {
         report.recapPending = false;
@@ -906,6 +931,25 @@ export function careerHub(
       };
       dialog.showModal();
       dialog.querySelector("button")!.focus();
+      animateAttributes(dialog,report);
+      if (!report.xpPresented) {
+        report.xpPresented = true;
+        saveSlot(slot,s);
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          const started=performance.now(), earned=report.xpEarned??0, before=s.xp-earned;
+          const xp=dialog.querySelector<HTMLElement>(".cr-recap-xp")!;
+          const tick=(now:number)=>{
+            if(!dialog.isConnected)return;
+            const t=Math.min(1,(now-started)/1250), gain=Math.round(earned*(1-Math.pow(1-t,4))), total=before+gain;
+            xp.querySelector("b")!.textContent=`+${gain} XP`;
+            xp.querySelector("span")!.textContent=`${careerTitle(total)} · Level ${1+Math.floor(total/100)} · ${total} total XP`;
+            xp.querySelector("progress")!.value=total%100;
+            xp.querySelector("strong")!.textContent=`${100-total%100} XP to next level`;
+            if(t<1)requestAnimationFrame(tick);
+          };
+          tick(started);
+        }
+      }
     }
     function showSeasonWrap(s: Career) {
       const place = s.schedule[7].flatMap(outcome).indexOf(0) + 1;
@@ -964,6 +1008,16 @@ export function careerHub(
       }
     }
     async function action(a: string) {
+      if(a === "export-career-audit" && c && isLocalChallengePreview()) {
+        const data=JSON.stringify(careerAudit(c),null,2);
+        const url=URL.createObjectURL(new Blob([data],{type:"application/json"}));
+        const link=document.createElement("a");
+        link.href=url;
+        link.download=`tbfc-career-audit-${c.development?.rosterId.replace(/[^a-z0-9-]/gi,"-")??"player"}-season-${c.season}.json`;
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+        return;
+      }
       if (
         advancingWeek &&
         !a.startsWith("tab") &&
@@ -994,6 +1048,12 @@ export function careerHub(
 
       if (a === "season-wrap" && c) {
         showSeasonWrap(c);
+        return;
+      }
+      if (a === "open-performance") {
+        shell.querySelector<HTMLDialogElement>(".cr-recap")?.close();
+        tab="Development";
+        draw("tab1");
         return;
       }
       if (a === "dismiss-recap") {
@@ -1034,14 +1094,12 @@ export function careerHub(
       if (a === "confirm-delete" && c && shell.querySelector("dialog[open]")) {
         deleteSlot(slot, c);
         history.replaceState({ ...history.state, arcadeCareer: undefined }, "");
-        chosen = undefined;
         c = null;
         screen = "slots";
         draw("slot" + slot);
         return;
       }
       if (a === "slots") {
-        chosen = undefined;
         screen = "slots";
         c = null;
         draw();
@@ -1147,38 +1205,7 @@ export function careerHub(
         await action(fixtureMode === "sim" ? "simline" : "lineup");
         return;
       }
-      if (a.startsWith("train-")) {
-        chosen = ratingLabels[Number(a.slice(6))];
-        draw("upgrade");
-        return;
-      }
-      if (a === "upgrade" && chosen) {
-        const i = ratingLabels.indexOf(chosen),
-          base = playerRatings[bios[c.player][0]]![i];
-        const before = careerRating(c, c.player, chosen, base);
-        if (!spendUpgrade(c, chosen, base)) return;
-        save();
-        audio.goalFire();
-        chosen = undefined;
-        draw("tab0");
-        const stat = shell.querySelector<HTMLElement>(
-          `[data-action="train-${i}"]`,
-        );
-        if (stat && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          stat.classList.add("cr-stat-flare");
-          const bar = stat.querySelector<HTMLElement>(".cr-track i")!;
-          bar.animate(
-            [
-              { transform: `scaleX(${before / 100})` },
-              { transform: bar.style.transform },
-            ],
-            { duration: 700, easing: "ease-out" },
-          );
-        }
-        return;
-      }
       if (a.startsWith("tab")) {
-        chosen = undefined;
         tab = tabs[Number(a.slice(3))];
         draw(a);
         scrollArea().scrollTop = 0;
@@ -1265,8 +1292,8 @@ export function careerHub(
           idx < 0
             ? 0
             : idx === 6
-              ? gains[5] / 40
-              : gains.slice(0, 5).reduce((a, b) => a + b, 0) / 80;
+              ? gains[2] / 40
+              : gains.reduce((a, b) => a + b, 0) / 96;
         const report = simulateMatch(
           c,
           careerRatings(c),
@@ -1314,6 +1341,11 @@ export function careerHub(
       const [number, position] = bios[name];
       panel.querySelector("h3")!.textContent = name;
       panel.querySelector("small")!.textContent = `#${number} · ${position}`;
+      if (setup.careerType === "Player Career") {
+        const biography = careerBiography(name);
+        const bars = panel.querySelector(".cr-bars");
+        if (bars) bars.innerHTML = `<h3>${biography.archetype}</h3><p>${biography.text}</p><p>${biography.tags.join(" · ")}</p>`;
+      }
       const stats = playerRatings[number]!;
       panel.querySelectorAll(".cr-rating").forEach((row, i) => {
         row.querySelector("b")!.textContent = String(stats[i]);

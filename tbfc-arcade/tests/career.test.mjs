@@ -8,7 +8,7 @@ test('New careers seed six-team divisions by rating with stable variation',()=>{
  for(const division of ['beginners','d6','d5']){
   const seen=new Set()
   for(let seed=1;seed<=40;seed++){
-   const c=createCareer('Sean',division,seed,roster,women,6,true)
+   const c=createCareer('Sean',division,seed,roster,women,6,true,'team')
    assert.equal(c.leagueClubs.length,6)
    assert.equal(new Set(c.leagueClubs).size,6)
    assert.equal(c.leagueClubs[0],0)
@@ -17,7 +17,7 @@ test('New careers seed six-team divisions by rating with stable variation',()=>{
    assert.equal(Object.values(c.clubDivisions).filter(tier=>tier===division).length,5)
    assert.equal(Object.values(c.otherLeagues).reduce((n,league)=>n+league.clubs.length,0),careerClubNames.length-6)
    assert.ok(Object.values(c.otherLeagues).every(league=>league.clubs.length<=6))
-   assert.deepEqual(createCareer('Sean',division,seed,roster,women,6,true).clubDivisions,c.clubDivisions)
+   assert.deepEqual(createCareer('Sean',division,seed,roster,women,6,true,'team').clubDivisions,c.clubDivisions)
    seen.add(c.leagueClubs.slice(1).join(','))
   }
   assert.ok(seen.size>1)
@@ -26,7 +26,7 @@ test('New careers seed six-team divisions by rating with stable variation',()=>{
 })
 test('Six-team career has six league weeks and two top-four playoff weeks',()=>{
  for(const mode of ['champion','stay','bottom','random']){
-  const c=createCareer('Sean','d6',123,roster,women,6,true)
+  const c=createCareer('Sean','d6',123,roster,women,6,true,'team')
   for(let season=0;season<5;season++){
    assert.equal(new Set(c.schedule.slice(0,6).map((_,i)=>opponent({...c,round:i}))).size,5)
    for(let week=0;week<8;week++){
@@ -101,7 +101,7 @@ test('eight-week weather plans enforce seasonal minimums across years and seeds'
  assert.notDeepEqual(seasonConditions(1,4),seasonConditions(2,4))
 })
 test('career weather survives changing random state and save round trips',()=>{
- const c=createCareer('Sean','d6',123,roster,women,6,true)
+ const c=createCareer('Sean','d6',123,roster,women,6,true,'team')
  const plan=structuredClone(c.seasonConditions), seed=c.seed
  assert.deepEqual(c.week.conditions,plan[0])
  for(let round=0;round<8;round++){
@@ -111,4 +111,29 @@ test('career weather survives changing random state and save round trips',()=>{
   assert.equal(restored.seed,c.seed)
  }
  assert.notEqual(c.seed,seed)
+})
+
+
+test('completion XP requires reaching full time without simulation, including watching from the bench',()=>{
+ for(const scenario of [
+  {name:'played to full time',simulated:false,mode:'burner',played:['José'],completion:10},
+  {name:'subbed off and watched to full time',simulated:false,mode:'burner',played:['José'],events:[{kind:'substitution',minute:20,club:0,player:'José',incoming:'Chris'}],completion:10},
+  {name:'watched from bench without appearing',simulated:false,mode:'burner',played:[],completion:10},
+  {name:'simulated remainder after appearance',simulated:false,mode:'burner',simulatedFrom:20,played:['José'],completion:0},
+  {name:'simulated immediately at kickoff',simulated:false,mode:'burner',simulatedFrom:0,played:[],completion:0},
+  {name:'fully simulated',simulated:true,mode:'sim',played:['José'],completion:0},
+ ]){
+  const c=createCareer('José','beginners',123,roster,women,6,true,'player');
+  c.day=5;
+  const report={score:[0,1],goals:[],shots:[0,1],...scenario};
+  const before=c.xp;
+  finishRound(c,report,c.leagueClubs.map(index=>careerClubStars[index]));
+  assert.equal(report.experience.completion,scenario.completion,scenario.name);
+  assert.equal(report.experience.appearance,scenario.played.length?10:0,scenario.name);
+  assert.equal(c.xp-before,scenario.completion+(scenario.played.length?10:0),scenario.name);
+  assert.equal(report.xpEarned,c.xp-before,scenario.name);
+  const awarded=c.xp;
+  assert.throws(()=>finishRound(c,report,c.leagueClubs.map(index=>careerClubStars[index])));
+  assert.equal(c.xp,awarded);
+ }
 })

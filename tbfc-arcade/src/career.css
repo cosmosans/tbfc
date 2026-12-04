@@ -464,7 +464,7 @@ button {
   color: #ffcc9e;
   margin-top: 4px;
 }
-#career .cr-training button:disabled {
+#career .cr-training .cr-attribute-summary:disabled {
   color: #c6b5a8;
   cursor: default;
 }
@@ -962,13 +962,13 @@ button {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 10px 0 0;
 }
-#career .cr-training button {
+#career .cr-training .cr-attribute-summary {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 3px;
   text-align: left;
 }
-#career .cr-training button:disabled {
+#career .cr-training .cr-attribute-summary:disabled {
   background: transparent;
   border-color: transparent;
   opacity: 1;
@@ -1074,104 +1074,6 @@ button {
 }
 #career .cr-help > button {
   flex: none;
-}
-
-#career .cr-panel.cr-upgrade-ready {
-  border-color: #a25a36;
-  box-shadow: 0 0 8px #ff883024;
-}
-#career button[data-action="upgrade"] {
-  display: block;
-  margin: 14px 0 0 auto;
-}
-@media (prefers-reduced-motion: no-preference) {
-  #career .cr-upgrade-ready {
-    animation: cr-upgrade-pulse 2.8s ease-in-out infinite alternate;
-  }
-  @keyframes cr-upgrade-pulse {
-    to {
-      border-color: #bf7544;
-      box-shadow:
-        0 0 14px #ff88303a,
-        inset 0 0 10px #ff883010;
-    }
-  }
-  #career .cr-stat-flare {
-    position: relative;
-    isolation: isolate;
-  }
-  #career .cr-stat-flare::after,
-  #career .cr-stat-flare::before {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    left: 3%;
-    right: 3%;
-    bottom: 0;
-    height: 65%;
-    transform-origin: bottom;
-    opacity: 0;
-    background: linear-gradient(to top, #ffcc58, #ff762f 55%, #d63e17);
-    clip-path: polygon(
-      0 100%,
-      0 70%,
-      5% 77%,
-      8% 15%,
-      12% 73%,
-      19% 88%,
-      24% 48%,
-      27% 82%,
-      35% 90%,
-      40% 23%,
-      42% 71%,
-      49% 89%,
-      57% 45%,
-      61% 79%,
-      69% 88%,
-      74% 5%,
-      78% 69%,
-      84% 85%,
-      91% 39%,
-      94% 76%,
-      100% 53%,
-      100% 100%
-    );
-    animation: cr-flame-rise 0.78s ease-out;
-  }
-  #career .cr-stat-flare::after {
-    left: 7%;
-    right: 8%;
-    height: 39%;
-    background: #ffd56c;
-    animation-delay: 70ms;
-  }
-  @keyframes cr-flame-rise {
-    0% {
-      transform: scaleY(0.1);
-      opacity: 0;
-    }
-    25% {
-      transform: scaleY(0.8);
-      opacity: 0.9;
-    }
-    54% {
-      transform: scaleY(1.1);
-      opacity: 0.8;
-    }
-    100% {
-      transform: translateY(-8px) scaleY(0.4);
-      opacity: 0;
-    }
-  }
-  #career .cr-stat-flare b {
-    animation: cr-rating-pop 0.7s ease-out;
-  }
-  @keyframes cr-rating-pop {
-    35% {
-      transform: scale(1.2);
-      color: #ffe59b;
-    }
-  }
 }
 
 #career dialog.cr-recap {
@@ -1552,7 +1454,7 @@ body:has(> .career-backdrop) #career nav {
   margin-top: 0.5vw;
   gap: 0.35vw;
 }
-#career .cr-training button {
+#career .cr-training .cr-attribute-summary {
   padding: 0.3vw;
   font-size: 0.8vw;
 }
@@ -2486,3 +2388,25 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   box-shadow: 0 0 0 2px #ffca97;
   color: #fff;
 }
+
+#career .cr-report-stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;}
+#career .cr-report-stats > div {display:flex;flex-direction:column;background:#ffffff0a;padding:12px;}
+#career .cr-report-stats b {font-size:1.5em;}
+#career .cr-attribute-summary {display:grid;grid-template-columns:1fr auto;gap:8px;}
+
+#career .cr-individual-events { --event-size:35px; list-style:none; padding:0; }
+#career .cr-individual-events li { display:flex; align-items:center; gap:12px; margin:10px 0; }
+#career .cr-individual-events time { min-width:3ch; color:#ffd0a0; }
+
+#career .cr-latest-gain {color:#8fddb0;}
+
+#career .cr-next-development { width:100%; margin-top:10px; }
+#career .cr-next-progress { position:relative; width:100%; height:12px; overflow:hidden; background:#333; }
+#career .cr-next-progress i { display:block; position:absolute; inset:0; background:#8fddb0; transform-origin:left; }
+#career .cr-next-progress::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(to right,transparent 0,transparent calc(100% / var(--segments) - 2px),#111 calc(100% / var(--segments) - 2px),#111 calc(100% / var(--segments))); }
+#career .cr-next-development small { display:block; margin-top:5px; }
+#career .cr-recap-development>div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+#career .cr-recap-development>div>div { padding:10px; background:rgba(255,208,160,.07); }
+#career .cr-recap-development strong { font-size:14px; }
+#career .cr-recap-development .cr-latest-gain { margin-left:8px; }
+@media(max-width:600px) { #career .cr-recap-development>div {grid-template-columns:repeat(2,minmax(0,1fr));} }

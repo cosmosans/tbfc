@@ -1,0 +1,711 @@
+{
+  "seed": 20261203,
+  "method": "Synthetic 24-fixture action profiles using the actual roster and progression engine. Not live playtesting, XP validation or a balance recommendation.",
+  "results": [
+    {
+      "name": "José",
+      "division": "beginners",
+      "stock": {
+        "Passing": 93,
+        "Pace": 82,
+        "Tackling": 86,
+        "Finishing": 95,
+        "Dribbling": 90,
+        "Stamina": 82
+      },
+      "start": {
+        "Passing": 79,
+        "Pace": 70,
+        "Tackling": 73,
+        "Finishing": 81,
+        "Dribbling": 77,
+        "Stamina": 70
+      },
+      "multiplier": 0.8536585365853658,
+      "after8Fixtures": {
+        "Passing": 80,
+        "Pace": 71,
+        "Tackling": 73,
+        "Finishing": 82,
+        "Dribbling": 77,
+        "Stamina": 71
+      },
+      "after24Fixtures": {
+        "Passing": 82,
+        "Pace": 73,
+        "Tackling": 75,
+        "Finishing": 84,
+        "Dribbling": 80,
+        "Stamina": 73
+      },
+      "meanDevelopment": {
+        "Passing": 1.21,
+        "Pace": 1.04,
+        "Tackling": 0.71,
+        "Finishing": 1.17,
+        "Dribbling": 1.13,
+        "Stamina": 1.08
+      },
+      "meanStars": 3.6,
+      "fiveStarFixtures": 0
+    },
+    {
+      "name": "Meghan",
+      "division": "beginners",
+      "stock": {
+        "Passing": 83,
+        "Pace": 83,
+        "Tackling": 90,
+        "Finishing": 89,
+        "Dribbling": 84,
+        "Stamina": 95
+      },
+      "start": {
+        "Passing": 70,
+        "Pace": 70,
+        "Tackling": 76,
+        "Finishing": 75,
+        "Dribbling": 71,
+        "Stamina": 80
+      },
+      "multiplier": 0.8433734939759037,
+      "after8Fixtures": {
+        "Passing": 71,
+        "Pace": 71,
+        "Tackling": 76,
+        "Finishing": 75,
+        "Dribbling": 72,
+        "Stamina": 81
+      },
+      "after24Fixtures": {
+        "Passing": 73,
+        "Pace": 74,
+        "Tackling": 78,
+        "Finishing": 76,
+        "Dribbling": 74,
+        "Stamina": 83
+      },
+      "meanDevelopment": {
+        "Passing": 1.25,
+        "Pace": 1.33,
+        "Tackling": 0.71,
+        "Finishing": 0.5,
+        "Dribbling": 1,
+        "Stamina": 1.04
+      },
+      "meanStars": 3.44,
+      "fiveStarFixtures": 0
+    },
+    {
+      "name": "Jeremy",
+      "division": "beginners",
+      "stock": {
+        "Passing": 83,
+        "Pace": 79,
+        "Tackling": 88,
+        "Finishing": 78,
+        "Dribbling": 81,
+        "Stamina": 92
+      },
+      "start": {
+        "Passing": 74,
+        "Pace": 71,
+        "Tackling": 79,
+        "Finishing": 70,
+        "Dribbling": 73,
+        "Stamina": 83
+      },
+      "multiplier": 0.8974358974358975,
+      "after8Fixtures": {
+        "Passing": 75,
+        "Pace": 72,
+        "Tackling": 79,
+        "Finishing": 71,
+        "Dribbling": 74,
+        "Stamina": 84
+      },
+      "after24Fixtures": {
+        "Passing": 77,
+        "Pace": 74,
+        "Tackling": 81,
+        "Finishing": 73,
+        "Dribbling": 76,
+        "Stamina": 86
+      },
+      "meanDevelopment": {
+        "Passing": 1.04,
+        "Pace": 1.21,
+        "Tackling": 0.79,
+        "Finishing": 1.13,
+        "Dribbling": 1.21,
+        "Stamina": 1.17
+      },
+      "meanStars": 3.58,
+      "fiveStarFixtures": 0
+    },
+    {
+      "name": "Chris",
+      "division": "beginners",
+      "stock": {
+        "Passing": 80,
+        "Pace": 89,
+        "Tackling": 88,
+        "Finishing": 75,
+        "Dribbling": 82,
+        "Stamina": 86
+      },
+      "start": {
+        "Passing": 75,
+        "Pace": 83,
+        "Tackling": 82,
+        "Finishing": 70,
+        "Dribbling": 77,
+        "Stamina": 80
+      },
+      "multiplier": 0.9333333333333333,
+      "after8Fixtures": {
+        "Passing": 76,
+        "Pace": 84,
+        "Tackling": 83,
+        "Finishing": 71,
+        "Dribbling": 77,
+        "Stamina": 81
+      },
+      "after24Fixtures": {
+        "Passing": 78,
+        "Pace": 86,
+        "Tackling": 86,
+        "Finishing": 73,
+        "Dribbling": 79,
+        "Stamina": 83
+      },
+      "meanDevelopment": {
+        "Passing": 1.13,
+        "Pace": 1.17,
+        "Tackling": 1.33,
+        "Finishing": 1.29,
+        "Dribbling": 0.96,
+        "Stamina": 1.17
+      },
+      "meanStars": 4.1,
+      "fiveStarFixtures": 0
+    },
+    {
+      "name": "Jan",
+      "division": "beginners",
+      "stock": {
+        "Passing": 79,
+        "Pace": 73,
+        "Tackling": 85,
+        "Finishing": 72,
+        "Dribbling": 76,
+        "Stamina": 81
+      },
+      "start": {
+        "Passing": 77,
+        "Pace": 71,
+        "Tackling": 83,
+        "Finishing": 70,
+        "Dribbling": 74,
+        "Stamina": 79
+      },
+      "multiplier": 0.9722222222222222,
+      "after8Fixtures": {
+        "Passing": 78,
+        "Pace": 72,
+        "Tackling": 84,
+        "Finishing": 71,
+        "Dribbling": 74,
+        "Stamina": 80
+      },
+      "after24Fixtures": {
+        "Passing": 80,
+        "Pace": 75,
+        "Tackling": 86,
+        "Finishing": 73,
+        "Dribbling": 77,
+        "Stamina": 83
+      },
+      "meanDevelopment": {
+        "Passing": 1.21,
+        "Pace": 1.38,
+        "Tackling": 1.08,
+        "Finishing": 1.29,
+        "Dribbling": 1,
+        "Stamina": 1.38
+      },
+      "meanStars": 4.02,
+      "fiveStarFixtures": 0
+    },
+    {
+      "name": "José",
+      "division": "d6",
+      "stock": {
+        "Passing": 93,
+        "Pace": 82,
+        "Tackling": 86,
+        "Finishing": 95,
+        "Dribbling": 90,
+        "Stamina": 82
+      },
+      "start": {
+        "Passing": 79,
+        "Pace": 70,
+        "Tackling": 73,
+        "Finishing": 81,
+        "Dribbling": 77,
+        "Stamina": 70
+      },
+      "multiplier": 0.8536585365853658,
+      "after8Fixtures": {
+        "Passing": 80,
+        "Pace": 71,
+        "Tackling": 73,
+        "Finishing": 82,
+        "Dribbling": 78,
+        "Stamina": 71
+      },
+      "after24Fixtures": {
+        "Passing": 82,
+        "Pace": 74,
+        "Tackling": 75,
+        "Finishing": 84,
+        "Dribbling": 80,
+        "Stamina": 73
+      },
+      "meanDevelopment": {
+        "Passing": 1.29,
+        "Pace": 1.33,
+        "Tackling": 0.71,
+        "Finishing": 1.21,
+        "Dribbling": 1.17,
+        "Stamina": 1.21
+      },
+      "meanStars": 3.63,
+      "fiveStarFixtures": 0
+    },
+    {
+      "name": "Meghan",
+      "division": "d6",
+      "stock": {
+        "Passing": 83,
+        "Pace": 83,
+        "Tackling": 90,
+        "Finishing": 89,
+        "Dribbling": 84,
+        "Stamina": 95
+      },
+      "start": {
+        "Passing": 70,
+        "Pace": 70,
+        "Tackling": 76,
+        "Finishing": 75,
+        "Dribbling": 71,
+        "Stamina": 80
+      },
+      "multiplier": 0.8433734939759037,
+      "after8Fixtures": {
+        "Passing": 71,
+        "Pace": 71,
+        "Tackling": 76,
+        "Finishing": 75,
+        "Dribbling": 72,
+        "Stamina": 81
+      },
+      "after24Fixtures": {
+        "Passing": 73,
+        "Pace": 73,
+        "Tackling": 77,
+        "Finishing": 76,
+        "Dribbling": 73,
+        "Stamina": 83
+      },
+      "meanDevelopment": {
+        "Passing": 1.21,
+        "Pace": 1.25,
+        "Tackling": 0.63,
+        "Finishing": 0.54,
+        "Dribbling": 0.83,
+        "Stamina": 1.08
+      },
+      "meanStars": 3.42,
+      "fiveStarFixtures": 0
+    },
+    {
+      "name": "Jeremy",
+      "division": "d6",
+      "stock": {
+        "Passing": 83,
+        "Pace": 79,
+        "Tackling": 88,
+        "Finishing": 78,
+        "Dribbling": 81,
+        "Stamina": 92
+      },
+      "start": {
+        "Passing": 74,
+        "Pace": 71,
+        "Tackling": 79,
+        "Finishing": 70,
+        "Dribbling": 73,
+        "Stamina": 83
+      },
+      "multiplier": 0.8974358974358975,
+      "after8Fixtures": {
+        "Passing": 75,
+        "Pace": 72,
+        "Tackling": 79,
+        "Finishing": 71,
+        "Dribbling": 74,
+        "Stamina": 84
+      },
+      "after24Fixtures": {
+        "Passing": 78,
+        "Pace": 74,
+        "Tackling": 81,
+        "Finishing": 73,
+        "Dribbling": 76,
+        "Stamina": 86
+      },
+      "meanDevelopment": {
+        "Passing": 1.33,
+        "Pace": 1.29,
+        "Tackling": 0.71,
+        "Finishing": 1.17,
+        "Dribbling": 1,
+        "Stamina": 1.25
+      },
+      "meanStars": 3.67,
+      "fiveStarFixtures": 0
+    },
+    {
+      "name": "Chris",
+      "division": "d6",
+      "stock": {
+        "Passing": 80,
+        "Pace": 89,
+        "Tackling": 88,
+        "Finishing": 75,
+        "Dribbling": 82,
+        "Stamina": 86
+      },
+      "start": {
+        "Passing": 75,
+        "Pace": 83,
+        "Tackling": 82,
+        "Finishing": 70,
+        "Dribbling": 77,
+        "Stamina": 80
+      },
+      "multiplier": 0.9333333333333333,
+      "after8Fixtures": {
+        "Passing": 76,
+        "Pace": 84,
+        "Tackling": 83,
+        "Finishing": 71,
+        "Dribbling": 78,
+        "Stamina": 81
+      },
+      "after24Fixtures": {
+        "Passing": 78,
+        "Pace": 87,
+        "Tackling": 86,
+        "Finishing": 73,
+        "Dribbling": 81,
+        "Stamina": 83
+      },
+      "meanDevelopment": {
+        "Passing": 1.13,
+        "Pace": 1.38,
+        "Tackling": 1.38,
+        "Finishing": 1.21,
+        "Dribbling": 1.33,
+        "Stamina": 1.21
+      },
+      "meanStars": 4.06,
+      "fiveStarFixtures": 0
+    },
+    {
+      "name": "Jan",
+      "division": "d6",
+      "stock": {
+        "Passing": 79,
+        "Pace": 73,
+        "Tackling": 85,
+        "Finishing": 72,
+        "Dribbling": 76,
+        "Stamina": 81
+      },
+      "start": {
+        "Passing": 77,
+        "Pace": 71,
+        "Tackling": 83,
+        "Finishing": 70,
+        "Dribbling": 74,
+        "Stamina": 79
+      },
+      "multiplier": 0.9722222222222222,
+      "after8Fixtures": {
+        "Passing": 78,
+        "Pace": 72,
+        "Tackling": 84,
+        "Finishing": 71,
+        "Dribbling": 75,
+        "Stamina": 80
+      },
+      "after24Fixtures": {
+        "Passing": 80,
+        "Pace": 74,
+        "Tackling": 87,
+        "Finishing": 73,
+        "Dribbling": 76,
+        "Stamina": 82
+      },
+      "meanDevelopment": {
+        "Passing": 1.25,
+        "Pace": 1.29,
+        "Tackling": 1.38,
+        "Finishing": 1.08,
+        "Dribbling": 0.96,
+        "Stamina": 1.13
+      },
+      "meanStars": 4.1,
+      "fiveStarFixtures": 0
+    },
+    {
+      "name": "José",
+      "division": "d5",
+      "stock": {
+        "Passing": 93,
+        "Pace": 82,
+        "Tackling": 86,
+        "Finishing": 95,
+        "Dribbling": 90,
+        "Stamina": 82
+      },
+      "start": {
+        "Passing": 79,
+        "Pace": 70,
+        "Tackling": 73,
+        "Finishing": 81,
+        "Dribbling": 77,
+        "Stamina": 70
+      },
+      "multiplier": 0.8536585365853658,
+      "after8Fixtures": {
+        "Passing": 80,
+        "Pace": 71,
+        "Tackling": 73,
+        "Finishing": 82,
+        "Dribbling": 78,
+        "Stamina": 71
+      },
+      "after24Fixtures": {
+        "Passing": 83,
+        "Pace": 74,
+        "Tackling": 75,
+        "Finishing": 84,
+        "Dribbling": 79,
+        "Stamina": 74
+      },
+      "meanDevelopment": {
+        "Passing": 1.5,
+        "Pace": 1.46,
+        "Tackling": 0.67,
+        "Finishing": 1.29,
+        "Dribbling": 0.88,
+        "Stamina": 1.5
+      },
+      "meanStars": 3.69,
+      "fiveStarFixtures": 0
+    },
+    {
+      "name": "Meghan",
+      "division": "d5",
+      "stock": {
+        "Passing": 83,
+        "Pace": 83,
+        "Tackling": 90,
+        "Finishing": 89,
+        "Dribbling": 84,
+        "Stamina": 95
+      },
+      "start": {
+        "Passing": 70,
+        "Pace": 70,
+        "Tackling": 76,
+        "Finishing": 75,
+        "Dribbling": 71,
+        "Stamina": 80
+      },
+      "multiplier": 0.8433734939759037,
+      "after8Fixtures": {
+        "Passing": 71,
+        "Pace": 71,
+        "Tackling": 76,
+        "Finishing": 75,
+        "Dribbling": 71,
+        "Stamina": 81
+      },
+      "after24Fixtures": {
+        "Passing": 74,
+        "Pace": 74,
+        "Tackling": 78,
+        "Finishing": 76,
+        "Dribbling": 73,
+        "Stamina": 84
+      },
+      "meanDevelopment": {
+        "Passing": 1.33,
+        "Pace": 1.33,
+        "Tackling": 0.71,
+        "Finishing": 0.5,
+        "Dribbling": 0.83,
+        "Stamina": 1.38
+      },
+      "meanStars": 3.48,
+      "fiveStarFixtures": 0
+    },
+    {
+      "name": "Jeremy",
+      "division": "d5",
+      "stock": {
+        "Passing": 83,
+        "Pace": 79,
+        "Tackling": 88,
+        "Finishing": 78,
+        "Dribbling": 81,
+        "Stamina": 92
+      },
+      "start": {
+        "Passing": 74,
+        "Pace": 71,
+        "Tackling": 79,
+        "Finishing": 70,
+        "Dribbling": 73,
+        "Stamina": 83
+      },
+      "multiplier": 0.8974358974358975,
+      "after8Fixtures": {
+        "Passing": 75,
+        "Pace": 72,
+        "Tackling": 80,
+        "Finishing": 71,
+        "Dribbling": 74,
+        "Stamina": 84
+      },
+      "after24Fixtures": {
+        "Passing": 78,
+        "Pace": 75,
+        "Tackling": 81,
+        "Finishing": 73,
+        "Dribbling": 76,
+        "Stamina": 87
+      },
+      "meanDevelopment": {
+        "Passing": 1.58,
+        "Pace": 1.46,
+        "Tackling": 0.88,
+        "Finishing": 1.08,
+        "Dribbling": 1.13,
+        "Stamina": 1.5
+      },
+      "meanStars": 3.71,
+      "fiveStarFixtures": 0
+    },
+    {
+      "name": "Chris",
+      "division": "d5",
+      "stock": {
+        "Passing": 80,
+        "Pace": 89,
+        "Tackling": 88,
+        "Finishing": 75,
+        "Dribbling": 82,
+        "Stamina": 86
+      },
+      "start": {
+        "Passing": 75,
+        "Pace": 83,
+        "Tackling": 82,
+        "Finishing": 70,
+        "Dribbling": 77,
+        "Stamina": 80
+      },
+      "multiplier": 0.9333333333333333,
+      "after8Fixtures": {
+        "Passing": 76,
+        "Pace": 84,
+        "Tackling": 83,
+        "Finishing": 71,
+        "Dribbling": 77,
+        "Stamina": 81
+      },
+      "after24Fixtures": {
+        "Passing": 80,
+        "Pace": 87,
+        "Tackling": 85,
+        "Finishing": 73,
+        "Dribbling": 79,
+        "Stamina": 84
+      },
+      "meanDevelopment": {
+        "Passing": 1.71,
+        "Pace": 1.38,
+        "Tackling": 1.13,
+        "Finishing": 1.25,
+        "Dribbling": 0.83,
+        "Stamina": 1.46
+      },
+      "meanStars": 4,
+      "fiveStarFixtures": 0
+    },
+    {
+      "name": "Jan",
+      "division": "d5",
+      "stock": {
+        "Passing": 79,
+        "Pace": 73,
+        "Tackling": 85,
+        "Finishing": 72,
+        "Dribbling": 76,
+        "Stamina": 81
+      },
+      "start": {
+        "Passing": 77,
+        "Pace": 71,
+        "Tackling": 83,
+        "Finishing": 70,
+        "Dribbling": 74,
+        "Stamina": 79
+      },
+      "multiplier": 0.9722222222222222,
+      "after8Fixtures": {
+        "Passing": 78,
+        "Pace": 72,
+        "Tackling": 84,
+        "Finishing": 71,
+        "Dribbling": 75,
+        "Stamina": 80
+      },
+      "after24Fixtures": {
+        "Passing": 81,
+        "Pace": 75,
+        "Tackling": 87,
+        "Finishing": 73,
+        "Dribbling": 77,
+        "Stamina": 83
+      },
+      "meanDevelopment": {
+        "Passing": 1.5,
+        "Pace": 1.5,
+        "Tackling": 1.38,
+        "Finishing": 1.25,
+        "Dribbling": 1.17,
+        "Stamina": 1.46
+      },
+      "meanStars": 4.17,
+      "fiveStarFixtures": 0
+    }
+  ]
+}

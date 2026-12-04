@@ -20,8 +20,8 @@ export function careerMatchEvents(report: Report): CareerMatchEvent[] {
 export function careerSeasonPlayerStats(reports: Report[], name: string) {
   return {
     appearances: reports.filter(report => report.played.includes(name)).length,
-    goals: reports.reduce((sum, report) => sum + report.goals.filter(goal => goal.club === 0 && goal.player === name).length, 0),
-    assists: reports.reduce((sum, report) => sum + report.goals.filter(goal => goal.club === 0 && goal.assist === name).length, 0),
+    goals: reports.reduce((sum, report) => sum + report.goals.filter(goal => !goal.ownGoal && goal.club === 0 && goal.player === name).length, 0),
+    assists: reports.reduce((sum, report) => sum + report.goals.filter(goal => !goal.ownGoal && goal.club === 0 && goal.assist === name).length, 0),
     yellow: reports.reduce((sum, report) => sum + (report.events
       ? report.events.filter(event => event.kind === 'yellow' && event.club === 0 && event.player === name).length
       : Number(report.bookedPlayers?.includes(name) ?? false)), 0),
@@ -45,4 +45,10 @@ export function careerTimelineEntries(report: Report): CareerTimelineEntry[] {
     entries.push({ kind: 'divider', minute: simulationStart, label: 'Simulation Started' });
   entries.push({ kind: 'divider', minute: 50, label: 'Full Time' });
   return entries.sort((a, b) => a.minute - b.minute);
+}
+
+// Starting on the bench does not count as having requested/received a substitution.
+export function careerSidesLocked(mode:string|undefined, player:string|undefined, onField:readonly string[], events:readonly CareerMatchEvent[]) {
+  return mode === 'burner' && (onField.includes(player ?? '') ||
+    !events.some(event => event.kind === 'substitution' && event.club === 0 && event.player === player));
 }
