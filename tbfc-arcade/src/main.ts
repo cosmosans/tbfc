@@ -1,3 +1,4 @@
+import {burnerFormationRoles} from './burnerPositions.ts';
 import {isLocalChallengePreview} from "./achievements/ui";
 import { walkOutsidePitch, spectatorAxis, careerSpectatorAllowed } from './spectatorCamera';
 import { mountThursdayCameraTuner } from './thursdayCameraTuner';
@@ -3189,11 +3190,11 @@ async function start() {
     const fitCost =
       Number(
         !street &&
-          outOfPosition(home.name, from, homeShape[lastSender]?.role ?? "GK"),
+          outOfPosition(home.name, from, burnerFormationRoles[lineup.shape]?.[lastSender] ?? homeShape[lastSender]?.role ?? "GK"),
       ) +
       Number(
         !street &&
-          outOfPosition(home.name, to, homeShape[receiver]?.role ?? "GK"),
+          outOfPosition(home.name, to, burnerFormationRoles[lineup.shape]?.[receiver] ?? homeShape[receiver]?.role ?? "GK"),
       );
     passBurn(
       0,
@@ -7840,7 +7841,7 @@ async function start() {
       (pad?.axes[1] ?? 0) +
       Number(!!pad?.buttons[13]?.pressed || key("ArrowDown") || key("KeyS")) -
       Number(!!pad?.buttons[12]?.pressed || key("ArrowUp") || key("KeyW"));
-    return thursdayPreview ? cameraRelativeInput(x, z, thursdayYaw) : view.end ? [-z * attackSign, x * attackSign] : [x, z];
+    return playerFollowCameraActive() ? cameraRelativeInput(x, z, thursdayYaw) : view.end ? [-z * attackSign, x * attackSign] : [x, z];
   }
   const snowVelocities = new Map<object, Motion>();
   function moveOnSnow(actor: typeof sean, desired: Motion, dt: number) {
@@ -8114,7 +8115,7 @@ async function start() {
       (pad?.axes[1] ?? 0) +
       Number(!!pad?.buttons[13]?.pressed) -
       Number(!!pad?.buttons[12]?.pressed);
-    return thursdayPreview ? cameraRelativeInput(x, z, thursdayYaw) : view.end ? [-z * attackSign, x * attackSign] : [x, z];
+    return playerFollowCameraActive() ? cameraRelativeInput(x, z, thursdayYaw) : view.end ? [-z * attackSign, x * attackSign] : [x, z];
   }
   function arcadeDeliveryEnabled(actor: typeof sean) {
     const homeIndex=players.indexOf(actor);
@@ -8474,9 +8475,9 @@ async function start() {
                     : undefined,
         beatTheClock ? beatClockText(beatRemaining) : undefined,
         house ? houseSummary(house.config) : undefined,
-        (!playerLocked || ticket?.mode === "burner") && !standalonePractice && !beatTheClock,
+        (!playerLocked || ticket?.mode === "burner") && !careerWatchingFromBench && !standalonePractice && !beatTheClock,
         rules.mode === "penaltyShootout" || proCameraMatch ? undefined : cameraControl,
-        ticket?.mode === "burner" &&
+        ticket?.mode === "burner" && !careerWatchingFromBench &&
           ticket.career.careerType !== "team" &&
           ((managedSlots.some(actor => actor.displayName === ticket.career.player && !actor.penalty) &&
             matchBench.some(name => bios[name]?.[1] !== "Goalkeeper")) ||
@@ -8754,7 +8755,7 @@ async function start() {
   }
   function screenRotation() {
     if (spectatorActive) return -Math.round(spectatorYaw / (Math.PI / 4));
-    return thursdayPreview ? -Math.round(thursdayYaw / (Math.PI / 4)) : broadcast ? broadcastRotation : view.end ? 2 * attackSign : 0;
+    return playerFollowCameraActive() ? -Math.round(thursdayYaw / (Math.PI / 4)) : broadcast ? broadcastRotation : view.end ? 2 * attackSign : 0;
   }
   function viewportAspect() {
     const bounds = renderer.domElement.parentElement!;
@@ -8830,8 +8831,18 @@ async function start() {
     const next = walkOutsidePitch(spectatorPosition.x, spectatorPosition.z, dx * dt * 3, dz * dt * 3, fieldX, fieldZ);
     spectatorPosition.x = next.x; spectatorPosition.z = next.z;
   }
+  function playerFollowCameraActive() {
+    return ((curveLab || proCameraMatch) && thursdayPreview) ||
+      (selectedCamera === "pro" && ticket?.mode === "burner" && !careerWatchingFromBench);
+  }
   function frameThursdayPreview() {
-    const player = (proCameraMatch ? players.find(actor => actor.displayName === demoPlayer)! : players[0]).sprite.position;
+    const actor = playerLocked
+      ? players.find(actor => actor.displayName === lockedPlayerName)
+      : players[0];
+    if (!actor) return;
+    const player = actor.sprite.position;
+    thursdayYaw = thursdayNightYaw(thursdayTuning.yawOffset +
+      (ticket?.mode === "burner" && attackSign === -1 ? 180 : 0));
     const pose = thursdayNightPose(player.x, player.z, thursdayYaw, viewportAspect(), thursdayTuning);
     camera.position.set(...pose.eye);
     camera.fov = pose.fov;
@@ -8859,7 +8870,7 @@ async function start() {
     resize();
     // Match menus stop the simulation loop; redraw the frozen scene immediately.
     if (spectatorActive) frameSpectator();
-    else if ((curveLab || proCameraMatch) && thursdayPreview) frameThursdayPreview();
+    else if (playerFollowCameraActive()) frameThursdayPreview();
     else frameAction(camera, view, camTarget, viewportAspect(), view.end ? attackSign : 1, view.end ? 0.8 : 0);
     renderer.render(scene, camera);
   }
@@ -10632,13 +10643,8 @@ async function start() {
                     : "FINAL",
       ) +
       "</div>";
-    let personal: HTMLElement | null = null;
-    if (ticket && performanceReport) {
-      const { name, goals } = performanceReport;
-      personal = document.createElement("section");
-      personal.className = "ft-player";
-      personal.innerHTML = `<span class="ft-sprite" style="background-image:url('${burnerPortraits[name]}')"></span><div><small>Player-manager</small><h3>${name}</h3><div>Goals ${goals} · Assists ${facts.assists} · Completed passes ${facts.personalPasses}</div><b class="ft-xp"></b><progress max="100" aria-label="Progress to next level"></progress></div>`;
-      summary.querySelector("p")!.replaceWith(personal);
+    if (ticket) {
+      summary.querySelector("p")!.remove();
     } else if (house) {
       summary.querySelector("p")!.textContent = houseSummary(house.config).join(
         " · ",
@@ -10692,29 +10698,6 @@ async function start() {
     showChallengeAlerts(achievementResult.unlocked,achievementResult.error);
     document.body.append(summary);
     summary.showModal();
-    const start = performance.now(),
-      meter = personal?.querySelector("progress"),
-      xpText = personal?.querySelector(".ft-xp");
-    function animateXP(now: number) {
-      if (!ticket || !performanceReport || !meter || !xpText) return;
-      const t = matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? 1
-        : Math.min(1, (now - start) / 1100);
-      const xp = Math.floor(
-        ticket.career.xp + (performanceReport.xpAfter - ticket.career.xp) * t,
-      );
-      xpText.textContent =
-        "Level " +
-        (1 + Math.floor(xp / 100)) +
-        " · " +
-        xp +
-        " XP · +" +
-        (performanceReport.xpAfter - ticket.career.xp) +
-        " XP";
-      meter.value = xp % 100;
-      if (t < 1) requestAnimationFrame(animateXP);
-    }
-    animateXP(start);
     let cycle = 0,
       slide = 0,
       started = 0,
@@ -13629,8 +13612,8 @@ async function start() {
       tryPlaygroundShot();
     } else if (playground && paused) playground.cancelQueuedShot();
     if (playground) camTarget.lerp(players[0].sprite.position, 1 - Math.exp(-9 * dt));
-    if (spectatorActive || ((curveLab || proCameraMatch) && thursdayPreview)) {
-      thursdayYaw = thursdayNightYaw(thursdayTuning.yawOffset);
+    if (spectatorActive || playerFollowCameraActive()) {
+      thursdayYaw = thursdayNightYaw(thursdayTuning.yawOffset + (ticket?.mode === "burner" && attackSign === -1 ? 180 : 0));
       for (const guest of sidelineGuests)
         guest.map.offset.x = T.MathUtils.euclideanModulo(guest.face + screenRotation(), 8) / 8;
     }
@@ -14323,7 +14306,7 @@ async function start() {
         center.z + Math.cos(yaw) * (6 - 1.4 * t),
       );
       camera.lookAt(center.x, 0.9, center.z);
-    } else if ((curveLab || proCameraMatch) && thursdayPreview) {
+    } else if (playerFollowCameraActive()) {
       frameThursdayPreview();
     } else if (!broadcast)
       frameAction(
@@ -14470,7 +14453,7 @@ async function start() {
         const halfHeight = canvas.clientHeight / 2;
         const dx = Number.isFinite(x) ? x * halfWidth : 0;
         const dy = Number.isFinite(y) ? y * halfHeight : halfHeight;
-        const extent = Math.min((halfWidth - 34) / Math.max(Math.abs(dx), 0.001), (halfHeight - 34) / Math.max(Math.abs(dy), 0.001));
+        const extent = Math.min((halfWidth - 102) / Math.max(Math.abs(dx), 0.001), (halfHeight - 102) / Math.max(Math.abs(dy), 0.001));
         careerLocator.style.left = Math.round(halfWidth + dx * extent) + "px";
         careerLocator.style.top = Math.round(halfHeight + dy * extent) + "px";
         locatorArrow.style.transform = `rotate(${Math.atan2(dy, dx) * 180 / Math.PI + 90}deg)`;

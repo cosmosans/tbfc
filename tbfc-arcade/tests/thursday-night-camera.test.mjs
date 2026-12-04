@@ -31,3 +31,13 @@ test('custom geometry and field of view are applied relative to the player',()=>
  close(pose.eye[0],-3);close(pose.eye[1],4);close(pose.eye[2],3);
  close(pose.aim[0],12);close(pose.aim[1],2);close(pose.fov,75);
 });
+
+test('a change of ends places the low camera behind the opposite attacking direction',()=>{
+ const first=thursdayNightYaw(),second=thursdayNightYaw(180);
+ const a=thursdayNightPose(7,3,first,16/9),b=thursdayNightPose(7,3,second,16/9);
+ close(a.eye[0]-7,-(b.eye[0]-7));
+ close(a.aim[0]-7,-(b.aim[0]-7));
+ close(a.eye[1],b.eye[1]);
+ close(cameraRelativeInput(0,-1,first)[0],1);
+ close(cameraRelativeInput(0,-1,second)[0],-1);
+});

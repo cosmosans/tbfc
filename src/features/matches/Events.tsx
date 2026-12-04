@@ -241,7 +241,10 @@ export default function Events({
       team: kind === "assist" ? "tbfc" : hasTeam ? eventTeam : undefined,
       ownGoal: kind === "goal" ? ownGoal : undefined,
       teamGoal: kind === "goal" && playerId === "team" ? true : undefined,
-      opponentPlayerName: kind === "missed_penalty" && eventTeam === "opponent" ? opponentPlayerName.trim() || undefined : undefined,
+      opponentPlayerName:
+        kind === "missed_penalty" && eventTeam === "opponent"
+          ? opponentPlayerName.trim() || undefined
+          : undefined,
       playerId: playerId && playerId !== "team" ? playerId : undefined,
       minute: minute ? Number(minute) : undefined,
       note: note || undefined,
@@ -277,7 +280,6 @@ export default function Events({
         </Typography>
         <Stack
           direction={{ xs: "column", md: "row" }}
-          gap={2}
           flexWrap="wrap"
           alignItems={{ xs: "stretch", md: "center" }}
         >
@@ -347,27 +349,34 @@ export default function Events({
             </FormControl>
           )}
           {kind === "missed_penalty" && eventTeam === "opponent" ? (
-            <TextField size="small" label="Penalty Taker" placeholder="Unknown" value={opponentPlayerName}
-              onChange={event => setOpponentPlayerName(event.target.value)} />
-          ) : <Autocomplete
-            size="small"
-            sx={{ width: { xs: "100%", md: 220 } }}
-            openOnFocus
-            autoHighlight
-            options={playerOptions}
-            getOptionKey={(option) => option.id}
-            isOptionEqualToValue={(a, b) => a.id === b.id}
-            value={
-              playerOptions.find((option) => option.id === playerId) ?? null
-            }
-            onChange={(_, option) => setPlayerId(option?.id ?? "")}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label={kind === "goal" ? "Scorer" : "Player"}
-              />
-            )}
-          />}
+            <TextField
+              size="small"
+              label="Penalty Taker"
+              placeholder="Unknown"
+              value={opponentPlayerName}
+              onChange={(event) => setOpponentPlayerName(event.target.value)}
+            />
+          ) : (
+            <Autocomplete
+              size="small"
+              sx={{ width: { xs: "100%", md: 220 } }}
+              openOnFocus
+              autoHighlight
+              options={playerOptions}
+              getOptionKey={(option) => option.id}
+              isOptionEqualToValue={(a, b) => a.id === b.id}
+              value={
+                playerOptions.find((option) => option.id === playerId) ?? null
+              }
+              onChange={(_, option) => setPlayerId(option?.id ?? "")}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label={kind === "goal" ? "Scorer" : "Player"}
+                />
+              )}
+            />
+          )}
           {kind === "goal" && (
             <FormControlLabel
               sx={{ width: { xs: "100%", md: "auto" }, m: 0 }}
@@ -432,8 +441,8 @@ export default function Events({
         {kind === "penalty_kick" && (
           <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
             Record a penalty awarded during the match and describe the foul in
-            the note. Add a separate Goal, Penalty Save, or Missed Penalty for the
-            outcome. This event does not change goal totals.
+            the note. Add a separate Goal, Penalty Save, or Missed Penalty for
+            the outcome. This event does not change goal totals.
           </Typography>
         )}
       </CardContent>
@@ -441,7 +450,7 @@ export default function Events({
   );
 
   return (
-    <Stack gap={1}>
+    <Stack gap={1} sx={{ maxWidth: `1000px`, margin: `0 auto` }}>
       {canEditClub && (
         <Dialog
           open={noteOpen}
@@ -568,11 +577,15 @@ export default function Events({
               }}
             >
               {event.kind === "note" ? (
-                <NotesIcon aria-hidden sx={{ fontSize: 16, alignSelf: "start", mt: "3px" }} />
+                <NotesIcon
+                  aria-hidden
+                  sx={{ fontSize: 16, alignSelf: "start", mt: "3px" }}
+                />
               ) : (
                 <img
                   src={
-                    event.kind === "penalty_kick" || event.kind === "missed_penalty"
+                    event.kind === "penalty_kick" ||
+                    event.kind === "missed_penalty"
                       ? PenaltyKick
                       : event.kind === "yellow_card"
                         ? YellowCardIcon
@@ -677,7 +690,8 @@ export default function Events({
                       />
                     )}
                     {event.team === "opponent" &&
-                      (event.kind === "goal" || event.kind === "missed_penalty" ||
+                      (event.kind === "goal" ||
+                        event.kind === "missed_penalty" ||
                         event.kind === "yellow_card") && (
                         <Typography
                           component="span"
@@ -693,7 +707,9 @@ export default function Events({
                           {teamName}
                         </Typography>
                       )}
-                    {event.opponentPlayerName && <Typography>{event.opponentPlayerName}</Typography>}
+                    {event.opponentPlayerName && (
+                      <Typography>{event.opponentPlayerName}</Typography>
+                    )}
                     {targetPlayer && event.kind !== "penalty_kick" && (
                       <PlayerNameNumberInline player={targetPlayer} />
                     )}

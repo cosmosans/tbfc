@@ -1,3 +1,4 @@
+import {burnerPositionPreferences, positionPreferenceCost} from './burnerPositions.ts'
 import {streetFormations} from './matchRules.ts'
 export const classicFormations = {
   "1-3-3": [
@@ -34,5 +35,7 @@ const roleGroups:Record<string,string>={
  CB:'Defender',CM:'Midfielder',LM:'Midfielder',RM:'Midfielder',LB:'Defender',RB:'Defender',LCB:'Defender',RCB:'Defender',GK:'Goalkeeper'
 }
 export function outOfPosition(club:string,name:string|null,role:string){
- return club==='Turf Burners FC' && !!name && !!bios[name] && bios[name][1]!==roleGroups[role]
+ if(club!=='Turf Burners FC'||!name)return false
+ if(burnerPositionPreferences[name])return positionPreferenceCost(name,role)>21
+ return !!bios[name]&&bios[name][1]!==roleGroups[role]
 }

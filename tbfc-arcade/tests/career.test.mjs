@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {createCareer,finishRound,nextWeek,bookRound,opponent,table,otherLeagueTable,simulateMatch,outcome,scoreboardAt,seasonName,calendarTime} from '../src/careerSeason.ts'
+import {createCareer,returnToCareerFriday,finishRound,nextWeek,bookRound,opponent,table,otherLeagueTable,simulateMatch,outcome,scoreboardAt,seasonName,calendarTime} from '../src/careerSeason.ts'
 import {careerClubNames,careerClubStars,startingClubDivisions} from '../src/careerLeague.ts'
 const roster='Meghan Pam Jan Mandy Jeremy Chris Sean Stubbs José Steven Daniel Nelson Nadia'.split(' ')
 const women=new Set(['Meghan','Pam','Jan','Mandy','Nadia'])
@@ -137,3 +137,27 @@ test('completion XP requires reaching full time without simulation, including wa
   assert.equal(c.xp,awarded);
  }
 })
+
+test('returning after a match opens Friday once and preserves the completed recap',()=>{
+ const c=createCareer('Jan','beginners',123,roster,women,6,true,'player');
+ c.day=5;
+ const thursday=calendarTime(c);
+ const report={score:[0,1],goals:[],shots:[0,1],simulated:true,mode:'sim',played:['Jan']};
+ finishRound(c,report,c.leagueClubs.map(index=>careerClubStars[index]));
+ const xp=c.xp;
+ assert.equal(returnToCareerFriday(c,roster,women),true);
+ assert.equal(c.round,1);
+ assert.equal(c.day,-1);
+ assert.equal(calendarTime(c)-thursday,86400000);
+ assert.equal(new Date(calendarTime(c)).getUTCDay(),5);
+ assert.equal(c.reports.at(-1),report);
+ assert.equal(c.xp,xp);
+ const saved=JSON.stringify(c);
+ assert.equal(returnToCareerFriday(c,roster,women),false);
+ assert.equal(JSON.stringify(c),saved);
+ for(const day of [0,2,5]){
+  c.day=day;
+  assert.equal(returnToCareerFriday(c,roster,women),false);
+  assert.equal(c.day,day);
+ }
+});

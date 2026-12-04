@@ -1,3 +1,4 @@
+import {assignBurnerField, burnerFormationRoles} from './burnerPositions.ts';
 import {contextForRules} from "./achievements/eligibility";
 import {indicatorElement} from "./achievements/ui";
 import { renderMarkup } from "./templates/renderMarkup";
@@ -738,11 +739,20 @@ export function selectLineup(
         profile(slots[highlighted]);
       } else if (b.dataset.name) profile(b.dataset.name);
     });
+    function remapBurnerFormation() {
+      if(street || home !== burners)return;
+      const field=slots.slice(0,6);
+      if(field.some(name=>!name))return;
+      const mapped=assignBurnerField(field as string[],burnerFormationRoles[shape],countsTowardMinimum,
+        Math.min(2,slots.slice(0,7).filter(name=>name&&countsTowardMinimum.has(name)).length)-Number(!!slots[6]&&countsTowardMinimum.has(slots[6])));
+      if(mapped.length===6)slots.splice(0,6,...mapped);
+    }
     function cycleShape(step: number) {
       const index =
         (shapes.indexOf(shape) + step + shapes.length) % shapes.length;
       audio.menu("nav");
       shape = shapes[index];
+      remapBurnerFormation();
       if (street)
         slots.splice(
           0,
@@ -884,6 +894,7 @@ export function selectLineup(
       if (b.dataset.shape) {
         if (b.dataset.shape !== shape) audio.menu("nav");
         shape = b.dataset.shape as Shape;
+        remapBurnerFormation();
         if (street)
           slots.splice(
             0,

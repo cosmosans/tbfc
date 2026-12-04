@@ -231,7 +231,7 @@ export function selectGameMode(initial: GameMode = "classic") {
       {
         id: "firstToFive",
         title: "FIRST TO 5",
-        tag: "Be the first team to score 3, 5, or 10 goals and take home the win. No time limit, no halftime.",
+        tag: "Be the first team to score 3, 5, or 10 goals to take home the win. No time limit, no halftime.",
         image: firstToFiveArt,
       },
       {
@@ -440,4 +440,3 @@ export function customizeStreet(preferences: StreetPreferences) {
     sync();
   });
 }
-

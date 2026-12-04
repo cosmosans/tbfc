@@ -1,3 +1,4 @@
+import {assignBurnerField, burnerFormationRoles, careerKeeperOrder} from './burnerPositions.ts';
 import {finalizeIndividual, type MatchEvidence, type IndividualReport} from "./careerPerformance.ts";
 import { milestoneChat } from "./careerMilestones.ts";
 import { matchConversation } from "./careerConversation.ts";
@@ -339,20 +340,21 @@ function makeWeek(c: Career, roster: string[], women: Set<string>): Week {
   const confirmed = [
     ...new Set([c.player, ...womenFirst.slice(0, 2), ...order]),
   ].slice(0, 11);
-  const keeper = confirmed.includes("Sean")
-    ? "Sean"
-    : confirmed.includes("José")
-      ? "José"
-      : confirmed.find((n) => !women.has(n))!;
-  const field = [
-    ...new Set([
-      ...womenFirst.filter((n) => confirmed.includes(n)).slice(0, 2),
-      c.player,
-      ...confirmed,
-    ]),
-  ]
-    .filter((n) => n !== keeper)
-    .slice(0, 6);
+  // A player career's protagonist remains an outfielder; reserve another keeper if needed.
+  const keeperCandidates = careerKeeperOrder.filter(name => roster.includes(name) &&
+    (c.careerType === 'team' || name !== c.player));
+  if (!confirmed.some(name => keeperCandidates.includes(name as typeof keeperCandidates[number]))) {
+    const keeper = order.find(name => keeperCandidates.includes(name as typeof keeperCandidates[number]));
+    if (!keeper) throw Error('Career roster needs an available goalkeeper.');
+    const replace = confirmed.findLastIndex(name => name !== c.player && !women.has(name));
+    if (replace < 0) throw Error('Career roster cannot satisfy goalkeeper and attendance requirements.');
+    confirmed[replace] = keeper;
+  }
+  const keeper = keeperCandidates.find(name => confirmed.includes(name))!;
+  const field = assignBurnerField(confirmed.filter(name => name !== keeper),
+    burnerFormationRoles['1-3-3'], women, Math.max(0, 2 - Number(women.has(keeper))),
+    c.careerType === 'team' || c.player === keeper ? undefined : c.player);
+  if (field.length !== 6) throw Error('Career roster cannot form a legal starting lineup.');
   const starters = [...field, keeper],
     bench = confirmed.filter((n) => !starters.includes(n));
   const events: Vote[] = order.flatMap((name, i) => {
@@ -761,6 +763,13 @@ export function archivedMessages(c: Career) {
     )
   );
 }
+/** Open the next fixture week on Friday, preserving the completed report. */
+export function returnToCareerFriday(c: Career, roster: string[], women: Set<string>) {
+  if (c.reports.length !== c.round + 1 || c.round === c.schedule.length - 1) return false;
+  nextWeek(c, roster, women);
+  return true;
+}
+
 export function nextWeek(
   c: Career,
   roster: string[],

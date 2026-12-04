@@ -373,8 +373,9 @@
   max-height: calc(92dvh - 74px);
   overflow: auto;
   padding: 20px;
-  border: 2px solid #c27942;
-  background: #181310da;
+  border: 2px solid #e6612e;
+  background: rgb(0 0 0 / 70%);
+  outline: none;
 }
 .full-time .ft-legend {
   position: fixed;
@@ -477,3 +478,5 @@
   width: 100%;
   accent-color: #ed873e;
 }
+
+.career-whistle.full-time:focus { outline: none; }

@@ -29,7 +29,7 @@ export default function MatchHistory({
     [match.report],
   );
   return (
-    <Stack gap={2}>
+    <Stack gap={2} sx={{ maxWidth: `1000px`, margin: `0 auto` }}>
       <Card>
         <CardContent>
           <Stack
@@ -99,9 +99,18 @@ export default function MatchHistory({
           )}
         </CardContent>
       </Card>
-      {dialogOpen && onSaveReport && <RichTextDialog title="Edit Match Report" value={match.report ?? ""}
-        saveLabel="Save Report" onClose={() => setDialogOpen(false)}
-        onSave={value => { onSaveReport(value); setDialogOpen(false); }} />}
+      {dialogOpen && onSaveReport && (
+        <RichTextDialog
+          title="Edit Match Report"
+          value={match.report ?? ""}
+          saveLabel="Save Report"
+          onClose={() => setDialogOpen(false)}
+          onSave={(value) => {
+            onSaveReport(value);
+            setDialogOpen(false);
+          }}
+        />
+      )}
     </Stack>
   );
 }

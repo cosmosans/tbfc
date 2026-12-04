@@ -1,3 +1,4 @@
+import {burnerFormationRoles} from './burnerPositions.ts'
 import {isStreetShape,streetFormations} from './matchRules.ts'
 import burnerRatings from './burnerChemistry.json' with {type:'json'}
 import {formations,outOfPosition,type Shape} from './lineupRoles.ts'
@@ -37,7 +38,7 @@ export function lineupChemistry(club:string,shape:Shape,slots:(string|null)[],bo
   for(let c=b+1;c<count;c++)if(strong.has(a*7+c)&&strong.has(b*7+c))trios++
  }
  const average=links.reduce((sum,l)=>sum+l.rating,0)/links.length
- const roles=[...formations[shape].flat(),'GK']
+ const roles=[...(club==='Turf Burners FC' ? burnerFormationRoles[shape]??formations[shape].flat() : formations[shape].flat()),'GK']
  const misplaced=slots.slice(0,count).filter((name,i):name is string=>outOfPosition(club,name,roles[i]))
  const positionPenalty=isStreetShape(shape)?0:2*misplaced.length
  return {links,trios,misplaced,positionPenalty,score:Math.max(0,Math.min(100,Math.round(average+trios*3))-positionPenalty)}
