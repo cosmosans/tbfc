@@ -12,27 +12,28 @@ export const classicFormations = {
 export const formations = {...classicFormations, ...Object.fromEntries(Object.entries(streetFormations).map(([id,f])=>[id,f.rows]))} as typeof classicFormations & Record<keyof typeof streetFormations, readonly (readonly string[])[]>;
 export type Shape = keyof typeof formations;
 
-export const bios: Record<string, [number, string]> = {
+export type PlayerRole = "Defender" | "Attacker" | "Goalkeeper";
+export const bios: Record<string, [number, PlayerRole]> = {
     Bjorn: [11, "Defender"],
-    Nadia: [16, "Forward"],
-    Nelson: [7, "Forward"],
-    Daniel: [15, "Midfielder"],
-    Steven: [10, "Forward"],
-    José: [27, "Midfielder"],
-    Meghan: [6, "Forward"],
-    Pam: [8, "Forward"],
+    Nadia: [16, "Attacker"],
+    Nelson: [7, "Attacker"],
+    Daniel: [15, "Attacker"],
+    Steven: [10, "Attacker"],
+    José: [27, "Attacker"],
+    Meghan: [6, "Attacker"],
+    Pam: [8, "Attacker"],
     Jan: [4, "Defender"],
     Mandy: [47, "Defender"],
-    Jeremy: [3, "Midfielder"],
+    Jeremy: [3, "Defender"],
     Chris: [9, "Defender"],
     Sean: [1, "Goalkeeper"],
-    Stubbs: [12, "Forward"],
-    Spencer: [17, "Forward"],
+    Stubbs: [12, "Attacker"],
+    Spencer: [17, "Attacker"],
   };
 
 const roleGroups:Record<string,string>={
- LW:'Forward',ST:'Forward',RW:'Forward',CAM:'Midfielder',CDM:'Midfielder',
- CB:'Defender',CM:'Midfielder',LM:'Midfielder',RM:'Midfielder',LB:'Defender',RB:'Defender',LCB:'Defender',RCB:'Defender',GK:'Goalkeeper'
+ LW:'Attacker',ST:'Attacker',RW:'Attacker',CAM:'Attacker',CDM:'Defender',
+ CB:'Defender',CM:'Attacker',LM:'Attacker',RM:'Attacker',LB:'Defender',RB:'Defender',LCB:'Defender',RCB:'Defender',GK:'Goalkeeper'
 }
 export function outOfPosition(club:string,name:string|null,role:string){
  if(club!=='Turf Burners FC'||!name)return false

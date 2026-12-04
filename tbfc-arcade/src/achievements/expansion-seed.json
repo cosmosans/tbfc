@@ -21,15 +21,14 @@
     "sourceRow": 5,
     "category": "Player Signatures",
     "name": "Minnesota Menace",
-    "condition": "Run 100m after gaining possession as Meghan.",
+    "condition": "Slide 100 metres with no movement input as Meghan in Snowpocalypse.",
     "target": "Meghan",
     "hidden": false,
     "status": "Approved",
     "developmentStatus": "Testing",
     "notes": "",
     "policy": {
-      "class": "competitive",
-      "halfMinutes": [2, 3.5, 5]
+      "class": "modeSpecific"
     }
   },
   {

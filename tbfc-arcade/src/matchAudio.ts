@@ -11,19 +11,23 @@ import nearGoal1 from './audio/near-goal.mp3?url'
 import nearGoal2 from './audio/near-goal-2.mp3?url'
 import goal from './audio/tbfc-goal.mp3?url'
 import whistle from './audio/whistle.mp3?url'
+import foul from './audio/foul.mp3?url'
+import yellowCard from './audio/yellow-card.mp3?url'
 import kick1 from './audio/soccer-ball-kick.mp3?url'
 import kick2 from './audio/soccer-ball-kick-2.mp3?url'
 import kick3 from './audio/soccer-ball-kick-3.mp3?url'
 import kick4 from './audio/soccer-ball-kick-4.mp3?url'
 import tackle from './audio/tackle.wav?url'
 
+// Notch audition: PowerUpShield is the current favorite; ClassicGamePositive is active.
+import notchImpact from './audio/notch-ClassicGamePositive.mp3?url'
 import nav from './audio/01_UI_Nav_Standard.wav?url'
 import success from './audio/13_UI_Success_Bloop.wav?url'
 import open from './audio/06_UI_Menu_Open.wav?url'
 import close from './audio/07_UI_Menu_Close.wav?url'
 
 type MenuCue='nav'|'success'|'open'|'close'
-const recordings={nearGoal1,nearGoal2,blast,burnReady,challengeUnlock,keeperSave,post,nav,success,open,close,stadium,goal,cheer,whistle,kick1,kick2,kick3,kick4,tackle}
+const recordings={notchImpact,nearGoal1,nearGoal2,blast,burnReady,challengeUnlock,keeperSave,post,nav,success,open,close,stadium,goal,cheer,whistle,foul,yellowCard,kick1,kick2,kick3,kick4,tackle}
 type Impact='post'|'bar'|'board'|'bounce'|'net'
 export type IntroVenue='oldFourthWard'|'midtown'|'candlerPark'|'cabbagetown'|'grantPark'|'westend'|'generic'
 type IntroCue='diamondMix'|'midtownMix'|'parkAmbience'|'parkSong'|'millCity'|'millBeat'|'train'|'introBeat'|'introTraffic'|'grantPark'|'kachunk'
@@ -213,6 +217,18 @@ export class MatchAudio {
   source.buffer=buffer;source.connect(this.menuBus!)
   source.onended=()=>{source.disconnect();if(this.menuVoice===source)this.menuVoice=undefined}
   this.menuVoice=source;source.start()
+ }
+ notchImpact(){
+  if(this.muted||document.hidden)return
+  this.unlock()
+  const ctx=this.ctx,buffer=this.buffers.get('notchImpact')
+  if(!ctx||!buffer||ctx.state!=='running')return
+  const source=ctx.createBufferSource(),level=ctx.createGain()
+  source.buffer=buffer;level.gain.value=.45
+  // Independent UI voice: simultaneous bars do not interrupt each other or navigation.
+  source.connect(level).connect(this.menuBus!)
+  source.onended=()=>{source.disconnect();level.disconnect()}
+  source.start()
  }
  challengeUnlock(){
   const silent=()=>{}

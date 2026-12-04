@@ -15,9 +15,9 @@ export const snowMasteryStadiums = ['school','westend','southside','eastside','t
 export type Performance = {
   humanTackleRuns:Record<string,number>[]; bestHumanTackleRuns:Record<string,number>[];
   tackles:Record<string,number>[]; fouls:Record<string,number>[]; saves:Record<string,number>[];
-  saveRuns:number[]; bestSaveRuns:number[]; sliding:number[]; concededAfterFormation:boolean[];
+  saveRuns:number[]; bestSaveRuns:number[]; sliding:number[]; meghanSliding:number[]; concededAfterFormation:boolean[];
 };
-export const freshPerformance = ():Performance=>({humanTackleRuns:[{},{}],bestHumanTackleRuns:[{},{}],tackles:[{},{}],fouls:[{},{}],saves:[{},{}],saveRuns:[0,0],bestSaveRuns:[0,0],sliding:[0,0],concededAfterFormation:[false,false]});
+export const freshPerformance = ():Performance=>({humanTackleRuns:[{},{}],bestHumanTackleRuns:[{},{}],tackles:[{},{}],fouls:[{},{}],saves:[{},{}],saveRuns:[0,0],bestSaveRuns:[0,0],sliding:[0,0],meghanSliding:[0,0],concededAfterFormation:[false,false]});
 
 export function evaluateExpansion(c:Context,r:Result,goals:Goal[],team:number,stats:Performance,
   add:(key:string,n?:number)=>number,count:(key:string)=>number,offer:(id:string,condition?:boolean)=>void, completed=true) {
@@ -30,7 +30,7 @@ export function evaluateExpansion(c:Context,r:Result,goals:Goal[],team:number,st
   award('EXP-002',eligible(c,{class:'humanAction'}) && r.clubs[team]==='Turf Burners FC' && (stats.bestHumanTackleRuns[team].Chris??0)>=5);
   if(eligible(c,{class:'competitive'})) {
     if(r.clubs[team]==='Turf Burners FC') {
-      for(const [id,player] of [['EXP-003','Meghan'],['EXP-JAN-MOONEY','Jan']])
+      for(const [id,player] of [['EXP-JAN-MOONEY','Jan']])
         award(id,(stats.tackles[team][player]??0)>=5 && !(stats.fouls[team][player]>0));
       award('EXP-ROCKET-MAN',attacking.some(g=>g.player==='Bjorn' && g.outsideBox===true));
       award('EXP-011',(stats.saves[team].Sean??0)>=10);
@@ -55,6 +55,7 @@ export function evaluateExpansion(c:Context,r:Result,goals:Goal[],team:number,st
       award('EXP-043',r.teamSize===3 && everyone);award('EXP-044',r.teamSize===5 && everyone);break;
     }
     case 'snowpocalypse': {
+      award('EXP-003',r.clubs[team]==='Turf Burners FC' && add('exp:meghan-snow-slide-metres',stats.meghanSliding[team])>=100);
       award('EXP-048',win);award('EXP-049',clean);
       if(win && snowMasteryStadiums.includes(c.stadium))add(`exp:snow-win:${c.stadium}`);
       award('EXP-052',snowMasteryStadiums.every(s=>count(`exp:snow-win:${s}`)>0));

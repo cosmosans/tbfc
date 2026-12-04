@@ -23,7 +23,7 @@ export function matchFeedback(seed:string,e:MatchEvidence|undefined,goals:number
   ['Strong dribbling and possession retention',!!e&&e.resisted>=3],
   ['Impact substitute',!!e&&e.minutes<=20&&goals+assists>0],
   ['All-round performance',goals+assists>0&&e.chances>=2&&e.tackles>=3&&e.passesCompleted>=10],
-  ['Midfield contribution',context.position==='Midfielder'&&!!e&&e.passesCompleted>=10&&e.chances>=2],
+  ['Creative contribution',context.position==='Attacker'&&!!e&&e.passesCompleted>=10&&e.chances>=2],
   ['Clean sheet contribution',!!context.cleanSheet&&!!e&&e.minutes>=30&&e.tackles>=2],
   ['Disciplined defending',!!e&&e.minutes>=30&&e.fouls===0&&yellow===0&&e.tackles>=2],
   ['Effective sprinting',!!e&&e.sprintSeconds>=60&&e.activeMinutes>=15],
@@ -43,18 +43,20 @@ export function matchFeedback(seed:string,e:MatchEvidence|undefined,goals:number
   ['Yellow card',yellow>0&&!!e&&e.humanMinutes>=e.minutes-.01],
   ['Excessive fouls',!!e&&e.fouls>=3&&e.humanMinutes>=e.minutes-.01],
   ['Low shooting accuracy',!!e&&e.humanShots>=6&&e.humanOnTarget/e.humanShots<.4],
-  ['Scoreless despite opportunities',context.position==='Forward'&&e.humanShots>=6&&e.humanOnTarget>=3&&e.humanGoals===0],
+  ['Scoreless despite opportunities',context.position==='Attacker'&&e.humanShots>=6&&e.humanOnTarget>=3&&e.humanGoals===0],
   ['Poor shot conversion',!!e&&e.humanShots>=8&&e.humanGoals/e.humanShots<.15],
   ['Poor passing accuracy',!!e&&e.humanPassAttempts>=8&&humanAccuracy<.55],
+  ['Inconsistent pass timing',e.humanPassAttempts>=10&&humanAccuracy>=.55&&e.humanPerfectPasses===0],
   ['No significant weakness',positive!=='Limited evidence'],
   ['Insufficient evidence',true],
  ];
  const opportunity=opportunities.find(([,eligible])=>eligible)![0];
  let hash=Array.from(seed).reduce((n,c)=>(Math.imul(n,31)+c.charCodeAt(0))>>>0,0);
- const facts:Record<string,number>={goals,assists,shots:e?.shots??0,passes:e?.passesCompleted??0,accuracy:Math.round(accuracy*100),tackles:e?.tackles??0,chances:e?.chances??0};
+ const facts:Record<string,number>={humanShots:e.humanShots,humanOnTarget:e.humanOnTarget,humanGoals:e.humanGoals,humanPassAttempts:e.humanPassAttempts,humanPassCompletions:e.humanPassCompletions,humanAccuracy:Math.round(humanAccuracy*100),goals,assists,shots:e?.shots??0,passes:e?.passesCompleted??0,accuracy:Math.round(accuracy*100),tackles:e?.tackles??0,chances:e?.chances??0};
  const phrase=(profile:Profile)=>{
   const all=feedbackBank[profile].phrases;
-  const fresh=all.filter(value=>!context.previous?.includes(value));
+  const expand=(value:string)=>value.replace(/\{(\w+)\}/g,(_,key)=>String(facts[key]??'—'));
+  const fresh=all.filter(value=>!context.previous?.includes(expand(value)));
   const variants=fresh.length?fresh:all;
   const value=variants[hash%variants.length];hash=(Math.imul(hash,1664525)+1013904223)>>>0;
   return value.replace(/\{(\w+)\}/g,(_,key)=>String(facts[key]??'—'));

@@ -18,10 +18,9 @@ export const feedbackBank = {
   "Hat trick": {
     "group": "positive",
     "phrases": [
-      "A sensational attacking display. Your three goals were a major individual achievement.",
-      "You were a constant threat in front of goal, completing an impressive hat trick.",
-      "Three goals in one match demonstrates outstanding attacking output."
-    ]
+      "You were a constant threat in front of goal, finishing with {goals} goals.",
+      "A prolific attacking display brought you a hat trick and a big contribution on the scoresheet."
+]
   },
   "Brace in a victory": {
     "group": "positive",
@@ -50,10 +49,8 @@ export const feedbackBank = {
   "Goal and assist": {
     "group": "positive",
     "phrases": [
-      "You contributed directly to the attack, both creating and finishing opportunities.",
-      "A goal and an assist demonstrated your effectiveness as both a scorer and creator.",
-      "Your attacking contributions helped teammates as well as adding to your own goalscoring record."
-    ]
+      "You influenced both sides of the attack, scoring {goals} and setting up {assists}."
+]
   },
   "Clinical finishing": {
     "group": "positive",
@@ -95,11 +92,11 @@ export const feedbackBank = {
       "Your ability to execute well-timed passes was a real strength of this performance."
     ]
   },
-  "Midfield contribution": {
+  "Creative contribution": {
     "group": "positive",
     "phrases": [
       "You helped keep the team moving through reliable distribution and creative play.",
-      "Your midfield contributions provided an important link between defence and attack.",
+      "Your creative contributions provided an important link between defence and attack.",
       "You played an influential role in maintaining possession and developing attacking moves."
     ]
   },
@@ -202,49 +199,41 @@ export const feedbackBank = {
   "Limited evidence": {
     "group": "positive",
     "phrases": [
-      "Your appearance was brief, with limited opportunities to make an impact.",
-      "There wasn't enough individual activity to identify a standout contribution."
-    ]
+      "There wasn't enough recorded individual activity to pick out a clear theme from this appearance."
+]
   },
   "Poor shot conversion": {
     "group": "opportunity",
     "phrases": [
-      "You scored {goals} goals from {shots} attempts. Greater patience and better shot selection could improve your finishing efficiency.",
-      "You found plenty of opportunities to shoot, but converting more of them would make your attacking play even more effective.",
-      "Consider working the ball into more favorable positions before attempting a shot."
-    ]
+      "Your controlled play produced {humanGoals} goals from {humanShots} shots. Try creating a clearer angle before committing to the next finish.",
+      "You kept testing the goal, but {humanGoals} goals from {humanShots} attempts leaves room to improve. Mix in a pass when a teammate has the cleaner opening."
+]
   },
   "Low shooting accuracy": {
     "group": "opportunity",
     "phrases": [
-      "Too many of your attempts missed the target. Focus on creating space before striking the ball.",
-      "Improving your shooting accuracy could make your attacking contributions more effective.",
-      "Look to establish a clearer shooting opportunity before attempting a difficult finish."
-    ]
+      "Only {humanOnTarget} of your {humanShots} controlled shots hit the target. Try taking a settling touch or making space before shooting.",
+      "You put {humanOnTarget} of {humanShots} controlled attempts on target. Aim for a clearer shooting lane rather than forcing the next effort."
+]
   },
   "Scoreless despite opportunities": {
     "group": "opportunity",
     "phrases": [
-      "You found shooting positions but couldn't find the finish. Keep working on your composure.",
-      "The opportunities were there, but the finishing touch was missing.",
-      "Continue getting into dangerous positions while focusing on the quality of your attempts."
-    ]
+      "You hit the target {humanOnTarget} times during controlled play without scoring. Keep testing different angles, and use a teammate when the keeper has yours covered."
+]
   },
   "Poor passing accuracy": {
     "group": "opportunity",
     "phrases": [
-      "Too many passes failed to reach their intended target. Look for simpler options when under pressure.",
-      "Greater care in possession could improve the reliability of your distribution.",
-      "Take time to identify available passing lanes before releasing the ball."
-    ]
+      "You completed {humanPassCompletions} of {humanPassAttempts} passes during controlled play. Try the short outlet before forcing the ball through traffic.",
+      "Your controlled passing finished at {humanAccuracy}%. Scan for support before receiving so the next pass has somewhere to go."
+]
   },
   "Inconsistent pass timing": {
     "group": "opportunity",
     "phrases": [
-      "Improving your pass timing could help make your distribution more effective.",
-      "Focus on finding the perfect-pass timing window more consistently.",
-      "Greater control over your pass execution could help your teammates receive the ball more effectively."
-    ]
+      "None of your {humanPassAttempts} controlled passes hit the perfect-pass window. Keep the simple options and work on timing the release."
+]
   },
   "Limited creativity": {
     "group": "opportunity",
@@ -281,24 +270,20 @@ export const feedbackBank = {
   "Excessive fouls": {
     "group": "opportunity",
     "phrases": [
-      "Your defensive aggression came at a cost. Focus on timing your challenges more carefully.",
-      "Greater discipline in your tackling could help reduce unnecessary fouls.",
-      "Look to win possession cleanly rather than attempting challenges from difficult positions."
-    ]
+      "The foul count suggests your challenges need more care. Get alongside the runner before trying to win the ball."
+]
   },
   "Yellow card": {
     "group": "opportunity",
     "phrases": [
-      "Greater care in your challenges could help you avoid unnecessary bookings.",
-      "Stay aggressive when defending, but be mindful of the timing of your tackles."
-    ]
+      "A booking limits how freely you can challenge. Stay goal-side and wait for a clean opening to win the ball."
+]
   },
   "Own goal": {
     "group": "opportunity",
     "phrases": [
-      "An unfortunate moment contributed to the opposition's score. Stay composed in defensive situations.",
-      "Greater care when clearing the ball around your own goal could help prevent similar moments."
-    ]
+      "The own goal was an unfortunate moment. When clearing near your goal, look for a route toward the touchline."
+]
   },
   "Limited involvement": {
     "group": "opportunity",
@@ -334,17 +319,16 @@ export const feedbackBank = {
   "Short appearance": {
     "group": "opportunity",
     "phrases": [
-      "Your limited playing time made it difficult to establish a rhythm. Look to build on this appearance next week.",
-      "A brief appearance provided limited development opportunities."
-    ]
+      "This was a short appearance, so there is not enough evidence for a firm judgement. Next time, look for an early simple pass to get involved."
+]
   },
   "No significant weakness": {
     "group": "opportunity",
     "phrases": [
-      "There were no significant weaknesses in your performance. Aim to maintain this standard.",
-      "Continue building on the habits that made this an effective performance.",
-      "Your next challenge is maintaining this level consistently."
-    ]
+      "No clear execution issue stood out in the available data. Next match, try linking a ball recovery to a quick pass into space.",
+      "The recorded actions do not point to one obvious weakness. For your next challenge, follow your pass with a supporting run.",
+      "There is no clear problem to single out from this evidence. Try spotting a teammate’s next passing option before the ball reaches you."
+]
   },
   "Insufficient evidence": {
     "group": "opportunity",

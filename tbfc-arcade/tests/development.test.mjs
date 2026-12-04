@@ -121,7 +121,7 @@ test('every opponent has six bounded ratings and a unique stable roster identity
 })
 
 test('exceptional defenders can earn five-star Player of the Match without scoring',()=>{
- const c=developmentCareer();const r=developmentFixture({evidence:{...emptyEvidence(),positionMinutes:{Defender:50},distance:650,minutes:50,humanMinutes:50,passesAttempted:20,passesCompleted:20,tackles:8}})
+ const c={...developmentCareer(),player:'Jan'};const r=developmentFixture({played:['Jan'],evidence:{...emptyEvidence(),positionMinutes:{Defender:50},distance:650,minutes:50,humanMinutes:50,passesAttempted:20,passesCompleted:20,tackles:8}})
  finalizeIndividual(c,r);assert.equal(r.individual.stars,5);assert.equal(r.individual.label,'Player of the Match');assert.equal(r.individual.stats.Goals,0)
 })
 test('ordinary quiet appearances remain neutral and no appearance is N/A',()=>{
@@ -213,8 +213,8 @@ test('Player of the Match label and feedback begin at four and a half stars',asy
   const feedback=matchFeedback('rating-boundary', {...emptyEvidence(),minutes:50},0,0,0,true,true,{stars});
   assert.equal(feedback.profiles.includes('Player of the Match'),stars>=4.5);
  }
- const c=developmentCareer();
- const r=developmentFixture({evidence:{...emptyEvidence(),positionMinutes:{Defender:50},distance:300,minutes:50,humanMinutes:50,passesAttempted:20,passesCompleted:20,tackles:8}});
+ const c={...developmentCareer(),player:'Jan'};
+ const r=developmentFixture({played:['Jan'],evidence:{...emptyEvidence(),positionMinutes:{Defender:50},distance:300,minutes:50,humanMinutes:50,passesAttempted:20,passesCompleted:20,tackles:8}});
  finalizeIndividual(c,r);
  assert.equal(r.individual.stars,4.5);
  assert.equal(r.individual.label,'Player of the Match');

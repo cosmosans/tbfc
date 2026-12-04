@@ -1,25 +1,223 @@
 /* Full Report styles. Shared panel/type defaults still come from career.css. */
 #career .cr-report-stats {
+  display: grid;
+  flex-wrap: wrap;
+  gap: 0.75vw;
+  flex: 1;
+  grid-template-columns: repeat(5, 1fr);
+}
+
 #career .cr-report-stats > div {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff0a;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff0a;
+  padding: 12px;
+  margin: 0.5rem;
+}
+
 #career .cr-report-stats b {
+  font-size: 2.5vw;
+  font-family: "Upheaval";
+  text-align: center;
+  letter-spacing: 5px;
+}
 #career .cr-individual-events {
+  --event-size: 35px;
+  list-style: none;
+  padding: 0;
+}
 #career .cr-individual-events li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
 #career .cr-individual-events time {
-#career .cr-report-rating { display:flex; align-items:center; gap:20px; width:fit-content; padding:14px 20px; margin:16px 0; background:rgb(230 97 46 / 12%); border-left:3px solid #e6612e; }
-#career .cr-report-stars { display:flex; gap:8px; }
-#career .cr-report-star { display:block; position:relative; width:34px; height:34px; }
-#career .cr-report-star img { position:absolute; inset:0; width:34px; height:34px; image-rendering:pixelated; }
-#career .cr-report-star .cr-star-empty { opacity:.22; filter:grayscale(1); }
-#career .cr-report-star .cr-star-half { width:18px; }
-#career .cr-report-rating strong { font:32px Upheaval,sans-serif; color:#ffcea7; white-space:nowrap; }
-#career .cr-report-rating strong small { font:16px Oxanium,sans-serif; }
+  min-width: 3ch;
+  color: #ffd0a0;
+}
+#career .cr-report-rating {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: fit-content;
+}
+#career .cr-report-stars {
+  display: flex;
+  gap: 10px;
+}
+#career .cr-report-star {
+  display: block;
+  position: relative;
+  width: 1.5vw;
+  height: calc(1.5vw * 33 / 36);
+}
+#career .cr-report-star img {
+  position: absolute;
+  inset: 0;
+  width: 1.5vw;
+  height: 1.5vw;
+  image-rendering: auto;
+}
+#career .cr-report-star .cr-star-empty {
+  opacity: 0.22;
+  filter: grayscale(1);
+}
+#career .cr-report-star .cr-star-half {
+  width: 1vw;
+}
+
+#career .cr-report-rating .cr-report-rating-value {
+  color: white;
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+#career .cr-report-rating-label {
+  color: white;
+  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 300;
+  margin-left: 10px;
+  opacity: 0.7;
+  letter-spacing: 2px;
+}
 
 /* Each metadata field is an independent element; separators follow their order. */
 #career .cr-report-fixture > span + span::before,
-#career .cr-report-summary > span + span::before { content: " · "; }
-#career .cr-report-empty { font-size:1.25rem; text-align:center; }
-/* Per-field examples:
-#career .cr-report-stat--passing-accuracy { ... }
-#career .cr-report-stat--distance-metres .cr-report-stat-value { ... }
-#career .cr-report-feedback--positive { ... }
-*/
+#career .cr-report-summary > span + span::before {
+  content: " · ";
+}
+#career .cr-report-empty {
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+#career .cr-report-matchday {
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0.75;
+  font-size: 1rem;
+  margin-top: -10px;
+}
+
+#career .cr-report-feedback {
+  flex-direction: column;
+  display: flex;
+  gap: 0.75vw;
+  flex: 1;
+}
+#career .cr-report-overall {
+  font-size: 1.25rem;
+}
+#career .cr-report-feedback--positive {
+  border: 0.1vw solid #0cbb55;
+  background: #063318;
+}
+
+#career .cr-report-feedback--positive .cr-report-feedback-title {
+  color: #0cbb55;
+}
+
+#career .cr-report-feedback--opportunity {
+  border: 0.1vw solid var(--burner-orange);
+  background: #392111;
+}
+
+#career .cr-report-feedback--opportunity .cr-report-feedback-title {
+  color: var(--burner-orange);
+}
+#career .cr-report-feedback-section {
+  padding: 0.5vw;
+  flex: 1;
+}
+
+#career .cr-report-feedback-section-star-rating {
+  border: 0.1vw solid var(--burner-orange);
+  background: #0c0c0c;
+  flex: 1;
+  padding: 0.5vw;
+}
+#career .cr-report-feedback-section-star-rating h3 {
+  color: var(--burner-orange);
+}
+
+#career .cr-report-feedback-text {
+  font-size: 1.25rem;
+  margin-bottom: 0.25vw;
+}
+
+#career .cr-report-coverage {
+  font-size: 1.25rem;
+  opacity: 0.7;
+}
+
+#career .cr-report-rating {
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+#career .cr-report-rating-label {
+  text-transform: uppercase;
+}
+#career .cr-report-matchday > span + span::before {
+  content: " · ";
+}
+#career .cr-report-result-display {
+  width: min(100%, 900px);
+  margin: 20px auto;
+}
+
+#career .cr-full-report {
+  --report-highlight-background: #392111;
+}
+#career .cr-report-stats > .cr-report-stat {
+  box-sizing: border-box;
+  border: 0.1vw solid transparent;
+}
+#career .cr-report-stats > .cr-report-stat--nonzero {
+  border-color: var(--burner-orange);
+  background: #0c0c0c;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+#career .cr-report-feedback--opportunity {
+  background: var(--report-highlight-background);
+}
+
+#career .cr-report-stat-label {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+}
+
+#career .cr-report-feedback-list {
+  list-style: none;
+  padding: 0;
+}
+#career .cr-report-feedback-list li {
+  position: relative;
+  padding-left: 1.1em;
+  margin: 0;
+}
+#career .cr-report-feedback-list li + li {
+  margin-top: .45em;
+}
+#career .cr-report-feedback-list li::before {
+  content: "";
+  position: absolute;
+  left: .1em;
+  top: .5em;
+  width: .3em;
+  height: .3em;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}

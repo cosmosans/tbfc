@@ -1,3 +1,4 @@
+import { playerRole } from "./playerRoles.ts";
 import { playerRatings } from "./playerRatings.ts";
 import { opponentAttributes } from "./opponentAttributes.ts";
 import { bios } from "./lineupRoles.ts";
@@ -14,13 +15,8 @@ export function squadRatings(
 export const category = (role: string) =>
   /B$|Defender/.test(role) ? "DEF" : /M$|Midfielder/.test(role) ? "MID" : "ATT";
 export function naturalCategory(club: Club, name: string) {
-  if (club.name === "Turf Burners FC")
-    return bios[name]?.[1] === "Goalkeeper"
-      ? "GK"
-      : category(bios[name]?.[1] ?? "Forward");
-  if (name === club.keeper) return "GK";
-  const i = club.outfield.indexOf(name);
-  return i < 0 ? null : i < 3 ? "ATT" : i === 4 ? "MID" : "DEF";
+  const role = playerRole(club.name, name);
+  return role === "Goalkeeper" ? "GK" : role === "Defender" ? "DEF" : "ATT";
 }
 export function suitability(club: Club, name: string, role: string) {
   const c = category(role),

@@ -21,7 +21,7 @@ test('Approved expansion rows, stable missing IDs, alias and renamed stadiums',(
  for(const d of definitions)if(d.status!=='Approved')assert.equal(d.live,false);
 });
 test('Signature tackles require the named player and no personal fouls in the entire match',()=>{
- for(const [name,id] of [['Meghan','EXP-003'],['Jan','EXP-JAN-MOONEY']]) {
+ for(const [name,id] of [['Jan','EXP-JAN-MOONEY']]) {
   const m=beginMatch(context());for(let i=0;i<5;i++)m.action('t'+i,0,name,'tackles');m.action('t0',0,name,'tackles');
   assert.ok(unlocked(m).includes(id));
   const bad=beginMatch(context());for(let i=0;i<5;i++)bad.action('t'+i,0,name,'tackles');bad.action('f',0,name,'fouls');assert.ok(!unlocked(bad).includes(id));
@@ -150,4 +150,15 @@ test('Derby Destroyer rejects other finishes, players, own goals, opponents and 
  const m=beginMatch(context(mode,{seasonSaveId}));for(let i=0;i<5;i++)m.action('t'+i,0,'Chris','tackles',true);assert.ok(unlocked(m).includes('EXP-002'));
  }
  for(const extra of [{mode:'mysteryMatch'},{debug:true},{replay:true},{humanTeams:[1],aiTeams:[0]}]){const m=beginMatch(context('classic',extra));for(let i=0;i<5;i++)m.action('t'+i,0,'Chris','tackles',true);assert.ok(!unlocked(m).includes('EXP-002'));}
+ });
+
+ test('Minnesota Menace counts only Meghan snow sliding, never tackles or other players',()=>{
+ const save=storage();
+ const dry=beginMatch(context());for(let i=0;i<5;i++)dry.action('meghan'+i,0,'Meghan','tackles');dry.slide(0,1000,'Meghan');
+ assert.ok(!unlocked(dry,result(),save).includes('EXP-003'));
+ const snow=beginMatch(context('snowpocalypse'));snow.slide(0,1000,'Chris');snow.slide(1,1000,'Meghan');snow.slide(0,99,'Meghan');
+ assert.ok(!snow.checkLive(save,result()).unlocked.includes('EXP-003'));
+ snow.slide(0,1,'Meghan');assert.ok(snow.checkLive(save,result()).unlocked.includes('EXP-003'));
+ assert.equal(readState(save).counters['exp:meghan-snow-slide-metres'],100);
+ snow.checkLive(save,result(),true);assert.equal(readState(save).counters['exp:meghan-snow-slide-metres'],100);
  });

@@ -1,14 +1,16 @@
+import { matchHighlights } from "./careerHighlights.ts";
 import {matchFeedback} from "./careerFeedback.ts";
 import {awardDevelopment,developmentConfig,developmentThreshold,type AttributeValues} from './careerDevelopment.ts'
 import {bios} from './lineupRoles.ts'
 import type {Career,Report} from './careerSeason.ts'
 export type CareerAuditEvent={sequence:number;minute:number;kind:string;details:Record<string,string|number|boolean|null>}
-export type MatchEvidence={auditEnabled:boolean;audit:CareerAuditEvent[];auditDropped:number;halfMinutes:number;perfectPasses:number;humanPerfectPasses:number;humanThroughBalls:number;positionMinutes:Record<string,number>;activeMinutes:number;humanPassAttempts:number;humanPassCompletions:number;humanChances:number;humanTackles:number;humanShots:number;humanOnTarget:number;minutes:number;distance:number;chances:number;passesAttempted:number;passesCompleted:number;tackles:number;shots:number;onTarget:number;humanGoals:number;meaningfulPasses:number;sprintSeconds:number;resisted:number;humanMinutes:number;fouls:number}
+export type MatchEvidence={combinationBonus?:Partial<AttributeValues>;recoverySprintSeconds?:number;auditEnabled:boolean;audit:CareerAuditEvent[];auditDropped:number;halfMinutes:number;perfectPasses:number;humanPerfectPasses:number;humanThroughBalls:number;positionMinutes:Record<string,number>;activeMinutes:number;humanPassAttempts:number;humanPassCompletions:number;humanChances:number;humanTackles:number;humanShots:number;humanOnTarget:number;minutes:number;distance:number;chances:number;passesAttempted:number;passesCompleted:number;tackles:number;shots:number;onTarget:number;humanGoals:number;meaningfulPasses:number;sprintSeconds:number;resisted:number;humanMinutes:number;fouls:number}
 export const emptyEvidence=():MatchEvidence=>({auditEnabled:false,audit:[],auditDropped:0,halfMinutes:3.5,perfectPasses:0,humanPerfectPasses:0,humanThroughBalls:0,positionMinutes:{},activeMinutes:0,humanPassAttempts:0,humanPassCompletions:0,humanChances:0,humanTackles:0,humanShots:0,humanOnTarget:0,minutes:0,distance:0,chances:0,passesAttempted:0,passesCompleted:0,tackles:0,shots:0,onTarget:0,humanGoals:0,meaningfulPasses:0,sprintSeconds:0,resisted:0,humanMinutes:0,fouls:0})
-export type IndividualReport={version:1;fixtureId:string;rosterId:string;evaluation:{categories:number[];weights:readonly number[];confidence:number;rawScore:number;config:typeof performanceConfig}|null;tuning:typeof developmentConfig;developmentBreakdown:ReturnType<typeof developmentContributions>["breakdown"];division:string;multiplier:number;position:string;minutes:number|null;stars:number|null;label:string;feedback:string[];feedbackProfiles:string[];stats:Record<string,number|null>;events:{kind:string;minute:number;related?:string}[];changes:ReturnType<typeof awardDevelopment>}
+export type IndividualReport={version:1;fixtureId:string;rosterId:string;evaluation:{categories:number[];weights:readonly number[];confidence:number;rawScore:number;config:typeof performanceConfig}|null;tuning:typeof developmentConfig;developmentBreakdown:ReturnType<typeof developmentContributions>["breakdown"];division:string;multiplier:number;position:string;minutes:number|null;stars:number|null;label:string;overall?:string;highlights?:string[];opportunities?:string;feedback:string[];feedbackProfiles:string[];stats:Record<string,number|null>;events:{kind:string;minute:number;related?:string}[];changes:ReturnType<typeof awardDevelopment>}
 export const ratingLabelsByHalf=['Nightmare','Very Poor','Poor Performance','Not Your Night','Not Your Night','Average','Solid Performance','Good Performance','Excellent','Player of the Match','Player of the Match']
 export const performanceConfig={baseline:2.5,contributionScale:3,confidenceMinutes:20,ownGoalPenalty:.5};
-export const positionWeights={Defender:[.10,.15,.40,.15,.20],Midfielder:[.15,.35,.20,.15,.15],Forward:[.40,.25,.10,.10,.15]} as const
+// Fixed identities: preserve defender evaluation and blend the old attacking roles.
+export const positionWeights={Defender:[.10,.15,.40,.15,.20],Attacker:[.30,.30,.15,.10,.15],Goalkeeper:[.10,.20,.40,.10,.20]} as const
 
 export function developmentContributions(e:MatchEvidence|undefined,multiplier:number,attributes:Partial<AttributeValues>={}){
  const {sources:w,limits}=developmentConfig;
@@ -26,9 +28,10 @@ export function developmentContributions(e:MatchEvidence|undefined,multiplier:nu
   efficiency.Finishing=e.humanShots?Math.min(1,e.humanOnTarget/e.humanShots):0;
  }
  const earned={} as AttributeValues;
- const breakdown={} as Record<keyof AttributeValues,{base:number;efficiency:number;limit:number;division:number;creditedContribution:number;qualified:boolean;quality:number;grade:number;threshold:number;awarded:number}>;
+ const breakdown={} as Record<keyof AttributeValues,{base:number;efficiency:number;limit:number;division:number;creditedContribution:number;qualified:boolean;quality:number;grade:number;threshold:number;awarded:number;combinationBonus:number}>;
  for(const stat of Object.keys(raw) as (keyof AttributeValues)[]){
-  const points=Math.max(0,Number.isFinite(raw[stat])?raw[stat]:0);
+  const combinationBonus=e && e.humanMinutes>0 ? Math.max(0,e.combinationBonus?.[stat]??0) : 0;
+  const points=Math.max(0,Number.isFinite(raw[stat])?raw[stat]:0)+combinationBonus;
   const creditedContribution=Math.min(limits[stat],points*efficiency[stat]*multiplier);
   const pacing=developmentConfig.pacing, rating=attributes[stat]??70;
   const threshold=developmentThreshold(rating);
@@ -37,7 +40,7 @@ export function developmentContributions(e:MatchEvidence|undefined,multiplier:nu
   const qualified=quality>=pacing.goodScore;
   const grade=quality>=pacing.greatScore?3:qualified?2:1;
   earned[stat]=rating>=99?0:grade-1;
-  breakdown[stat]={base:points,efficiency:efficiency[stat],limit:limits[stat],division:multiplier,creditedContribution,qualified,quality,grade,threshold,awarded:earned[stat]};
+  breakdown[stat]={combinationBonus,base:points,efficiency:efficiency[stat],limit:limits[stat],division:multiplier,creditedContribution,qualified,quality,grade,threshold,awarded:earned[stat]};
  }
  return {earned,breakdown,durationScale};
 }
@@ -52,8 +55,8 @@ export function finalizeIndividual(c:Career,r:Report){
  const playedAssists=ratingGoals.filter(g=>!g.ownGoal&&g.club===0&&g.assist===c.player).length;
  const assists=r.goals.filter(g=>!g.ownGoal&&g.club===0&&g.assist===c.player).length;
  const yellows=(r.events??[]).filter(x=>x.kind==='yellow'&&x.club===0&&x.player===c.player).length;
- const position=Object.entries(e?.positionMinutes??{}).sort((a,b)=>b[1]-a[1])[0]?.[0]??bios[c.player]?.[1]??'Midfielder';
- const weights=positionWeights[position as keyof typeof positionWeights]??positionWeights.Midfielder;
+ const position=bios[c.player]?.[1]??'Attacker';
+ const weights=positionWeights[position as keyof typeof positionWeights]??positionWeights.Attacker;
  const minutes=e?.minutes??null;
  const accuracy=e&&e.passesAttempted?e.passesCompleted/e.passesAttempted:null;
  let stars:number|null=null;
@@ -82,4 +85,9 @@ export function finalizeIndividual(c:Career,r:Report){
  r.individual={version:1,fixtureId:id,evaluation,rosterId:c.development?.rosterId??`tbfc:${bios[c.player]?.[0]}`,tuning:structuredClone(developmentConfig),developmentBreakdown:breakdown,division:c.division,multiplier,position,minutes,stars,label:stars===null?'N/A':ratingLabelsByHalf[stars*2],feedback,feedbackProfiles:selected.profiles,
  stats:{Goals:goals,Assists:r.simulated?null:assists,'Own goals':r.goals.filter(g=>g.ownGoal&&g.player===c.player).length,'Passes attempted':e?.passesAttempted??null,'Passes completed':e?.passesCompleted??null,'Perfect passes':e?.perfectPasses??null,'Passing accuracy':accuracy===null?null:Math.round(accuracy*100),'Chances created':e?.chances??null,Tackles:e?.tackles??null,Fouls:e?.fouls??null,'Yellow cards':r.simulated?null:yellows,Shots:e?.shots??null,'Shots on target':e?.onTarget??null,'Distance (metres)':e?Math.round(e.distance):null,Minutes:minutes===null?null:Math.round(minutes)},
  events:[...r.goals.flatMap(g=>g.ownGoal?(g.player===c.player?[{kind:'Own goal',minute:g.minute}]:[]):g.club!==0?[]:g.player===c.player?[{kind:'Goal',minute:g.minute,related:g.assist}]:g.assist===c.player?[{kind:'Assist',minute:g.minute,related:g.player}]:[]),...(r.events??[]).filter(x=>x.club===0&&x.player===c.player&&x.kind==='yellow').map(x=>({kind:'Yellow card',minute:x.minute}))].sort((a,b)=>a.minute-b.minute),changes};
+ // Keep the legacy pair for audit compatibility; new sections have explicit meanings.
+ r.individual.overall=selected.paragraphs[0].replace(/\. ([A-Z])/g, (_, initial: string) => '; ' + initial.toLowerCase());
+ r.individual.opportunities=selected.paragraphs[1];
+ r.individual.highlights=matchHighlights(id,r.individual.stats,r.individual.events);
+
 }

@@ -68,16 +68,23 @@
   text-align: center;
   margin: 3px 0;
 }
+
 .lb-side {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 5px;
-  background: #39281e;
+  padding: 10px;
+  background: var(--team-color, #000);
   font:
     clamp(13px, 2vw, 20px)/1 Upheaval,
     monospace;
-  color: #ffeddb;
+  color: #ebebeb;
+}
+
+.lb-side b {
+  font-size: 0.7vw;
+
+  text-shadow: 1px 1px black;
 }
 .lb-side:first-child {
   flex-direction: row-reverse;
@@ -88,12 +95,13 @@
 }
 .lb-side img {
   width: clamp(22px, 4vw, 38px);
-  height: 36px;
+  height: 40px;
   object-fit: contain;
   image-rendering: pixelated;
+  filter: drop-shadow(1px 1px 0px black);
 }
 .lb-score {
-  background: #ffd2a2;
+  background: #ebebeb;
   color: #25160f;
   padding: 4px;
   display: grid;
@@ -108,19 +116,26 @@
 #career .lb-score small {
   color: #55321c;
   font:
-    bold 0.6vw Oxanium,
+    bold 0.9rem Oxanium,
     monospace;
 }
 .lb-stat {
-  background: #2e251e;
-  padding: 4px;
-  font:
-    14px Oxanium,
-    monospace;
+  background: #0d0d0d;
   color: #ffe7d1;
+  padding: 0.4vw;
+  font-family: "Upheaval";
+  font-size: 1.5rem;
+}
+
+.lb-stat b {
+  font-size: 1.5rem;
 }
 .lb-stat span {
-  min-width: 100px;
+  min-width: 10vw;
+  font-family: "Upheaval";
+  font-size: 1.5rem;
+  position: relative;
+  z-index: 2;
 }
 .career-whistle h3 {
   font:
@@ -331,9 +346,9 @@
   padding-bottom: 7px;
 }
 .stat-edge {
+  height: 100%;
   position: absolute;
-  bottom: 1px;
-  height: 3px;
+  bottom: 0px;
   width: min(48%, max(1px, calc(var(--units) * 5px)));
   background: repeating-linear-gradient(
     to right,
@@ -345,6 +360,13 @@
   right: 50%;
   color: var(--stat-home);
   transform: scaleX(-1);
+}
+
+.stat-edge-value.home {
+  color: var(--stat-home);
+}
+.stat-edge-value.away {
+  color: var(--stat-away);
 }
 .stat-edge.away {
   left: 50%;
@@ -479,4 +501,15 @@
   accent-color: #ed873e;
 }
 
-.career-whistle.full-time:focus { outline: none; }
+.career-whistle.full-time:focus {
+  outline: none;
+}
+
+/* Career summary controls travel with the panel, rather than the viewport. */
+.full-time.ft-career:not(.watching) .ft-legend {
+  position: static;
+  transform: none;
+  width: 100%;
+  max-width: 100%;
+  margin: 12px 0 0;
+}

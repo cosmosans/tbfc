@@ -1,14 +1,19 @@
 import { mountChallengeCarousel } from "./achievements/carousel";
 import { mountChallengePreview } from "./achievements/preview";
-import { achievementsMarkup, developerModeKey, isLocalChallengePreview } from "./achievements/ui";
+import {
+  achievementsMarkup,
+  developerModeKey,
+  isLocalChallengePreview,
+} from "./achievements/ui";
 import { audio } from "./matchAudio";
 import { reveal, padBadge } from "./screenUI";
 import type { MenuMusic } from "./menuMusic";
 import ArcadeLogo from "../../src/img/arcade-logo.png?url";
-import { loadingScreen, loadingReady } from "./loading";
+import { loadingScreen, loadingReady, loadingMinimumMs } from "./loading";
 import { menuPad, menuDirection, padStatus } from "./menuPad";
 import careerClip from "./art/stadium-previews/grant-park-career.mp4?url";
 import careerPoster from "./art/stadium-previews/grant-park-career.jpg?url";
+import { menuCursor } from "./menuCursor";
 import changeLog from "./changeLog.html?raw";
 import css from "./mainMenu.css?inline";
 
@@ -135,6 +140,9 @@ export function mainMenu(
 
   return new Promise((resolve) => {
     let frame = 0;
+    let changeLogCursor: ReturnType<typeof menuCursor> | undefined;
+    let scrollTime = 0;
+    let scrollVelocity = 0;
     let controlsDialog: HTMLDialogElement | null = null;
     let challengeCarousel:
       | ReturnType<typeof mountChallengeCarousel>
@@ -183,6 +191,10 @@ export function mainMenu(
       closeLoadingWorkshop?.();
       closeLoadingWorkshop = undefined;
       challengeCarousel = undefined;
+      changeLogCursor?.destroy();
+      changeLogCursor = undefined;
+      scrollTime = 0;
+      scrollVelocity = 0;
       screen = next;
       root.dataset.screen = next;
       root.scrollTop = 0;
@@ -208,7 +220,10 @@ export function mainMenu(
         shell.innerHTML = `<h1 id="menu-title">Match Intros</h1><nav aria-label="Choose field">${grounds.map((g) => `<button data-action="${g.id}">${g.name}</button>`).join("")}</nav>`;
       if (next === "introTime")
         shell.innerHTML = `<h1 id="menu-title">${stadiumName(introField)} Intro</h1><nav aria-label="Choose time of day">${introTimes.map((t) => `<button data-action="${t}">${t}</button>`).join("")}</nav>`;
-      if (next === "changeLog") shell.innerHTML = changeLog;
+      if (next === "changeLog") {
+        shell.innerHTML = changeLog;
+        changeLogCursor = menuCursor(root);
+      }
       if (next === "challengePreview")
         closeChallengePreview = mountChallengePreview(shell);
       if (next === "achievements") {
@@ -219,7 +234,13 @@ export function mainMenu(
           '<h1 id="menu-title">Settings</h1><nav class="menu-ball-options" aria-label="Settings">' +
           audioButton("music", "Music", music.musicEnabled) +
           audioButton("sound", "Sound effects", music.soundEnabled) +
-          (debugMenuEnabled ? audioButton("developer-mode", "Developer Mode", isLocalChallengePreview()) : "") +
+          (debugMenuEnabled
+            ? audioButton(
+                "developer-mode",
+                "Developer Mode",
+                isLocalChallengePreview(),
+              )
+            : "") +
           '<button data-action="controls"><span>Controls</span></button><button data-action="changeLog"><span>Change log</span></button>' +
           "</nav>";
       if (next !== "loading") {
@@ -232,7 +253,7 @@ export function mainMenu(
           next === "achievements"
             ? `<span>${padBadge("LS")} Page / Scroll</span><span class="mode-carousel-jump"><button data-action="challenge-prev" aria-label="Jump back three challenge pages">${padBadge("LB")}</button><button data-action="challenge-next" aria-label="Jump forward three challenge pages">${padBadge("RB")}</button><span>Jump</span></span><button data-action="challenge-filter">${padBadge("X")} <span data-challenge-filter-label>Filter • All Challenges</span></button><button data-action="challenge-sort">${padBadge("Y")} <span data-challenge-sort-label>Sort • NAME</span></button>${backControl}`
             : isScrollingPage
-              ? `<span>${padBadge("LS")} Scroll</span>${backControl}`
+              ? `<span>${padBadge("LS")} Cursor</span><span>${padBadge("RS")} Scroll</span><span>${padBadge("A")} Select</span>${backControl}`
               : `${backControl}<span>${padBadge("LS")} Move</span><span>${padBadge("A")} Select</span>`;
         shell.insertAdjacentHTML(
           "beforeend",
@@ -247,8 +268,9 @@ export function mainMenu(
       controllerStatus = shell.querySelector(".menu-controller");
       // The carousel's initial sort updates the legend labels, so mount after
       // the controls have been inserted into the shell.
-      if (next === "achievements") challengeCarousel = mountChallengeCarousel(shell);
-      if (next === "achievements") root.focus({ preventScroll: true });
+      if (next === "achievements")
+        challengeCarousel = mountChallengeCarousel(shell);
+      if (next === "achievements" || next === "changeLog") root.focus({ preventScroll: true });
       else
         shell
           .querySelector<HTMLButtonElement>(
@@ -273,6 +295,7 @@ export function mainMenu(
     function leave(destination: Destination) {
       audio.menu("success");
       cancelAnimationFrame(frame);
+      changeLogCursor?.destroy();
       closeChallengePreview?.();
       root.remove();
       main.inert = false;
@@ -365,7 +388,7 @@ export function mainMenu(
           controlsDialog = dialog;
           dialog.className = "menu-controls-modal";
           dialog.setAttribute("aria-label", "Controller controls");
-          dialog.innerHTML = `<div class="shooting-controls"><p>LS · Move &nbsp; LB · Change Player &nbsp; RT · Sprint</p><p>A · Pass &nbsp; B · Shoot &nbsp; X · Cross &nbsp; Y · Through Ball</p><p>Right stick · Select teammate &nbsp; Menu · Pause</p></div><p class="shooting-controls">ARCADE · Tap A to pass, X to cross/lob, Y for a through ball, or B to shoot. Power is automatic. RB + B adds shot curve. Tap B before contact to queue a finish.<br>CLASSIC · Keep the original delivery controls and manual charging. Hold B and sweep the stick for shot curve, then release.<br>Choose your preference on Side Select with Y. Street currently requires Classic controls.<br>CAMERA · Press Y in the pause menu to change your view. Your choice is remembered. Right stick click has no camera action.</p><div class="menu-legend controller-legend" aria-label="Controls navigation"><button data-action="close-controls">${padBadge("B")} Back</button></div>`;
+          dialog.innerHTML = `<div class="shooting-controls"><p>LS · Move &nbsp; LB · Change Player &nbsp; RT · Sprint</p><p>A · Pass &nbsp; B · Shoot &nbsp; X · Cross &nbsp; Y · Through Ball</p><p>Right stick · Select teammate &nbsp; Menu · Pause</p></div><p class="shooting-controls">ARCADE · Tap A to pass, X to cross/lob, Y for a through ball, or B to shoot. Power is automatic. RB + B adds shot curve. Tap B before contact to queue a finish.<br>CLASSIC · Keep the original delivery controls and manual charging. Hold B and sweep the stick for shot curve, then release.<br>Choose your preference on Side Select with Y. Street currently requires Classic controls.<br>CAMERA · Press Y in the pause menu to change your view. Your choice is remembered.</p><div class="menu-legend controller-legend" aria-label="Controls navigation"><button data-action="close-controls">${padBadge("B")} Back</button></div>`;
           dialog.addEventListener("cancel", (event) => {
             event.preventDefault();
             goBack();
@@ -405,7 +428,9 @@ export function mainMenu(
           const on = !isLocalChallengePreview();
           localStorage.setItem(developerModeKey, on ? "on" : "off");
           button.setAttribute("aria-pressed", String(on));
-          button.querySelector(".menu-toggle-state")!.textContent = on ? "On" : "Off";
+          button.querySelector(".menu-toggle-state")!.textContent = on
+            ? "On"
+            : "Off";
           audio.menu("nav");
           break;
         }
@@ -464,9 +489,16 @@ export function mainMenu(
     }
     root.onkeydown = (e) => {
       // Let the local category dropdown handle its native keyboard navigation.
-      if (e.target instanceof HTMLSelectElement && e.target.matches("[data-challenge-category-filter]")) return;
+      if (
+        e.target instanceof HTMLSelectElement &&
+        e.target.matches("[data-challenge-category-filter]")
+      )
+        return;
       if (screen === "loadingWorkshop") return;
-      if (screen === "achievements" && ["x", "y"].includes(e.key.toLowerCase())) {
+      if (
+        screen === "achievements" &&
+        ["x", "y"].includes(e.key.toLowerCase())
+      ) {
         e.preventDefault();
         if (!e.repeat) {
           if (e.key.toLowerCase() === "x") challengeCarousel?.cycleFilter();
@@ -532,7 +564,7 @@ export function mainMenu(
     };
     if (requireStartupInput) {
       const minimum = new Promise<void>((resolve) =>
-        setTimeout(resolve, Math.max(0, 1500 - (performance.now() - openedAt))),
+        setTimeout(resolve, Math.max(0, loadingMinimumMs - (performance.now() - openedAt))),
       );
       void Promise.all([backdropReady, minimum]).then(() => {
         if (!root.isConnected || screen !== "loading") return;
@@ -584,7 +616,18 @@ export function mainMenu(
       }
       if (controllerStatus && controllerStatus.textContent !== padStatus)
         controllerStatus.textContent = padStatus;
-      if (dir !== direction && (dir === "u" || dir === "d"))
+      if (screen === "changeLog") {
+        const now = performance.now();
+        const dt = scrollTime ? Math.min((now - scrollTime) / 1000, 0.05) : 1 / 60;
+        scrollTime = now;
+        const axis = pad?.axes[3] ?? 0;
+        const amount = Math.max(0, (Math.abs(axis) - 0.18) / 0.82);
+        const target = Math.sign(axis) * amount ** 1.5 * root.clientHeight * 1.2;
+        scrollVelocity += (target - scrollVelocity) * (1 - Math.exp(-18 * dt));
+        if (Math.abs(scrollVelocity) > 0.5) root.scrollTop += scrollVelocity * dt;
+        changeLogCursor?.update(pad, now);
+      }
+      if (screen !== "changeLog" && dir !== direction && (dir === "u" || dir === "d"))
         move(dir === "u" ? -1 : 1);
       const leftBumper = !!pad?.buttons[4]?.pressed,
         rightBumper = !!pad?.buttons[5]?.pressed;
@@ -617,8 +660,10 @@ export function mainMenu(
           screen === "achievements")
       )
         goBack();
-      else if (down && !held)
-        shell.querySelector<HTMLButtonElement>("button:focus")?.click();
+      else if (down && !held) {
+        if (screen === "changeLog") changeLogCursor?.click();
+        else shell.querySelector<HTMLButtonElement>("button:focus")?.click();
+      }
       held = down;
       backHeld = back;
       if (root.isConnected) frame = requestAnimationFrame(poll);

@@ -31,11 +31,11 @@ const immediateIds = new Set([
   'ACH-002','ACH-004','ACH-005','ACH-006','ACH-008','ACH-015','ACH-023','ACH-024',
   'ACH-030','ACH-031','ACH-037','ACH-046','ACH-047','ACH-048','ACH-050','ACH-059',
   'ACH-073','ACH-076','ACH-094','ACH-095','ACH-097',
-  'EXP-002','EXP-014','EXP-ROCKET-MAN','EXP-011','EXP-018','EXP-043','EXP-044','EXP-053','EXP-054',
+  'EXP-002','EXP-003','EXP-014','EXP-ROCKET-MAN','EXP-011','EXP-018','EXP-043','EXP-044','EXP-053','EXP-054',
   'EXP-055','EXP-057','EXP-059','EXP-061','EXP-088','EXP-090','EXP-091','EXP-094',
   'EXP-099','EXP-105','EXP-111','EXP-141',
 ]);
-const liveCounterKeys = new Set(['goals','exp:snow-slide-metres']);
+const liveCounterKeys = new Set(['goals','exp:snow-slide-metres','exp:meghan-snow-slide-metres']);
 export function beginMatch(context: Context) {
   const c:Context = structuredClone(context);
   const goals:Goal[] = [], events = new Set<string>(), roof = [0,0];
@@ -59,8 +59,8 @@ export function beginMatch(context: Context) {
       if(kind==='tackles' && humanTriggered){const run=(performance.humanTackleRuns[team][player]??0)+1;performance.humanTackleRuns[team][player]=run;performance.bestHumanTackleRuns[team][player]=Math.max(performance.bestHumanTackleRuns[team][player]??0,run);}
       if(kind==='saves')performance.bestSaveRuns[team]=Math.max(performance.bestSaveRuns[team],++performance.saveRuns[team]);
     },
-    slide(team:number, metres:number) {
-      if(!closed && !c.replay && c.mode==='snowpocalypse' && c.humanTeams.includes(team) && Number.isFinite(metres) && metres>0){const before=performance.sliding[team];performance.sliding[team]+=metres;if(Math.floor(before)!==Math.floor(performance.sliding[team]))dirty=true;}
+    slide(team:number, metres:number, player?:string) {
+      if(!closed && !c.replay && c.mode==='snowpocalypse' && c.humanTeams.includes(team) && Number.isFinite(metres) && metres>0){const before=performance.sliding[team];performance.sliding[team]+=metres;if(player==='Meghan')performance.meghanSliding[team]+=metres;if(Math.floor(before)!==Math.floor(performance.sliding[team]))dirty=true;}
     },
     roof(id:string, team:number) {if (!closed && !c.replay && !events.has(id) && [0,1].includes(team)) {dirty=true;events.add(id);roof[team]++;}},
     checkLive(storage: Storage, r: Result, force=false): {unlocked:string[]; saved:boolean; error?:string} {

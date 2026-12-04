@@ -27,7 +27,8 @@ export const developmentConfig={version:1,targetMultiplier:.8,protectedMinimum:7
  filtering:{minimumPassDistance:4,maximumPairPasses:5,chanceWindowSeconds:120,resistanceCooldownSeconds:60},
  pacing:{notchesPerPoint:8,goodScore:.65,greatScore:1.25,slowdownStartsAt:85,
   normalContribution:{Passing:12,Pace:8,Tackling:9,Finishing:4,Dribbling:3,Stamina:9}},
- tuningVersion:3}
+ combinations:{multiplier:1.5,windowSeconds:60,cooldownSeconds:120,minimumSprintSeconds:1.5,maximumSprintSeconds:8},
+ tuningVersion:4}
 export type AttributeValues=Record<Attribute,number>
 export type DevelopmentState={version:1;rosterId:string;stock:AttributeValues;start:AttributeValues;multiplier:number;progress:AttributeValues;processed:string[]}
 export function developmentThreshold(_rating:number){return developmentConfig.pacing.notchesPerPoint}

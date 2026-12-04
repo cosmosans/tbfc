@@ -1,3 +1,4 @@
+import { playerRole } from "./playerRoles.ts";
 import {assignBurnerField, burnerFormationRoles} from './burnerPositions.ts';
 import {contextForRules} from "./achievements/eligibility";
 import {indicatorElement} from "./achievements/ui";
@@ -649,7 +650,7 @@ export function selectLineup(
       const [number, role] =
         home === burners
           ? bios[name]
-          : [null, name === home.keeper ? "Goalkeeper" : "Outfield"];
+          : [null, playerRole(home.name, name)];
 
       const ratings =
         typeof number === "number"

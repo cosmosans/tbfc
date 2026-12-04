@@ -17,7 +17,7 @@ export function challengeProgress(id:string,state:State):ChallengeProgress|null 
     const cumulative:Record<string,[string,number]>={
       'ACH-004':['goals',100], 'ACH-005':['goals',300],
       'ACH-067':['cleanSheets',5], 'ACH-108':['night',10], 'ACH-115':['matches',100],
-      'EXP-053':['exp:snow-slide-metres',100], 'EXP-096':['exp:air-wins',10],
+      'EXP-003':['exp:meghan-snow-slide-metres',100], 'EXP-053':['exp:snow-slide-metres',100], 'EXP-096':['exp:air-wins',10],
       'EXP-106':['exp:shootout-wins',10],
     };
     const entry=cumulative[id];

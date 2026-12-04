@@ -1,3 +1,4 @@
+import { menuPad } from "./menuPad";
 import { loadingTipMarkup } from './loadingTipMarkup';
 import markup from "./loading.html?raw";
 import catalog from "./spriteCatalogData.json";
@@ -100,4 +101,50 @@ export function loadingScreen(
   sprite.style.setProperty("--run-rows", String(runner.rows));
   sprite.style.setProperty("--run-duration", `${runner.columns * 0.1}s`);
   return view;
+}
+
+export const loadingMinimumMs = 1500;
+
+/** Full-screen version of the startup screen for returning from a match. */
+export function loadingOverlay() {
+  const host = document.createElement("dialog");
+  host.style.cssText = "position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#101a22;overflow:hidden";
+  host.setAttribute("aria-label", "Loading Career");
+  host.append(loadingScreen());
+  host.addEventListener("cancel", event => event.preventDefault());
+  document.body.append(host);
+  host.showModal();
+  const openedAt = performance.now();
+  return async () => {
+    await new Promise(resolve => setTimeout(resolve, Math.max(0, loadingMinimumMs - (performance.now() - openedAt))));
+    await new Promise<void>(resolve => {
+      let frame = 0;
+      let continued = false;
+      let held = !!menuPad()?.buttons[0]?.pressed;
+      const finish = () => {
+        if (continued) return;
+        continued = true;
+        cancelAnimationFrame(frame);
+        host.removeEventListener("keydown", key);
+        host.close();
+        host.remove();
+        resolve();
+      };
+      const key = (event: KeyboardEvent) => {
+        if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
+          event.preventDefault();
+          finish();
+        }
+      };
+      loadingReady(host, finish);
+      host.addEventListener("keydown", key);
+      const poll = () => {
+        const pressed = !!menuPad()?.buttons[0]?.pressed;
+        if (pressed && !held) { finish(); return; }
+        held = pressed;
+        frame = requestAnimationFrame(poll);
+      };
+      frame = requestAnimationFrame(poll);
+    });
+  };
 }
