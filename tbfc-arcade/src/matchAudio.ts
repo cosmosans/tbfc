@@ -1,3 +1,8 @@
+import tableImpact from "./audio/table-impact.mp3?url"
+import xpBrick from "./audio/xp-brick.wav?url"
+import xpLevelUp from "./audio/xp-level-up.mp3?url"
+import xpRollover from "./audio/xp-level-rollover.mp3?url"
+import {audioLevel,onMixerChange} from './audioMixer'
 import {parkBeatAt} from './candlerParkIntro'
 import {millBeatAt,millSwitchTimes} from './cabbagetownIntro'
 import blast from './audio/burner-blast.wav?url'
@@ -27,7 +32,7 @@ import open from './audio/06_UI_Menu_Open.wav?url'
 import close from './audio/07_UI_Menu_Close.wav?url'
 
 type MenuCue='nav'|'success'|'open'|'close'
-const recordings={notchImpact,nearGoal1,nearGoal2,blast,burnReady,challengeUnlock,keeperSave,post,nav,success,open,close,stadium,goal,cheer,whistle,foul,yellowCard,kick1,kick2,kick3,kick4,tackle}
+const recordings={tableImpact,xpBrick,xpLevelUp,xpRollover,notchImpact,nearGoal1,nearGoal2,blast,burnReady,challengeUnlock,keeperSave,post,nav,success,open,close,stadium,goal,cheer,whistle,foul,yellowCard,kick1,kick2,kick3,kick4,tackle}
 type Impact='post'|'bar'|'board'|'bounce'|'net'
 export type IntroVenue='oldFourthWard'|'midtown'|'candlerPark'|'cabbagetown'|'grantPark'|'westend'|'generic'
 type IntroCue='diamondMix'|'midtownMix'|'parkAmbience'|'parkSong'|'millCity'|'millBeat'|'train'|'introBeat'|'introTraffic'|'grantPark'|'kachunk'
@@ -37,6 +42,10 @@ export class MatchAudio {
  private ctx?:AudioContext
  private master?:GainNode
  private menuBus?:GainNode
+ private effectsBus?:GainNode
+ private celebrationBus?:GainNode
+ private challengeBus?:GainNode
+ private introBus?:GainNode
  private menuVoice?:AudioBufferSourceNode
  private bed?:GainNode
  private buffers=new Map<Sound,AudioBuffer>()
@@ -50,6 +59,7 @@ export class MatchAudio {
  muted=false
 
  constructor(){
+  onMixerChange(()=>this.sync())
   try{this.muted=localStorage.getItem('tbfc.arcade.muted')==='yes'}catch{}
  }
  unlock(){
@@ -59,6 +69,10 @@ export class MatchAudio {
    this.menuBus=ctx.createGain();this.menuBus.connect(ctx.destination)
    this.master=ctx.createGain();this.master.connect(ctx.destination)
    this.bed=ctx.createGain();this.bed.connect(this.master)
+   this.effectsBus=ctx.createGain();this.effectsBus.connect(this.master)
+   this.celebrationBus=ctx.createGain();this.celebrationBus.connect(this.master)
+   this.introBus=ctx.createGain();this.introBus.connect(this.master)
+   this.challengeBus=ctx.createGain();this.challengeBus.connect(ctx.destination)
    this.sync()
    for(const [key,url] of Object.entries(recordings)){
     void fetch(url).then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(buffer=>{
@@ -109,7 +123,7 @@ export class MatchAudio {
   const ctx=this.ctx,master=this.master
   if(!ctx||!master)return undefined
   const mix=ctx.createGain()
-  mix.connect(master)
+  mix.connect(this.introBus!)
   const sources=new Set<AudioBufferSourceNode>()
   let fading=false
   const cue=(key:IntroCue,volume:number,when=ctx.currentTime)=>{
@@ -178,11 +192,15 @@ export class MatchAudio {
  private sync(){
   if(!this.ctx)return
   const gain=this.master!.gain,now=this.ctx.currentTime
-  this.menuBus!.gain.setValueAtTime(this.muted?0:.48,now)
+  this.menuBus!.gain.setValueAtTime(this.muted?0:.48*audioLevel('menuVolume'),now)
+  this.effectsBus!.gain.setValueAtTime(audioLevel('gameplayVolume'),now)
+  this.celebrationBus!.gain.setValueAtTime(audioLevel('celebrationVolume'),now)
+  this.introBus!.gain.setValueAtTime(audioLevel('ambienceVolume'),now)
+  this.challengeBus!.gain.setValueAtTime(this.muted?0:.48*audioLevel('challengeVolume'),now)
   gain.cancelScheduledValues(now)
   if(this.stopped||this.muted)gain.setValueAtTime(0,now)
   else gain.setTargetAtTime(.83,now,.012)
-  this.bed!.gain.setTargetAtTime(this.finalWhistle?0:this.quiet?.09:.23,this.ctx.currentTime,.2)
+  this.bed!.gain.setTargetAtTime((this.finalWhistle?0:this.quiet?.09:.23)*audioLevel('ambienceVolume'),this.ctx.currentTime,.2)
  }
  finishMatch(){this.finalWhistle=true;this.sync()}
  restartMatch(){this.finalWhistle=false;this.sync()}
@@ -203,7 +221,7 @@ export class MatchAudio {
   if(!ctx||!buffer||ctx.state!=='running'||this.muted||this.stopped||this.voices.size>=12)return
   const src=ctx.createBufferSource(),level=ctx.createGain()
   src.buffer=buffer;src.playbackRate.value=rate;level.gain.value=gain
-  src.connect(level).connect(this.master!);this.voices.add(src)
+  src.connect(level).connect(key==='goal'||key==='cheer'?this.celebrationBus!:this.effectsBus!);this.voices.add(src)
   src.onended=()=>{this.voices.delete(src);src.disconnect();level.disconnect()}
   src.start()
  }
@@ -217,6 +235,28 @@ export class MatchAudio {
   source.buffer=buffer;source.connect(this.menuBus!)
   source.onended=()=>{source.disconnect();if(this.menuVoice===source)this.menuVoice=undefined}
   this.menuVoice=source;source.start()
+ }
+ xpFlame(kind: 'brick' | 'levelUp' | 'rollover'){
+  if(this.muted||document.hidden)return
+  this.unlock()
+  const ctx=this.ctx,buffer=this.buffers.get(kind==='brick'?'xpBrick':kind==='rollover'?'xpRollover':'xpLevelUp')
+  if(!ctx||!buffer||ctx.state!=='running')return
+  const source=ctx.createBufferSource(),level=ctx.createGain()
+  source.buffer=buffer;level.gain.value=kind==='brick'?.3:.65
+  source.connect(level).connect(this.menuBus!)
+  source.onended=()=>{source.disconnect();level.disconnect()}
+  source.start()
+ }
+ tableImpact(){
+  if(this.muted||document.hidden)return
+  this.unlock()
+  const ctx=this.ctx,buffer=this.buffers.get('tableImpact')
+  if(!ctx||!buffer||ctx.state!=='running')return
+  const source=ctx.createBufferSource(),level=ctx.createGain()
+  source.buffer=buffer;level.gain.value=.65
+  source.connect(level).connect(this.menuBus!)
+  source.onended=()=>{source.disconnect();level.disconnect()}
+  source.start()
  }
  notchImpact(){
   if(this.muted||document.hidden)return
@@ -240,7 +280,7 @@ export class MatchAudio {
   source.buffer=buffer
   // UI bus stays audible over paused/full-time screens and follows SFX mute.
   // Keep it separate from menuVoice so navigating does not cut off the fanfare.
-  source.connect(this.menuBus!)
+  source.connect(this.challengeBus!)
   let ended=false
   source.onended=()=>{ended=true;source.disconnect()}
   source.start()

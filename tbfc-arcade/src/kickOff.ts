@@ -1,3 +1,4 @@
+import { divisionLabel } from "./difficulty.ts";
 import { renderMarkup } from "./templates/renderMarkup";
 import { mountModeCarousel } from "./modeCarousel";
 import modeLegendTemplate from "./templates/street/mode-legend.html?raw";
@@ -237,7 +238,7 @@ export function selectGameMode(initial: GameMode = "classic") {
       {
         id: "snowpocalypse",
         title: "SNOWPOCALYPSE",
-        tag: "A completely snow-covered pitch, slippery physics, and messier tackles. Bring the bread and milk.",
+        tag: "A completely snow-covered field, slippery physics, and messier tackles. Bring the bread and milk.",
         image: snowpocalypseArt,
       },
 
@@ -378,7 +379,7 @@ export function customizeStreet(preferences: StreetPreferences) {
         .map((d) =>
           renderMarkup(difficultyOptionTemplate, {
             d: d,
-            slot02: d.toUpperCase(),
+            slot02: divisionLabel(d),
           }),
         )
         .join(""),

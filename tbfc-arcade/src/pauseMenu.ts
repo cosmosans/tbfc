@@ -1,3 +1,5 @@
+import {pauseSettings} from './pauseSettings'
+import type {MenuMusic} from './menuMusic'
 import {cameraButton, type CameraControl} from './matchCamera'
 import {renderMarkup} from './templates/renderMarkup'
 import pauseScoreTemplate from './templates/street/pause-score.html?raw'
@@ -9,7 +11,7 @@ import {menuDirection,menuPad} from './menuPad'
 import {hint,reveal} from './screenUI'
 
 type Choice='resume'|'squad'|'sides'|'simulate'|'watch'|'quit'|'sub-on'
-export function pauseMenu(home:Club,away:Club,goals:number[],period:number,seconds:number,canSub:boolean,canSim:boolean,canQuit:boolean,practice=false,playground?:WeatherPlayground,formatLabel?:string,clockLabel?:string,rulesSummary?:string[],canSides=false,camera?:CameraControl,canRequestSub=false,canRequestOn=false):Promise<Choice>{
+export function pauseMenu(home:Club,away:Club,goals:number[],period:number,seconds:number,canSub:boolean,canSim:boolean,canQuit:boolean,practice=false,playground?:WeatherPlayground,formatLabel?:string,clockLabel?:string,rulesSummary?:string[],canSides=false,camera?:CameraControl,canRequestSub=false,canRequestOn=false,music?:MenuMusic):Promise<Choice>{
  const dialog=document.createElement('dialog')
  dialog.className='career-whistle pause-menu';dialog.setAttribute('aria-label',practice?'Practice Paused':'Match Paused')
  const clock=clockLabel??Math.floor(seconds/60)+':'+String(Math.floor(seconds)%60).padStart(2,'0')
@@ -27,14 +29,15 @@ export function pauseMenu(home:Club,away:Club,goals:number[],period:number,secon
  document.body.append(dialog);dialog.showModal()
  const section=dialog.querySelector('section')!
  return new Promise(resolve=>{
-  let confirming=false,requesting=false,frame=0
+  let confirming=false,requesting=false,frame=0,settingsOpen=false
   const done=(choice:Choice)=>{cancelAnimationFrame(frame);dialog.close();dialog.remove();resolve(choice)}
   const button=(choice:string,text:string)=>`<button data-choice="${choice}">${text}</button>`
   function draw(){
    section.innerHTML=confirming?
     '<h3>Simulate Rest of Match?</h3><p>The AI will finish both teams’ remaining time. Your score and match events will count, and the final result will be saved before returning to Central.</p>'+button('simulate','Simulate Rest of Match'):
-    requesting?'<h3>Request Sub</h3><p>Your Burner will leave the pitch and a teammate will take their place. Watch From Sideline switches you straight into Spectator while the AI plays on, or you can simulate the remaining time. While watching, Pause → Y cycles cameras, including Spectator (LS walk, RS look).</p>'+button('watch','Watch From Sideline')+button('ask','Simulate Rest of Match'):
+    requesting?'<h3>Request Sub</h3><p>Your Burner will leave the field and a teammate will take their place. Watch From Sideline switches you straight into Spectator while the AI plays on, or you can simulate the remaining time. While watching, Pause → Y cycles cameras, including Spectator (LS walk, RS look).</p>'+button('watch','Watch From Sideline')+button('ask','Simulate Rest of Match'):
     (canQuit?button('quit',practice?'Quit Practice':'Quit Match'):'')+(canSim&&(!canRequestSub||canRequestOn)?button('ask','Simulate Rest of Match'):'')+(canSides?button('sides','Side Select'):'')+(canSub?button('squad','Manage Subs'):'')+(canRequestSub?button('request-sub','Request Sub'):'')
+   if(!confirming&&!requesting&&music)section.insertAdjacentHTML('beforeend','<button data-choice="settings" style="display:block;width:100%;border:2px solid #a46643;border-radius:0;padding:14px 24px;margin-top:12px;background:#231b16;color:#fff3df">SETTINGS</button>')
    if(playground && !confirming){
     const panel=document.createElement('fieldset')
     panel.className='weather-tuning'
@@ -82,6 +85,7 @@ export function pauseMenu(home:Club,away:Club,goals:number[],period:number,secon
   }
   function back(){if(confirming){confirming=false;draw()}else if(requesting){requesting=false;draw()}else done('resume')}
   section.onclick=e=>{const action=(e.target as Element).closest('button')?.dataset.choice
+   if(action==='settings'&&music){settingsOpen=true;void pauseSettings(music).finally(()=>{settingsOpen=false;previous=buttons();dir='';section.querySelector<HTMLButtonElement>('[data-choice=settings]')?.focus()});return}
    if(action==='request-sub'){if(canRequestOn)done('sub-on');else{requesting=true;draw()}}else if(action==='ask'){confirming=true;draw()}else if(action==='back')back();else if(action)done(action as Choice)
   }
   dialog.oncancel=e=>{e.preventDefault();back()}
@@ -108,6 +112,7 @@ export function pauseMenu(home:Club,away:Club,goals:number[],period:number,secon
   let previous=buttons(),dir=''
   function poll(){
    if(!dialog.isConnected)return
+   if(settingsOpen){frame=requestAnimationFrame(poll);return}
    const pad=menuPad(),pressed=buttons(pad),next=pad?menuDirection(pad):''
    if(next&&next!==dir){
     if(document.activeElement instanceof HTMLInputElement && (next==='l'||next==='r'))adjust(next==='l'?-1:1)

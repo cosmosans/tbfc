@@ -1,0 +1,404 @@
+[
+  {
+    "file": "tbfc-arcade/src/careerPhrases.ts",
+    "line": 8,
+    "before": "Got my boots in the car.",
+    "after": "Got my cleats in the car."
+  },
+  {
+    "file": "tbfc-arcade/src/careerPhrases.ts",
+    "line": 27,
+    "before": "Coming straight from work, boots and all.",
+    "after": "Coming straight from work, cleats and all."
+  },
+  {
+    "file": "tbfc-arcade/src/careerPhrases.ts",
+    "line": 43,
+    "before": "Boots tied, emotionally prepared.",
+    "after": "Cleats tied, emotionally prepared."
+  },
+  {
+    "file": "tbfc-arcade/src/careerPhrases.ts",
+    "line": 111,
+    "before": "Had to go back for my boots. Yes, both of them.",
+    "after": "Had to go back for my cleats. Yes, both of them."
+  },
+  {
+    "file": "tbfc-arcade/src/careerConversation.ts",
+    "line": 58,
+    "before": "      [\"Nearly wore a hole in my boots willing that one in.\", \"Between all of us I reckon we helped.\"],",
+    "after": "      [\"Nearly wore a hole in my cleats willing that one in.\", \"Pretty sure all that yelling helped.\"],"
+  },
+  {
+    "file": "tbfc-arcade/src/careerConversation.ts",
+    "line": 82,
+    "before": "      [\"Needed that one.\", \"Same. Been a long week outside of football.\"],\n      [\"Can we keep that feeling for next time?\", \"Packing it with the kits.\"],",
+    "after": "      [\"Needed that one.\", \"Same. Been a long week outside of soccer.\"],\n      [\"Can we keep that feeling for next time?\", \"Packing it with the jerseys.\"],"
+  },
+  {
+    "file": "tbfc-arcade/src/careerConversation.ts",
+    "line": 102,
+    "before": "      [`${n}, you keeping the match ball?`, \"After a hat trick? You can pry it out of my kit bag.\"],",
+    "after": "      [`${n}, you keeping the match ball?`, \"After a hat trick? You can pry it out of my soccer bag.\"],"
+  },
+  {
+    "file": "tbfc-arcade/src/careerConversation.ts",
+    "line": 122,
+    "before": "      [`I hope you enjoyed that one, ${n}.`, \"Been smiling about it since I got my boots off.\"],",
+    "after": "      [`I hope you enjoyed that one, ${n}.`, \"Been smiling about it since I got my cleats off.\"],"
+  },
+  {
+    "file": "tbfc-arcade/src/careerConversation.ts",
+    "line": 132,
+    "before": "        [`Before I forget, lovely ball, ${a}.`, \"Honestly just happy it got to you.\"],",
+    "after": "        [`Before I forget, great pass, ${a}.`, \"Honestly just happy it got to you.\"],"
+  },
+  {
+    "file": "tbfc-arcade/src/careerConversation.ts",
+    "line": 162,
+    "before": "      [`Anything to say about the booking, ${n}?`, \"My legal team says I'm just here to play football.\"],",
+    "after": "      [`Anything to say about the yellow card, ${n}?`, \"My legal team says I'm just here to play soccer.\"],"
+  },
+  {
+    "file": "tbfc-arcade/src/careerConversation.ts",
+    "line": 177,
+    "before": "      [\"When theirs hit the woodwork I forgot to breathe.\", \"Best sound on the pitch when it's their shot.\"],",
+    "after": "      [\"When theirs hit the woodwork I forgot to breathe.\", \"Best sound on the field when it's their shot.\"],"
+  },
+  {
+    "file": "tbfc-arcade/src/careerConversation.ts",
+    "line": 190,
+    "before": "      [\"Anyone up for food before we head home?\", \"Give me a sec to get these boots off.\"],",
+    "after": "      [\"Anyone up for food before we head home?\", \"Give me a sec to get these cleats off.\"],"
+  },
+  {
+    "file": "tbfc-arcade/src/careerConversation.ts",
+    "line": 198,
+    "before": "  say(pick([\"Someone remind me to take my kit out of the car.\", \"Off home. Good seeing everyone.\", \"Catch you Thursday.\", \"See you lot once my legs work again.\", \"Right. Water and a very long shower for me.\", \"I'll catch you lot outside.\", \"See you at training. Bring the good ball this time.\"]));",
+    "after": "  say(pick([\"Someone remind me to take my jersey out of the car.\", \"Heading home. Good seeing everyone.\", \"Catch you Thursday.\", \"See everybody once my legs work again.\", \"Right. Water and a very long shower for me.\", \"I'll catch y'all outside.\", \"See you at training. Bring the good ball this time.\"]));"
+  },
+  {
+    "file": "tbfc-arcade/src/careerMilestones.ts",
+    "line": 10,
+    "before": "    [\"Championship semifinal against {opponent}. Anyone else get butterflies reading that?\", \"Yep. Already packed my boots and it's not even matchday.\"],",
+    "after": "    [\"Championship semifinal against {opponent}. Anyone else get butterflies reading that?\", \"Yep. Already packed my cleats and it's not even matchday.\"],"
+  },
+  {
+    "file": "tbfc-arcade/src/careerMilestones.ts",
+    "line": 13,
+    "before": "    [\"Missed the top four. What's our next fixture?\", \"{opponent}. We've still got places to play for.\"],",
+    "after": "    [\"Missed the top four. Who do we play next?\", \"{opponent}. We've still got places to play for.\"],"
+  },
+  {
+    "file": "tbfc-arcade/src/careerMilestones.ts",
+    "line": 37,
+    "before": "    [\"Second place. Hard to see past that last whistle right now.\", \"I know. Still glad I got to play that final with you lot.\"],\n    [\"Anyone still at the pitch? Not quite ready to head home.\", \"By the gate. Let's walk out together.\"],",
+    "after": "    [\"Second place. Hard to see past that last whistle right now.\", \"I know. Still glad I got to play that final with everybody.\"],\n    [\"Anyone still at the field? Not quite ready to head home.\", \"By the gate. Let's walk out together.\"],"
+  },
+  {
+    "file": "tbfc-arcade/src/careerMilestones.ts",
+    "line": 45,
+    "before": "    [\"Last place. Looks like we're heading to {destination}.\", \"I'll still be there Thursday. Same boots, same people.\"],",
+    "after": "    [\"Last place. Looks like we're heading to {destination}.\", \"I'll still be there Thursday. Same cleats, same people.\"],"
+  },
+  {
+    "file": "tbfc-arcade/src/careerFeedbackBank.ts",
+    "line": 80,
+    "before": "      \"Your creativity was instrumental in opening up the opposition defence.\",",
+    "after": "      \"Your passing opened up their defense.\","
+  },
+  {
+    "file": "tbfc-arcade/src/careerFeedbackBank.ts",
+    "line": 113,
+    "before": "      \"Your creative contributions provided an important link between defence and attack.\",",
+    "after": "      \"You helped turn defensive stops into attacking chances.\","
+  },
+  {
+    "file": "tbfc-arcade/src/careerFeedbackBank.ts",
+    "line": 161,
+    "before": "      \"Your movement and work rate were excellent throughout your time on the pitch.\",",
+    "after": "      \"Your movement and work rate were excellent throughout your time on the field.\","
+  },
+  {
+    "file": "tbfc-arcade/src/careerFeedbackBank.ts",
+    "line": 353,
+    "before": "      \"The own goal was an unfortunate moment. When clearing near your goal, look for a route toward the touchline.\",",
+    "after": "      \"The own goal was an unfortunate moment. When clearing near your goal, look for a route toward the sideline.\","
+  },
+  {
+    "file": "tbfc-arcade/src/careerFeedbackBank.ts",
+    "line": 364,
+    "before": "      \"Increase your engagement by actively seeking the ball and supporting teammates in different areas of the pitch.\",",
+    "after": "      \"Look for the ball and give your teammates passing options around the field.\","
+  },
+  {
+    "file": "tbfc-arcade/src/careerFeedbackBank.ts",
+    "line": 366,
+    "before": "      \"Seek to understand your teammates' movements and intentions to better position yourself for involvement.\",",
+    "after": "      \"Watch your teammates' runs and move into space where you can help.\","
+  },
+  {
+    "file": "tbfc-arcade/src/careerFeedbackBank.ts",
+    "line": 397,
+    "before": "      \"This was a short appearance, so the Captain couldn't really make a firm judgement. Next time, look for an early simple pass to get involved.\",",
+    "after": "      \"This was a short appearance, so the Captain couldn't really make a firm judgment. Next time, look for an early simple pass to get involved.\","
+  },
+  {
+    "file": "tbfc-arcade/src/careerBiographies.ts",
+    "line": 9,
+    "before": "    text: \"Sean offers a link between defence and attack.\",",
+    "after": "    text: \"Sean offers a link between defense and attack.\","
+  },
+  {
+    "file": "tbfc-arcade/src/careerBiographies.ts",
+    "line": 59,
+    "before": "    text: \"Stubbs always looks to exploit space, and is just as likely to perfectlyset up one of his teammates as he is to score himself.\",",
+    "after": "    text: \"Stubbs always looks to exploit space, and is just as likely to perfectly set up one of his teammates as he is to score himself.\","
+  },
+  {
+    "file": "tbfc-arcade/src/careerBiographies.ts",
+    "line": 111,
+    "before": "            : `${name} offers a link between defence and attack.`,",
+    "after": "            : `${name} offers a link between defense and attack.`,"
+  },
+  {
+    "file": "tbfc-arcade/src/snapkickCaptions.ts",
+    "line": 17,
+    "before": "    'From Thursday night kickabouts to champions. Up the Burners!',",
+    "after": "    'From Thursday night kickabouts to champions. Let\\'s go, Burners!',"
+  },
+  {
+    "file": "tbfc-arcade/src/snapkickCaptions.ts",
+    "line": 21,
+    "before": "    'WE ARE GOING UP! What a season from this lot.', 'Another division conquered. Up the Burners!',",
+    "after": "    'WE ARE GOING UP! What a season from this lot.', 'Another division conquered. Let\\'s go, Burners!',"
+  },
+  {
+    "file": "tbfc-arcade/src/snapkickCaptions.ts",
+    "line": 28,
+    "before": "    'Right at the death! Absolutely brilliant.', 'Worth every stressful minute of that one.']},",
+    "after": "    'Right at the end! What a finish.', 'Worth every stressful minute of that one.']},"
+  },
+  {
+    "file": "tbfc-arcade/src/snapkickCaptions.ts",
+    "line": 33,
+    "before": "    \"Three brilliant goals from {player} tonight. Shame we couldn't get the result to match.\",",
+    "after": "    \"Three awesome goals from {player} tonight. Shame we couldn't get the result to match.\","
+  },
+  {
+    "file": "tbfc-arcade/src/snapkickCaptions.ts",
+    "line": 53,
+    "before": "    'Defending is apparently optional, but a win is a win.', 'Another completely normal Thursday night of football.',\n    'Plenty of goals. Questionable defending. Excellent entertainment.', 'That was a football match and a cardiovascular event.']},",
+    "after": "    'Defending is apparently optional, but a win is a win.', 'Another completely normal Thursday night of soccer.',\n    'Plenty of goals. Questionable defending. Excellent entertainment.', 'That was a soccer game and a cardiovascular event.']},"
+  },
+  {
+    "file": "tbfc-arcade/src/snapkickCaptions.ts",
+    "line": 56,
+    "before": "    'We scored {goals} goals and somehow still lost. Thursday football, ladies and gentlemen.',\n    'The attacking football was lovely. We should probably discuss the other end.',",
+    "after": "    'We scored {goals} goals and somehow still lost. Thursday soccer, everybody.',\n    'The offense looked great. We should probably discuss the other end.',"
+  },
+  {
+    "file": "tbfc-arcade/src/snapkickCaptions.ts",
+    "line": 63,
+    "before": "    'Lovely bit of football tonight. More of that please. 🔥', \"That's more like it, Burners.\",\n    'Good football, good company, a win. Lovely Thursday.', 'Everything clicked tonight. Up the Burners!',\n    'A very satisfying evening at the office. The office is a football pitch.', 'Same again next week, please.',",
+    "after": "    'Beautiful soccer tonight. More of that, please. 🔥', \"That's more like it, Burners.\",\n    'Good soccer, good company, a win. Pretty great Thursday.', 'Everything clicked tonight. Let\\'s go, Burners!',\n    'Productive night at the office. The office is a soccer field.', 'Same again next week, please.',"
+  },
+  {
+    "file": "tbfc-arcade/src/snapkickCaptions.ts",
+    "line": 67,
+    "before": "    'Some lovely football from this lot tonight.', 'Thursday nights done properly.']},",
+    "after": "    'This team played some great soccer tonight.', 'Thursday night done right.']},"
+  },
+  {
+    "file": "tbfc-arcade/src/snapkickCaptions.ts",
+    "line": 72,
+    "before": "    'The Burners got it done. Eventually.', 'A close one, and a lovely one to win.',",
+    "after": "    'The Burners got it done. Eventually.', 'A close one. Feels good to pull that off.',"
+  },
+  {
+    "file": "tbfc-arcade/src/snapkickCaptions.ts",
+    "line": 76,
+    "before": "    'Thursday night football builds character. Apparently.', 'Not the result we wanted. Still love this team.',\n    'Right. Moving swiftly on.', 'Some nights the football wins. Tonight was one of those.',",
+    "after": "    'Thursday night soccer builds character. Apparently.', 'Not the result we wanted. Still love this team.',\n    'Alright. On to the next one.', 'Sometimes the game gets the better of us. Tonight was one of those nights.',"
+  },
+  {
+    "file": "tbfc-arcade/src/loadingScreenData.json",
+    "line": 58,
+    "before": "      \"text\": \"Use crosses to create opportunities when the middle of the pitch is crowded.\",",
+    "after": "      \"text\": \"Use crosses to create opportunities when the middle of the field is crowded.\","
+  },
+  {
+    "file": "tbfc-arcade/src/loadingScreenData.json",
+    "line": 198,
+    "before": "      \"text\": \"Use the width of the pitch to stretch compact defenses.\",",
+    "after": "      \"text\": \"Use the width of the field to stretch compact defenses.\","
+  },
+  {
+    "file": "tbfc-arcade/src/loadingScreenData.json",
+    "line": 293,
+    "before": "      \"text\": \"Different weather conditions can change how a familiar pitch feels.\",",
+    "after": "      \"text\": \"Different weather conditions can change how a familiar field feels.\","
+  },
+  {
+    "file": "tbfc-arcade/src/loadingScreenData.json",
+    "line": 303,
+    "before": "      \"text\": \"Try your favorite pitch at a different time of day.\",",
+    "after": "      \"text\": \"Try your favorite field at a different time of day.\","
+  },
+  {
+    "file": "tbfc-arcade/src/tutorial/script.json",
+    "line": 5,
+    "before": "    \"description\": \"José, Jeremy, and Chris are at the park, and there’s room for one more. Step onto the pitch, stretch your legs, and find a camera view that feels like home.\",\n    \"prompt\": \"Move with {move}. Explore the pitch.\",",
+    "after": "    \"description\": \"José, Jeremy, and Chris are at the park, and there’s room for one more. Step onto the field, stretch your legs, and find a camera view that feels like home.\",\n    \"prompt\": \"Move with {move}. Explore the field.\","
+  },
+  {
+    "file": "tbfc-arcade/src/tutorial/script.json",
+    "line": 45,
+    "before": "    \"instructions\": [\"Move with {move}.\", \"Explore the pitch.\"]",
+    "after": "    \"instructions\": [\"Move with {move}.\", \"Explore the field.\"]"
+  },
+  {
+    "file": "tbfc-arcade/src/tutorial/script.json",
+    "line": 314,
+    "before": "    \"description\": \"Meghan reckons the best route past a defender might be over their head. Pam’s already calling for the ball, so send a lofted pass her way and give her time to get underneath it.\",\n    \"prompt\": \"Hold and release {cross} for a lofted pass. Aim across the pitch with {move}.\",",
+    "after": "    \"description\": \"Meghan thinks the best route past a defender might be over their head. Pam’s already calling for the ball, so send a lofted pass her way and give her time to get underneath it.\",\n    \"prompt\": \"Hold and release {cross} for a lofted pass. Aim across the field with {move}.\","
+  },
+  {
+    "file": "tbfc-arcade/src/changeLog.html",
+    "line": 32,
+    "before": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--visuals\">VISUALS</span><span class=\"change-tag change-tag--ui\">UI</span></span> Shared match cards now use team-colored sides with light team names, a light score panel, and a matching 2px outer border across fixtures and results.</li>",
+    "after": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--visuals\">VISUALS</span><span class=\"change-tag change-tag--ui\">UI</span></span> Shared match cards now use team-colored sides with light team names, a light score panel, and a matching 2px outer border across games and results.</li>"
+  },
+  {
+    "file": "tbfc-arcade/src/changeLog.html",
+    "line": 38,
+    "before": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--mechanic-tweak\">MECHANIC TWEAK</span><span class=\"change-tag change-tag--ui\">UI</span></span> After a match, the Career Hub opens on Friday morning of the next fixture week. Select individual calendar days through Thursday or use Advance Week to reach matchday, while keeping the completed match report and rewards. Season-ending matches retain the season wrap-up flow.</li>",
+    "after": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--mechanic-tweak\">MECHANIC TWEAK</span><span class=\"change-tag change-tag--ui\">UI</span></span> After a match, the Career Hub opens on Friday morning of the next game week. Select individual calendar days through Thursday or use Advance Week to reach matchday, while keeping the completed match report and rewards. Season-ending matches retain the season wrap-up flow.</li>"
+  },
+  {
+    "file": "tbfc-arcade/src/changeLog.html",
+    "line": 49,
+    "before": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--bug-fix\">BUG FIX</span><span class=\"change-tag change-tag--mechanic-tweak\">MECHANIC TWEAK</span></span> <strong>Career lineups now respect player positions instead of filling the pitch in random order.</strong> Weekly attendance still varies, but starters are selected using each Burner’s first, second, and third position preferences while preserving the coed minimum. Every week includes an available goalkeeper, chosen in priority order: Sean, José, Spencer, then Mandy; your Player Career Burner remains an outfielder. Formation changes rearrange the current starters using equivalent pitch positions, and listed backup positions no longer incur out-of-position penalties. Newly generated weeks use the improved selection logic.</li>\n      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--feature\">FEATURE</span><span class=\"change-tag change-tag--mechanic-tweak\">MECHANIC TWEAK</span></span> <strong>Player Career development is earned on the pitch: the XP shop is gone.</strong> Build Passing, Pace, Tackling, Finishing, Dribbling, and Stamina through your human-controlled performances. Each attribute can earn one Notch for a good match or two for a great match; eight Notches increase it by one point, with progress carried forward and attributes capped at 99. Several attributes can develop in the same fixture. Segmented progress bars show your next upgrade, while XP advances levels and honorary Career Titles without buying ability. New player careers begin in BEGINNER’S LEAGUE with reduced starting attributes. Individual match reports add available statistics, position-aware ratings, performance feedback, and a personal event timeline; 4½ stars or above earns the Player of the Match label. Fully simulated play does not earn attribute Notches. Completion XP requires reaching full time without simulating the remainder; watching after a substitution still counts. Progression and roster balance are being playtested.</li>\n      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--feature\">FEATURE</span><span class=\"change-tag change-tag--visuals\">VISUALS</span></span> <strong>Watch from the touchline after requesting a sub in Player Career.</strong> When playing as your Burner, choose Request Sub, then Watch From Sideline to make the substitution and automatically enter the first-person Spectator camera while the AI controls TBFC. Use LS to walk around the outside of the pitch and RS to look; the touchlines and end lines keep you off the field. Pause → Y still cycles the other match cameras, with Spectator available only while watching after your requested substitution. Returning to play restores your previous camera and removes Spectator from the list. Simulate Rest of Match remains available if you prefer to jump to the result.</li>",
+    "after": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--bug-fix\">BUG FIX</span><span class=\"change-tag change-tag--mechanic-tweak\">MECHANIC TWEAK</span></span> <strong>Career lineups now respect player positions instead of filling the field in random order.</strong> Weekly attendance still varies, but starters are selected using each Burner’s first, second, and third position preferences while preserving the coed minimum. Every week includes an available goalkeeper, chosen in priority order: Sean, José, Spencer, then Mandy; your Player Career Burner remains an outfielder. Formation changes rearrange the current starters using equivalent field positions, and listed backup positions no longer incur out-of-position penalties. Newly generated weeks use the improved selection logic.</li>\n      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--feature\">FEATURE</span><span class=\"change-tag change-tag--mechanic-tweak\">MECHANIC TWEAK</span></span> <strong>Player Career development is earned on the field: the XP shop is gone.</strong> Build Passing, Pace, Tackling, Finishing, Dribbling, and Stamina through your human-controlled performances. Each attribute can earn one Notch for a good match or two for a great match; eight Notches increase it by one point, with progress carried forward and attributes capped at 99. Several attributes can develop in the same game. Segmented progress bars show your next upgrade, while XP advances levels and honorary Career Titles without buying ability. New player careers begin in BEGINNER’S LEAGUE with reduced starting attributes. Individual match reports add available statistics, position-aware ratings, performance feedback, and a personal event timeline; 4½ stars or above earns the Player of the Match label. Fully simulated play does not earn attribute Notches. Completion XP requires reaching full time without simulating the remainder; watching after a substitution still counts. Progression and roster balance are being playtested.</li>\n      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--feature\">FEATURE</span><span class=\"change-tag change-tag--visuals\">VISUALS</span></span> <strong>Watch from the sideline after requesting a sub in Player Career.</strong> When playing as your Burner, choose Request Sub, then Watch From Sideline to make the substitution and automatically enter the first-person Spectator camera while the AI controls TBFC. Use LS to walk around the outside of the field and RS to look; the sidelines and end lines keep you off the field. Pause → Y still cycles the other match cameras, with Spectator available only while watching after your requested substitution. Returning to play restores your previous camera and removes Spectator from the list. Simulate Rest of Match remains available if you prefer to jump to the result.</li>"
+  },
+  {
+    "file": "tbfc-arcade/src/changeLog.html",
+    "line": 54,
+    "before": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--feature\">FEATURE</span><span class=\"change-tag change-tag--ui\">UI</span></span> <strong>Career Mode expands with two ways to build your legacy: Player Career and Manager Career.</strong> In Player Career, choose your Burner, develop their attributes through performances, and track their individual career statistics. Before each match, choose to control your Burner exclusively, play as the entire team, or simulate the result. When playing as your Burner, Request Sub lets you leave the pitch and watch or simulate the rest of the match, with the team handling the replacement and lineup adjustments. In Manager Career, take charge of Turf Burners FC, choose your formation and lineup, control the full squad, and use Manage Subs during matches as you pursue trophies and promotion across multiple seasons. New Career introduces a larger player selection grid, animated player previews, and clearer season settings, while match play options open in a dialog over the Career hub.</li>",
+    "after": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--feature\">FEATURE</span><span class=\"change-tag change-tag--ui\">UI</span></span> <strong>Career Mode expands with two ways to build your legacy: Player Career and Manager Career.</strong> In Player Career, choose your Burner, develop their attributes through performances, and track their individual career statistics. Before each match, choose to control your Burner exclusively, play as the entire team, or simulate the result. When playing as your Burner, Request Sub lets you leave the field and watch or simulate the rest of the match, with the team handling the replacement and lineup adjustments. In Manager Career, take charge of Turf Burners FC, choose your formation and lineup, control the full squad, and use Manage Subs during matches as you pursue trophies and promotion across multiple seasons. New Career introduces a larger player selection grid, animated player previews, and clearer season settings, while match play options open in a dialog over the Career hub.</li>"
+  },
+  {
+    "file": "tbfc-arcade/src/changeLog.html",
+    "line": 91,
+    "before": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--visuals\">VISUALS</span></span> Nadia has a full primary-kit reskin with refreshed idle, running, kicking, headers, tackles, reactions, and goal celebrations.</li>",
+    "after": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--visuals\">VISUALS</span></span> Nadia has a full primary-uniform reskin with refreshed idle, running, kicking, headers, tackles, reactions, and goal celebrations.</li>"
+  },
+  {
+    "file": "tbfc-arcade/src/changeLog.html",
+    "line": 118,
+    "before": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--ui\">UI</span></span> The lineup screen now shows Women on Field beside Bench below the pitch, with matching headings and counts at a consistent size.</li>",
+    "after": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--ui\">UI</span></span> The lineup screen now shows Women on Field beside Bench below the field, with matching headings and counts at a consistent size.</li>"
+  },
+  {
+    "file": "tbfc-arcade/src/changeLog.html",
+    "line": 136,
+    "before": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--feature\">FEATURE</span><span class=\"change-tag change-tag--mechanic-tweak\">MECHANIC TWEAK</span></span> SURVIVAL joins Kick Off with its own illustrated card and the familiar timed 7v7 rules at all six regular stadiums. Every goal costs the team awarded the point one randomly chosen active outfield player—even on an own goal. The reveal comes after the celebration and replay, then the remaining teammates regroup for kickoff. Each side can lose up to four players, while its goalkeeper and at least two outfield players stay on the pitch. A new strip below the score shows both teams’ remaining players at a glance. Eliminations carry through halftime, the results recap who was lost and when, and Rematch brings both full squads back. Score a goal. Lose a teammate. Winning has consequences.</li>",
+    "after": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--feature\">FEATURE</span><span class=\"change-tag change-tag--mechanic-tweak\">MECHANIC TWEAK</span></span> SURVIVAL joins Kick Off with its own illustrated card and the familiar timed 7v7 rules at all six regular stadiums. Every goal costs the team awarded the point one randomly chosen active outfield player—even on an own goal. The reveal comes after the celebration and replay, then the remaining teammates regroup for kickoff. Each side can lose up to four players, while its goalkeeper and at least two outfield players stay on the field. A new strip below the score shows both teams’ remaining players at a glance. Eliminations carry through halftime, the results recap who was lost and when, and Rematch brings both full squads back. Score a goal. Lose a teammate. Winning has consequences.</li>"
+  },
+  {
+    "file": "tbfc-arcade/src/changeLog.html",
+    "line": 142,
+    "before": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--feature\">FEATURE</span><span class=\"change-tag change-tag--visuals\">VISUALS</span></span> INFERNO joins Kick Off as a classic 7v7 match with unlimited Burn for both teams. Every player starts on fire, Burn shots stay ready after goals and restarts, and a subtle orange glow marks players on the pitch. The usual match rules, stadiums, weather, saves, and replays still apply.</li>",
+    "after": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--feature\">FEATURE</span><span class=\"change-tag change-tag--visuals\">VISUALS</span></span> INFERNO joins Kick Off as a classic 7v7 match with unlimited Burn for both teams. Every player starts on fire, Burn shots stay ready after goals and restarts, and a subtle orange glow marks players on the field. The usual match rules, stadiums, weather, saves, and replays still apply.</li>"
+  },
+  {
+    "file": "tbfc-arcade/src/changeLog.html",
+    "line": 145,
+    "before": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--environments\">ENVIRONMENTS</span><span class=\"change-tag change-tag--visuals\">VISUALS</span></span> The Gulch has refreshed concrete, weathered metal, wood, and gym-tile court materials. Court colour choices now tint the tiles while preserving their seams and surface finish.</li>",
+    "after": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--environments\">ENVIRONMENTS</span><span class=\"change-tag change-tag--visuals\">VISUALS</span></span> The Gulch has refreshed concrete, weathered metal, wood, and gym-tile court materials. Court color choices now tint the tiles while preserving their seams and surface finish.</li>"
+  },
+  {
+    "file": "tbfc-arcade/src/changeLog.html",
+    "line": 147,
+    "before": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--feature\">FEATURE</span><span class=\"change-tag change-tag--mechanic-tweak\">MECHANIC TWEAK</span></span> LONG RANGE joins Kick Off as a 7v7 mode where goals struck from outside the dotted scoring box earn two points. The line appears at both ends of the pitch, long shots have more bite, and open shooters get more attention from the AI. Land a two-point goal for a DOUBLE POINTS! celebration.</li>\n      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--feature\">FEATURE</span><span class=\"change-tag change-tag--environments\">ENVIRONMENTS</span></span> SNOWPOCALYPSE brings extreme winter 7v7 to Kick Off, with a fully snow-covered pitch, slippery movement, faster ball travel, longer slide tackles and a bright orange ball. Snow now also builds across surrounding outdoor ground, rooftops and treetops, with softer edges and a gradual fade into the distance—even in regular snowy matches. Atlanta shuts down. Football doesn't.</li>",
+    "after": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--feature\">FEATURE</span><span class=\"change-tag change-tag--mechanic-tweak\">MECHANIC TWEAK</span></span> LONG RANGE joins Kick Off as a 7v7 mode where goals struck from outside the dotted scoring box earn two points. The line appears at both ends of the field, long shots have more bite, and open shooters get more attention from the AI. Land a two-point goal for a DOUBLE POINTS! celebration.</li>\n      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--feature\">FEATURE</span><span class=\"change-tag change-tag--environments\">ENVIRONMENTS</span></span> SNOWPOCALYPSE brings extreme winter 7v7 to Kick Off, with a fully snow-covered field, slippery movement, faster ball travel, longer slide tackles and a bright orange ball. Snow now also builds across surrounding outdoor ground, rooftops and treetops, with softer edges and a gradual fade into the distance—even in regular snowy matches. Atlanta shuts down. Soccer doesn't.</li>"
+  },
+  {
+    "file": "tbfc-arcade/src/changeLog.html",
+    "line": 178,
+    "before": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--environments\">ENVIRONMENTS</span><span class=\"change-tag change-tag--visuals\">VISUALS</span></span> West End’s turf now has a consistent texture across the pitch and less glare under the station lights.</li>\n      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--mechanic-tweak\">MECHANIC TWEAK</span><span class=\"change-tag change-tag--environments\">ENVIRONMENTS</span></span> Outdoor matches now play differently in Rain and Snow. Rain slows the ball by 30% across the pitch, and three randomly placed puddles take 90% of its speed per second. In Snow, frost builds to full cover over 20 match minutes. Players and the ball leave tracks, ground friction drops by 10%, and the bright orange ball stays visible even in the keeper’s hands.</li>",
+    "after": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--environments\">ENVIRONMENTS</span><span class=\"change-tag change-tag--visuals\">VISUALS</span></span> West End’s turf now has a consistent texture across the field and less glare under the station lights.</li>\n      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--mechanic-tweak\">MECHANIC TWEAK</span><span class=\"change-tag change-tag--environments\">ENVIRONMENTS</span></span> Outdoor matches now play differently in Rain and Snow. Rain slows the ball by 30% across the field, and three randomly placed puddles take 90% of its speed per second. In Snow, frost builds to full cover over 20 match minutes. Players and the ball leave tracks, ground friction drops by 10%, and the bright orange ball stays visible even in the keeper’s hands.</li>"
+  },
+  {
+    "file": "tbfc-arcade/src/changeLog.html",
+    "line": 186,
+    "before": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--bug-fix\">BUG FIX</span></span> Fixed the Goal Dancers women’s running goal celebration so players keep their normal size in both kits.</li>",
+    "after": "      <li><span class=\"change-tags\"><span class=\"change-tag change-tag--bug-fix\">BUG FIX</span></span> Fixed the Goal Dancers women’s running goal celebration so players keep their normal size in both uniforms.</li>"
+  },
+  {
+    "file": "tbfc-arcade/src/changeLog.html",
+    "line": 200,
+    "before": "        on the way up to Midtown’s rooftop pitch.",
+    "after": "        on the way up to Midtown’s rooftop field."
+  },
+  {
+    "file": "tbfc-arcade/src/achievements/seed.json",
+    "line": 1221,
+    "before": "    \"condition\": \"Play your first season fixture.\",",
+    "after": "    \"condition\": \"Play your first season game.\","
+  },
+  {
+    "file": "tbfc-arcade/src/achievements/seed.json",
+    "line": 1646,
+    "before": "    \"condition\": \"Play on all 6 Classic pitches.\",",
+    "after": "    \"condition\": \"Play on all 6 Classic fields.\","
+  },
+  {
+    "file": "tbfc-arcade/src/mainMenu.ts",
+    "line": 63,
+    "before": "    [\"kick\", \"Kick Off\", \"Your pitch. Your rules.\"],",
+    "after": "    [\"kick\", \"Kick Off\", \"Your field. Your rules.\"],"
+  },
+  {
+    "file": "tbfc-arcade/src/kickOff.ts",
+    "line": 241,
+    "before": "        tag: \"A completely snow-covered pitch, slippery physics, and messier tackles. Bring the bread and milk.\",",
+    "after": "        tag: \"A completely snow-covered field, slippery physics, and messier tackles. Bring the bread and milk.\","
+  },
+  {
+    "file": "tbfc-arcade/src/pauseMenu.ts",
+    "line": 38,
+    "before": "    requesting?'<h3>Request Sub</h3><p>Your Burner will leave the pitch and a teammate will take their place. Watch From Sideline switches you straight into Spectator while the AI plays on, or you can simulate the remaining time. While watching, Pause → Y cycles cameras, including Spectator (LS walk, RS look).</p>'+button('watch','Watch From Sideline')+button('ask','Simulate Rest of Match'):",
+    "after": "    requesting?'<h3>Request Sub</h3><p>Your Burner will leave the field and a teammate will take their place. Watch From Sideline switches you straight into Spectator while the AI plays on, or you can simulate the remaining time. While watching, Pause → Y cycles cameras, including Spectator (LS walk, RS look).</p>'+button('watch','Watch From Sideline')+button('ask','Simulate Rest of Match'):"
+  },
+  {
+    "file": "tbfc-arcade/src/houseRulesUI.ts",
+    "line": 41,
+    "before": "    summary: \"An icy pitch with every player on fire.\",",
+    "after": "    summary: \"An icy field with every player on fire.\","
+  },
+  {
+    "file": "tbfc-arcade/src/houseRulesUI.ts",
+    "line": 184,
+    "before": "            \"Changes on-pitch action, not menu speed.\",",
+    "after": "            \"Changes on-field action, not menu speed.\","
+  },
+  {
+    "file": "tbfc-arcade/src/careerSeason.ts",
+    "line": 617,
+    "before": "    throw Error(\"This fixture is already settled or is not due.\");",
+    "after": "    throw Error(\"This game is already settled or is not due.\");"
+  },
+  {
+    "file": "tbfc-arcade/src/careerSeason.ts",
+    "line": 831,
+    "before": "    throw Error(\"Finish this fixture first.\");",
+    "after": "    throw Error(\"Finish this game first.\");"
+  },
+  {
+    "file": "tbfc-arcade/src/careerHub.ts",
+    "line": 1384,
+    "before": "        ? `<div class=\"cr-relegation-pitch\" role=\"img\" aria-label=\"${s.player} lying on the pitch\"><div class=\"cr-relegation-turf\"></div><span><img src=\"${fall}\" alt=\"\"></span></div>`",
+    "after": "        ? `<div class=\"cr-relegation-pitch\" role=\"img\" aria-label=\"${s.player} lying on the field\"><div class=\"cr-relegation-turf\"></div><span><img src=\"${fall}\" alt=\"\"></span></div>`"
+  }
+]

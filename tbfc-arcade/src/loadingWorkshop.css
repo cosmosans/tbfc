@@ -1,10 +1,10 @@
-body #main-menu[data-screen="loadingWorkshop"] {
+body #main-menu:is([data-screen="loadingWorkshop"], [data-screen="menuPhotoWorkshop"]) {
   display: block;
   background: #10151d;
   overflow: auto;
   font-family: system-ui, sans-serif;
 }
-#main-menu[data-screen="loadingWorkshop"] .menu-shell {
+#main-menu:is([data-screen="loadingWorkshop"], [data-screen="menuPhotoWorkshop"]) .menu-shell {
   width: 100%;
   max-width: 1440px;
   padding: 30px;
@@ -240,7 +240,7 @@ body #main-menu[data-screen="loadingWorkshop"] {
   max-width: 420px;
 }
 @media (max-width: 700px) {
-  #main-menu[data-screen="loadingWorkshop"] .menu-shell {
+  #main-menu:is([data-screen="loadingWorkshop"], [data-screen="menuPhotoWorkshop"]) .menu-shell {
     padding: 18px;
   }
   .workshop-header {

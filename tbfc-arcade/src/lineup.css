@@ -354,6 +354,40 @@
 .lu-confirm::backdrop {
   background: #060606dd;
 }
+#lineup .lu-sim-confirm {
+  width: min(900px, 90vw);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: auto;
+}
+#lineup .lu-sim-confirm::backdrop {
+  background: rgb(0 0 0 / 62%);
+}
+#lineup .lu-sim-confirm > section {
+  padding: clamp(20px, 2.5vw, 40px);
+  border: 2px solid var(--burner-orange, #ed5b23);
+  background: rgb(0 0 0 / 92%);
+  text-align: center;
+}
+#lineup .lu-sim-confirm h2 {
+  margin: 0 0 24px;
+  color: var(--burner-orange, #ed5b23);
+  font-size: clamp(28px, 3.5vw, 40px);
+}
+#lineup .lu-sim-confirm p {
+  margin: 0;
+  color: #ceb79e;
+  font-size: clamp(16px, 1.3vw, 22px);
+}
+#lineup .lu-sim-confirm > .controller-legend {
+  margin: 20px auto 0;
+  padding: 0;
+  gap: 18px;
+}
 .lu-confirm > div {
   display: flex;
   gap: 10px;
@@ -976,4 +1010,11 @@
 }
 .lu-settings .controller-legend button {
   flex: none;
+}
+
+.lu-settings fieldset div:has([data-setting="difficulty"]) { flex-wrap: wrap; }
+.lu-settings button[data-setting="difficulty"] {
+  flex: 1 0 max-content;
+  white-space: nowrap;
+  font-size: clamp(14px, 1.1vw, 19px);
 }

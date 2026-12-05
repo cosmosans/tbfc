@@ -463,3 +463,11 @@
   font-size: 36px;
 }
 
+
+/* Division names stay intact; wrap whole choices when the panel is narrow. */
+.ko-settings .ko-options:has([data-difficulty]) { flex-wrap: wrap; }
+.ko-settings .ko-options button[data-difficulty] {
+  flex: 1 0 max-content;
+  white-space: nowrap;
+  font-size: clamp(14px, 1.1vw, 19px);
+}

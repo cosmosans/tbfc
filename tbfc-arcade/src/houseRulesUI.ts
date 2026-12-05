@@ -38,7 +38,7 @@ const presetLooks = [
   {
     icon: frozenIcon,
     tone: "frozen",
-    summary: "An icy pitch with every player on fire.",
+    summary: "An icy field with every player on fire.",
   },
   {
     icon: lunarIcon,
@@ -181,7 +181,7 @@ export function houseBuilder(
           field(
             "speed",
             "Gameplay speed",
-            "Changes on-pitch action, not menu speed.",
+            "Changes on-field action, not menu speed.",
           ) +
           field(
             "traction",

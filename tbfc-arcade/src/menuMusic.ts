@@ -1,3 +1,4 @@
+import { audioLevel, onMixerChange } from './audioMixer';
 import startClick from "./audio/start-click.mp3?url";
 import breakTrack from "./audio/half-full-time.mp3?url";
 
@@ -33,6 +34,9 @@ export function createMusicCue(
   const player = new Audio();
   player.preload = "none";
   const volume = 0.36;
+  let level = volume;
+  const applyVolume = () => { player.volume = level * audioLevel('musicVolume'); };
+  const unsubscribeMixer = onMixerChange(applyVolume);
   let active = false,
     animation = 0,
     index: number | null = null,
@@ -60,11 +64,11 @@ export function createMusicCue(
   }
   function fade(to: number, ms: number, done?: () => void) {
     cancelAnimationFrame(animation);
-    const from = player.volume,
+    const from = level,
       start = performance.now();
     function step() {
       const t = ms > 0 ? Math.min(1, (performance.now() - start) / ms) : 1;
-      player.volume = from + (to - from) * t;
+      level = from + (to - from) * t; applyVolume();
       if (t < 1) animation = requestAnimationFrame(step);
       else done?.();
     }
@@ -85,7 +89,7 @@ export function createMusicCue(
       if (bookmark && savedTrack >= 0 && Number.isFinite(bookmark.time))
         player.currentTime = bookmark.time;
       bookmark = undefined;
-      player.volume = fadeInMs ? 0 : volume;
+      level = fadeInMs ? 0 : volume; applyVolume();
     }
     if (player.paused) {
       const attemptedIndex = index;
@@ -133,6 +137,7 @@ export function createMusicCue(
       active = false;
       fade(0, player.paused ? 0 : fadeOutMs, () => {
         player.pause();
+        unsubscribeMixer();
         player.removeAttribute("src");
         player.load();
         index = null;
@@ -167,7 +172,10 @@ export function startMenuMusic(
   let breakFade = 0;
   const cue = new Audio(startClick);
   cue.preload = "auto";
-  cue.volume = 0.6;
+  const applyMixer = () => { cue.volume = .6 * audioLevel('menuVolume'); breakPlayer.volume = .36 * audioLevel('musicVolume'); };
+  const removeMixer = onMixerChange(applyMixer);
+  window.addEventListener('pagehide',removeMixer,{once:true});
+  applyMixer();
   cue.muted = !soundEnabled;
 
   function play() {
@@ -229,7 +237,7 @@ export function startMenuMusic(
       breakActive = true;
       cancelAnimationFrame(breakFade);
       breakPlayer.currentTime = 0;
-      breakPlayer.volume = 0.36;
+      breakPlayer.volume = 0.36 * audioLevel('musicVolume');
       play();
     },
     carryOver() {

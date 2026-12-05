@@ -4,7 +4,7 @@
   "results": [
     {
       "name": "José",
-      "division": "beginners",
+      "division": "beginnerLeague",
       "stock": {
         "Passing": 93,
         "Pace": 82,
@@ -51,7 +51,7 @@
     },
     {
       "name": "Meghan",
-      "division": "beginners",
+      "division": "beginnerLeague",
       "stock": {
         "Passing": 83,
         "Pace": 83,
@@ -98,7 +98,7 @@
     },
     {
       "name": "Jeremy",
-      "division": "beginners",
+      "division": "beginnerLeague",
       "stock": {
         "Passing": 83,
         "Pace": 79,
@@ -145,7 +145,7 @@
     },
     {
       "name": "Chris",
-      "division": "beginners",
+      "division": "beginnerLeague",
       "stock": {
         "Passing": 80,
         "Pace": 89,
@@ -192,7 +192,7 @@
     },
     {
       "name": "Jan",
-      "division": "beginners",
+      "division": "beginnerLeague",
       "stock": {
         "Passing": 79,
         "Pace": 73,
@@ -239,7 +239,7 @@
     },
     {
       "name": "José",
-      "division": "d6",
+      "division": "liga404",
       "stock": {
         "Passing": 93,
         "Pace": 82,
@@ -286,7 +286,7 @@
     },
     {
       "name": "Meghan",
-      "division": "d6",
+      "division": "liga404",
       "stock": {
         "Passing": 83,
         "Pace": 83,
@@ -333,7 +333,7 @@
     },
     {
       "name": "Jeremy",
-      "division": "d6",
+      "division": "liga404",
       "stock": {
         "Passing": 83,
         "Pace": 79,
@@ -380,7 +380,7 @@
     },
     {
       "name": "Chris",
-      "division": "d6",
+      "division": "liga404",
       "stock": {
         "Passing": 80,
         "Pace": 89,
@@ -427,7 +427,7 @@
     },
     {
       "name": "Jan",
-      "division": "d6",
+      "division": "liga404",
       "stock": {
         "Passing": 79,
         "Pace": 73,
@@ -474,7 +474,7 @@
     },
     {
       "name": "José",
-      "division": "d5",
+      "division": "terminusPremier",
       "stock": {
         "Passing": 93,
         "Pace": 82,
@@ -521,7 +521,7 @@
     },
     {
       "name": "Meghan",
-      "division": "d5",
+      "division": "terminusPremier",
       "stock": {
         "Passing": 83,
         "Pace": 83,
@@ -568,7 +568,7 @@
     },
     {
       "name": "Jeremy",
-      "division": "d5",
+      "division": "terminusPremier",
       "stock": {
         "Passing": 83,
         "Pace": 79,
@@ -615,7 +615,7 @@
     },
     {
       "name": "Chris",
-      "division": "d5",
+      "division": "terminusPremier",
       "stock": {
         "Passing": 80,
         "Pace": 89,
@@ -662,7 +662,7 @@
     },
     {
       "name": "Jan",
-      "division": "d5",
+      "division": "terminusPremier",
       "stock": {
         "Passing": 79,
         "Pace": 73,

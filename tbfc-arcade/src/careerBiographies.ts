@@ -6,7 +6,7 @@ const authored: Record<
   // Sean
   "tbfc:1": {
     archetype: "Shot Stopper",
-    text: "Sean offers a link between defence and attack.",
+    text: "Sean offers a link between defense and attack.",
     tags: ["Versatile", "Supportive"],
   },
   "tbfc:3": {
@@ -56,7 +56,7 @@ const authored: Record<
   },
   "tbfc:12": {
     archetype: "All-Rounder",
-    text: "Stubbs always looks to exploit space, and is just as likely to perfectlyset up one of his teammates as he is to score himself.",
+    text: "Stubbs always looks to exploit space, and is just as likely to perfectly set up one of his teammates as he is to score himself.",
     tags: ["High IQ", "Energetic", "Team-Minded"],
   },
 
@@ -108,7 +108,7 @@ export function careerBiography(name: string) {
           ? `${name} offers a defensive option, looking to win possession and find the next pass.`
           : role === "Attacker"
             ? `${name} offers an attacking option, looking for space and chances around goal.`
-            : `${name} offers a link between defence and attack.`,
+            : `${name} offers a link between defense and attack.`,
       tags:
         role === "Defender"
           ? ["Defensive", "Supportive"]

@@ -1,3 +1,6 @@
+import { setting } from './settingsService';
+import { installRenderModes } from "./renderModeManager";
+import { retainCareerHighlights, clearCareerHighlights } from "./careerHighlightSession";
 import { loadingOverlay } from "./loading";
 import {burnerFormationRoles} from './burnerPositions.ts';
 import {isLocalChallengePreview} from "./achievements/ui";
@@ -169,7 +172,7 @@ import {
   opponent,
   type Report,
 } from "./careerSeason";
-import { saveSlot } from "./careerStore";
+import { saveSlot, loadSlot } from "./careerStore";
 import { createBurningBall } from "./burningBall";
 import { outOfPosition } from "./lineupRoles";
 import { pairRating } from "./lineupChemistry";
@@ -251,6 +254,7 @@ import { crossbarRatings } from "./crossbarRatings";
 import { goalDiggerRatings } from "./goalDiggerRatings";
 import {
   clubAccent,
+  careerClubs,
   burners,
   barelyUnited,
   clubs,
@@ -1114,7 +1118,17 @@ async function start() {
       if (destination === "career") {
         showCareerBackdrop(true);
         if (finishCareerLoading) { await finishCareerLoading(); finishCareerLoading = undefined; }
-        ticket = await careerHub(burnerPortraits, fallSheets, settings, resume);
+        const launch = history.state?.careerLaunch;
+        history.replaceState({ ...history.state, careerLaunch: undefined }, "");
+        const saved = launch && launch.slot === resume ? loadSlot(launch.slot) : null;
+        if (saved && saved.id === launch.id && saved.revision === launch.revision &&
+            (launch.mode === "burner" || launch.mode === "team") && saved.reports.length === saved.round) {
+          ticket = { career: saved, slot: launch.slot, mode: launch.mode,
+            lineup: saved.week.sheet, fixture: {home: burners, away: careerClubs(saved)[opponent(saved)]} };
+          settings.difficulty = saved.division;
+          settings.speed = saved.speed;
+          Object.assign(settings, saved.week.conditions);
+        } else ticket = await careerHub(burnerPortraits, fallSheets, settings, resume);
         resume = undefined;
         history.replaceState(
           { ...history.state, arcadeCareer: ticket?.slot },
@@ -1627,6 +1641,7 @@ async function start() {
     canvas: document.querySelector("canvas")!,
     antialias: true,
   });
+  const renderModeManager = installRenderModes(renderer);
   const scene = new T.Scene();
   scene.background = new T.Color(0x284b37);
   const liveCamera = street
@@ -2162,7 +2177,7 @@ async function start() {
       : Math.min(50, (half - 1) * 25 + Math.ceil(matchSeconds / 60));
   }
   function updateScore() {
-    const seconds = Math.min(1500, Math.floor(matchSeconds));
+    const seconds = (half - 1) * 1500 + Math.min(1500, Math.floor(matchSeconds));
     const text = beatTheClock
       ? `${homeLabel} ${homeScore} – ${awayScore} ${matchOpponent.name} · BEAT THE CLOCK · ${beatClockText(beatRemaining)}`
       : rules.winCondition === "target"
@@ -2923,6 +2938,10 @@ async function start() {
   }
   let squadOpen = false;
   const pitchActors = [...outfield, referee, ...(street ? [] : [sean, awayGK])];
+  for (const actor of players) renderModeManager.identify(actor.sprite, "home");
+  for (const actor of opponents) renderModeManager.identify(actor.sprite, "away");
+  if (!street) { renderModeManager.identify(sean.sprite, "home", true); renderModeManager.identify(awayGK.sprite, "away", true); }
+  renderModeManager.identify(referee.sprite, "official");
   const exhaustionMarkers = [
     ...outfield,
     ...(street ? [] : [sean, awayGK]),
@@ -3368,6 +3387,7 @@ async function start() {
   );
   ball.center.set(0.5, 0.22);
   scene.add(ball);
+  renderModeManager.identify(ball, "ball");
   const gesture = new CurveGesture();
   let curveRate = 0, curveStyle = "";
   let playground: ReturnType<typeof arcadePlayground> | undefined;
@@ -5258,6 +5278,8 @@ async function start() {
   }
   function awardFreeKick(offender: typeof sean, victim: typeof sean) {
     if(offender.displayName===ticket?.career.player && homeSlots.includes(offender)){careerEvidence.fouls++;auditCareer('foul',{human:careerHuman(offender)});}
+    if (victim.displayName === ticket?.career.player && homeSlots.includes(victim))
+      careerEvidence.foulsDrawn++;
     const blue = players.includes(offender),
       team = blue ? opponents : players;
     const spot = victim.sprite.position.clone();
@@ -8526,6 +8548,7 @@ async function start() {
             matchBench.some(name => bios[name]?.[1] !== "Goalkeeper")) ||
            careerBurnerCanEnter()),
         careerBurnerCanEnter(),
+        music,
       );
       if (standalonePractice) {
         if (choice === "quit") exitPractice();
@@ -9138,7 +9161,7 @@ async function start() {
       crests: [home.crest, matchOpponent.crest],
       test: penaltyLab,
       finish,
-      level: ["beginners", "d6", "d5"].indexOf(settings.difficulty),
+      level: ["beginnerLeague", "liga404", "terminusPremier"].indexOf(settings.difficulty),
       rating: (actor, keeping) => ability(actor.displayName,keeping?"Tackling":"Finishing",homeSlots.some(p=>p===actor)?home.name:matchOpponent.name),
       fire: (seconds, side) => eastCannons(seconds, goalColors[side]),
       dissolve: () => {
@@ -9241,6 +9264,7 @@ async function start() {
             undefined,
             `${penaltyLength} KICKS`,
             "PENALTIES",
+            undefined, false, undefined, false, false, music,
           );
           if (choice === "quit") {
             leaveShootout(true);
@@ -10821,12 +10845,59 @@ async function start() {
     if (ticket) proceed.innerHTML = hint("Esc", "B") + " Back to Career";
     if (proCameraMatch) proceed.innerHTML = hint("Esc", "B") + " Return to Debug";
     let finishing = false;
+    let hubPlaybackDone: (() => void) | undefined;
+    async function returnToRetainedCareer() {
+      const careerTicket = ticket!;
+      cancelAnimationFrame(cycle);
+      transition = null;
+      endDissolve();
+      caption.hidden = true;
+      summary.close();
+      const completeLoading = loadingOverlay();
+      const backdrop = mountMenuBackdrop("career");
+      await music?.finish();
+      music?.start(false);
+      if (highlights.length) retainCareerHighlights({
+        careerId: careerTicket.career.id,
+        season: careerTicket.career.season,
+        reportNumber: careerTicket.career.round + 1,
+        dispose: () => { highlights.length = 0; },
+        play: () => new Promise<void>((resolve) => {
+          const background = document.querySelector<HTMLElement>('.career-backdrop');
+          if (background) background.style.visibility = 'hidden';
+          hubPlaybackDone = () => {
+            if (background) background.style.visibility = '';
+            resolve();
+          };
+          skip.innerHTML = hint("Esc", "B") + " Back to Report";
+          summary.showModal();
+          held = !!menuPad()?.buttons[0]?.pressed;
+          backHeld = !!menuPad()?.buttons[1]?.pressed;
+          startHeld = !!menuPad()?.buttons[9]?.pressed;
+          watch.click();
+          cycle = requestAnimationFrame(show);
+          requestAnimationFrame(poll);
+        }),
+      });
+      await completeLoading();
+      const next = await careerHub(burnerPortraits, fallSheets, settings, careerTicket.slot);
+      clearCareerHighlights();
+      backdrop();
+      summary.remove();
+      caption.remove();
+      history.replaceState({ ...history.state, arcadeMenu: true, arcadeCareer: next?.slot,
+        careerLaunch: next ? {slot: next.slot, id: next.career.id, revision: next.career.revision, mode: next.mode} : undefined,
+        careerReturnLoading: false }, "");
+      music?.carryOver();
+      await music?.finish();
+      location.reload();
+    }
     async function finish() {
       if (finishing) return;
       finishing = true;
       if (ticket) {
-        history.replaceState({ ...history.state, careerReturnLoading: true }, "");
-        loadingOverlay();
+        await returnToRetainedCareer();
+        return;
       }
       if (proCameraMatch) history.replaceState({ ...history.state, arcadeMenu: true, keeperDebug: true }, "");
       if (
@@ -10859,6 +10930,18 @@ async function start() {
       location.reload();
     }
     function openSummary() {
+      if (hubPlaybackDone) {
+        watching = false;
+        cancelAnimationFrame(cycle);
+        transition = null;
+        endDissolve();
+        caption.hidden = true;
+        summary.close();
+        const done = hubPlaybackDone;
+        hubPlaybackDone = undefined;
+        done();
+        return;
+      }
       watching = false;
       caption.hidden = true;
       summary.classList.remove("watching");
@@ -10951,7 +11034,7 @@ async function start() {
         caption.dataset.slide = String(slide);
       }
       if (!drawClip(slide, (now - started) / 1000)) advanceClip(now);
-      cycle = requestAnimationFrame(show);
+      if (summary.open) cycle = requestAnimationFrame(show);
     }
     watch.onclick = () => {
       transition = null;
@@ -11038,6 +11121,7 @@ async function start() {
       backHeld = !!menuPad()?.buttons[1]?.pressed,
       startHeld = !!menuPad()?.buttons[9]?.pressed;
     function poll() {
+      if (!summary.open) return;
       const pad = menuPad(),
         down = !!pad?.buttons[0]?.pressed,
         start = !!pad?.buttons[9]?.pressed;
@@ -14635,14 +14719,14 @@ async function start() {
       window.frameElement?.classList.add("feed-live");
     }
     for (const actor of pitchActors) actor.sprite.position.copy(actor.world);
-    if (celebrating && (resultTime <= 0 || skipCelebration)) {
+    if (celebrating && (resultTime <= 0 || skipCelebration || (!celebrationLab && (setting('celebrations') === 'skip' || (setting('celebrations') === 'short' && celebrationSeconds >= 4))))) {
       finishGoalEvent();
       celebrating = false;
       if (celebrationLab) {
         reset(true, true);
         breakSeconds = 6;
         matchView.classList.add("lab-kickoff");
-      } else if (!broadcast && replay.begin()) {
+      } else if (!broadcast && setting('autoReplay') && replay.begin()) {
         for (const actor of pitchActors) actor.sprite.renderOrder = 0;
         beginReplayInset();
         goalBanner.hidden = true;

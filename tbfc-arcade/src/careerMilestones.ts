@@ -7,10 +7,10 @@ const exchanges = {
   ],
   semifinal: [
     ["We're in the top four! Who did we draw?", "{opponent}. Winner gets a shot at the cup."],
-    ["Championship semifinal against {opponent}. Anyone else get butterflies reading that?", "Yep. Already packed my boots and it's not even matchday."],
+    ["Championship semifinal against {opponent}. Anyone else get butterflies reading that?", "Yep. Already packed my cleats and it's not even matchday."],
   ],
   lowerBracket: [
-    ["Missed the top four. What's our next fixture?", "{opponent}. We've still got places to play for."],
+    ["Missed the top four. Who do we play next?", "{opponent}. We've still got places to play for."],
     ["Saw the draw. We've got {opponent} next.", "I'm in. Still want to finish as high as we can."],
   ],
   final: [
@@ -34,15 +34,15 @@ const exchanges = {
     ["Anyone else curious what Thursdays in {destination} would be like?", "Very. Nice to have the choice after a season like that."],
   ],
   runnerUp: [
-    ["Second place. Hard to see past that last whistle right now.", "I know. Still glad I got to play that final with you lot."],
-    ["Anyone still at the pitch? Not quite ready to head home.", "By the gate. Let's walk out together."],
+    ["Second place. Hard to see past that last whistle right now.", "I know. Still glad I got to play that final with everybody."],
+    ["Anyone still at the field? Not quite ready to head home.", "By the gate. Let's walk out together."],
   ],
   placed: [
     ["That's us done for the season. {place} in {division}.", "Same time next season? I'll wash the bibs."],
     ["{place} it is. Thanks for all the Thursdays, everyone.", "Thanks to whoever kept bringing spare tape. You know who you are."],
   ],
   relegated: [
-    ["Last place. Looks like we're heading to {destination}.", "I'll still be there Thursday. Same boots, same people."],
+    ["Last place. Looks like we're heading to {destination}.", "I'll still be there Thursday. Same cleats, same people."],
     ["Going down hurts. Can we leave the match breakdown for another day?", "Absolutely. See you in {destination}. First round of coffees is mine."],
   ],
   promoted: [

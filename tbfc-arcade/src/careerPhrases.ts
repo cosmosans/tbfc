@@ -5,7 +5,7 @@ const pools = {
 Count me in.
 See you Thursday!
 I’ll bring the ball.
-Got my boots in the car.
+Got my cleats in the car.
 I’m good for this one.
 Yep 👍
 Put me down.
@@ -24,7 +24,7 @@ Been looking forward to this all week.
 Made it work!
 I’m there. Where are we eating after?
 I’ve got the water jug this week.
-Coming straight from work, boots and all.
+Coming straight from work, cleats and all.
 My Thursday just opened up.
 You had me at soccer.
 I’ll be the one stretching very seriously for thirty seconds.
@@ -40,7 +40,7 @@ Should be there early enough to get some touches in.
 I’ve been practicing my first touch against the garage.
 I’ll take a shift wherever you need me.
 Absolutely. Been a long week.
-Boots tied, emotionally prepared.
+Cleats tied, emotionally prepared.
 Tell the turf I said see you soon.
 `),
   Maybe: lines(`
@@ -108,7 +108,7 @@ I’m catching the second bus. Save me a sub spot.
 Stuck at a train crossing. Very long train.
 Running behind. Don’t wait on me for kickoff.
 I see the lights. Still looking for the gate.
-Had to go back for my boots. Yes, both of them.
+Had to go back for my cleats. Yes, both of them.
 My exit is closed. Taking the scenic route apparently.
 On my way from work. Might miss the whistle.
 I parked at the other field. Getting my warmup in.

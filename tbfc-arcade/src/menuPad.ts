@@ -13,7 +13,7 @@ export function menuPad() {
       pads.find(
         (p) =>
           p.buttons.some((b) => b.pressed) ||
-          p.axes.slice(0, 2).some((v) => Math.abs(v) > 0.3),
+          p.axes.slice(0, 4).some((v) => Math.abs(v) > 0.3),
       ) ??
       pads.find((p) => p.index === lastIndex) ??
       pads[0];
@@ -21,7 +21,7 @@ export function menuPad() {
     if (!pad) clearPadFocus();
     else if (
       pad.buttons.some((b) => b.pressed) ||
-      pad.axes.slice(0, 2).some((v) => Math.abs(v) > 0.3)
+      pad.axes.slice(0, 4).some((v) => Math.abs(v) > 0.3)
     )
       document.documentElement.setAttribute("data-pad-focus", "");
     if (pad) lastIndex = pad.index;

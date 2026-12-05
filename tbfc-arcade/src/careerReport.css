@@ -1,9 +1,12 @@
 /* Full Report styles. Shared panel/type defaults still come from career.css. */
+#career .cr-report-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75vw;
+}
 #career .cr-report-stats {
   display: grid;
-  flex-wrap: wrap;
   gap: 0.75vw;
-  flex: 1;
   grid-template-columns: repeat(5, 1fr);
 }
 
@@ -12,11 +15,6 @@
   flex-direction: column;
   background: #ffffff0a;
   padding: 12px;
-  display: flex;
-  flex-direction: column;
-  background: #ffffff0a;
-  padding: 12px;
-  margin: 0.5rem;
 }
 
 #career .cr-report-stats b {
@@ -105,12 +103,6 @@
   margin-top: -10px;
 }
 
-#career .cr-report-feedback {
-  flex-direction: column;
-  display: flex;
-  gap: 0.75vw;
-  flex: 1;
-}
 #career .cr-report-overall {
   font-size: 1.25rem;
 }
@@ -133,15 +125,8 @@
 }
 #career .cr-report-feedback-section {
   padding: 0.5vw;
-  flex: 1;
 }
 
-#career .cr-report-feedback-section-star-rating {
-  border: 0.1vw solid var(--burner-orange);
-  background: #0c0c0c;
-  flex: 1;
-  padding: 0.5vw;
-}
 #career .cr-report-feedback-section-star-rating h3 {
   color: var(--burner-orange);
 }
@@ -152,7 +137,7 @@
 }
 
 #career .cr-report-coverage {
-  font-size: 1.25rem;
+  font-size: 0.75vw;
   opacity: 0.7;
 }
 
@@ -195,7 +180,7 @@
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 1px;
-  font-size: 0.9rem;
+  font-size: 0.6vw;
 }
 
 #career .cr-report-feedback-list {
@@ -208,15 +193,15 @@
   margin: 0;
 }
 #career .cr-report-feedback-list li + li {
-  margin-top: .45em;
+  margin-top: 0.45em;
 }
 #career .cr-report-feedback-list li::before {
   content: "";
   position: absolute;
-  left: .1em;
-  top: .5em;
-  width: .3em;
-  height: .3em;
+  left: 0.1em;
+  top: 0.5em;
+  width: 0.3em;
+  height: 0.3em;
   border-top: 2px solid currentColor;
   border-right: 2px solid currentColor;
   transform: rotate(45deg);

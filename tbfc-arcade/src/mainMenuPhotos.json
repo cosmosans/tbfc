@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "id": "settings",
+      "file": "capture-ba0052eb-bc4c-443c-bf8f-0bd7f79e765d.jpg"
+    },
+    {
+      "id": "achievements",
+      "file": "capture-5337094b-76ab-4a0c-8c84-4bdc23eac7f0.jpg"
+    },
+    {
+      "id": "kick",
+      "file": "capture-a3f393f2-ab50-4250-8897-73eedf39c16b.jpg"
+    }
+  ]
+}

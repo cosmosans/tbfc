@@ -52,7 +52,7 @@ export function matchFeedback(seed:string,e:MatchEvidence|undefined,goals:number
  ];
  const opportunity=opportunities.find(([,eligible])=>eligible)![0];
  let hash=Array.from(seed).reduce((n,c)=>(Math.imul(n,31)+c.charCodeAt(0))>>>0,0);
- const facts:Record<string,number>={humanShots:e.humanShots,humanOnTarget:e.humanOnTarget,humanGoals:e.humanGoals,humanPassAttempts:e.humanPassAttempts,humanPassCompletions:e.humanPassCompletions,humanAccuracy:Math.round(humanAccuracy*100),goals,assists,shots:e?.shots??0,passes:e?.passesCompleted??0,accuracy:Math.round(accuracy*100),tackles:e?.tackles??0,chances:e?.chances??0};
+ const facts:Record<string,number>={humanShots:e.humanShots,humanOnTarget:e.humanOnTarget,humanGoals:e.humanGoals,humanPassAttempts:e.humanPassAttempts,humanPassCompletions:e.humanPassCompletions,humanAccuracy:Math.round(humanAccuracy*100),humanShotAccuracy:e.humanShots?Math.round(e.humanOnTarget/e.humanShots*100):0,humanConversion:e.humanShots?Math.round(e.humanGoals/e.humanShots*100):0,goals,assists,shots:e?.shots??0,passes:e?.passesCompleted??0,accuracy:Math.round(accuracy*100),tackles:e?.tackles??0,chances:e?.chances??0};
  const phrase=(profile:Profile)=>{
   const all=feedbackBank[profile].phrases;
   const expand=(value:string)=>value.replace(/\{(\w+)\}/g,(_,key)=>String(facts[key]??'—'));

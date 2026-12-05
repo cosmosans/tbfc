@@ -2,8 +2,8 @@
   {
     "id": 0,
     "title": "Time to Burn",
-    "description": "José, Jeremy, and Chris are at the park, and there’s room for one more. Step onto the pitch, stretch your legs, and find a camera view that feels like home.",
-    "prompt": "Move with {move}. Explore the pitch.",
+    "description": "José, Jeremy, and Chris are at the park, and there’s room for one more. Step onto the field, stretch your legs, and find a camera view that feels like home.",
+    "prompt": "Move with {move}. Explore the field.",
     "events": ["move"],
     "cast": ["José", "Jeremy", "Chris"],
     "intro": [
@@ -42,7 +42,7 @@
       "arrivalNames": ["José", "Jeremy", "Chris"],
       "intention": "gather"
     },
-    "instructions": ["Move with {move}.", "Explore the pitch."]
+    "instructions": ["Move with {move}.", "Explore the field."]
   },
   {
     "id": 1,
@@ -311,8 +311,8 @@
   {
     "id": 6,
     "title": "Take to the Skies",
-    "description": "Meghan reckons the best route past a defender might be over their head. Pam’s already calling for the ball, so send a lofted pass her way and give her time to get underneath it.",
-    "prompt": "Hold and release {cross} for a lofted pass. Aim across the pitch with {move}.",
+    "description": "Meghan thinks the best route past a defender might be over their head. Pam’s already calling for the ball, so send a lofted pass her way and give her time to get underneath it.",
+    "prompt": "Hold and release {cross} for a lofted pass. Aim across the field with {move}.",
     "events": ["crossReceived"],
     "cast": ["José", "Jeremy", "Chris", "Steven", "Nadia", "Meghan", "Pam"],
     "intro": [

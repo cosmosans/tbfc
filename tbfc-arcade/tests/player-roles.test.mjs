@@ -31,7 +31,7 @@ test('opponent midfield identities split evenly and every roster member has a st
 });
 test('formation minutes cannot change a character assessment role or weighting', () => {
   function evaluate(player, slot) {
-    const career={id:'roles',season:1,round:0,player,careerType:'player',division:'beginners',reports:[],history:[],attributes:{}};
+    const career={id:'roles',season:1,round:0,player,careerType:'player',division:'beginnerLeague',reports:[],history:[],attributes:{}};
     const report={score:[1,0],goals:[],events:[],played:[player],simulated:false,mode:'burner',evidence:{...emptyEvidence(),minutes:30,humanMinutes:30,positionMinutes:{[slot]:30},passesAttempted:10,passesCompleted:8,tackles:2,distance:400}};
     finalizeIndividual(career,report);
     return report.individual;

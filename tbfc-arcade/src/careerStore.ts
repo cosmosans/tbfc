@@ -1,18 +1,19 @@
+import { divisionSaveReviver } from "./difficulty.ts"
 import {varyMessages} from './careerPhrases.ts'
-import {scheduleKickoffs,matchConditions,careerConditions,restoreOtherLeagues,type Career} from './careerSeason.ts'
+import {scheduleKickoffs,matchConditions,careerConditions,restoreOtherLeagues,trimWeeklyChat,type Career} from './careerSeason.ts'
 import {startingClubDivisions} from './careerLeague.ts'
 const prefix='tbfc.arcade.career.v1.'
 export function loadSlot(slot:number):Career|null{
  const raw=localStorage.getItem(prefix+slot)
  if(!raw)return null
- const value=JSON.parse(raw.replaceAll('Peachy Puffs','Trash Pandas FC')) as Career
+ const value=JSON.parse(raw.replaceAll('Peachy Puffs','Trash Pandas FC'),divisionSaveReviver) as Career
  if(value.version!==1||!Array.isArray(value.schedule)||!value.week||!value.id)throw Error('Unreadable career save')
  delete (value as Career & {simulate?:boolean}).simulate
  value.clubDivisions={...startingClubDivisions,...value.clubDivisions} as Career['clubDivisions']
- // D4 was removed. Keep the season playable and preserve its results in D5.
- if((value.division as string)==='d4')value.division='d5'
- for(const [name,tier] of Object.entries(value.clubDivisions??{}))if((tier as string)==='d4')value.clubDivisions![name]='d5'
- for(const season of value.history)if((season.division as string)==='d4')season.division='d5'
+ // D4 was removed. Keep the season playable and preserve its results in TERMINUS PREMIER.
+ if((value.division as string)==='d4')value.division='terminusPremier'
+ for(const [name,tier] of Object.entries(value.clubDivisions??{}))if((tier as string)==='d4')value.clubDivisions![name]='terminusPremier'
+ for(const season of value.history)if((season.division as string)==='d4')season.division='terminusPremier'
  if(!value.week.conditions){
   value.week.conditions=matchConditions(value.seed)
   const updateLine=(line:string)=>line.replaceAll('Saturday','Thursday').replace('this weekend','Thursday night').replace('My weekend','My Thursday night')
@@ -29,14 +30,22 @@ export function loadSlot(slot:number):Career|null{
   if(!events.length)value.week.events.push({name:value.player,day:0,answer:'Yes',message:''})
   else for(const event of events)if(event.answer!=='Yes'){event.answer='Yes';event.message=''}
  }
- varyMessages(value.week.events,value.seed,true)
+ if(!value.chatClearedForMatch)varyMessages(value.week.events,value.seed,true)
  scheduleKickoffs(value)
  restoreOtherLeagues(value)
+ trimWeeklyChat(value)
+ // Compact only feed fields in the stored record; preserve its revision and all gameplay data.
+ const stored=JSON.parse(raw,divisionSaveReviver) as Career
+ if(trimWeeklyChat(stored)&&typeof localStorage.setItem==='function'){
+  const compact=JSON.stringify(stored)
+  if(compact.length<raw.length)localStorage.setItem(prefix+slot,compact)
+ }
  return value
 }
 export function saveSlot(slot:number,c:Career){
  const current=loadSlot(slot)
  if((!current&&c.revision!==0)||(current&&(current.id!==c.id||current.revision!==c.revision)))throw Error('This save changed in another tab. Reopen Career Mode.')
+ trimWeeklyChat(c)
  localStorage.setItem(prefix+slot,JSON.stringify({...c,revision:c.revision+1}))
  c.revision++
 }

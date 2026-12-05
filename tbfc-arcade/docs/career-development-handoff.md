@@ -11,7 +11,7 @@ The shop is replaced by automatic performance-based development. XP buys nothing
 - Eight Notches increase an attribute by one; excess Notches carry forward. Eight great fixtures yield +2, unless the attribute reaches 99.
 - Quality thresholds are provisional: contribution divided by the attribute's normal contribution target; good begins at 0.65, great at 1.25. Above 85 the quality requirement gradually increases, up to a 1.25 difficulty factor at 99. The eight-Notch denominator never changes.
 - Division multipliers of 1, 1.1, and 1.2 affect contribution quality before grading; they do not create fractional Notches. XP multipliers are independently configured.
-- New player careers start in Beginners. Existing division progression retains D5 as the ceiling. Manager careers retain their setup choices.
+- New player careers start in BEGINNER’S LEAGUE. Existing division progression retains TERMINUS PREMIER as the ceiling. Manager careers retain their setup choices.
 - Starting attributes use one proportional multiplier, targeting 80% of stock while protecting the weakest rating at 70 where possible. Existing weaker ratings are not artificially raised. Stock, starting, and current values are separate.
 - Development applies only to the chosen career footballer in that save. AI-controlled and fully simulated actions do not earn attribute development. Team mode credits actions performed while the human controls that footballer.
 

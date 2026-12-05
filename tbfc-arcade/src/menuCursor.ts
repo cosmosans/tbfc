@@ -80,19 +80,26 @@ export function menuCursor(root: HTMLElement) {
         break;
       }
       element = hit();
-      const next = element?.closest<HTMLElement>('button:enabled,input:enabled,summary') ?? null;
+      const next = element?.closest<HTMLElement>('[data-cursor-action]') ?? element?.closest<HTMLElement>('button:enabled,input:enabled,summary,[data-cursor-action]') ?? null;
       if (next !== hovered) {
         clearHover();
         hovered = next;
         hovered?.classList.add('house-cursor-hover');
+        hovered?.dispatchEvent(new Event('menu-cursor-hover', { bubbles: true }));
       }
       pointer.classList.toggle('house-pad-cursor-clickable', !!hovered);
     },
     click() {
-      const target = hit()?.closest<HTMLElement>('button:enabled,input:enabled,summary');
+      const target = hit()?.closest<HTMLElement>('[data-cursor-action]') ?? hit()?.closest<HTMLElement>('button:enabled,input:enabled,summary,[data-cursor-action]');
       if (!target || pointer.hidden) return;
       target.focus({preventScroll: true});
-      target.click();
+      if (target instanceof HTMLInputElement && target.type === 'range') {
+        const rect = target.getBoundingClientRect();
+        const min = Number(target.min || 0), max = Number(target.max || 100), step = Number(target.step || 1);
+        target.value = String(Math.max(min, Math.min(max, min + Math.round(((x-rect.left)/rect.width)*(max-min)/step)*step)));
+        target.dispatchEvent(new Event('input', {bubbles:true}));
+        target.dispatchEvent(new Event('change', {bubbles:true}));
+      } else target.click();
     },
     destroy() {
       hide();

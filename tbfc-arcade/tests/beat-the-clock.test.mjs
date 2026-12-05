@@ -38,12 +38,12 @@ test('credited goals adjust the challenge team clock from either side',()=>{
 test('personal bests stay separate by difficulty and initial player count',()=>{
  const store=new Map()
  globalThis.localStorage={getItem:key=>store.get(key)??null,setItem:(key,value)=>store.set(key,value)}
- const base={goals:3,conceded:1,team:'TBFC',difficulty:'D6',finishedAt:'2026-11-27T00:00:00Z'}
+ const base={goals:3,conceded:1,team:'TBFC',difficulty:'liga404',finishedAt:'2026-11-27T00:00:00Z'}
  assert.equal(saveBeatBest({...base,players:1}).newBest,true)
  assert.equal(saveBeatBest({...base,goals:2,players:1}).newBest,false)
  assert.equal(saveBeatBest({...base,goals:4,players:2}).newBest,true)
- assert.equal(saveBeatBest({...base,goals:5,difficulty:'D5',players:1}).newBest,true)
- assert.equal(readBeatBests().solo.D6.goals,3)
- assert.equal(readBeatBests().coop.D6.goals,4)
- assert.equal(readBeatBests().solo.D5.goals,5)
+ assert.equal(saveBeatBest({...base,goals:5,difficulty:'terminusPremier',players:1}).newBest,true)
+ assert.equal(readBeatBests().solo.liga404.goals,3)
+ assert.equal(readBeatBests().coop.liga404.goals,4)
+ assert.equal(readBeatBests().solo.terminusPremier.goals,5)
 })

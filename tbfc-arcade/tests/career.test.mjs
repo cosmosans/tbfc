@@ -5,7 +5,7 @@ import {careerClubNames,careerClubStars,startingClubDivisions} from '../src/care
 const roster='Meghan Pam Jan Mandy Jeremy Chris Sean Stubbs José Steven Daniel Nelson Nadia'.split(' ')
 const women=new Set(['Meghan','Pam','Jan','Mandy','Nadia'])
 test('New careers seed six-team divisions by rating with stable variation',()=>{
- for(const division of ['beginners','d6','d5']){
+ for(const division of ['beginnerLeague','liga404','terminusPremier']){
   const seen=new Set()
   for(let seed=1;seed<=40;seed++){
    const c=createCareer('Sean',division,seed,roster,women,6,true,'team')
@@ -22,11 +22,11 @@ test('New careers seed six-team divisions by rating with stable variation',()=>{
   }
   assert.ok(seen.size>1)
  }
- for(let i=1;i<careerClubNames.length;i++)assert.equal(startingClubDivisions[careerClubNames[i]],careerClubNames[i]==='Cleatwood Mac'?'d6':careerClubStars[i]<=3?'beginners':careerClubStars[i]<=4?'d6':'d5')
+ for(let i=1;i<careerClubNames.length;i++)assert.equal(startingClubDivisions[careerClubNames[i]],careerClubNames[i]==='Cleatwood Mac'?'liga404':careerClubStars[i]<=3?'beginnerLeague':careerClubStars[i]<=4?'liga404':'terminusPremier')
 })
 test('Six-team career has six league weeks and two top-four playoff weeks',()=>{
  for(const mode of ['champion','stay','bottom','random']){
-  const c=createCareer('Sean','d6',123,roster,women,6,true,'team')
+  const c=createCareer('Sean','liga404',123,roster,women,6,true,'team')
   for(let season=0;season<5;season++){
    assert.equal(new Set(c.schedule.slice(0,6).map((_,i)=>opponent({...c,round:i}))).size,5)
    for(let week=0;week<8;week++){
@@ -51,7 +51,7 @@ test('Six-team career has six league weeks and two top-four playoff weeks',()=>{
      assert.ok(c.schedule[6].slice(0,2).every(game=>topFour.has(game.a)&&topFour.has(game.b)))
      assert.equal(c.schedule[6].length,3)
     }
-    if(c.otherLeagues.beginners&&week<6)assert.ok(otherLeagueTable(c.otherLeagues.beginners).some(row=>row.p>0))
+    if(c.otherLeagues.beginnerLeague&&week<6)assert.ok(otherLeagueTable(c.otherLeagues.beginnerLeague).some(row=>row.p>0))
     assert.throws(()=>finishRound(c,r,stars))
     for(const g of live)assert.deepEqual(scoreboardAt(g,1500).score,g.score)
     assert.ok(table(c).every(r=>r.p===Math.min(6,week+1)))
@@ -60,21 +60,21 @@ test('Six-team career has six league weeks and two top-four playoff weeks',()=>{
      const place=c.schedule[7].flatMap(outcome).indexOf(0)+1
      nextWeek(c,roster,women,mode!=='stay')
      const last=c.history.at(-1)
-     if(place===1&&before.division!=='d5'){
+     if(place===1&&before.division!=='terminusPremier'){
       assert.equal(last.promotedClub,mode==='stay'?outcome(before.schedule[7][0])[1]:0)
-      assert.equal(last.relegatedClub,before.division==='beginners'?undefined:outcome(before.schedule[7].at(-1))[1])
-      if(mode==='stay'&&season===0)assert.equal(c.clubDivisions[careerClubNames[before.leagueClubs[last.promotedClub]]],'d5')
+      assert.equal(last.relegatedClub,before.division==='beginnerLeague'?undefined:outcome(before.schedule[7].at(-1))[1])
+      if(mode==='stay'&&season===0)assert.equal(c.clubDivisions[careerClubNames[before.leagueClubs[last.promotedClub]]],'terminusPremier')
      }
-     if(before.otherLeagues?.beginners?.schedule[7]?.[0]&&before.division!=='beginners'){
-      const winner=outcome(before.otherLeagues.beginners.schedule[7][0])[0]
-      assert.equal(c.clubDivisions[careerClubNames[winner]],'d6')
+     if(before.otherLeagues?.beginnerLeague?.schedule[7]?.[0]&&before.division!=='beginnerLeague'){
+      const winner=outcome(before.otherLeagues.beginnerLeague.schedule[7][0])[0]
+      assert.equal(c.clubDivisions[careerClubNames[winner]],'liga404')
      }
      assert.equal(c.leagueClubs.length,6)
      assert.equal(new Set(c.leagueClubs).size,6)
-     assert.ok(['beginners','d6','d5'].includes(c.clubDivisions['Barely United']))
+     assert.ok(['beginnerLeague','liga404','terminusPremier'].includes(c.clubDivisions['Barely United']))
      if(mode==='bottom')assert.ok(place>=5)
-     if(mode==='champion')assert.equal(c.division,'d5')
-     if(mode==='stay')assert.equal(c.division,'d6')
+     if(mode==='champion')assert.equal(c.division,'terminusPremier')
+     if(mode==='stay')assert.equal(c.division,'liga404')
      assert.equal(calendarTime(c,5)-calendarTime(before,5),14*86400000)
      assert.equal(calendarTime(c)-calendarTime(before,5),86400000)
     }else nextWeek(c,roster,women)
@@ -101,7 +101,7 @@ test('eight-week weather plans enforce seasonal minimums across years and seeds'
  assert.notDeepEqual(seasonConditions(1,4),seasonConditions(2,4))
 })
 test('career weather survives changing random state and save round trips',()=>{
- const c=createCareer('Sean','d6',123,roster,women,6,true,'team')
+ const c=createCareer('Sean','liga404',123,roster,women,6,true,'team')
  const plan=structuredClone(c.seasonConditions), seed=c.seed
  assert.deepEqual(c.week.conditions,plan[0])
  for(let round=0;round<8;round++){
@@ -123,7 +123,7 @@ test('completion XP requires reaching full time without simulation, including wa
   {name:'simulated immediately at kickoff',simulated:false,mode:'burner',simulatedFrom:0,played:[],completion:0},
   {name:'fully simulated',simulated:true,mode:'sim',played:['José'],completion:0},
  ]){
-  const c=createCareer('José','beginners',123,roster,women,6,true,'player');
+  const c=createCareer('José','beginnerLeague',123,roster,women,6,true,'player');
   c.day=5;
   const report={score:[0,1],goals:[],shots:[0,1],...scenario};
   const before=c.xp;
@@ -139,7 +139,7 @@ test('completion XP requires reaching full time without simulation, including wa
 })
 
 test('returning after a match opens Friday once and preserves the completed recap',()=>{
- const c=createCareer('Jan','beginners',123,roster,women,6,true,'player');
+ const c=createCareer('Jan','beginnerLeague',123,roster,women,6,true,'player');
  c.day=5;
  const thursday=calendarTime(c);
  const report={score:[0,1],goals:[],shots:[0,1],simulated:true,mode:'sim',played:['Jan']};

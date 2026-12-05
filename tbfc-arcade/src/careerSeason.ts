@@ -1,7 +1,10 @@
+import type {CaptainBrief} from "./captainBrief.ts";
+import { divisionLabel, divisions } from "./difficulty.ts";
 import {assignBurnerField, burnerFormationRoles, careerKeeperOrder} from './burnerPositions.ts';
 import {finalizeIndividual, type MatchEvidence, type IndividualReport} from "./careerPerformance.ts";
 import { milestoneChat } from "./careerMilestones.ts";
 import { matchConversation } from "./careerConversation.ts";
+import { publishSnapkick, type SnapkickPost } from './snapkick.ts';
 import { bios } from "./lineupRoles.ts";
 import { playerRatings, ratingLabels } from "./playerRatings.ts";
 import { shootout, simulatePenalties, type Kick } from "./shootoutRules.ts";
@@ -15,7 +18,7 @@ import {
   seedCareerDivisions,
 } from "./careerLeague.ts";
 // Club indices use the arcade club list. Scores always follow the fixture's listed order.
-export const tiers = ["beginners", "d6", "d5"] as const;
+export const tiers = divisions;
 type Tier = (typeof tiers)[number];
 export type Sheet = {
   shape: "1-3-3" | "1-3-1-2" | "1-2-1-3" | "1-2-3-1";
@@ -32,9 +35,12 @@ export type PlayerPerformance = {
   xpAfter: number;
 };
 export type Report = {
+  squadSize?: number;
   context?: {opponent:string;date:string;matchday?:number};
   xpPresented?: boolean;
   growthPresented?: boolean;
+  levelUpFlamePresented?: boolean;
+  standingsPresented?: boolean;
   evidence?: MatchEvidence;
   individual?: IndividualReport;
   events?: { kind: "yellow" | "substitution"; minute: number; club: number; player: string; incoming?: string }[];
@@ -85,6 +91,11 @@ type LeagueRow = {
 type OtherLeague = { clubs: number[]; schedule: Game[][] };
 export type Week = { conditions: Conditions; events: Vote[]; sheet: Sheet };
 export type Career = {
+  captainBrief?: CaptainBrief;
+  briefRecent?: string[];
+  chatClearedForMatch?: boolean;
+  snapkickPosts?: Record<string, SnapkickPost>;
+  snapkickAssets?: Record<string, string>;
   careerType?: "team" | "player";
   development?: DevelopmentState;
   attributes?: Partial<Record<Attribute, number>>;
@@ -138,7 +149,7 @@ function roll(c: Career) {
   return c.seed / 4294967296;
 }
 function tierLabel(tier: Tier) {
-  return tier === "beginners" ? "Beginners" : tier.toUpperCase();
+  return divisionLabel(tier);
 }
 function moveDivision(division: Tier, step: number): Tier {
   return tiers[
@@ -230,14 +241,14 @@ export function restoreOtherLeagues(c: Career) {
   }
   c.otherLeagues = simulation.otherLeagues;
 }
-export function otherLeagueTable(league: OtherLeague): LeagueRow[] {
+export function otherLeagueTable(league: OtherLeague, rounds = 6): LeagueRow[] {
   const rows = new Map(
     league.clubs.map((club) => [
       club,
       { club, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
     ]),
   );
-  for (const round of league.schedule.slice(0, 6))
+  for (const round of league.schedule.slice(0, Math.max(0, Math.min(6, rounds))))
     for (const g of round) {
       if (!g.score) continue;
       for (const [club, f, a] of [
@@ -402,7 +413,7 @@ export function createCareer(
   chaos: boolean,
   careerType: "team" | "player" = "player",
 ): Career {
-  if(careerType === "player") division = "beginners";
+  if(careerType === "player") division = "beginnerLeague";
   const c: Career = {
     careerType,
     version: 1,
@@ -603,8 +614,11 @@ export function kickoffTime(minute: number) {
 }
 export function finishRound(c: Career, report: Report, ratings: number[]) {
   if (c.reports.length !== c.round || c.day !== 5)
-    throw Error("This fixture is already settled or is not due.");
+    throw Error("This game is already settled or is not due.");
+  clearWeeklyChat(c);
+  c.chatClearedForMatch = false;
   bookRound(c, ratings);
+  report.squadSize = new Set([...c.week.sheet.starters, ...c.week.sheet.bench]).size;
   for (const g of c.schedule[c.round]) {
     if (g.a === 0) g.score = [...report.score];
     else if (g.b === 0) g.score = [report.score[1], report.score[0]];
@@ -753,6 +767,43 @@ export function finishRound(c: Career, report: Report, ratings: number[]) {
     }
     c.reaction = [c.reaction, chat].filter(Boolean).join("\n");
   }
+  publishCareerSnapkick(c, report);
+}
+function publishCareerSnapkick(c: Career, report: Report) {
+  return publishSnapkick(c, report, {date: calendarDate(c, 5),
+    publishedAt: new Date(calendarTime(c, 5)).toISOString().slice(0, 10),
+    seasonLabel: seasonName(c.season), stage: stage(c.round, c.schedule[c.round].findIndex(g => g.a === 0 || g.b === 0))});
+}
+/** Retain only the result that opens the current week's feed. */
+export function trimWeeklyChat(c: Career) {
+  const before = JSON.stringify([c.chat, c.snapkickPosts, c.snapkickAssets]);
+  const oldCount = archivedMessages(c);
+  const latest = Object.values(c.snapkickPosts ?? {}).sort((a,b)=>b.season-a.season||b.round-a.round)[0];
+  c.chat = c.chat.filter(e=>e.name === "Full Time").slice(-1);
+  c.snapkickPosts = latest ? {[latest.id]: latest} : {};
+  const keys = new Set(latest ? [latest.portrait, latest.home.crest, latest.away.crest] : []);
+  c.snapkickAssets = Object.fromEntries(Object.entries(c.snapkickAssets ?? {}).filter(([key])=>keys.has(key)));
+  c.archivedChatCount = c.chat.reduce((n,e)=>n+e.text.split("\n").filter(Boolean).length,0);
+  c.chatReadCount = Math.max(0, (c.chatReadCount ?? 0) - Math.max(0, oldCount - c.archivedChatCount));
+  return before !== JSON.stringify([c.chat, c.snapkickPosts, c.snapkickAssets]);
+}
+export function clearWeeklyChat(c: Career) {
+  c.chat = []; c.snapkickPosts = {}; c.snapkickAssets = {};
+  c.reaction = ""; c.archivedChatCount = 0; c.chatReadCount = 0;
+  for (const event of c.week.events) event.message = "";
+  c.chatClearedForMatch = true;
+}
+/** Recover only the latest result, never rebuild a career-long scrapbook. */
+export function restoreSnapkickPosts(c: Career) {
+  const changed = trimWeeklyChat(c);
+  if (c.chatClearedForMatch || Object.keys(c.snapkickPosts!).length) return changed;
+  const entry = [...c.history, c].reverse().find(e=>e.reports.length);
+  if (!entry) return changed;
+  const round = entry.reports.length - 1;
+  const view = {...c, season: entry.season, division: entry.division, round,
+    schedule: entry.schedule, reports: entry.reports, leagueClubs: entry.leagueClubs,
+    history: c.history.filter(h=>h.season < entry.season)};
+  return Boolean(publishCareerSnapkick(view, entry.reports[round])) || changed;
 }
 export function archivedMessages(c: Career) {
   return (
@@ -777,21 +828,10 @@ export function nextWeek(
   promote = false,
 ) {
   if (c.reports.length !== c.round + 1)
-    throw Error("Finish this fixture first.");
-  const archived = archivedMessages(c);
-  c.chatReadCount ??= archived;
-  c.archivedChatCount =
-    archived +
-    c.week.events.filter((e) => e.message).length +
-    c.reaction.split("\n").filter(Boolean).length;
-  for (const e of c.week.events)
-    if (e.message)
-      c.chat.push({
-        name: e.name,
-        text: e.message,
-        answer: e.answer,
-        date: calendarDate(c, e.day),
-      });
+    throw Error("Finish this game first.");
+  c.chat = [];
+  c.chatReadCount = 0;
+  c.archivedChatCount = c.reaction.split("\n").filter(Boolean).length;
   c.chat.push({
     name: "Full Time",
     season: c.season,
@@ -799,7 +839,7 @@ export function nextWeek(
     text: c.reaction,
     date: calendarDate(c, 5),
   });
-  c.chat = c.chat.slice(-80);
+  trimWeeklyChat(c);
   if (c.reports.length === c.schedule.length) {
     const standings = table(c),
       finalOrder = c.schedule[7].flatMap(outcome),
@@ -838,7 +878,7 @@ export function nextWeek(
       const previous = c.clubDivisions ?? {};
       c.clubDivisions = { ...startingClubDivisions } as Record<string, Tier>;
       for (const [name, tier] of Object.entries(previous))
-        if (tier !== "d5" && !(name === "Fleet Feet FC" && tier === "d6"))
+        if (tier !== "terminusPremier" && !(name === "Fleet Feet FC" && tier === "liga404"))
           c.clubDivisions[name] = tier;
       c.leagueFormat = 6;
     }
@@ -872,7 +912,7 @@ export function nextWeek(
         slot = entrants.indexOf(index);
       const step = moves.get(index) ?? 0;
       c.clubDivisions[name] = moveDivision(
-        slot >= 0 && step ? c.division : (c.clubDivisions[name] ?? "d5"),
+        slot >= 0 && step ? c.division : (c.clubDivisions[name] ?? "terminusPremier"),
         step,
       );
     }

@@ -1,3 +1,6 @@
+import {carouselStick} from "./carouselStick";
+import { applyMenuPhotos } from "./mainMenuPhotos";
+import { mountLaunchSettings, launchSettingsMarkup } from "./launchSettings";
 import { mountChallengeCarousel } from "./achievements/carousel";
 import { mountChallengePreview } from "./achievements/preview";
 import {
@@ -20,6 +23,51 @@ import css from "./mainMenu.css?inline";
 import { grounds, stadiumName, type StadiumId } from "./stadiumSelect";
 
 const introTimes = ["Day", "Evening", "Night"] as const;
+
+function latestUpdateMarkup(index = 0) {
+  const notes = document.createElement("template");
+  notes.innerHTML = changeLog;
+  const entries = Array.from(
+    notes.content.querySelectorAll(".menu-release-notes section li"),
+  ).slice(0, 10);
+  const entry = entries[index];
+  const loggedAt = entry?.getAttribute("data-updated-at");
+  const loggedDate = loggedAt ? new Date(loggedAt) : null;
+  const loggedTime = loggedDate && Number.isFinite(loggedDate.getTime())
+    ? new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        hour: "numeric",
+        minute: "2-digit",
+        timeZoneName: "short",
+      }).format(loggedDate)
+    : "";
+  const tags = entry?.querySelector(".change-tags")?.outerHTML ?? "";
+  const copy = entry?.cloneNode(true) as HTMLElement | undefined;
+  copy?.querySelector(".change-tags")?.remove();
+  const text = copy?.textContent?.trim() ?? "More updates coming soon.";
+  const summary =
+    entry?.getAttribute("data-menu-summary") ??
+    (text.length > 600
+      ? text.slice(0, 597).replace(/\s+\S*$/, "") + "…"
+      : text);
+  const safe = document.createElement("span");
+  safe.textContent = summary;
+  return `<article class="home-updates" aria-label="Recent updates">
+    <button class="home-update-open" data-action="changeLog"><span class="home-update-title">Around the Turf</span><span class="home-update-story"><span class="home-update-slide"><span class="home-update-date">${entry?.closest("section")?.querySelector("time")?.textContent ?? ""}${loggedTime ? ` · ${loggedTime}` : ""}</span><span class="home-update-copy" aria-live="polite">${safe.innerHTML}</span>${tags}</span></span><span class="home-update-link">Full change log ↗</span>
+    <span class="home-update-controls" aria-label="Right stick to browse updates">${padBadge("RS")}<span class="home-pips" aria-hidden="true">${entries.map((_, i) => `<i class="${i === index ? "active" : ""}"></i>`).join("")}</span></span></button>
+  </article>`;
+}
+
+function homeTilesMarkup() {
+  const tiles = [
+    ["kick", "Kick Off", "Your field. Your rules."],
+    ["career", "Career Mode", "Become a club legend."],
+    ["practice", "Practice", "Hang out. Find your touch."],
+    ["achievements", "Challenges", "Give them something to talk about."],
+    ["settings", "Settings", "Make yourself at home."],
+  ];
+  return `<nav class="home-grid" aria-label="Main menu">${tiles.map(([action, label, description]) => `<button class="home-tile home-tile--${action}" data-action="${action}"><span class="home-tile-caption"><strong>${label}</strong><small>${description}</small></span></button>`).join("")}${latestUpdateMarkup()}</nav>`;
+}
 
 export type Destination =
   | "career"
@@ -141,14 +189,19 @@ export function mainMenu(
   return new Promise((resolve) => {
     let frame = 0;
     let changeLogCursor: ReturnType<typeof menuCursor> | undefined;
+    let updateIndex = 0;
+    const updateStick = carouselStick();
+    let finishUpdateSlide = () => {};
     let scrollTime = 0;
     let scrollVelocity = 0;
+    let changeLogOrigin: "menu" | "settings" = "settings";
     let controlsDialog: HTMLDialogElement | null = null;
     let challengeCarousel:
       | ReturnType<typeof mountChallengeCarousel>
       | undefined;
     let closeChallengePreview: (() => void) | undefined;
     let closeLoadingWorkshop: (() => void) | undefined;
+    let renderSettings: ReturnType<typeof mountLaunchSettings> | undefined;
     let controllerStatus: HTMLElement | null = null;
     let loadingComplete = false;
     let loadingAHeld = false;
@@ -162,12 +215,13 @@ export function mainMenu(
       | "changeLog"
       | "achievements"
       | "challengePreview"
-      | "loadingWorkshop";
+      | "loadingWorkshop"
+      | "menuPhotoWorkshop";
     let introField: StadiumId =
       typeof initialMenu === "object" ? initialMenu.venue : "school";
     const openedAt = performance.now();
     const title =
-      '<div class="menu-title"><div class="menu-logo"><img src="' +
+      '<div class="menu-title" id="menu-title"><div class="menu-logo"><img src="' +
       ArcadeLogo +
       '" alt="Turf Burners Arcade"></div><div class="menu-early-access">EARLY ACCESS</div></div>';
 
@@ -186,6 +240,8 @@ export function mainMenu(
         next = "menu";
       if (screen && screen !== "loading")
         audio.menu(next === "menu" ? "nav" : "success");
+      renderSettings?.dispose();
+      renderSettings = undefined;
       closeChallengePreview?.();
       closeChallengePreview = undefined;
       closeLoadingWorkshop?.();
@@ -195,9 +251,23 @@ export function mainMenu(
       changeLogCursor = undefined;
       scrollTime = 0;
       scrollVelocity = 0;
+      finishUpdateSlide();
+      updateStick(0, performance.now());
       screen = next;
       root.dataset.screen = next;
       root.scrollTop = 0;
+      if (next === "menuPhotoWorkshop") {
+        shell.textContent = "Opening menu photo editor…";
+        void import("./mainMenuPhotoWorkshop").then(
+          ({ mainMenuPhotoWorkshop }) => {
+            if (screen !== "menuPhotoWorkshop" || !root.isConnected) return;
+            closeLoadingWorkshop = mainMenuPhotoWorkshop(shell, () =>
+              draw("debug", "menuPhotoWorkshop"),
+            );
+          },
+        );
+        return;
+      }
       if (next === "loadingWorkshop") {
         shell.textContent = "Opening loading-screen editor…";
         void import("./loadingWorkshop").then(({ loadingWorkshop }) => {
@@ -212,10 +282,13 @@ export function mainMenu(
       if (next === "menu")
         shell.innerHTML =
           title +
-          `<nav class="menu-ball-options" aria-label="Main menu"><button class="menu-kick" data-action="kick"><span>Kick Off</span></button><button data-action="career"><span>Career Mode</span></button><button class="menu-practice" data-action="practice"><span>Practice</span></button><button data-action="achievements"><span>Challenges</span></button><button data-action="settings"><span>Settings</span></button>${debugMenuEnabled ? '<button data-action="debug"><span>Debug</span></button>' : ""}</nav>`;
+          homeTilesMarkup() +
+          (debugMenuEnabled
+            ? '<button class="home-debug" data-action="debug">Debug</button>'
+            : "");
       if (next === "debug")
         shell.innerHTML =
-          '<h1 id="menu-title">Debug</h1><nav aria-label="Debug"><button data-action="challengePreview">Challenge Unlock Preview</button><button data-action="loadingWorkshop">Loading Screens</button><button data-action="spriteViewer">Sprite Viewer</button><button data-action="celebrations">Goal Celebrations</button><button data-action="introWorkshop">Match Intros</button><button data-action="weatherLab">Weather Playground</button><button data-action="curveLab">Shooting Playground</button><button data-action="proCameraMatch">Pro Camera Match</button></nav>';
+          '<h1 id="menu-title">Debug</h1><nav aria-label="Debug"><button data-action="challengePreview">Challenge Unlock Preview</button><button data-action="loadingWorkshop">Loading Screens</button><button data-action="menuPhotoWorkshop">Main Menu Photos</button><button data-action="spriteViewer">Sprite Viewer</button><button data-action="celebrations">Goal Celebrations</button><button data-action="introWorkshop">Match Intros</button><button data-action="weatherLab">Weather Playground</button><button data-action="curveLab">Shooting Playground</button><button data-action="proCameraMatch">Pro Camera Match</button></nav>';
       if (next === "introWorkshop")
         shell.innerHTML = `<h1 id="menu-title">Match Intros</h1><nav aria-label="Choose field">${grounds.map((g) => `<button data-action="${g.id}">${g.name}</button>`).join("")}</nav>`;
       if (next === "introTime")
@@ -229,20 +302,21 @@ export function mainMenu(
       if (next === "achievements") {
         shell.innerHTML = achievementsMarkup();
       }
-      if (next === "settings")
-        shell.innerHTML =
-          '<h1 id="menu-title">Settings</h1><nav class="menu-ball-options" aria-label="Settings">' +
-          audioButton("music", "Music", music.musicEnabled) +
-          audioButton("sound", "Sound effects", music.soundEnabled) +
-          (debugMenuEnabled
+      if (next === "settings") {
+        shell.innerHTML = launchSettingsMarkup();
+        renderSettings = mountLaunchSettings(
+          shell,
+          music,
+          debugMenuEnabled
             ? audioButton(
                 "developer-mode",
                 "Developer Mode",
                 isLocalChallengePreview(),
               )
-            : "") +
-          '<button data-action="controls"><span>Controls</span></button><button data-action="changeLog"><span>Change log</span></button>' +
-          "</nav>";
+            : "",
+        );
+        changeLogCursor = menuCursor(root);
+      }
       if (next !== "loading") {
         const canBack = next !== "menu";
         const isScrollingPage = next === "changeLog" || next === "achievements";
@@ -252,25 +326,33 @@ export function mainMenu(
         const navigationControls =
           next === "achievements"
             ? `<span>${padBadge("LS")} Page / Scroll</span><span class="mode-carousel-jump"><button data-action="challenge-prev" aria-label="Jump back three challenge pages">${padBadge("LB")}</button><button data-action="challenge-next" aria-label="Jump forward three challenge pages">${padBadge("RB")}</button><span>Jump</span></span><button data-action="challenge-filter">${padBadge("X")} <span data-challenge-filter-label>Filter • All Challenges</span></button><button data-action="challenge-sort">${padBadge("Y")} <span data-challenge-sort-label>Sort • NAME</span></button>${backControl}`
-            : isScrollingPage
-              ? `<span>${padBadge("LS")} Cursor</span><span>${padBadge("RS")} Scroll</span><span>${padBadge("A")} Select</span>${backControl}`
-              : `${backControl}<span>${padBadge("LS")} Move</span><span>${padBadge("A")} Select</span>`;
+            : next === "settings"
+              ? `${backControl}<span>${padBadge("LS")} Cursor</span><span>${padBadge("RS")} Scroll</span><span>${padBadge("A")} Select</span><span>${padBadge("LB")} ${padBadge("RB")} Category</span><span>${padBadge("X")} Compare Clean</span>`
+              : isScrollingPage
+                ? `<span>${padBadge("LS")} Cursor</span><span>${padBadge("RS")} Scroll</span><span>${padBadge("A")} Select</span>${backControl}`
+                : `${backControl}<span>${padBadge("LS")} ${next === "menu" ? "Cursor" : "Move"}</span><span>${padBadge("A")} Select</span>`;
         shell.insertAdjacentHTML(
           "beforeend",
           `<div class="menu-legend controller-legend ${next === "achievements" ? "ko-mode-legend" : ""}" aria-label="Menu controls">${navigationControls}</div>`,
         );
       }
-      if (next === "menu")
+      if (next === "menu") {
+        changeLogCursor = menuCursor(root);
+        applyMenuPhotos(shell);
         shell.insertAdjacentHTML(
           "beforeend",
           '<small class="menu-controller" role="status"></small>',
         );
+        shell.querySelector(".home-updates")!.outerHTML =
+          latestUpdateMarkup(updateIndex);
+      }
       controllerStatus = shell.querySelector(".menu-controller");
       // The carousel's initial sort updates the legend labels, so mount after
       // the controls have been inserted into the shell.
       if (next === "achievements")
         challengeCarousel = mountChallengeCarousel(shell);
-      if (next === "achievements" || next === "changeLog") root.focus({ preventScroll: true });
+      if (next === "achievements" || next === "changeLog")
+        root.focus({ preventScroll: true });
       else
         shell
           .querySelector<HTMLButtonElement>(
@@ -296,6 +378,8 @@ export function mainMenu(
       audio.menu("success");
       cancelAnimationFrame(frame);
       changeLogCursor?.destroy();
+      renderSettings?.dispose();
+      renderSettings = undefined;
       closeChallengePreview?.();
       root.remove();
       main.inert = false;
@@ -342,6 +426,9 @@ export function mainMenu(
           break;
         case "practice":
           leave("practice");
+          break;
+        case "menuPhotoWorkshop":
+          if (debugMenuEnabled) draw("menuPhotoWorkshop");
           break;
         case "loadingWorkshop":
           if (debugMenuEnabled) draw("loadingWorkshop");
@@ -408,6 +495,7 @@ export function mainMenu(
           draw("achievements");
           break;
         case "changeLog":
+          changeLogOrigin = screen === "menu" ? "menu" : "settings";
           draw("changeLog");
           break;
         case "music":
@@ -452,6 +540,7 @@ export function mainMenu(
       }
     };
     function goBack() {
+      if (screen === "settings" && renderSettings?.dismiss()) return;
       if (controlsDialog) {
         controlsDialog.close();
         controlsDialog.remove();
@@ -463,10 +552,78 @@ export function mainMenu(
       }
       if (screen === "challengePreview") draw("debug", "challengePreview");
       else if (screen === "achievements") draw("menu", "achievements");
-      else if (screen === "changeLog") draw("settings", "changeLog");
+      else if (screen === "changeLog") draw(changeLogOrigin, "changeLog");
       else if (screen === "introTime") draw("introWorkshop", introField);
       else if (screen === "introWorkshop") draw("debug", "introWorkshop");
       else draw("menu", screen);
+    }
+    function stepUpdate(step: number) {
+      const count = Math.min(
+        10,
+        (() => {
+          const t = document.createElement("template");
+          t.innerHTML = changeLog;
+          return t.content.querySelectorAll(".menu-release-notes section li")
+            .length;
+        })(),
+      );
+      if (!count) return;
+      updateIndex = (updateIndex + step + count) % count;
+      finishUpdateSlide();
+      const tile = shell.querySelector<HTMLElement>(".home-updates");
+      if (!tile) return;
+      const template = document.createElement("template");
+      template.innerHTML = latestUpdateMarkup(updateIndex);
+      const story = tile.querySelector<HTMLElement>(".home-update-story")!;
+      const old = story.querySelector<HTMLElement>(".home-update-slide")!;
+      const incoming = template.content.querySelector<HTMLElement>(".home-update-slide")!;
+      tile.querySelector(".home-pips")!.replaceChildren(...Array.from(template.content.querySelector(".home-pips")!.childNodes));
+      story.replaceChildren(incoming);
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        old.setAttribute("aria-hidden", "true");
+        old.inert = true;
+        old.style.cssText = "position:absolute;inset:0;pointer-events:none";
+        story.append(old);
+        const options: KeyframeAnimationOptions = {duration:240,easing:"cubic-bezier(.22,.61,.36,1)"};
+        const leaving = old.animate([{transform:"translateX(0)",opacity:1},{transform:`translateX(${-step * 100}%)`,opacity:0}],options);
+        const entering = incoming.animate([{transform:`translateX(${step * 100}%)`,opacity:0},{transform:"translateX(0)",opacity:1}],options);
+        finishUpdateSlide = () => { leaving.onfinish = null; leaving.cancel(); entering.cancel(); old.remove(); finishUpdateSlide = () => {}; };
+        leaving.onfinish = () => finishUpdateSlide();
+      }
+      audio.menu("nav");
+    }
+    function moveHome(dir: string) {
+      const buttons = Array.from(
+        shell.querySelectorAll<HTMLButtonElement>("button:enabled"),
+      );
+      const current = document.activeElement as HTMLElement;
+      if (!current || !buttons.includes(current as HTMLButtonElement)) {
+        buttons[0]?.focus();
+        return;
+      }
+      const box = current.getBoundingClientRect();
+      const x = box.x + box.width / 2,
+        y = box.y + box.height / 2;
+      const candidates = buttons
+        .filter((b) => b !== current)
+        .map((button) => {
+          const r = button.getBoundingClientRect();
+          const dx = r.x + r.width / 2 - x,
+            dy = r.y + r.height / 2 - y;
+          const forward =
+            dir === "l" ? -dx : dir === "r" ? dx : dir === "u" ? -dy : dy;
+          return {
+            button,
+            forward,
+            score: forward + Math.abs(dir === "l" || dir === "r" ? dy : dx) * 3,
+          };
+        })
+        .filter((c) => c.forward > 8)
+        .sort((a, b) => a.score - b.score);
+      if (candidates[0]) {
+        candidates[0].button.focus();
+        audio.menu("nav");
+      }
     }
     function move(step: number) {
       if (controlsDialog) return;
@@ -476,6 +633,9 @@ export function mainMenu(
       }
       const choices = Array.from(
         shell.querySelectorAll<HTMLButtonElement>("button:enabled"),
+      ).filter(
+        (button) =>
+          button.getClientRects().length > 0 && !button.closest("[inert]"),
       );
       if (!choices.length) return;
       const index = choices.indexOf(
@@ -488,13 +648,42 @@ export function mainMenu(
       }
     }
     root.onkeydown = (e) => {
+      if (screen === "menu" && e.key.startsWith("Arrow")) {
+        e.preventDefault();
+        moveHome(
+          (
+            {
+              ArrowLeft: "l",
+              ArrowRight: "r",
+              ArrowUp: "u",
+              ArrowDown: "d",
+            } as Record<string, string>
+          )[e.key],
+        );
+        return;
+      }
+      if (screen === "menu" && ["PageUp", "PageDown"].includes(e.key)) {
+        e.preventDefault();
+        if (!e.repeat) stepUpdate(e.key === "PageUp" ? -1 : 1);
+        return;
+      }
+      if (
+        screen === "settings" &&
+        !controlsDialog &&
+        (e.key === "ArrowLeft" || e.key === "ArrowRight")
+      ) {
+        e.preventDefault();
+        renderSettings?.adjust(e.key === "ArrowLeft" ? -1 : 1);
+        return;
+      }
       // Let the local category dropdown handle its native keyboard navigation.
       if (
         e.target instanceof HTMLSelectElement &&
         e.target.matches("[data-challenge-category-filter]")
       )
         return;
-      if (screen === "loadingWorkshop") return;
+      if (screen === "loadingWorkshop" || screen === "menuPhotoWorkshop")
+        return;
       if (
         screen === "achievements" &&
         ["x", "y"].includes(e.key.toLowerCase())
@@ -564,7 +753,10 @@ export function mainMenu(
     };
     if (requireStartupInput) {
       const minimum = new Promise<void>((resolve) =>
-        setTimeout(resolve, Math.max(0, loadingMinimumMs - (performance.now() - openedAt))),
+        setTimeout(
+          resolve,
+          Math.max(0, loadingMinimumMs - (performance.now() - openedAt)),
+        ),
       );
       void Promise.all([backdropReady, minimum]).then(() => {
         if (!root.isConnected || screen !== "loading") return;
@@ -594,7 +786,7 @@ export function mainMenu(
       filterHeld = !!initial?.buttons[2]?.pressed,
       sortHeld = !!initial?.buttons[3]?.pressed;
     function poll() {
-      if (screen === "loadingWorkshop") {
+      if (screen === "loadingWorkshop" || screen === "menuPhotoWorkshop") {
         frame = requestAnimationFrame(poll);
         return;
       }
@@ -618,16 +810,31 @@ export function mainMenu(
         controllerStatus.textContent = padStatus;
       if (screen === "changeLog") {
         const now = performance.now();
-        const dt = scrollTime ? Math.min((now - scrollTime) / 1000, 0.05) : 1 / 60;
+        const dt = scrollTime
+          ? Math.min((now - scrollTime) / 1000, 0.05)
+          : 1 / 60;
         scrollTime = now;
         const axis = pad?.axes[3] ?? 0;
         const amount = Math.max(0, (Math.abs(axis) - 0.18) / 0.82);
-        const target = Math.sign(axis) * amount ** 1.5 * root.clientHeight * 1.2;
+        const target =
+          Math.sign(axis) * amount ** 1.5 * root.clientHeight * 1.2;
         scrollVelocity += (target - scrollVelocity) * (1 - Math.exp(-18 * dt));
-        if (Math.abs(scrollVelocity) > 0.5) root.scrollTop += scrollVelocity * dt;
+        if (Math.abs(scrollVelocity) > 0.5)
+          root.scrollTop += scrollVelocity * dt;
         changeLogCursor?.update(pad, now);
       }
-      if (screen !== "changeLog" && dir !== direction && (dir === "u" || dir === "d"))
+      if (screen === "menu") {
+        changeLogCursor?.update(pad, performance.now());
+        const step = updateStick(pad?.axes[2] ?? 0, performance.now());
+        if (step) stepUpdate(step);
+      }
+      if (
+        screen !== "menu" &&
+        screen !== "changeLog" &&
+        screen !== "settings" &&
+        dir !== direction &&
+        (dir === "u" || dir === "d")
+      )
         move(dir === "u" ? -1 : 1);
       const leftBumper = !!pad?.buttons[4]?.pressed,
         rightBumper = !!pad?.buttons[5]?.pressed;
@@ -640,6 +847,19 @@ export function mainMenu(
         else if (rightBumper && !rightBumperHeld) challengeCarousel?.step(3);
         else if (dir !== direction && dir === "l") challengeCarousel?.step(-1);
         else if (dir !== direction && dir === "r") challengeCarousel?.step(1);
+      }
+      if (screen === "settings" && controlsDialog)
+        changeLogCursor?.update(pad, performance.now(), controlsDialog);
+      if (screen === "settings" && !controlsDialog) {
+        if (!renderSettings?.controller(pad, performance.now()))
+          changeLogCursor?.update(
+            pad,
+            performance.now(),
+            renderSettings?.surface(),
+          );
+        if (leftBumper && !leftBumperHeld) renderSettings?.step(-1);
+        else if (rightBumper && !rightBumperHeld) renderSettings?.step(1);
+        if (filterDown !== filterHeld) renderSettings?.compare(filterDown);
       }
       filterHeld = filterDown;
       sortHeld = sortDown;
@@ -661,7 +881,9 @@ export function mainMenu(
       )
         goBack();
       else if (down && !held) {
-        if (screen === "changeLog") changeLogCursor?.click();
+        if (screen === "settings" && renderSettings?.finishVolume()) {
+        } else if (screen === "menu" || screen === "changeLog" || screen === "settings")
+          changeLogCursor?.click();
         else shell.querySelector<HTMLButtonElement>("button:focus")?.click();
       }
       held = down;

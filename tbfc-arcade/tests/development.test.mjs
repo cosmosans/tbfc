@@ -43,11 +43,11 @@ test('development carries remainder, caps at 99 and is idempotent after reload',
  const loaded=JSON.parse(JSON.stringify(c));assert.equal(awardDevelopment(loaded,'fixture:1',{Pace:999}),null)
  assert.equal(loaded.development.progress.Pace,1)
 })
-test('fresh player careers start in Beginners, managers retain their division',()=>{
+test('fresh player careers start in BEGINNER’S LEAGUE, managers retain their division',()=>{
  const roster=['José','Meghan','Pam','Jan','Mandy','Jeremy','Chris','Sean','Steven','Daniel','Nadia','Nelson','Stubbs'];const women=new Set(['Meghan','Pam','Jan','Mandy','Nadia'])
- const player=createCareer('José','d5',123,roster,women,6,false,'player')
- const manager=createCareer('José','d5',123,roster,women,6,false,'team')
- assert.equal(player.division,'beginners');assert.equal(manager.division,'d5');assert.ok(player.development);assert.equal(manager.development,undefined)
+ const player=createCareer('José','terminusPremier',123,roster,women,6,false,'player')
+ const manager=createCareer('José','terminusPremier',123,roster,women,6,false,'team')
+ assert.equal(player.division,'beginnerLeague');assert.equal(manager.division,'terminusPremier');assert.ok(player.development);assert.equal(manager.development,undefined)
  const baseline=structuredClone(player.development.start)
  player.day=5
  const report={score:[0,0],goals:[],shots:[0,0],played:[],simulated:true,mode:'sim'}
@@ -57,13 +57,21 @@ test('fresh player careers start in Beginners, managers retain their division',(
  nextWeek(player,roster,women,false);assert.deepEqual(player.development.start,baseline);assert.deepEqual(player.attributes,after)
 })
 test('filtered timeline excludes teammate goals and substitutions, counts own goals separately',()=>{
- const c={careerType:'player',player:'José',id:'test',season:1,round:0,division:'d6'};initializeDevelopment(c,values(80),'tbfc:27')
+ const c={careerType:'player',player:'José',id:'test',season:1,round:0,division:'liga404'};initializeDevelopment(c,values(80),'tbfc:27')
  const evidence={...emptyEvidence(),minutes:25,humanMinutes:25,passesAttempted:10,passesCompleted:9,meaningfulPasses:4,chances:1,distance:123.4}
  const r={score:[2,1],goals:[{club:0,player:'José',minute:1},{club:0,player:'Meghan',assist:'José',minute:2},{club:1,player:'José',ownGoal:true,minute:3}],events:[{kind:'substitution',club:0,player:'José',incoming:'Chris',minute:25}],played:['José'],evidence}
  finalizeIndividual(c,r)
  assert.deepEqual(r.individual.events.map(e=>e.kind),['Goal','Assist','Own goal']);assert.equal(r.individual.stats.Goals,1);assert.equal(r.individual.stats['Chances created'],1);assert.equal(r.individual.stats['Distance (metres)'],123)
  assert.ok(!('Red cards' in r.individual.stats));assert.equal(r.individual.multiplier,1.1)
  const snapshot=structuredClone(c);finalizeIndividual(c,r);assert.deepEqual(c,snapshot)
+})
+test('individual match report keeps fouls committed and drawn separate',()=>{
+ const c=developmentCareer()
+ const r=developmentFixture({evidence:{...emptyEvidence(),minutes:25,humanMinutes:25,fouls:2,foulsDrawn:3}})
+ finalizeIndividual(c,r)
+ assert.equal(r.individual.stats.Fouls,2)
+ assert.equal(r.individual.stats['Fouls drawn'],3)
+ assert.equal(JSON.parse(JSON.stringify(r)).individual.stats['Fouls drawn'],3)
 })
 test('ability curves are monotonic and bounded over seeded trials',()=>{
  assert.ok(sprintBonus(99)>sprintBonus(50));assert.ok(perfectPassWindow(99)>perfectPassWindow(50));
@@ -81,7 +89,7 @@ test('new match evidence initializes every accumulator to a finite value',()=>{
  assert.equal(evidence.positionMinutes.Midfielder,1);assert.equal(evidence.activeMinutes,1)
 })
 const developmentFixture=(overrides={})=>({score:[1,0],goals:[],events:[],played:['José'],simulated:false,mode:'burner',...overrides})
-const developmentCareer=()=>{const c={careerType:'player',player:'José',id:'fixture-tests',season:1,round:0,division:'beginners'};initializeDevelopment(c,values(80),'tbfc:27');return c}
+const developmentCareer=()=>{const c={careerType:'player',player:'José',id:'fixture-tests',season:1,round:0,division:'beginnerLeague'};initializeDevelopment(c,values(80),'tbfc:27');return c}
 test('one finalized fixture awards multiple attributes together and survives reload once',()=>{
  const c=developmentCareer();const r=developmentFixture({evidence:{...emptyEvidence(),minutes:50,humanMinutes:50,activeMinutes:30,meaningfulPasses:10,humanChances:2,humanPassAttempts:12,humanPassCompletions:10,humanShots:3,humanOnTarget:2,humanGoals:1,humanTackles:3,sprintSeconds:80,resisted:2}})
  finalizeIndividual(c,r)
@@ -157,9 +165,27 @@ test('a lone goal is acknowledged with and without detailed match evidence',()=>
  const simulated=matchFeedback('one-goal-sim',undefined,1,0,0,false,true)
  assert.match(simulated.paragraphs[0],/scored 1 goal/)
 })
+test('feedback turns controlled execution counts into rates, and highlights compare substantial matches',async()=>{
+ const {matchHighlights}=await import('../src/careerHighlights.ts');
+ const shots={...emptyEvidence(),minutes:45,humanMinutes:45,humanShots:8,humanOnTarget:2};
+ const shotFeedback=matchFeedback('shot-rates',shots,0,0,0,false,true);
+ assert.equal(shotFeedback.profiles[1],'Low shooting accuracy');
+ assert.match(shotFeedback.paragraphs[1],/25%/);
+ assert.doesNotMatch(shotFeedback.paragraphs[1],/2 of 8/);
+ const passes={...emptyEvidence(),minutes:45,humanMinutes:45,humanPassAttempts:10,humanPassCompletions:4};
+ const passFeedback=matchFeedback('pass-rates',passes,0,0,0,false,true);
+ assert.equal(passFeedback.profiles[1],'Poor passing accuracy');
+ assert.match(passFeedback.paragraphs[1],/40%/);
+ const current={Minutes:40,Tackles:5,Shots:6,'Shots on target':3,'Passing accuracy':80,'Passes attempted':10};
+ const previous={Minutes:42,Tackles:2,Shots:6,'Shots on target':1,'Passing accuracy':60,'Passes attempted':10};
+ const highlights=matchHighlights('improved',current,[],previous);
+ assert.ok(highlights.some(line=>/won more than twice as many tackles/.test(line)));
+ assert.ok(matchHighlights('shot-rate',current,[]).some(line=>/50% of your shots/.test(line)));
+ assert.ok(!matchHighlights('short-cameo',current,[],{...previous,Minutes:8}).some(line=>/last match/.test(line)));
+})
 test('typical qualifying play earns roughly one point per eight fixtures in every attribute',()=>{
  const c=developmentCareer();
- const evidence={...emptyEvidence(),humanMinutes:50,activeMinutes:30,meaningfulPasses:10,humanPassAttempts:10,humanPassCompletions:10,sprintSeconds:100,humanTackles:3,humanShots:2,humanOnTarget:2,resisted:1};
+ const evidence={...emptyEvidence(),humanMinutes:50,activeMinutes:30,meaningfulPasses:10,humanPassAttempts:10,humanPassCompletions:10,sprintSeconds:32,humanTackles:3,humanShots:2,humanOnTarget:2,resisted:1};
  const before={...c.attributes};
  for(let i=0;i<8;i++)awardDevelopment(c,`normal-${i}`,developmentContributions(evidence,1,c.attributes).earned)
  for(const stat of ratingLabels)assert.equal(c.attributes[stat]-before[stat],1,stat)
@@ -183,7 +209,7 @@ test('an exceptional scoring season can grow Finishing faster than one point per
 })
 import {careerAudit} from '../src/careerAudit.ts'
 test('career audit exports current and archived evidence without chat or mutating the save',()=>{
- const c=developmentCareer();c.xp=123;c.history=[{season:0,division:'beginners',reports:[]}];c.reports=[];c.chat=[{text:'not included'}]
+ const c=developmentCareer();c.xp=123;c.history=[{season:0,division:'beginnerLeague',reports:[]}];c.reports=[];c.chat=[{text:'not included'}]
  const r=developmentFixture({evidence:{...emptyEvidence(),minutes:50,humanMinutes:50,humanTackles:2}})
  finalizeIndividual(c,r);c.reports.push(r)
  const before=JSON.stringify(c);const exported=JSON.parse(JSON.stringify(careerAudit(c)))
@@ -219,4 +245,14 @@ test('Player of the Match label and feedback begin at four and a half stars',asy
  assert.equal(r.individual.stars,4.5);
  assert.equal(r.individual.label,'Player of the Match');
  assert.ok(r.individual.feedbackProfiles.includes('Player of the Match'));
+});
+
+test('Pace rewards observed sprint effort at 26 and 50 qualifying seconds',()=>{
+ for(const [seconds,notches] of [[0,0],[25.9,0],[26,1],[33,1],[49.9,1],[50,2],[100,2]]){
+  const e={...emptyEvidence(),humanMinutes:40,sprintSeconds:seconds};
+  assert.equal(developmentContributions(e,1,{Pace:71}).earned.Pace,notches,`${seconds} seconds`);
+ }
+ const e={...emptyEvidence(),humanMinutes:40,sprintSeconds:26};
+ assert.equal(developmentContributions({...e,humanMinutes:0},1).earned.Pace,0);
+ assert.equal(developmentContributions(e,1,{Pace:99}).earned.Pace,0);
 });

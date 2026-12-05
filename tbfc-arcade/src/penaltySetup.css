@@ -20,3 +20,10 @@
 .pk-division-detail{margin:7px 0 0;text-align:center;color:#d4c4b6;font:13px var(--ui-font)}
 .pk-settings-legend{margin:0;padding:14px 0 0;color:#fff6da}
 @media(max-width:520px){.pk-settings-panel{padding:12px}.pk-settings-panel .pk-setting-row{flex-wrap:wrap}.pk-settings-panel .pk-setting-row button{font-size:12px}}
+
+.pk-settings-panel .pk-setting-row:has([data-setting="difficulty"]) { flex-wrap: wrap; }
+.pk-settings-panel .pk-setting-row button[data-setting="difficulty"] {
+  flex: 1 0 max-content;
+  white-space: nowrap;
+  font-size: clamp(14px, 1.1vw, 19px);
+}

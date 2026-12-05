@@ -227,58 +227,6 @@ body:has(> .menu-broadcast) :is(#main-menu, #team-select, #lineup) {
 .menu-shell nav button:enabled:focus::after {
   content: "▸";
 }
-#main-menu .menu-ball-options {
-  margin-inline: auto;
-  gap: clamp(3px, 0.8dvh, 8px);
-  max-width: 520px !important;
-}
-#main-menu .menu-ball-options button {
-  justify-content: center;
-  text-align: center;
-  text-transform: uppercase;
-  background: transparent;
-  border: 0;
-  text-shadow: 0 2px 2px #100b08;
-}
-#main-menu .menu-ball-options button:focus,
-#main-menu[data-screen="menu"] nav:not(:focus-within) button:first-child {
-  color: #f55706;
-  outline: none;
-}
-#main-menu .menu-ball-options button:focus::after {
-  content: none;
-}
-#main-menu .menu-ball-options button > span {
-  position: relative;
-}
-#main-menu .menu-ball-options button:focus > span::before,
-#main-menu[data-screen="menu"]
-  nav:not(:focus-within)
-  button:first-child
-  > span::before {
-  content: "";
-  position: absolute;
-  width: 1.15em;
-  height: 1.15em;
-  right: calc(100% + 0.35em);
-  top: 50%;
-  transform: translateY(-50%);
-  background: url("./art/ball-spin.png") 0 0 / 3200% 400% repeat-x;
-  image-rendering: pixelated;
-  pointer-events: none;
-  animation: menu-ball-roll 1.25s steps(32) infinite;
-}
-@keyframes menu-ball-roll {
-  to {
-    background-position-x: -36.8em;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #main-menu .menu-ball-options button > span::before {
-    animation-play-state: paused;
-  }
-}
-
 /* Keep the complete menu in proportion with the current viewport. */
 #main-menu .menu-shell {
   --legend-parent-scale: var(--menu-scale, 1);
@@ -312,6 +260,69 @@ body #main-menu[data-screen="loading"] {
 }
 #main-menu[data-screen="changeLog"] .menu-shell {
   width: min(90vw, 760px);
+}
+.menu-latest-update {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 18px;
+  border: 1px solid #73503c;
+  border-top: 3px solid #d66a30;
+  background: #17100ef2;
+  text-align: left;
+}
+.menu-latest-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  color: #ffad72;
+}
+.menu-latest-heading h2 {
+  margin: 0;
+  font:
+    20px/1.2 Upheaval,
+    monospace;
+}
+.menu-latest-date {
+  font: 12px/1.3 var(--ui-font);
+  color: #c1aca0;
+}
+.menu-latest-preview {
+  position: relative;
+  margin-top: 10px;
+}
+.menu-latest-copy {
+  font: 14px/1.5 var(--ui-font);
+  overflow-wrap: anywhere;
+  max-height: 6em;
+  overflow: hidden;
+}
+.menu-shell .menu-latest-update .menu-latest-read-more {
+  width: auto;
+  min-height: 0;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffad72;
+  font: 700 14px/1.5 var(--ui-font);
+  cursor: pointer;
+}
+.menu-shell .menu-latest-preview.is-truncated .menu-latest-read-more {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin-top: 0;
+  padding-left: 1.5em;
+  background: linear-gradient(90deg, transparent, #17100e 1.4em);
+}
+.menu-shell
+  .menu-latest-update
+  .menu-latest-read-more:is(:hover, :focus-visible) {
+  color: #fff1db;
+  text-decoration: underline;
 }
 .menu-release-notes {
   margin: 18px auto 0;
@@ -384,14 +395,14 @@ body:has(> .career-backdrop) :is(#career, #lineup, #team-select) {
   padding: 4px 0;
 }
 
-.menu-release-notes .change-tags {
+:is(.menu-release-notes, .menu-latest-update, .home-updates) .change-tags {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.3em;
   margin-right: 0.35em;
   vertical-align: 0.1em;
 }
-.menu-release-notes .change-tag {
+:is(.menu-release-notes, .menu-latest-update, .home-updates) .change-tag {
   display: inline-block;
   padding: 0.22em 0.45em 0.17em;
   border: 1px solid currentColor;
@@ -401,27 +412,27 @@ body:has(> .career-backdrop) :is(#career, #lineup, #team-select) {
   white-space: nowrap;
   text-transform: uppercase;
 }
-.menu-release-notes .change-tag--bug-fix {
+:is(.menu-release-notes, .menu-latest-update, .home-updates) .change-tag--bug-fix {
   color: #ffa8a8;
   background: #622629;
 }
-.menu-release-notes .change-tag--visuals {
+:is(.menu-release-notes, .menu-latest-update, .home-updates) .change-tag--visuals {
   color: #f3b8f9;
   background: #4b2856;
 }
-.menu-release-notes .change-tag--environments {
+:is(.menu-release-notes, .menu-latest-update, .home-updates) .change-tag--environments {
   color: #aee3a8;
   background: #28503a;
 }
-.menu-release-notes .change-tag--feature {
+:is(.menu-release-notes, .menu-latest-update, .home-updates) .change-tag--feature {
   color: #ffbd8c;
   background: #65351e;
 }
-.menu-release-notes .change-tag--mechanic-tweak {
+:is(.menu-release-notes, .menu-latest-update, .home-updates) .change-tag--mechanic-tweak {
   color: #9ed3ff;
   background: #254868;
 }
-.menu-release-notes .change-tag--ui {
+:is(.menu-release-notes, .menu-latest-update, .home-updates) .change-tag--ui {
   color: #f8d893;
   background: #5b4825;
 }
@@ -437,3 +448,289 @@ body:has(> .career-backdrop) :is(#career, #lineup, #team-select) {
     500 clamp(12px, 1.6vw, 16px)/1.5 system-ui,
     sans-serif;
 }
+
+/* Couch-distance home screen. Other menu surfaces retain their own scaling. */
+body #main-menu[data-screen="menu"] .menu-shell {
+  zoom: 1;
+  --legend-parent-scale: 1;
+  width: min(1440px, 92vw);
+  padding: 3vh 0;
+  gap: 16px;
+  box-sizing: border-box;
+}
+body #main-menu[data-screen="menu"] .menu-title {
+  width: clamp(150px, 23vh, 300px);
+  margin: 0;
+  gap: 4px;
+}
+#main-menu[data-screen="menu"] .home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: none;
+  gap: 16px;
+  align-items: stretch;
+}
+#main-menu .home-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 16vw;
+  border: 2px solid #805643;
+  border-radius: 3px;
+  padding: 22px;
+  text-align: left;
+  align-items: flex-end;
+  background: #211c18;
+  box-shadow: 0 5px 0 #080706;
+}
+#main-menu .home-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #100c09 0%, #100c0930 85%), var(--tile-art);
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.18s;
+}
+#main-menu .home-tile--kick {
+  --tile-art: url("./art/stadium-previews/maynard.jpg");
+}
+#main-menu .home-tile--career {
+  --tile-art: url("./art/stadium-previews/grant-park-career.jpg");
+}
+#main-menu .home-tile--practice {
+  --tile-art: url("./art/stadium-previews/westend.jpg");
+}
+#main-menu .home-tile--achievements {
+  --tile-art: url("./art/stadium-previews/topdeck.jpg");
+}
+#main-menu .home-tile--settings {
+  --tile-art: url("./art/stadium-previews/cottonmill.jpg");
+}
+#main-menu .home-tile-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+#main-menu .home-tile strong {
+  font:
+    clamp(26px, 2.6vw, 42px)/1 Upheaval,
+    monospace;
+}
+#main-menu .home-tile small {
+  font: 500 clamp(12px, 1.1vw, 17px)/1.4 var(--ui-font, sans-serif);
+  color: #e5cbb7;
+}
+#main-menu .home-grid button:is(:focus-visible, :hover) {
+  outline: 3px solid #ffd27e;
+  outline-offset: 3px;
+  color: #fff3df;
+}
+#main-menu .home-tile:is(:focus, :hover) {
+  border-color: #ff9954;
+  background: #a64018;
+}
+#main-menu .home-tile:is(:focus, :hover)::before {
+  transform: scale(1.04);
+}
+#main-menu .home-grid button:focus::after {
+  content: none;
+}
+.home-updates {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border: 2px solid #805643;
+  background: #161411f2;
+  box-shadow: 0 5px 0 #080706;
+}
+#main-menu .home-update-open {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 18px 20px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  text-align: left;
+}
+.home-eyebrow,
+.home-update-date {
+  font: 600 11px/1.3 var(--ui-font, sans-serif);
+  color: #dda67d;
+}
+.home-update-title {
+  font:
+    clamp(24px, 2vw, 32px)/1 Upheaval,
+    monospace;
+}
+.home-update-copy {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  overflow: hidden;
+  font: 400 0.65vw var(--ui-font, sans-serif);
+  color: #e0d4c5;
+}
+.home-update-link {
+  margin-top: auto;
+  padding-top: 4px;
+  font: 600 12px var(--ui-font, sans-serif);
+  color: #ffb77d;
+}
+.home-update-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  padding: 12px 0 0;
+  gap: 8px;
+}
+.home-pips {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+#main-menu .home-updates:is(:hover, :focus-within) {
+  outline: 3px solid #ffd27e;
+  outline-offset: 3px;
+  border-color: #ff9954;
+}
+#main-menu .home-updates .home-update-open:is(:hover, :focus, :focus-visible) {
+  outline: none;
+  background: transparent;
+  color: #fff3df;
+}
+.home-pips i {
+  width: 0.25vw;
+  height: 0.25vw;
+  background: var(--burner-orange);
+}
+.home-pips i.active {
+  background: #ffbb73;
+}
+#main-menu[data-screen="menu"] .menu-legend {
+  margin: 0;
+  font-size: 15px;
+}
+#main-menu .home-debug {
+  position: absolute;
+  right: 2vw;
+  bottom: 2vh;
+  font: 14px var(--ui-font, sans-serif);
+  padding: 8px;
+}
+@media (min-width: 2000px) {
+  body #main-menu[data-screen="menu"] .menu-shell {
+    width: min(2200px, 88vw);
+    gap: 24px;
+  }
+  #main-menu .home-grid {
+    gap: 24px;
+  }
+
+  #main-menu .home-update-title {
+    font-size: 42px;
+  }
+  #main-menu .home-eyebrow,
+  #main-menu .home-update-date,
+  #main-menu .home-update-link {
+    font-size: 17px;
+  }
+}
+@media (max-width: 800px) {
+  #main-menu[data-screen="menu"] .home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #main-menu .home-tile {
+    min-height: 190px;
+    padding: 16px;
+  }
+}
+@media (max-width: 480px) {
+  #main-menu[data-screen="menu"] .home-grid {
+    grid-template-columns: 1fr;
+  }
+  #main-menu .home-tile {
+    min-height: 180px;
+  }
+  #main-menu .home-debug {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main-menu .home-tile::before {
+    transition: none;
+  }
+  #main-menu .home-tile:is(:focus, :hover)::before {
+    transform: none;
+  }
+}
+
+.home-update-story {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  align-self: stretch;
+}
+.home-update-slide {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Controller pointer selects one complete tile, independently of keyboard focus. */
+#main-menu[data-screen="menu"].house-cursor-active
+  .home-tile:not(.house-cursor-hover) {
+  outline: none;
+  border-color: #805643;
+  background: #211c18;
+  color: #fff3df;
+}
+#main-menu[data-screen="menu"].house-cursor-active
+  .home-tile:not(.house-cursor-hover)::before {
+  transform: none;
+}
+#main-menu[data-screen="menu"] .home-tile.house-cursor-hover {
+  outline: 3px solid #ffd27e;
+  outline-offset: 3px;
+  border-color: #ff9954;
+  background: #a64018;
+  color: #fff3df;
+}
+#main-menu[data-screen="menu"] .home-tile.house-cursor-hover::before {
+  transform: scale(1.04);
+}
+#main-menu[data-screen="menu"].house-cursor-active
+  .home-updates:not(:has(.house-cursor-hover)) {
+  outline: none;
+  border-color: #805643;
+}
+#main-menu[data-screen="menu"] .home-updates:has(.house-cursor-hover) {
+  outline: 3px solid #ffd27e;
+  outline-offset: 3px;
+  border-color: #ff9954;
+}
+#main-menu[data-screen="menu"] .home-update-open.house-cursor-hover {
+  outline: none;
+  background: transparent;
+}
+#main-menu[data-screen="menu"] .home-debug.house-cursor-hover {
+  outline: 3px solid #ffd27e;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #main-menu[data-screen="menu"] .home-tile.house-cursor-hover::before {
+    transform: none;
+  }
+}
+
+.home-updates .change-tags { align-self:flex-start;margin:4px 0 0;font-size:clamp(18px,1.1vw,28px); }

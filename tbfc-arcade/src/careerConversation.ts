@@ -55,7 +55,7 @@ export function matchConversation(report: Report, seed: number, recent: string[]
       ["I'd already started doing the math on the walk back.", "Might want to check those numbers again."],
       ["What a time to find the net.", "My voice is gone. Worth it."],
       ["I need a minute after that ending.", "Take two. I don't think I could go again anyway."],
-      ["Nearly wore a hole in my boots willing that one in.", "Between all of us I reckon we helped."],
+      ["Nearly wore a hole in my cleats willing that one in.", "Pretty sure all that yelling helped."],
     ] : [
       ["I keep replaying that last goal in my head.", "Same. We were so close."],
       ["Thought we'd done enough when I looked at the time.", "That last bit of the game felt about ten seconds long."],
@@ -79,8 +79,8 @@ export function matchConversation(report: Report, seed: number, recent: string[]
       ["That's a score I don't mind sending to the group.", "Already sent it to my mum."],
       ["Anyone else taking the scenic route home?", "With a win? Windows down all the way."],
       ["Best part of winning is getting to training next week.", "Best part is breakfast tomorrow. Training's a close second."],
-      ["Needed that one.", "Same. Been a long week outside of football."],
-      ["Can we keep that feeling for next time?", "Packing it with the kits."],
+      ["Needed that one.", "Same. Been a long week outside of soccer."],
+      ["Can we keep that feeling for next time?", "Packing it with the jerseys."],
     ] : [
       ["Give me ten minutes before we do the autopsy.", "Fair. Nobody needs a lecture in the parking lot."],
       ["Would be easy to spend all night picking that apart.", "Let's give ourselves the night off."],
@@ -99,7 +99,7 @@ export function matchConversation(report: Report, seed: number, recent: string[]
     const [praise, reply] = exchange(tally >= 3 ? [
       [`${n}, hat trick! Who's signing the ball first?`, "Leave a little room for my mum."],
       [`At what point did you realize you had a hat trick, ${n}?`, "When I ran out of fingers on my imaginary scoreboard."],
-      [`${n}, you keeping the match ball?`, "After a hat trick? You can pry it out of my kit bag."],
+      [`${n}, you keeping the match ball?`, "After a hat trick? You can pry it out of my soccer bag."],
       [`A hat trick, ${n}. What are you having for dinner? I want some.`, "Leftovers. Sorry to ruin the training documentary."],
       [`That third one, ${n}. Tell me you enjoyed it.`, "Been waiting ages to say I scored a hat trick. So yeah."],
     ] : tally === 2 ? [
@@ -119,7 +119,7 @@ export function matchConversation(report: Report, seed: number, recent: string[]
       [`${n}, how good did that goal feel?`, "You know when you finally hit one the way you meant to? That."],
       [`Can we get ${n} to run finishing at practice?`, "Only if we quit the second I miss."],
       [`${n}, loved that you backed yourself there.`, "Thanks. I've talked myself out of shooting from there before."],
-      [`I hope you enjoyed that one, ${n}.`, "Been smiling about it since I got my boots off."],
+      [`I hope you enjoyed that one, ${n}.`, "Been smiling about it since I got my cleats off."],
       [`${n}, that's the finish I'm taking home with me.`, "Cheers. Means a lot coming from you."],
     ]);
     ask(n, praise, reply);
@@ -129,7 +129,7 @@ export function matchConversation(report: Report, seed: number, recent: string[]
         [`${a}, cheers for putting that on a plate.`, "You finished it. We're even."],
         [`That one's half yours, ${a}.`, "I'll take my half in fries."],
         [`${a}, send me that pass every week please.`, "Same address next Thursday?"],
-        [`Before I forget, lovely ball, ${a}.`, "Honestly just happy it got to you."],
+        [`Before I forget, great pass, ${a}.`, "Honestly just happy it got to you."],
         [`Put ${a} in the clip too. Goal starts with that pass.`, "Thank you! Everyone always cuts the good bit."],
         [`${a}, you made my job a lot easier there.`, "Funny, I was about to say the same to you."],
       ]);
@@ -159,7 +159,7 @@ export function matchConversation(report: Report, seed: number, recent: string[]
       [`${n}, did the ref spell your name right this time?`, "Didn't lean in to check. Felt like a bad moment."],
       [`Nice of you to introduce yourself to the ref, ${n}.`, "Would've preferred a handshake to a yellow."],
       [`${n}, that yellow going on your player card?`, "Can we put it on the back in really small print?"],
-      [`Anything to say about the booking, ${n}?`, "My legal team says I'm just here to play football."],
+      [`Anything to say about the yellow card, ${n}?`, "My legal team says I'm just here to play soccer."],
       [`${n}, collecting cards now?`, "One's plenty. Happy to retire the collection."],
       [`${n}, shall we put 'met the referee' in your match highlights?`, "Great. My mum watches those, you know."],
     ]);
@@ -174,7 +174,7 @@ export function matchConversation(report: Report, seed: number, recent: string[]
       ["I'd like a rematch with that goal frame.", "Aim a little further inside this time."],
     ] : [
       ["That one they put off the frame took a year off my life.", "Only a year?"],
-      ["When theirs hit the woodwork I forgot to breathe.", "Best sound on the pitch when it's their shot."],
+      ["When theirs hit the woodwork I forgot to breathe.", "Best sound on the field when it's their shot."],
       ["Give our goal frame a shirt after that.", "What number does it want?"],
       ["I had their shot down as a goal.", "Glad the frame got the last word."],
       ["That clang at our end. Still hearing it.", "I'll take that over hearing them celebrate."],
@@ -187,7 +187,7 @@ export function matchConversation(report: Report, seed: number, recent: string[]
   }
   if (lines.length < 9) {
     talk([
-      ["Anyone up for food before we head home?", "Give me a sec to get these boots off."],
+      ["Anyone up for food before we head home?", "Give me a sec to get these cleats off."],
       ["Anyone got room for one more in the car?", "Yep. Front seat's full of cones but the back's free."],
       ["Who has the balls? Just checking before everyone drives off.", "Got them. My boot's basically the equipment shed."],
       ["Are we staying for a bit?", "Five minutes. That's how long it'll take me to untie this knot."],
@@ -195,7 +195,7 @@ export function matchConversation(report: Report, seed: number, recent: string[]
       ["Who's around for a kickabout this weekend?", "Text me a time. If there's coffee after, I'm in."],
     ]);
   }
-  say(pick(["Someone remind me to take my kit out of the car.", "Off home. Good seeing everyone.", "Catch you Thursday.", "See you lot once my legs work again.", "Right. Water and a very long shower for me.", "I'll catch you lot outside.", "See you at training. Bring the good ball this time."]));
+  say(pick(["Someone remind me to take my jersey out of the car.", "Heading home. Good seeing everyone.", "Catch you Thursday.", "See everybody once my legs work again.", "Right. Water and a very long shower for me.", "I'll catch y'all outside.", "See you at training. Bring the good ball this time."]));
   if (lines.length < 10) say("Got you. See you there.");
   return lines.join("\n");
 }

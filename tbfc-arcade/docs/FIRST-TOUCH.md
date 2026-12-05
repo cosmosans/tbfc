@@ -32,7 +32,7 @@ Pam replaces Felipe with user approval: Felipe has no playable roster entry. Bur
 - Browser walkthrough reached all twelve chapters, recognized movement/camera input, resumed chapter 06 after reload, completed the ending and unlocked Drills.
 - Verified single-skill chapter 07 launch, visible pause options, explicit reset, return to the chapter list, and Start Story Here at chapter 11.
 - Existing Free Practice launched successfully with Pam.
-- The broader suite has 24 passing tests and one pre-existing Career test failure: `career.test.mjs` expects `beginners`, while the current code returns `d6`. Tutorial work does not change that code.
+- The broader suite has 24 passing tests and one pre-existing Career test failure: `career.test.mjs` expects `beginnerLeague`, while the current code returns `liga404`. Tutorial work does not change that code.
 
 ## Further playtesting and refinement
 

@@ -1,3 +1,5 @@
+import { divisionLabel } from "./difficulty.ts";
+import { setting } from './settingsService';
 import {padBadge} from "./screenUI";
 import matchConfirmMarkup from "./matchConfirm.html?raw";
 import type { Fixture } from "./opponentSquads";
@@ -22,7 +24,7 @@ export type MatchSettings = {
 };
 export const defaultSettings = (): MatchSettings => ({
   difficulty: preferredDivision(),
-  speed: 10,
+  speed: setting('halfSpeed'),
   time: "Day",
   weather: "Sun",
 });
@@ -84,7 +86,7 @@ export function matchConfirmDialog(
         button.textContent = halfDurationLabel(value);
       else if (key === "difficulty")
         button.textContent =
-          value === "beginners" ? "Beginners" : value.toUpperCase();
+          divisionLabel(value);
       else button.textContent = value;
       group.append(button);
     }

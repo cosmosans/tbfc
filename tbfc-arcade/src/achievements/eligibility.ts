@@ -124,7 +124,7 @@ export function contextForRules(
     matchId: "preview",
     mode: rules.mode,
     stadium: rules.arena ?? "school",
-    difficulty: "beginners",
+    difficulty: "beginnerLeague",
     controlStyles: ["arcade"],
     halfMinutes: rules.halfMinutes ?? 3.5,
     modifiers: [

@@ -41,6 +41,7 @@ export const reportStatOrder = [
   "Chances created",
   "Tackles",
   "Fouls",
+  "Fouls drawn",
   "Yellow cards",
   "Shots",
   "Shots on target",
@@ -53,8 +54,8 @@ export function reportStatTemplate(label: string, value: number | null) {
   const title =
     label === "Distance (metres)"
       ? "Distance (Miles)"
-      : label === "Minutes"
-        ? "Minutes"
+      : label === "Fouls"
+        ? "Fouls Committed"
         : label.replace(/\b[a-z]/g, (c) => c.toUpperCase());
   const display =
     value === null
@@ -121,6 +122,7 @@ export function careerReportTemplate(
   latest: Report | undefined,
   player: string,
   resultDisplay = "",
+  highlightsAvailable = false,
 ) {
   const report = latest?.individual;
   if (!latest || !report)
@@ -131,6 +133,9 @@ export function careerReportTemplate(
     </section>`;
 
   // Named display variables: formatting only; source career/audit data stays unchanged.
+  const fullySimulated =
+    (latest.mode === "sim" || latest.simulated) &&
+    (latest.simulatedFrom === undefined || latest.simulatedFrom === 0);
   const matchday = latest.context?.matchday ?? "—";
   const opponent = latest.context?.opponent ?? "Opponent";
   const date = latest.context?.date ?? "";
@@ -142,7 +147,9 @@ export function careerReportTemplate(
         ? "Loss"
         : "Draw";
   const overall = report.overall ?? report.feedback[0] ?? "";
-  const highlights = report.highlights ?? matchHighlights(report.fixtureId, report.stats, report.events);
+  const highlights =
+    report.highlights ??
+    matchHighlights(report.fixtureId, report.stats, report.events);
   const opportunities = report.opportunities ?? report.feedback[1] ?? "";
   const position = report.position;
   const performance = report.label;
@@ -151,7 +158,7 @@ export function careerReportTemplate(
       ? "Play as Burner"
       : latest.mode === "team"
         ? "Play as Team"
-        : "Simulate Match";
+        : "Simulated Match";
   const statKeys = [
     ...reportStatOrder.filter((label) => label in report.stats),
     ...Object.keys(report.stats).filter(
@@ -183,39 +190,39 @@ export function careerReportTemplate(
         }
       </header>
 
-      <div style="display:flex; align-items: flex-start; gap: .75vw;">
-
-
-        <div class="cr-report-feedback">
-          <section class="cr-report-feedback-section-star-rating">
+      ${
+        fullySimulated
+          ? ""
+          : `
+      <div class="cr-report-body">
+        <section class="cr-report-feedback-section-star-rating">
           ${reportRatingTemplate(report.stars, performance)}
           <p class="cr-report-overall">${text(overall)}</p>
-            </section>
-          <section class="cr-report-feedback-section cr-report-feedback--positive">
-            <h3 class="cr-report-feedback-title">What Went Well</h3>
-            ${feedbackList(highlights.length ? highlights : ["No specific standout moments were captured in the available match data."])}
-          </section>
-          <section class="cr-report-feedback-section cr-report-feedback--opportunity">
-            <h3 class="cr-report-feedback-title">Development Opportunity</h3>
-            ${feedbackList([opportunities])}
-          </section>
-        </div>
+        </section>
         <div class="cr-report-stats">
           ${statKeys.map((label) => reportStatTemplate(label, report.stats[label])).join("")}
         </div>
-
+        ${
+          report.events.length
+            ? `<section class="cr-report-events">
+          <h3 class="cr-report-events-title">Your Match Events</h3>
+          <ol class="cr-individual-events" aria-label="Your match events">${report.events.map(reportEventTemplate).join("")}</ol>
+        </section>`
+            : ""
+        }
+        ${highlightsAvailable ? '<div class="cr-report-highlights"><button data-action="watch-career-highlights">Watch Highlights</button></div>' : ""}
+        <section class="cr-report-feedback-section cr-report-feedback--positive">
+          <h3 class="cr-report-feedback-title">What Went Well</h3>
+          ${feedbackList(highlights.length ? highlights : ["The Captain couldn't identify any specific standout moments during your playtime."])}
+        </section>
+        <section class="cr-report-feedback-section cr-report-feedback--opportunity">
+          <h3 class="cr-report-feedback-title">Development Opportunity</h3>
+          ${feedbackList([opportunities])}
+        </section>
+        <p class="cr-report-coverage">Goals, assists and events cover the whole fixture. Other statistics and the performance rating cover the played portion; zero and unavailable statistics are omitted. Automatic development only credits your human-controlled actions.</p>
       </div>
-
-
-
-
-
-
-      <p class="cr-report-coverage">Goals, assists and events cover the whole fixture. Other statistics and the performance rating cover the played portion; zero and unavailable statistics are omitted. Automatic development only credits your human-controlled actions.</p>
-      <section class="cr-report-events">
-        <h3 class="cr-report-events-title">Your Match Events</h3>
-        ${report.events.length ? `<ol class="cr-individual-events" aria-label="Your match events">${report.events.map(reportEventTemplate).join("")}</ol>` : '<p class="cr-report-events-empty">No individual events recorded.</p>'}
-      </section>
+      `
+      }
 
     </section>`;
 }

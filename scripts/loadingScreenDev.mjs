@@ -25,15 +25,16 @@ export function imageExtension(bytes){
 }
 const revision=bytes=>createHash('sha256').update(bytes).digest('hex');
 async function body(req,limit){const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>limit)throw Error('This file is too large. Maximum image size is 16 MB.');chunks.push(chunk)}return Buffer.concat(chunks)}
-export function loadingScreenDev(){
+export function loadingScreenDev(options = {}){
+ const prefix=options.prefix ?? "/__loading-screen", manifestPath=options.manifest ?? "tbfc-arcade/src/loadingScreenData.json", imagePath=options.images ?? "public/arcade-loading", validate=options.validate ?? validateLoadingContent;
  let root;
- return {name:'loading-screen-library',apply:'serve',configResolved(config){root=config.root},
- handleHotUpdate(ctx){if(ctx.file===resolve(root,'tbfc-arcade/src/loadingScreenData.json'))return []},
+ return {name:options.name ?? 'loading-screen-library',apply:'serve',configResolved(config){root=config.root},
+ handleHotUpdate(ctx){if(ctx.file===resolve(root,manifestPath))return []},
  configureServer(server){
-  const manifest=resolve(root,'tbfc-arcade/src/loadingScreenData.json'),images=resolve(root,'public/arcade-loading');
+  const manifest=resolve(root,manifestPath),images=resolve(root,imagePath);
   server.middlewares.use(async(req,res,next)=>{
    const path=req.url?.split('?')[0];
-   if(path!=='/__loading-screen/library'&&path!=='/__loading-screen/images')return next();
+   if(path!==prefix+'/library'&&path!==prefix+'/images')return next();
    const send=(status,value)=>{res.statusCode=status;res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.end(JSON.stringify(value))};
    const host=req.headers.host??'';
    if(!/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host))return send(403,{error:'The editor is only available on localhost.'});
@@ -44,7 +45,7 @@ export function loadingScreenDev(){
     }
     if(path.endsWith('/library')&&req.method==='PUT'){
      const input=JSON.parse((await body(req,200000)).toString());
-     const data=validateLoadingContent(input.data),current=await readFile(manifest);
+     const data=validate(input.data),current=await readFile(manifest);
      if(input.revision!==revision(current))return send(409,{error:'The library changed elsewhere. Reopen this editor before saving.'});
      for(const image of data.images)if(!(await stat(join(images,image.file))).isFile())throw Error('An image is missing from the library.');
      const bytes=JSON.stringify(data,null,2)+'\n',temp=manifest+'.'+randomUUID()+'.tmp';

@@ -224,6 +224,10 @@
 .career-whistle.half-time > h3 {
   text-align: center;
 }
+
+.career-whistle.half-time > h3 {
+  margin-block: 1vw;
+}
 .career-whistle.half-time > button {
   display: block;
   margin: 12px auto 3px;

@@ -36,7 +36,7 @@ test('random weekly squads always include a prioritized keeper and a legal, posi
  const attendances=new Set();
  for(const type of ['player','team'])for(let seed=1;seed<=100;seed++){
   const player=roster[seed%roster.length];
-  const c=createCareer(player,'beginners',seed,roster,women,6,true,type);
+  const c=createCareer(player,'beginnerLeague',seed,roster,women,6,true,type);
   const {starters,bench}=c.week.sheet, all=[...starters,...bench];
   assert.equal(all.length,11);assert.equal(new Set(all).size,11);
   assert.ok(all.includes(player));
@@ -45,14 +45,14 @@ test('random weekly squads always include a prioritized keeper and a legal, posi
   assert.ok(starters.filter(n=>women.has(n)).length>=2);
   if(type==='player')assert.ok(starters.slice(0,6).includes(player));
   for(const name of roster){const vote=c.week.events.filter(e=>e.name===name).at(-1);assert.equal(vote.answer!=='No',all.includes(name));}
-  assert.deepEqual(createCareer(player,'beginners',seed,roster,women,6,true,type).week,c.week);
+  assert.deepEqual(createCareer(player,'beginnerLeague',seed,roster,women,6,true,type).week,c.week);
   attendances.add([...all].sort().join(','));
  }
  assert.ok(attendances.size>20);
 });
 test('Mandy is fourth-choice keeper when the other three cannot attend',()=>{
  const available=roster.filter(n=>!['Sean','José','Spencer'].includes(n));
- const c=createCareer('Chris','beginners',2,available,women,6,false,'player');
+ const c=createCareer('Chris','beginnerLeague',2,available,women,6,false,'player');
  assert.equal(c.week.sheet.starters[6],'Mandy');
  assert.ok(c.week.sheet.starters.filter(n=>women.has(n)).length>=2);
 });

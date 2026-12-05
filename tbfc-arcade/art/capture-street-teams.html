@@ -11,7 +11,7 @@ import {streetGoal} from '../src/streetArena.ts';
 const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(1600,900,false);renderer.setPixelRatio(1);document.body.append(renderer.domElement);
 const scene=new T.Scene();
 const camera=new T.PerspectiveCamera(44,16/9,.1,200);camera.position.set(0,24,24);camera.lookAt(0,0,0);camera.zoom=1.3;camera.updateProjectionMatrix();
-const ground=await buildGrounds(scene,renderer,{difficulty:'beginners',speed:10,time:'Day',weather:'Sun'},null,'gulch',undefined,false,{environmentOnly:true});
+const ground=await buildGrounds(scene,renderer,{difficulty:'beginnerLeague',speed:10,time:'Day',weather:'Sun'},null,'gulch',undefined,false,{environmentOnly:true});
 for(const sign of [-1,1])createGoal(scene,sign*16,streetGoal);
 const teams=[['meghan-new-idle.png','pam-idle.png','jan-new-idle.png','mandy-new-idle.png','jeremy-new-idle.png'],['ff-aaron-idle.png','ff-ellis-idle.png','ff-oscar-idle.png','ff-noor-idle.png','ff-remy-idle.png']];
 const players=await Promise.all(teams.map(async(files,team)=>Promise.all(files.map(async file=>{

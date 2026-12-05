@@ -1,4 +1,4 @@
-// Provisional D6 ratings; each player has a distinct profile until bespoke stats arrive.
+// Provisional LIGA 404 ratings; each player has a distinct profile until bespoke stats arrive.
 export const netRatings:Record<string,readonly [number,number,number,number,number,number]> = {
  Baxter: [75, 73, 85, 70, 73, 79], Gabe: [79, 83, 77, 81, 81, 80],
  Talia: [84, 79, 82, 76, 81, 83], Orion: [76, 81, 74, 84, 79, 80],

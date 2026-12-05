@@ -66,7 +66,7 @@ test('House Party tracks exactly the frozen release list',()=>{
 test('Duration and difficulty overrides use explicit presets; unlimited is excluded',()=>{
  assert.equal(eligible(context({halfMinutes:null}),{class:'competitive'}),false);
  assert.equal(eligible(context({difficulty:'d1'}),{class:'competitive'}),true);
- assert.equal(eligible(context({difficulty:'beginners'}),{class:'competitive',difficulties:['d1']}),false);
+ assert.equal(eligible(context({difficulty:'beginnerLeague'}),{class:'competitive',difficulties:['d1']}),false);
 });
 test('UI status derives from the evaluator for every official mode and opponent arrangement',()=>{
  for(const mode of releaseModes)for(const humanTeams of [[0],[0,1],[]]){

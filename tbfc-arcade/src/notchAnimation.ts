@@ -3,10 +3,11 @@ import { audio } from "./matchAudio";
 /** Presentation only: never changes saved development progress. */
 const runs = new WeakMap<HTMLElement, object>();
 
+/** Resolves after the final notch impact; award badges continue independently. */
 export function animateNotches(scope: ParentNode, replay = false) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  scope.querySelectorAll<HTMLElement>('[data-notch-count]').forEach((wrapper, barIndex) => {
-    if (wrapper.dataset.notchAnimated && !replay) return;
+  return Promise.all(Array.from(scope.querySelectorAll<HTMLElement>('[data-notch-count]')).map((wrapper, barIndex) => new Promise<void>(resolve => {
+    if (wrapper.dataset.notchAnimated && !replay) { resolve(); return; }
     const run = {};
     runs.set(wrapper, run);
     if (replay) {
@@ -25,9 +26,10 @@ export function animateNotches(scope: ParentNode, replay = false) {
     const badge = wrapper.querySelector<HTMLElement>('.cr-notch-award');
     const showCount = (n: number) => bricks.forEach((brick, i) => { brick.style.opacity = i < n ? '1' : '0'; });
     showCount(count);
-    if (capped || steps <= 0) return;
+    if (capped || steps <= 0) { resolve(); return; }
     if (reduced) {
       badge?.animate([{ opacity: 1 }, { opacity: 1, offset: .9 }, { opacity: 0 }], { duration: 3500 });
+      resolve();
       return;
     }
     showCount(match ? before : 0);
@@ -55,7 +57,7 @@ export function animateNotches(scope: ParentNode, replay = false) {
     };
     let finished = false;
     const tick = (now: number) => {
-      if (!wrapper.isConnected || runs.get(wrapper) !== run) return;
+      if (!wrapper.isConnected || runs.get(wrapper) !== run) { resolve(); return; }
       const elapsed = now - start;
       while (launched < steps && elapsed >= launched * interval) {
         const index = ((match ? before : 0) + launched) % total;
@@ -79,6 +81,7 @@ export function animateNotches(scope: ParentNode, replay = false) {
         audio.notchImpact();
         sounded++;
       }
+      if (sounded === steps) resolve();
       if (elapsed >= badgeAt && !finished) {
         finished = true;
         showCount(count);
@@ -114,5 +117,5 @@ export function animateNotches(scope: ParentNode, replay = false) {
       if (!finished) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-  });
+  }))).then(() => {});
 }

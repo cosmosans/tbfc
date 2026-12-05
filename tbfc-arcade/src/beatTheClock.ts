@@ -1,3 +1,4 @@
+import { divisionSaveReviver } from "./difficulty.ts"
 import type {Seat} from './sideSelect'
 
 export const beatStartSeconds=90
@@ -22,7 +23,7 @@ export function beatClockText(seconds:number):string {
 }
 export function readBeatBests():BeatBests {
  try {
-  const value=JSON.parse(localStorage.getItem(storageKey)??'null') as Partial<BeatBests>|null
+  const value=JSON.parse(localStorage.getItem(storageKey)??'null',divisionSaveReviver) as Partial<BeatBests>|null
   return {solo:value?.solo??{},coop:value?.coop??{},overall:value?.overall??{}}
  } catch {return {solo:{},coop:{},overall:{}}}
 }

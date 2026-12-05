@@ -128,6 +128,8 @@ export function selectLineup(
     first: boolean;
     draft?: Selection;
   },
+  rules?: undefined,
+  simulate?: boolean,
 ): Promise<(Selection & { shape: keyof typeof classicFormations }) | null>;
 export function selectLineup(
   portraits: Record<string, string>,
@@ -145,6 +147,7 @@ export function selectLineup(
     draft?: Selection;
   },
   rules?: MatchRules,
+  simulate?: boolean,
 ): Promise<Selection | null>;
 export function selectLineup(
   portraits: Record<string, string>,
@@ -162,6 +165,7 @@ export function selectLineup(
     draft?: Selection;
   },
   rules: MatchRules = classicRules(),
+  simulate = false,
 ): Promise<Selection | null> {
   const street = rules.goalkeepers === 0,
     count = rules.teamSize;
@@ -361,6 +365,23 @@ export function selectLineup(
         return;
       }
       if (!street && availableWomen(slots) < 2) return;
+      if (simulate) {
+        const previous = document.activeElement as HTMLElement | null;
+        dialog = document.createElement("dialog");
+        dialog.className = "lu-confirm lu-sim-confirm";
+        dialog.setAttribute("aria-labelledby", "lu-sim-title");
+        dialog.innerHTML = `<section><h2 id="lu-sim-title">Simulate match?</h2><p>Use this lineup and advance straight to the final result.</p></section><div class="menu-legend controller-legend"><button id="lu-cancel">${hint("Esc", "B")} Cancel</button><button id="lu-confirm">${hint("Enter", "A")} Simulate Match</button></div>`;
+        root.append(dialog);
+        dialog.onclose = () => {
+          dialog?.remove();
+          dialog = null;
+          previous?.focus({ preventScroll: true });
+        };
+        audio.menu("open");
+        dialog.showModal();
+        dialog.querySelector<HTMLButtonElement>("#lu-confirm")!.focus();
+        return;
+      }
       if (street || career || turn?.first || rules.mode === "houseRules") {
         finish();
         return;
@@ -1099,7 +1120,9 @@ export function selectLineup(
           else finish(true);
         }
         if (!opening && pad.buttons[0]?.pressed && !a)
-          (document.activeElement as HTMLElement)?.click();
+          (dialog?.matches(".lu-sim-confirm")
+            ? dialog.querySelector<HTMLButtonElement>("#lu-confirm")
+            : document.activeElement as HTMLElement)?.click();
         a = !!pad.buttons[0]?.pressed;
         b = !!pad.buttons[1]?.pressed;
       } else {

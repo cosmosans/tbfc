@@ -7,7 +7,7 @@ import {bios} from '../tbfc-arcade/src/lineupRoles.ts';
 let seed=20261203;
 const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 const results=[];
-for(const division of ['beginners','d6','d5'])for(const name of ['José','Meghan','Jeremy','Chris','Jan']){
+for(const division of ['beginnerLeague','liga404','terminusPremier'])for(const name of ['José','Meghan','Jeremy','Chris','Jan']){
  const [shirt,position]=bios[name];
  const stock=Object.fromEntries(ratingLabels.map((stat,i)=>[stat,playerRatings[shirt][i]]));
  const c={id:`probe:${division}:${shirt}`,careerType:'player',player:name,division,season:0,round:0,reports:[],history:[]};

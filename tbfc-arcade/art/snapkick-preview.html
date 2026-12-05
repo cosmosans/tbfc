@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>snapkick · Team Chat visual review</title>
+<style>
+@font-face{font-family:Upheaval;src:url('../src/fonts/upheavtt.ttf')}@font-face{font-family:Oxanium;src:url('../src/fonts/oxanium.ttf')}
+body{margin:0;background:#161214;color:#fff3d8;font-family:Oxanium,sans-serif}#review{padding:12px;display:flex;gap:12px;flex-wrap:wrap}#review a{color:#a4dfcf}#review label{margin-left:auto}
+body #career{position:relative;inset:auto;height:auto;min-height:0;padding:18px;background:#211a19}body #career .cr-shell{width:min(1120px,100%);margin:auto;padding:0}body #career .cr-chat-log{max-height:calc(100vh - 200px);overflow:auto}body.handheld #career{width:360px;max-width:100%;box-sizing:border-box;margin:auto}body.handheld #career .sk-post{margin-inline:0;max-width:100%}body.handheld #career .cr-chat-content,body.handheld #career .cr-chat-content>.cr-panel{min-width:0}body.handheld #career .cr-sections{flex-wrap:wrap}body.handheld #career .cr-sections button{white-space:normal;font-size:12px}
+</style></head><body><nav id="review"><span>VISUAL FIXTURES</span><a href="?case=victory">Victory</a><a href="?case=defeat">Defeat</a><a href="?case=draw">Draw</a><a href="?case=comeback">Comeback</a><a href="?case=championship">Championship</a><label><input type="checkbox" id="handheld"> 360px layout</label></nav><div id="career"><div class="cr-shell"><header class="cr-hub-header"><div class="cr-heading"><div><small>Turf Burners FC</small><h1>Career Mode</h1></div></div><nav class="cr-sections"><button>My Career</button><button>Player Development</button><button aria-current="page">Team Chat</button><button>League table</button></nav></header><div class="cr-hub-content cr-chat-content"><section class="cr-panel"><h2>Team Chat</h2><div class="cr-chat-log" tabindex="0"></div></section></div></div></div>
+<script type="module">
+import '../src/career.css';import '../src/snapkick.css';import {prepareSnapkickAssets} from '../src/snapkickAssets.ts';
+await prepareSnapkickAssets();
+import {createCareer,finishRound} from '../src/careerSeason.ts';import {snapkickPost} from '../src/snapkickPost.ts';
+import {snapkickId} from '../src/snapkick.ts';import {escapeMarkup as esc} from '../src/snapkickGraphic.ts';
+const choice=new URLSearchParams(location.search).get('case')??'victory';
+const roster='Meghan Pam Jan Mandy Jeremy Chris Sean Stubbs José Steven Daniel Nelson Nadia'.split(' ');
+const c=createCareer('Chris','beginnerLeague',123,roster,new Set(['Meghan','Pam','Jan','Mandy','Nadia']),6,true,'player');c.id='snapkick-visual-'+choice;c.day=5;
+const goal=(minute,club,player)=>({minute,club,player});
+const cases={victory:{score:[3,0],goals:[]},defeat:{score:[1,4],goals:[]},draw:{score:[2,2],goals:[]},comeback:{score:[3,2],goals:[goal(3,1,'Rival'),goal(12,1,'Rival'),goal(22,0,'Meghan'),goal(34,0,'Chris'),goal(48,0,'José')]},championship:{score:[2,0],goals:[]}};
+if(choice==='championship'){c.round=7;c.reports=Array.from({length:7},()=>({score:[2,0],goals:[],shots:[3,3],played:roster,simulated:true}));c.schedule[6]=[{a:0,b:1},{a:2,b:3},{a:4,b:5}];c.schedule[7]=[{a:0,b:1},{a:2,b:3},{a:4,b:5}];}
+const r={...(cases[choice]??cases.victory),shots:[5,4],played:roster,simulated:true,mode:'sim'};
+finishRound(c,r,[3,3,3,3,3,3]);
+const p=c.snapkickPosts[snapkickId(c)];
+const chat=(name,text)=>`<div class="msg"><div><small>${esc(name)} · ${p.date}</small><p>${esc(text)}</p></div></div>`;
+document.querySelector('.cr-chat-log').innerHTML=chat('Chris','Match report is up!')+snapkickPost(p,c.snapkickAssets)+c.reaction.split('\n').map(line=>{const [name,...text]=line.split(' · ');return chat(name,text.join(' · '));}).join('');
+document.querySelector('#handheld').onchange=e=>document.body.classList.toggle('handheld',e.target.checked);
+</script></body></html>
