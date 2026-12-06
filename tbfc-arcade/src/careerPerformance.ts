@@ -45,7 +45,7 @@ export function developmentContributions(e:MatchEvidence|undefined,multiplier:nu
  return {earned,breakdown,durationScale};
 }
 export function finalizeIndividual(c:Career,r:Report){
- if(c.careerType==='team'||r.individual)return;
+ if(c.careerType==='team'||c.careerType==='captain'||r.individual)return;
  const id=`${c.id}:${c.season}:${c.round}`;
  const e=r.simulated?undefined:r.evidence;
  const ratingGoals=r.goals.filter(g=>!g.simulated);

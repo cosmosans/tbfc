@@ -1035,3 +1035,57 @@
   text-align: left; font: 16px/1.5 var(--ui-font, sans-serif); color: #cbbfb5; margin: 10px 0 0;
 }
 .lu-settings > .match-settings-panel { max-height: calc(90dvh - 60px); overflow-y: auto; padding: 24px; }
+
+/* Provisional planning reuses the match pitch, animations, and input model. */
+#lineup[data-lineup-lab] .lu-lab-status { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; padding:12px 0; color:#ffc18e; }
+#lineup[data-lineup-lab] .lu-lab-status span { font:16px/1.4 Oxanium,sans-serif; }
+#lineup .lu-open-slot { display:grid; place-items:center; width:clamp(40px,4vw,80px); aspect-ratio:1; border:2px dashed #ffffff77; color:#ffffffaa; font-size:32px; }
+#lineup[data-lineup-lab] #lu-start { white-space:nowrap; }
+#lineup[data-lineup-lab] { overflow:hidden; }
+#lineup[data-lineup-lab] .lu-wrap { zoom:1; width:min(1200px,100%); height:100dvh; box-sizing:border-box; display:flex; flex-direction:column; gap:10px; }
+#lineup[data-lineup-lab] .lu-heading, #lineup[data-lineup-lab] .lu-form, #lineup[data-lineup-lab] .lu-lab-status, #lineup[data-lineup-lab] .lu-legend { flex:none; margin-block:0; }
+#lineup[data-lineup-lab] .lu-layout { flex:1; min-height:0; overflow:auto; margin:0; }
+#lineup[data-lineup-lab] .lu-legend { position:static; flex-wrap:wrap; }
+/* Keep roster buttons still when hovering reveals a taller player profile. */
+#lineup[data-lineup-lab] .lu-details { display:flex; flex-direction:column; }
+#lineup[data-lineup-lab] .lu-roster { order:-1; }
+/* Pick up a confirmed Burner first; the card travels with the shared cursor. */
+.lu-burner-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+#career #lineup .lu-burner-tile { aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:10px; border:2px solid #79513c; background:#100e0bcc; }
+.lu-burner-tile img { width:65%; aspect-ratio:1; object-fit:contain; image-rendering:pixelated; }
+#career #lineup .lu-burner-tile strong { font:clamp(12px,1vw,22px) Upheaval,monospace; }
+#career #lineup .lu-burner-tile:is(:hover,:focus-visible,.house-cursor-hover) { background:#b94d24; border-color:#ffbf7c; }
+.lu-pickup-help { font:clamp(13px,1vw,19px)/1.4 Oxanium,sans-serif; }
+.lu-carried-burner { position:fixed; z-index:10000; pointer-events:none; transform:translate(-50%,-65%) rotate(-5deg); width:clamp(65px,6vw,120px); aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px; background:#bc4c24; border:3px solid #ffc18e; box-shadow:0 12px 18px #0009; color:#fff1db; font:16px Upheaval,monospace; }
+.lu-carried-burner[hidden] { display:none; }
+.lu-carried-burner img { width:70%; image-rendering:pixelated; }
+.lu-field-head { display:flex; flex-direction:column; align-items:center; pointer-events:none; }
+.lu-field-head img { width:clamp(42px,4vw,85px); aspect-ratio:1; image-rendering:pixelated; filter:drop-shadow(0 3px 2px #0008); }
+.lu-field-head strong { background:#171512; padding:3px 6px; font:clamp(10px,.8vw,18px) Upheaval,monospace; }
+#lineup .is-carried { opacity:.35; }
+#lineup.lu-carrying [data-slot]:is(:hover,:focus-visible,.house-cursor-hover) { outline:3px solid #ffe34d; background:#ffb52e33; box-shadow:0 0 20px #ffb52e77; }
+.lu-impact-chip { position:absolute; pointer-events:none; left:50%; top:50%; width:6px; height:6px; z-index:5; }
+#career #lineup #lu-return-pool { margin-top:16px; width:100%; font:clamp(12px,1vw,20px) Upheaval,monospace; }
+/* Position buckets retain identical square geometry when occupied or empty. */
+#career #lineup[data-lineup-lab] .lu-marker { width:clamp(48px,4.5vw,96px); height:auto; aspect-ratio:1; box-sizing:border-box; padding:0; min-height:0; border:4px solid var(--burner-orange); background:transparent; display:block; overflow:visible; }
+#career #lineup[data-lineup-lab] .lu-marker .lu-position { position:absolute; bottom:100%; left:0; right:0; margin:0 0 4px; }
+#career #lineup[data-lineup-lab] .lu-open-slot { position:absolute; inset:0; width:100%; height:100%; border:0; }
+#career #lineup[data-lineup-lab] .lu-marker > .lu-name, .lu-field-body > strong { position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:4px; padding:0; white-space:nowrap; background:transparent; text-shadow:1px 2px 2px #000; font:clamp(10px,.8vw,18px) Upheaval,monospace; }
+.lu-field-body { position:absolute; inset:0; pointer-events:none; }
+.lu-body-sprite { display:block; width:100%; height:100%; background-size:800% 100%; background-repeat:no-repeat; background-position:0 0; image-rendering:pixelated; filter:drop-shadow(0 3px 2px #0008); }
+.lu-carried-burner { background:transparent; border:0; box-shadow:none; padding:0; transform:translate(-50%,-50%); }
+.lu-carried-burner .lu-body-sprite { flex:none; }
+.lu-carried-burner strong { text-shadow:1px 2px 2px #000; }
+#career #lineup[data-lineup-lab] .lu-marker:is(:hover,:focus,.house-cursor-hover) { background:transparent; }
+#career #lineup[data-lineup-lab].lu-carrying [data-slot] { outline:none; box-shadow:none; }
+#career #lineup[data-lineup-lab].lu-carrying .lu-drop-target { outline:3px solid #ffe34d; border-color:#ffe34d; background:#ffb52e22; box-shadow:0 0 20px #ffb52e66; }
+#career #lineup[data-lineup-lab] .lu-pickup-target { outline:3px solid #ffc18e; border-color:#ffc18e; box-shadow:0 0 16px #ffb52e55; }
+#career #lineup[data-lineup-lab] .lu-bench > div:last-child { display:flex; justify-content:space-around; gap:12px; padding-bottom:22px; }
+#career #lineup[data-lineup-lab] .lu-bench [data-slot] { position:relative; flex:none; width:clamp(48px,4.5vw,96px); height:auto; aspect-ratio:1; min-height:0; box-sizing:border-box; padding:0; background:transparent; }
+
+/* Full-body frames include transparent padding: enlarge the artwork, not the bucket. */
+#career #lineup[data-lineup-lab] .lu-field-body,
+#career #lineup[data-lineup-lab] .lu-body-sprite { background-color:transparent; padding:0; }
+.lu-body-sprite { transform:scale(2); transform-origin:center; }
+#career #lineup[data-lineup-lab] .lu-bench [data-slot] { border:4px solid var(--burner-orange); }
+#career #lineup[data-lineup-lab] :is(.lu-pickup-target,.lu-drop-target) { border-color:var(--burner-orange); }

@@ -40,6 +40,7 @@ export function careerRating(
   stat: Attribute,
   base: number,
 ) {
+  if (c?.captain) return Math.min(99, Object.values(c.captain.development ?? {}).find(player => player.name === name)?.attributes[stat] ?? base);
   if (!c || c.careerType === "team" || name !== c.player) return base;
   return Math.min(99, c.attributes?.[stat] ?? base);
 }
@@ -142,7 +143,7 @@ export function initializeDevelopment(
   stock: AttributeValues,
   rosterId: string,
 ) {
-  if (c.careerType === "team" || c.development) return;
+  if (c.careerType === "team" || c.careerType === "captain" || c.development) return;
   const { multiplier, attributes } = startingAttributes(stock);
   c.attributes = { ...attributes };
   c.development = {

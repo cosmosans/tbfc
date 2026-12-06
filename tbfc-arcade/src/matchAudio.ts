@@ -1,3 +1,5 @@
+import lineupDrop from "./audio/explosion-1.mp3?url"
+import lineupPickup from "./audio/notch-impact.mp3?url"
 import tableImpact from "./audio/table-impact.mp3?url"
 import xpBrick from "./audio/xp-brick.wav?url"
 import xpLevelUp from "./audio/xp-level-up.mp3?url"
@@ -32,7 +34,7 @@ import open from './audio/06_UI_Menu_Open.wav?url'
 import close from './audio/07_UI_Menu_Close.wav?url'
 
 type MenuCue='nav'|'success'|'open'|'close'
-const recordings={tableImpact,xpBrick,xpLevelUp,xpRollover,notchImpact,nearGoal1,nearGoal2,blast,burnReady,challengeUnlock,keeperSave,post,nav,success,open,close,stadium,goal,cheer,whistle,foul,yellowCard,kick1,kick2,kick3,kick4,tackle}
+const recordings={lineupDrop,lineupPickup,tableImpact,xpBrick,xpLevelUp,xpRollover,notchImpact,nearGoal1,nearGoal2,blast,burnReady,challengeUnlock,keeperSave,post,nav,success,open,close,stadium,goal,cheer,whistle,foul,yellowCard,kick1,kick2,kick3,kick4,tackle}
 type Impact='post'|'bar'|'board'|'bounce'|'net'
 export type IntroVenue='oldFourthWard'|'midtown'|'candlerPark'|'cabbagetown'|'grantPark'|'westend'|'generic'
 type IntroCue='diamondMix'|'midtownMix'|'parkAmbience'|'parkSong'|'millCity'|'millBeat'|'train'|'introBeat'|'introTraffic'|'grantPark'|'kachunk'
@@ -258,6 +260,17 @@ export class MatchAudio {
   source.onended=()=>{source.disconnect();level.disconnect()}
   source.start()
  }
+ lineupDrop(){
+  if(this.muted||document.hidden)return
+  this.unlock()
+  const ctx=this.ctx,buffer=this.buffers.get('lineupDrop')
+  if(!ctx||!buffer||ctx.state!=='running')return
+  const source=ctx.createBufferSource(),level=ctx.createGain()
+  source.buffer=buffer;level.gain.value=.65
+  source.connect(level).connect(this.menuBus!)
+  source.onended=()=>{source.disconnect();level.disconnect()}
+  source.start()
+ }
  notchImpact(){
   if(this.muted||document.hidden)return
   this.unlock()
@@ -266,6 +279,17 @@ export class MatchAudio {
   const source=ctx.createBufferSource(),level=ctx.createGain()
   source.buffer=buffer;level.gain.value=.45
   // Independent UI voice: simultaneous bars do not interrupt each other or navigation.
+  source.connect(level).connect(this.menuBus!)
+  source.onended=()=>{source.disconnect();level.disconnect()}
+  source.start()
+ }
+ lineupPickup(){
+  if(this.muted||document.hidden)return
+  this.unlock()
+  const ctx=this.ctx,buffer=this.buffers.get('lineupPickup')
+  if(!ctx||!buffer||ctx.state!=='running')return
+  const source=ctx.createBufferSource(),level=ctx.createGain()
+  source.buffer=buffer;level.gain.value=.45
   source.connect(level).connect(this.menuBus!)
   source.onended=()=>{source.disconnect();level.disconnect()}
   source.start()

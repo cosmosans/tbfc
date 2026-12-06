@@ -1,3 +1,4 @@
+import { placeBurner, nearestPosition } from './lineupLabPlacement.ts';
 import { playerRole } from "./playerRoles.ts";
 import {assignBurnerField, burnerFormationRoles} from './burnerPositions.ts';
 import {contextForRules} from "./achievements/eligibility";
@@ -99,6 +100,14 @@ export type Selection = {
   bench: string[];
 };
 
+type LineupLab = {
+  headshots: Record<string, string>;
+  host: HTMLElement;
+  onSave: (selection: Selection) => void;
+  onClose: () => void;
+  onReady: (dispose: () => void) => void;
+};
+
 type MatchSquad = {
   current: Selection;
   unavailable: Set<string>;
@@ -130,6 +139,7 @@ export function selectLineup(
   },
   rules?: undefined,
   simulate?: boolean,
+  lab?: LineupLab,
 ): Promise<(Selection & { shape: keyof typeof classicFormations }) | null>;
 export function selectLineup(
   portraits: Record<string, string>,
@@ -148,6 +158,7 @@ export function selectLineup(
   },
   rules?: MatchRules,
   simulate?: boolean,
+  lab?: LineupLab,
 ): Promise<Selection | null>;
 export function selectLineup(
   portraits: Record<string, string>,
@@ -166,6 +177,7 @@ export function selectLineup(
   },
   rules: MatchRules = classicRules(),
   simulate = false,
+  lab?: LineupLab,
 ): Promise<Selection | null> {
   const street = rules.goalkeepers === 0,
     count = rules.teamSize;
@@ -229,12 +241,12 @@ export function selectLineup(
         });
       }
       if (
-        team.every((n) => names.includes(n)) &&
-        new Set(team).size === team.length
+        team.every((n) => names.includes(n) || (career && !n)) &&
+        new Set(team.filter(Boolean)).size === team.filter(Boolean).length
       ) {
         shape = saved.shape;
         slots.fill(null);
-        team.forEach((n, i) => (slots[i] = n));
+        team.forEach((n, i) => (slots[i] = n || null));
       }
     }
   } catch {}
@@ -255,6 +267,8 @@ export function selectLineup(
   document.head.append(style);
   const root = document.createElement("section");
   root.id = "lineup";
+  root.toggleAttribute("data-lineup-lab", !!lab);
+  root.toggleAttribute("data-embedded", !!lab);
   root.style.setProperty("--club", clubAccent(home));
   root.toggleAttribute("data-substitutions", !!match);
   if (street) {
@@ -266,9 +280,9 @@ export function selectLineup(
   }
   root.setAttribute(
     "aria-label",
-    match ? "Match substitutions" : "Pre-match lineup",
+    lab ? "Lineup Lab" : match ? "Match substitutions" : "Pre-match lineup",
   );
-  document.body.append(root);
+  (lab?.host ?? document.body).append(root);
   document.querySelector("main")!.inert = true;
   let highlighted: number = 1;
   let editing = -1;
@@ -282,23 +296,119 @@ export function selectLineup(
   const avatar = (name: string) =>
     `<span class="lu-avatar" style="background-image:url('${portraits[name]}')"></span>`;
   return new Promise((resolve) => {
+    let carried: string | null = null;
+    let pointerX = innerWidth / 2, pointerY = innerHeight / 2;
+    const ghost = document.createElement("div");
+    ghost.className = "lu-carried-burner";
+    ghost.hidden = true;
+    ghost.setAttribute("aria-hidden", "true");
+    if (lab) document.body.append(ghost);
+    const cursorSurface = lab?.host.closest("#career");
+    let nearest: number | null = null;
+    function updateDropTarget(x: number, y: number) {
+      nearest = null;
+      {
+        const within = (element: Element | null) => {
+          if (!element) return false;
+          const r = element.getBoundingClientRect();
+          return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+        };
+        const area = within(root.querySelector(".lu-field")) ? ".lu-field" : within(root.querySelector(".lu-bench")) ? ".lu-bench" : null;
+        if (area) nearest = nearestPosition(x,y,Array.from(root.querySelectorAll<HTMLElement>(`${area} [data-slot]`), tile => {
+          const r=tile.getBoundingClientRect();
+          return {slot:Number(tile.dataset.slot),x:r.left+r.width/2,y:r.top+r.height/2};
+        }).filter(position => carried || slots[position.slot]));
+      }
+      root.querySelectorAll<HTMLElement>("[data-slot]").forEach(tile => {
+        tile.classList.toggle("lu-drop-target", !!carried && Number(tile.dataset.slot) === nearest);
+        tile.classList.toggle("lu-pickup-target", !carried && Number(tile.dataset.slot) === nearest);
+      });
+    }
+    const updateCarry = (x: number, y: number) => {
+      pointerX = x; pointerY = y;
+      ghost.style.left = `${x}px`; ghost.style.top = `${y}px`;
+      updateDropTarget(x,y);
+    };
+    const mouseCarry = (e: PointerEvent) => updateCarry(e.clientX, e.clientY);
+    const padCarry = (e: Event) => { const {x,y} = (e as CustomEvent).detail; updateCarry(x,y); };
+    const padDrop = (e: Event) => {
+      const {x,y} = (e as CustomEvent).detail;
+      updateDropTarget(x,y);
+      if (nearest !== null) {
+        e.preventDefault();
+        activateNearest();
+      }
+    };
+    if (lab) {
+      cursorSurface?.addEventListener("menu-cursor-select", padDrop);
+      window.addEventListener("pointermove", mouseCarry);
+      cursorSurface?.addEventListener("menu-cursor-move", padCarry);
+    }
+    const headTile = (name: string) => `<img src="${lab!.headshots[name]}" alt=""><strong>${name}</strong>`;
+    const bodyTile = (name: string) => `<span class="lu-body-sprite" style="background-image:url('${portraits[name]}')"></span><strong>${name}</strong>`;
+    function setCarried(name: string | null) {
+      carried = name;
+      ghost.hidden = !name;
+      ghost.innerHTML = name ? bodyTile(name) : "";
+      updateCarry(pointerX, pointerY);
+      root.classList.toggle("lu-carrying", !!name);
+    }
+    function impact(target: HTMLElement | null) {
+      if (!target) return;
+      audio.lineupDrop();
+      if (still.matches) return;
+      target.animate([{scale:"1.3",filter:"brightness(2)"},{scale:".88",offset:.65},{scale:"1"}],{duration:260,easing:"ease-out"});
+      // Square orange/gold chips match the career XP and standings impacts.
+      for (let i=0;i<12;i++) {
+        const chip=document.createElement("i"); chip.className="lu-impact-chip";
+        chip.style.background=["#fff6be","#ffe34d","#ffaf32","#ff7025"][i%4];
+        target.append(chip);
+        const angle=i*Math.PI/6, distance=28+Math.random()*35;
+        chip.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${Math.cos(angle)*distance}px,${Math.sin(angle)*distance}px)`,opacity:0}],{duration:350+Math.random()*160,easing:"ease-out"}).onfinish=()=>chip.remove();
+      }
+    }
+    function activateNearest() {
+      if (nearest === null) return;
+      const index = nearest;
+      if (carried) dropBurner(index);
+      else if (slots[index]) { setCarried(slots[index]); audio.lineupPickup(); draw(`slot-${index}`); }
+    }
+    function dropBurner(target: number | null) {
+      if (!carried) return;
+      const next = placeBurner(slots, carried, target);
+      slots.splice(0, slots.length, ...next);
+      setCarried(null);
+      draw(target === null ? "lu-return-pool" : `slot-${target}`);
+      impact(root.querySelector(target === null ? "#lu-return-pool" : `#slot-${target}`));
+    }
+
     function finish(back = false) {
       const result = {
         shape,
-        starters: slots.slice(0, count) as string[],
+        starters: slots.slice(0, count).map(name => name ?? ""),
         bench: slots.slice(count).filter((n): n is string => !!n),
       };
-      if (!back && !match && !street && availableWomen(slots) < 2) return;
+      if (!back && lab) {
+        lab.onSave(result);
+        audio.menu("success");
+        root.querySelector(".lu-lab-status strong")!.textContent = `Saved · ${result.starters.filter(Boolean).length}/7 starters`;
+        return;
+      }
+      if (!back && !lab && (slots.slice(0, count).some(n => !n) || (!match && !street && availableWomen(slots) < 2))) return;
       if (!match) audio.menu(back ? "nav" : "success");
       if (!back && !match && !career)
         try {
           localStorage.setItem(key, JSON.stringify(result));
         } catch {}
+      ghost.remove();
+      window.removeEventListener("pointermove", mouseCarry);
+      cursorSurface?.removeEventListener("menu-cursor-move", padCarry);
+      cursorSurface?.removeEventListener("menu-cursor-select", padDrop);
       cancelAnimationFrame(frame);
       window.removeEventListener("keydown", keydown);
       root.remove();
       style.remove();
-      document.querySelector("main")!.inert = false;
+      if (!lab) document.querySelector("main")!.inert = false;
       resolve(back ? null : result);
     }
     const revealLineup = () =>
@@ -360,6 +470,8 @@ export function selectLineup(
     }
     function confirmKickoff() {
       if (dialog) return;
+      if (lab) { finish(); return; }
+      if (slots.slice(0, count).some(n => !n)) return;
       if (match) {
         finish();
         return;
@@ -403,8 +515,14 @@ export function selectLineup(
       reveal(dialog, "h2,fieldset,#lu-confirm,#lu-cancel");
       root.querySelector<HTMLElement>("#lu-confirm")!.focus();
     }
+    let savedDraft = JSON.stringify({shape, starters:slots.slice(0,count).map(n=>n??""), bench:slots.slice(count).filter(Boolean)});
     let lastShape = shape;
     function draw(focus: string) {
+      if (lab) {
+        const draft = {shape, starters:slots.slice(0,count).map(n=>n??""), bench:slots.slice(count).filter((n): n is string => !!n)};
+        const serialized = JSON.stringify(draft);
+        if (serialized !== savedDraft) { lab.onSave(draft); savedDraft = serialized; }
+      }
       const moving = lastShape !== shape && !still.matches;
       const previous = moving
         ? Array.from(
@@ -446,7 +564,7 @@ export function selectLineup(
             })
           : "",
         home_name: home.name,
-        title: match
+        title: lab ? "Lineup Lab" : match
           ? "Substitutions"
           : street
             ? "STREET LINEUP"
@@ -460,6 +578,7 @@ export function selectLineup(
           "previous",
           "Previous Formation",
           'id="lu-prev"',
+          lab ? 'LT' : undefined,
         ),
         formations: shapes
           .map((f, i) =>
@@ -471,7 +590,7 @@ export function selectLineup(
             }),
           )
           .join(""),
-        nextFormation: menuBumper("next", "Next formation", 'id="lu-next"'),
+        nextFormation: menuBumper("next", "Next formation", 'id="lu-next"', lab ? "RT" : undefined),
         rulesHidden: street ? "hidden" : "",
         rules: street
           ? ""
@@ -501,7 +620,7 @@ export function selectLineup(
               i: i,
               i_6: i,
               p_role: p.role,
-              slot08: slots[i],
+              slot08: slots[i] ?? "Open position",
               slot09: match?.exhausted.has(slots[i]!) ? ", exhausted" : "",
               slot10: 50 + p.lane * 3.5,
               p_y: p.y,
@@ -514,8 +633,8 @@ export function selectLineup(
                   })
                 : "",
               p_role_14: p.role,
-              slot15: avatar(slots[i]!),
-              slot16: nameplate(slots[i]!),
+              slot15: slots[i] ? avatar(slots[i]!) : '<span class="lu-open-slot">+</span>',
+              slot16: slots[i] ? nameplate(slots[i]!) : '<span class="lu-name">Open</span>',
             }),
           )
           .join(""),
@@ -578,15 +697,15 @@ export function selectLineup(
                   )
                   .join(""),
                 slot03:
-                  editing >= count ? lineupClearTemplate.slice(0, -1) : "",
+                  editing >= count || lab ? lineupClearTemplate.slice(0, -1) : "",
               })
             : "",
         legend: renderMarkup(lineupLegendTemplate, {
           // Keep the primary action last, with the same Start shortcut as before.
         startDisabled:
-          !match && !street && availableWomen(slots) < 2 ? "disabled" : "",
+          !lab && (slots.slice(0, count).some(n => !n) || (!match && !street && availableWomen(slots) < 2)) ? "disabled" : "",
         startHint: padBadge("Menu"),
-        startLabel: match
+        startLabel: lab ? "Save Provisional Lineup" : match
           ? "Resume"
           : turn?.first
             ? "Next lineup"
@@ -605,10 +724,32 @@ export function selectLineup(
               : "",
         }),
       });
-      if (!match && progress) root.querySelector('.lu-wrap')!.append(indicatorElement(contextForRules(rules, {seasonSaveId:progress.id,difficulty:settings.difficulty,halfMinutes:({5:5,10:3.5,20:2}[settings.speed])})));
+      if (!lab && !match && progress) root.querySelector('.lu-wrap')!.append(indicatorElement(contextForRules(rules, {seasonSaveId:progress.id,difficulty:settings.difficulty,halfMinutes:({5:5,10:3.5,20:2}[settings.speed])})));
+      if (lab) {
+        root.classList.toggle("lu-carrying", !!carried);
+        const details = root.querySelector<HTMLElement>(".lu-details")!;
+        const available = names.filter(name => !slots.includes(name));
+        details.innerHTML = `<h2>Available Burners</h2><p class="lu-pickup-help" aria-live="polite">${carried ? `Carrying ${carried} · Select a position to place. Back to cancel.` : "Pick up a Burner, then place them on the field."}</p><div class="lu-burner-grid">${available.map(name => `<button class="lu-burner-tile ${carried === name ? "is-carried" : ""}" id="lu-pickup-${names.indexOf(name)}" data-pickup="${name}" aria-label="Pick up ${name}">${headTile(name)}</button>`).join("")}</div><button id="lu-return-pool" ${carried ? "" : "disabled"}>Return to available players</button>`;
+        root.querySelectorAll<HTMLElement>("[data-slot]").forEach(tile => {
+          const name = slots[Number(tile.dataset.slot)];
+          tile.classList.toggle("is-carried", !!name && name === carried);
+          if (name) {
+            tile.querySelector(".lu-avatar")?.remove();
+            tile.querySelector(".lu-name")?.remove();
+            tile.insertAdjacentHTML("beforeend", `<span class="lu-field-body">${bodyTile(name)}</span>`);
+          }
+        });
+        const legend = root.querySelector<HTMLElement>(".lu-legend")!;
+        legend.innerHTML = `<button id="lu-legend-back">${hint("Esc", "B")} Back</button><span>${hint("Arrows", "LS")} Move</span><span>${padBadge("LT")} ${padBadge("RT")} Formation</span><span>${hint("Enter", "A")} Select</span>`;
+        const filled = slots.slice(0, count).filter(Boolean).length;
+        const summary = document.createElement("section");
+        summary.className = "lu-lab-status";
+        summary.innerHTML = `<strong>Starting VII · ${filled}/7</strong><span>${names.length} confirmed · ${7 - filled} positions open</span><span>Changes saved automatically.</span>`;
+        root.querySelector(".lu-heading")?.after(summary);
+      }
       const slideDuration = 340;
       root.querySelectorAll<HTMLElement>(".lu-marker").forEach((marker, i) => {
-        const before = previous.find((p) => p.name === slots[i]);
+        const before = slots[i] ? previous.find((p) => p.name === slots[i]) : previous[i];
         if (before)
           marker.animate(
             [
@@ -661,11 +802,11 @@ export function selectLineup(
     }
     function profile(name: string | null) {
       const panel = root.querySelector<HTMLElement>("#lu-profile");
-      if (!panel) return;
+      if (!panel || lab) return;
       fire = null;
       fireFrame = -1;
       if (!name) {
-        panel.textContent = "Empty bench slot";
+        panel.textContent = "Choose an open position, then select a player.";
         return;
       }
       const [number, role] =
@@ -715,6 +856,7 @@ export function selectLineup(
       const lines = root.querySelectorAll<SVGLineElement>(".lu-links line");
       result.links.forEach(({ a, b, rating }, i) => {
         const line = lines[i];
+        if (!line) return;
         const color =
           rating >= 70 ? "#74df85" : rating >= 40 ? "#ffc763" : "#ff7971";
         line.setAttribute("stroke", color);
@@ -745,6 +887,7 @@ export function selectLineup(
         button.focus({ preventScroll: true });
     });
     root.addEventListener("focusin", (event) => {
+      if (lab) return;
       const b = event.target as HTMLElement;
       previewSwap(b);
       if (b.dataset.name)
@@ -803,8 +946,26 @@ export function selectLineup(
       draw("slot-" + slot);
     }
     root.onclick = (e) => {
+      if (lab && e.detail && (e.target as Element).closest(".lu-field,.lu-bench")) {
+        if (e.detail) updateDropTarget(e.clientX,e.clientY);
+        if (nearest !== null) { activateNearest(); return; }
+      }
       const b = (e.target as HTMLElement).closest("button");
       if (!b) return;
+      if (lab) {
+        if (b.dataset.pickup) {
+          if (!carried) { setCarried(b.dataset.pickup); audio.lineupPickup(); draw(b.id); }
+          return;
+        }
+        if (b.dataset.slot !== undefined) {
+          const index = Number(b.dataset.slot);
+          if (carried) dropBurner(index);
+          else if (slots[index]) { setCarried(slots[index]); audio.lineupPickup(); draw(b.id); }
+          return;
+        }
+        if (b.id === "lu-return-pool") { dropBurner(null); return; }
+        if (b.id === "lu-legend-back" && carried) { setCarried(null); draw("slot-0"); return; }
+      }
       if (dialog) {
         if (b.id === "quit-yes") {
           history.replaceState({ ...history.state, arcadeMenu: true }, "");
@@ -871,8 +1032,8 @@ export function selectLineup(
         const target = Number(b.dataset.slot);
         if (!match && editing >= 0) {
           if (
-            (target < count && !slots[editing]) ||
-            (editing < count && !slots[target])
+            !lab && ((target < count && !slots[editing]) ||
+            (editing < count && !slots[target]))
           )
             return;
           [slots[target], slots[editing]] = [slots[editing], slots[target]];
@@ -901,7 +1062,7 @@ export function selectLineup(
           return;
         const old = slots.indexOf(b.dataset.name);
         // A filled starting spot always needs a replacement.
-        if (old >= 0 && old < count && !slots[editing] && editing >= count)
+        if (!lab && old >= 0 && old < count && !slots[editing] && editing >= count)
           return;
         if (old >= 0) slots[old] = slots[editing];
         slots[editing] = b.dataset.name;
@@ -941,6 +1102,7 @@ export function selectLineup(
       if (b.id === "lu-legend-back") {
         if (editing >= 0) close();
         else if (match) finish();
+        else if (lab) lab.onClose();
         else finish(true);
         return;
       }
@@ -1028,20 +1190,21 @@ export function selectLineup(
       draw("slot-0");
     }
     function keydown(e: KeyboardEvent) {
+      if (lab && !root.contains(document.activeElement)) return;
       if (!dialog && !e.repeat) {
         if (street && !match && e.code === "KeyY") {
           e.preventDefault();
           autoPickLineup();
           return;
         }
-        if (e.code === "KeyP") {
+        if (!lab && e.code === "KeyP") {
           e.preventDefault();
           confirmKickoff();
           return;
         }
-        if (!match && (e.code === "BracketLeft" || e.code === "BracketRight")) {
+        if (!match && (lab ? e.code === "KeyQ" || e.code === "KeyE" : e.code === "BracketLeft" || e.code === "BracketRight")) {
           e.preventDefault();
-          cycleShape(e.code === "BracketLeft" ? -1 : 1);
+          cycleShape(e.code === "BracketLeft" || e.code === "KeyQ" ? -1 : 1);
           return;
         }
       }
@@ -1057,8 +1220,10 @@ export function selectLineup(
       }
       if (e.key === "Escape" && !dialog) {
         e.preventDefault();
+        if (lab && carried) { setCarried(null); draw("slot-0"); return; }
         if (editing >= 0) close();
         else if (match) finish();
+        else if (lab) lab.onClose();
         else finish(true);
       }
     }
@@ -1072,6 +1237,7 @@ export function selectLineup(
                 p.axes.some((v) => Math.abs(v) > 0.3)),
           )
         : menuPad();
+    lab?.onReady(() => finish(true));
     let frame = 0,
       lastMove = 0,
       held = "",
@@ -1082,8 +1248,9 @@ export function selectLineup(
       rb = false,
       startHeld = !!lineupPad()?.buttons[9]?.pressed;
     function poll(t: number) {
+      if (lab) updateDropTarget(pointerX, pointerY);
       paintFire(still.matches ? 0 : Math.floor(t / 130) % 32);
-      const pad = lineupPad();
+      const pad = lab ? null : lineupPad();
       if (pad) {
         const start = !!pad.buttons[9]?.pressed,
           opening = start && !startHeld && !dialog;
@@ -1117,7 +1284,8 @@ export function selectLineup(
           if (dialog) dialog.close();
           else if (editing >= 0) close();
           else if (match) finish();
-          else finish(true);
+          else if (lab) lab.onClose();
+        else finish(true);
         }
         if (!opening && pad.buttons[0]?.pressed && !a)
           (dialog?.matches(".lu-sim-confirm")

@@ -28,7 +28,7 @@ export function reveal(root:HTMLElement,selector=':scope > *'){
  targets.forEach((el,i)=>el.animate(masks!,{duration:300,delay:i*72,fill:'backwards'}))
 }
 
-export function menuBumper(direction:'previous'|'next',label:string,attributes:string){
+export function menuBumper(direction:'previous'|'next',label:string,attributes:string,pad?:string){
  const previous=direction==='previous'
- return `<button class="menu-bumper" ${attributes} aria-label="${label}">${hint(previous?'[':']',previous?'LB':'RB')}</button>`
+ return `<button class="menu-bumper" ${attributes} aria-label="${label}">${hint(pad==='LT'?'Q':pad==='RT'?'E':previous?'[':']',pad??(previous?'LB':'RB'))}</button>`
 }

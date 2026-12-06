@@ -119,3 +119,9 @@
   outline: 2px solid #ffad63 !important;
   outline-offset: 4px;
 }
+
+/* Triggers have a flat base, distinct from the round stick badges. */
+kbd.pad-hint:is([data-pad="LT"], [data-pad="RT"]) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}

@@ -1439,7 +1439,8 @@ body:has(> .career-backdrop) #career nav {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 1vw;
 }
-#career .cr-dashboard {
+#career :is(.cr-dashboard, .cc-overview) {
+  gap: 1vw;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr);
   align-items: start;
 }
@@ -1488,6 +1489,10 @@ body:has(> .career-backdrop) #career nav {
   min-height: 2.35vw;
   padding: 0.35vw 0.7vw;
   font-size: 1vw;
+}
+/* Keep dashboard standings independent of each career mode’s base text size. */
+#career .cr-league-card {
+  font-size: 0.83vw;
 }
 #career .cr-league-card th,
 #career .cr-league-card td {
@@ -2567,8 +2572,14 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
 #career .cr-player-card-details small {
   font-size: 0.8vw;
 }
+#career .cr-player-card-details h3 {
+  position: relative;
+  top: -10px;
+}
+
 #career .cr-player-card-details h3 small {
   margin-top: -0.5vw;
+  font-size: 0.5vw;
 }
 
 #career .cr-attribute-player .cr-dev-sprite {
@@ -3142,27 +3153,27 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
 }
 
 /* Scroll dashboard and league content while navigation and controller hints stay in place. */
-#career:is(.cr-league-open, .cr-dashboard-open) {
+#career:is(.cr-league-open, .cr-dashboard-open, .cc-hub-open) {
   overflow: hidden;
 }
-#career:is(.cr-league-open, .cr-dashboard-open) .cr-shell {
+#career:is(.cr-league-open, .cr-dashboard-open, .cc-hub-open) .cr-shell {
   display: flex;
   flex-direction: column;
   height: 100%;
   min-height: 0;
 }
-#career:is(.cr-league-open, .cr-dashboard-open) .cr-hub-header,
-#career:is(.cr-league-open, .cr-dashboard-open) .cr-help {
+#career:is(.cr-league-open, .cr-dashboard-open, .cc-hub-open) .cr-hub-header,
+#career:is(.cr-league-open, .cr-dashboard-open, .cc-hub-open) .cr-help {
   flex: none;
 }
-#career:is(.cr-league-open, .cr-dashboard-open)
-  :is(.cr-league-content, .cr-dashboard-content) {
+#career:is(.cr-league-open, .cr-dashboard-open, .cc-hub-open)
+  :is(.cr-league-content, .cr-dashboard-content, .cr-hub-content) {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-#career:is(.cr-league-open, .cr-dashboard-open) .cr-help {
+#career:is(.cr-league-open, .cr-dashboard-open, .cc-hub-open) .cr-help {
   margin-top: 0;
 }
 

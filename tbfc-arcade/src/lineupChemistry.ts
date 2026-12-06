@@ -30,14 +30,14 @@ export function pairRating(club:string,a:string,b:string,bonds:Record<string,num
 export function lineupChemistry(club:string,shape:Shape,slots:(string|null)[],bonds:Record<string,number>={}){
  const count=isStreetShape(shape)?streetFormations[shape].size:7
  const pairs=isStreetShape(shape)?Array.from({length:count},(_,a)=>Array.from({length:count-a-1},(_,i)=>[a,a+i+1] as [number,number])).flat():neighbors[shape]!
- const links=pairs.map(([a,b])=>({a,b,rating:pairRating(club,slots[a]!,slots[b]!,bonds)}))
+ const links=pairs.filter(([a,b])=>slots[a]&&slots[b]).map(([a,b])=>({a,b,rating:pairRating(club,slots[a]!,slots[b]!,bonds)}))
  const strong=new Set(links.filter(l=>l.rating>=70).map(l=>l.a*7+l.b))
  let trios=0
  for(const {a,b} of links){
   if(!strong.has(a*7+b))continue
   for(let c=b+1;c<count;c++)if(strong.has(a*7+c)&&strong.has(b*7+c))trios++
  }
- const average=links.reduce((sum,l)=>sum+l.rating,0)/links.length
+ const average=links.length ? links.reduce((sum,l)=>sum+l.rating,0)/links.length : 0
  const roles=[...(club==='Turf Burners FC' ? burnerFormationRoles[shape]??formations[shape].flat() : formations[shape].flat()),'GK']
  const misplaced=slots.slice(0,count).filter((name,i):name is string=>outOfPosition(club,name,roles[i]))
  const positionPenalty=isStreetShape(shape)?0:2*misplaced.length

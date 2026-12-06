@@ -1,3 +1,5 @@
+import { finalizeSquadDevelopment, type SquadGrowth } from './squadDevelopment.ts';
+import { awardCaptainMatch, initializeCaptain, protectCaptainAvailability, type CaptainState } from './captainCareer.ts';
 import type {CaptainBrief} from "./captainBrief.ts";
 import { divisionLabel, divisions } from "./difficulty.ts";
 import {assignBurnerField, burnerFormationRoles, careerKeeperOrder} from './burnerPositions.ts';
@@ -36,6 +38,9 @@ export type PlayerPerformance = {
 };
 export type Report = {
   squadSize?: number;
+  squadEvidence?: Record<string, MatchEvidence>;
+  squadGrowth?: Record<string, SquadGrowth>;
+  captainExperience?: {before: number; after: number; result: number; teamGoals: number; notches: number; attributePoints: number; playersImproved: number};
   context?: {opponent:string;date:string;matchday?:number};
   xpPresented?: boolean;
   growthPresented?: boolean;
@@ -47,6 +52,7 @@ export type Report = {
   mode?: "burner" | "team" | "sim";
   recapPending?: boolean;
   xpEarned?: number;
+  captainXpEarned?: number;
   experience?: {before:number;after:number;completion:number;appearance:number;goals:number;result:number;divisionMultiplier:number};
   woodwork?: number[];
   fouledPlayer?: string;
@@ -96,7 +102,8 @@ export type Career = {
   chatClearedForMatch?: boolean;
   snapkickPosts?: Record<string, SnapkickPost>;
   snapkickAssets?: Record<string, string>;
-  careerType?: "team" | "player";
+  careerType?: "team" | "player" | "captain";
+  captain?: CaptainState;
   development?: DevelopmentState;
   attributes?: Partial<Record<Attribute, number>>;
   leagueFormat?: 6;
@@ -364,7 +371,7 @@ function makeWeek(c: Career, roster: string[], women: Set<string>): Week {
   const keeper = keeperCandidates.find(name => confirmed.includes(name))!;
   const field = assignBurnerField(confirmed.filter(name => name !== keeper),
     burnerFormationRoles['1-3-3'], women, Math.max(0, 2 - Number(women.has(keeper))),
-    c.careerType === 'team' || c.player === keeper ? undefined : c.player);
+    c.careerType === 'team' || c.careerType === 'captain' || c.player === keeper ? undefined : c.player);
   if (field.length !== 6) throw Error('Career roster cannot form a legal starting lineup.');
   const starters = [...field, keeper],
     bench = confirmed.filter((n) => !starters.includes(n));
@@ -411,7 +418,7 @@ export function createCareer(
   women: Set<string>,
   clubs: number,
   chaos: boolean,
-  careerType: "team" | "player" = "player",
+  careerType: "team" | "player" | "captain" = "player",
 ): Career {
   if(careerType === "player") division = "beginnerLeague";
   const c: Career = {
@@ -444,6 +451,7 @@ export function createCareer(
   c.schedule = fixtures(c, c.leagueClubs?.length ?? clubs);
   c.otherLeagues = makeOtherLeagues(c);
   c.week = makeWeek(c, roster, women);
+  if (careerType === "captain") initializeCaptain(c, roster);
   return c;
 }
 export function opponent(c: Career) {
@@ -716,7 +724,7 @@ export function finishRound(c: Career, report: Report, ratings: number[]) {
   const xpBefore = c.xp;
   // Watching through full time completes a match; simulating any remainder does not.
   const completionXp = !report.simulated && report.mode !== "sim" && report.simulatedFrom === undefined ? 10 : 0;
-  c.xp += Math.round(developmentConfig.xpDivision[c.division] * (
+  c.xp += c.careerType === "captain" ? 0 : Math.round(developmentConfig.xpDivision[c.division] * (
     completionXp +
     Number(report.played.includes(c.player)) * 10 +
     report.goals.filter((g) => !g.ownGoal && g.club === 0 && g.player === c.player).length *
@@ -728,6 +736,9 @@ export function finishRound(c: Career, report: Report, ratings: number[]) {
     result:f>a?5:0,divisionMultiplier:developmentConfig.xpDivision[c.division]};
   report.context={matchday:c.round+1,opponent:careerClubNames[c.leagueClubs?.[opponent(c)]??opponent(c)],date:calendarDate(c,5)};
   finalizeIndividual(c,report);
+  finalizeSquadDevelopment(c, report);
+  awardCaptainMatch(c, report);
+  if (c.captain) delete report.experience;
   report.recapPending = true;
   c.reaction = matchConversation(
     report,
@@ -928,6 +939,8 @@ export function nextWeek(
   } else c.round++;
   c.day = c.round === 0 ? -8 : -1;
   c.week = makeWeek(c, roster, women);
+  protectCaptainAvailability(c);
+  if (c.captain) c.captain.notifications = ["A new week begins. Review the last match and prepare for the next one."];
 }
 
 export function outcome(g: Game): number[] {

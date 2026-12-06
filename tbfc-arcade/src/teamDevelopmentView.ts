@@ -1,0 +1,42 @@
+import type { Career, Report } from './careerSeason.ts';
+import type { SquadPlayerDevelopment } from './squadDevelopment.ts';
+import { ratingLabels } from './playerRatings.ts';
+
+const escape = (s: string) => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+export function captainXpBreakdown(report?: Report) {
+  const xp = report?.captainExperience;
+  return xp ? `<div class="cc-xp-breakdown">${[['Match result',xp.result],['Team goals',xp.teamGoals],['Attribute notches',xp.notches],['Attribute upgrades',xp.attributePoints],['Players improved',xp.playersImproved]].map(([label,value]) => `<span>${label}<b>+${value} XP</b></span>`).join('')}</div>` : '';
+}
+/** Includes baseline and fractional notch progress; no fabricated pre-tracking history. */
+export function growthChart(players: SquadPlayerDevelopment[], stat: number) {
+  const label = ratingLabels[stat] ?? 'Passing';
+  const keys = [...new Set(players.flatMap(p => p.history.map(h => h.fixtureId)))].sort((a,b) => {const [as,ar]=a.split(':').map(Number),[bs,br]=b.split(':').map(Number);return as-bs||ar-br;});
+  const values = new Map(players.map(p => [p.development.rosterId, p.development.start[label]]));
+  const average = () => [...values.values()].reduce((a,b)=>a+b,0)/Math.max(1,values.size);
+  const points = [{label:'Start of tracking',value:average()}];
+  for (const key of keys) {
+    for (const p of players) {const h=p.history.find(h=>h.fixtureId===key), change=h?.changes[label];if(change) values.set(p.development.rosterId,change.after+change.progressAfter/8);}
+    const [season,round]=key.split(':').map(Number);points.push({label:`Season ${season} · Match ${round+1}`,value:average()});
+  }
+  const low=Math.floor(Math.min(...points.map(p=>p.value)))-1,high=Math.max(low+3,Math.ceil(Math.max(...points.map(p=>p.value)))+1);
+  const position=(i:number,value:number)=>`${40+i*720/Math.max(1,points.length-1)},${160-(value-low)/(high-low)*130}`;
+  return `<div class="cc-growth-chart"><p>${label} · ${players.length===1?'Player':'Roster average'} rating, including notch progress</p><svg viewBox="0 0 800 190" role="img" aria-label="${label} growth from ${points[0].value.toFixed(2)} to ${points.at(-1)!.value.toFixed(2)}"><text x="0" y="30">${high}</text><text x="0" y="160">${low}</text><path d="M40 20 V160 H780" fill="none" stroke="#766c55"/><polyline class="cc-growth-line" points="${points.map((p,i)=>position(i,p.value)).join(' ')}" fill="none" stroke="var(--burner-orange)" stroke-width="4" pathLength="1"/>${points.map((p,i)=>{const [x,y]=position(i,p.value).split(',');return `<circle cx="${x}" cy="${y}" r="5" fill="#ffc28a"><title>${p.label}: ${p.value.toFixed(2)}</title></circle>`;}).join('')}</svg><div class="cc-chart-values">${points.map(p=>`<span tabindex="0" data-cursor-action>${p.label}<b>${p.value.toFixed(2)}</b></span>`).join('')}</div>${keys.length?'':'<p>Play a match to record the first growth snapshot.</p>'}</div>`;
+}
+export function teamPerformanceChart(c: Career, points: boolean) {
+  let cumulative = 0;
+  const rows = c.reports.map((r,i) => {
+    const result = r.pens ?? r.score;
+    cumulative += result[0]>result[1]?3:result[0]===result[1]?1:0;
+    return {label:`Match ${i+1} · ${escape(r.context?.opponent ?? 'Opponent')}`,value:points?cumulative:r.score[0],against:r.score[1]};
+  });
+  const maximum = Math.max(3,...rows.flatMap(r=>[r.value,points?0:r.against]));
+  const pos=(i:number,v:number)=>`${40+i*720/Math.max(1,rows.length-1)},${160-v/maximum*130}`;
+  return `<div class="cc-growth-chart"><p>${points?'Season results · Cumulative result points (win 3, draw 1)':'Season goals · Orange: scored · Cream: conceded'}</p><svg viewBox="0 0 800 190" role="img" aria-label="${points?'Cumulative match result points':'Goals scored and conceded by match'}"><text x="0" y="30">${maximum}</text><text x="0" y="160">0</text><path d="M40 20 V160 H780" fill="none" stroke="#766c55"/>${(points?[false]:[false,true]).map(against=>`<polyline class="cc-growth-line" points="${rows.map((r,i)=>pos(i,against?r.against:r.value)).join(' ')}" fill="none" stroke="${against?'#ffe4bb':'var(--burner-orange)'}" stroke-width="4" pathLength="1"/>${rows.map((r,i)=>{const v=against?r.against:r.value,[x,y]=pos(i,v).split(',');return `<circle cx="${x}" cy="${y}" r="5" fill="${against?'#ffe4bb':'var(--burner-orange)'}"><title>Match ${i+1}: ${v}</title></circle>`;}).join('')}`).join('')}</svg><div class="cc-chart-values">${rows.map(r=>`<span tabindex="0" data-cursor-action>${r.label}<b>${points?r.value+' points':r.value+' scored · '+r.against+' conceded'}</b></span>`).join('')}</div>${rows.length?'':'<p>Complete a match to see team performance.</p>'}</div>`;
+}
+export function rosterDevelopment(c: Career, face: (name:string)=>string, notches:(p:SquadPlayerDevelopment,label:typeof ratingLabels[number])=>string, stat:number) {
+  const players=Object.values(c.captain?.development??{});
+  return `<section class="cr-panel"><h2>Team Development</h2><p>Every Burner develops from their own match actions. Eight notches earn one attribute point.</p><div class="cc-growth-controls">${[...ratingLabels,"Team goals","Results"].map((label,i)=>`<button data-action="growth-stat-${i}" aria-pressed="${stat===i}">${label}</button>`).join('')}</div>${stat>=6?teamPerformanceChart(c,stat===7):growthChart(players,stat)}</section><section class="cr-panel"><h2>Squad Growth</h2><div class="cc-growth-roster">${players.map(p=>`<button class="cc-growth-player" data-action="growth-player-${p.development.rosterId.split(':')[1]}"><span class="cr-dev-table-player">${face(p.name)}<b>${escape(p.name)}</b></span>${ratingLabels.map(label=>`<div class="cc-growth-attribute"><span>${label}</span><b>${p.attributes[label]} <small>+${p.attributes[label]-p.development.start[label]}</small></b>${notches(p,label)}</div>`).join('')}<small>View growth history</small></button>`).join('')}</div></section><section class="cr-panel"><h2>Latest Captain XP</h2>${captainXpBreakdown(c.reports.at(-1))||(c.reports.length?'<p>This match predates detailed XP tracking.</p>':'<p>No match rewards yet.</p>')}<p>Simulated matches award result and goal XP. Attribute growth requires recorded live match actions.</p></section>`;
+}
+export function playerGrowthHistory(p: SquadPlayerDevelopment, stat: number) {
+  return `${growthChart([p],stat)}<div class="cc-growth-history">${[...p.history].reverse().map(h=>`<section><h3>Season ${h.season} · Match ${h.round+1} · ${escape(h.opponent)}</h3><p>${h.minutes.toFixed(1)} minutes recorded</p><table><thead><tr><th>Attribute</th><th>Rating</th><th>Notches earned</th><th>Progress</th><th>Quality</th></tr></thead><tbody>${ratingLabels.map(label=>{const x=h.changes[label],b=h.breakdown[label];return `<tr><th>${label}</th><td>${x?.before} → ${x?.after}</td><td>+${x?.earned}</td><td>${x?.progressAfter}/8</td><td>${b.quality.toFixed(2)} (${b.grade===3?'Great':b.grade===2?'Good':'Below threshold'})</td></tr>`;}).join('')}</tbody></table></section>`).join('')||'<p>No recorded match growth yet.</p>'}</div>`;
+}

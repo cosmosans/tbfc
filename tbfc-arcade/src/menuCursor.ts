@@ -75,6 +75,7 @@ export function menuCursor(root: HTMLElement) {
       x = Math.max(Math.max(0, bounds.left) + 2, Math.min(Math.min(innerWidth, bounds.right) - 2, x));
       y = Math.max(Math.max(0, bounds.top) + 2, Math.min(Math.min(innerHeight, bounds.bottom) - 2, y));
       pointer.style.transform = `translate(${x}px, ${y}px)`;
+      root.dispatchEvent(new CustomEvent('menu-cursor-move', {detail: {x, y}}));
       let element = hit();
       // Holding the stick into a scrollable panel's top/bottom edge reveals more settings.
       for (let panel: Element | null = element; panel && root.contains(panel); panel = panel.parentElement) {
@@ -95,6 +96,8 @@ export function menuCursor(root: HTMLElement) {
       pointer.classList.toggle('house-pad-cursor-clickable', !!hovered);
     },
     click() {
+      if (pointer.hidden) return;
+      if (!root.dispatchEvent(new CustomEvent('menu-cursor-select', {cancelable:true, detail:{x,y}}))) return;
       const target = hit()?.closest<HTMLElement>('[data-cursor-action]') ?? hit()?.closest<HTMLElement>('button:enabled,input:enabled,summary,[data-cursor-action]');
       if (!target || pointer.hidden) return;
       target.focus({preventScroll: true});

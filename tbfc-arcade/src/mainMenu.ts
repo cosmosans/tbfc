@@ -61,7 +61,7 @@ function latestUpdateMarkup(index = 0) {
 function homeTilesMarkup() {
   const tiles = [
     ["kick", "Kick Off", "Your field. Your rules."],
-    ["career", "Career Mode", "Become a club legend."],
+    ["career", "Career", "Two ways to leave your mark."],
     ["practice", "Practice", "Hang out. Find your touch."],
     ["achievements", "Challenges", "Give them something to talk about."],
     ["settings", "Settings", "Make yourself at home."],

@@ -1,3 +1,5 @@
+import { initializeSquadDevelopment } from './squadDevelopment.ts'
+import { protectCaptainAvailability } from './captainCareer.ts'
 import { divisionSaveReviver } from "./difficulty.ts"
 import {varyMessages} from './careerPhrases.ts'
 import {scheduleKickoffs,matchConditions,careerConditions,restoreOtherLeagues,trimWeeklyChat,type Career} from './careerSeason.ts'
@@ -31,6 +33,8 @@ export function loadSlot(slot:number):Career|null{
   else for(const event of events)if(event.answer!=='Yes'){event.answer='Yes';event.message=''}
  }
  if(!value.chatClearedForMatch)varyMessages(value.week.events,value.seed,true)
+ initializeSquadDevelopment(value)
+ protectCaptainAvailability(value)
  scheduleKickoffs(value)
  restoreOtherLeagues(value)
  trimWeeklyChat(value)
