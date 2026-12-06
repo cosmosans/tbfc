@@ -1,3 +1,4 @@
+import { optionHint, selectedOptionHint } from "./settingsOptionDescriptions";
 import {
   readRenderPreferences,
   renderModes,
@@ -41,7 +42,7 @@ const ranges: Partial<Record<keyof RenderEffects, number[]>> = {
   grid: [0, 0.06, 0.12, 0.24, 0.4],
 };
 export function renderModeSettingsMarkup() {
-  return `<style>${css}</style><header class="display-header"><div><small>MAKE IT YOUR ARCADE</small><h1 id="menu-title">Settings</h1></div><span class="display-save">SAVED AUTOMATICALLY</span></header><div class="display-layout"><section class="display-showcase" aria-label="Live render mode preview"><div class="display-signal"><span class="signal-dot"></span><span data-preview-status>MATCH LIVE FEED</span><span>WORLD ONLY · CRISP HUD</span></div><div class="display-glass" aria-label="Live match render preview"><video class="display-match-preview" muted autoplay playsinline aria-label="Live match with selected render effects"></video><span class="display-preview-placeholder">CONNECTING TO MATCH…</span><i></i><i></i><i></i><i></i></div><div class="display-caption"><small data-render-era></small><h2 data-render-title></h2><p data-render-description></p><div class="display-dots" aria-hidden="true"></div><p class="pocket-legend" hidden>● HOME &nbsp; ◆ AWAY &nbsp; K KEEPER &nbsp; R REFEREE</p></div></section><section class="display-panel" aria-label="Display settings"><div class="display-section-label">01 / RENDER MODE</div><div data-render-controls></div><div class="display-section-label">02 / COMFORT</div><div data-render-comfort></div><div class="display-section-label">03 / SOUND & MORE</div><nav class="display-existing" aria-label="Other settings"></nav></section></div>`;
+  return `<style>${css}</style><header class="display-header"><div><small>MAKE IT YOUR ARCADE</small><h1 id="menu-title">Settings</h1></div><span class="display-save">SAVED AUTOMATICALLY</span></header><div class="display-layout"><section class="display-showcase" aria-label="Live render mode preview"><div class="display-signal"><span class="signal-dot"></span><span data-preview-status>MATCH LIVE FEED</span><span>WORLD ONLY · CRISP HUD</span></div><div class="display-glass" aria-label="Live match render preview"><video class="display-match-preview" muted autoplay playsinline aria-label="Live match with selected render effects"></video><span class="display-preview-placeholder">CONNECTING TO MATCH…</span><i></i><i></i><i></i><i></i></div><div class="display-caption"><small data-render-era></small><h2 data-render-title></h2><p data-render-description></p><div class="display-dots" aria-hidden="true"></div><p class="pocket-legend" hidden>▲ HOME &nbsp; □ AWAY &nbsp; K KEEPER &nbsp; R REFEREE</p></div></section><section class="display-panel" aria-label="Display settings"><div class="display-section-label">01 / RENDER MODE</div><div data-render-controls></div><div class="display-section-label">02 / COMFORT</div><div data-render-comfort></div><div class="display-section-label">03 / SOUND & MORE</div><nav class="display-existing" aria-label="Other settings"></nav></section></div>`;
 }
 export function mountRenderModeSettings(shell: HTMLElement) {
   let preferences = readRenderPreferences(),
@@ -61,7 +62,9 @@ export function mountRenderModeSettings(shell: HTMLElement) {
     selected: number | boolean,
     names?: string[],
   ) {
-    return `<fieldset class="settings-options render-options"><legend>${label}</legend><div role="radiogroup" aria-label="${label}">${values.map((value, i) => `<button type="button" role="radio" aria-checked="${value === selected}" data-render-action="${action}" data-render-choice="${i}">${names?.[i] ?? (typeof value === "boolean" ? (value ? "ON" : "OFF") : `${Math.round(value * 100)}%`)}</button>`).join("")}</div></fieldset>`;
+    const optionLabels = values.map((value, i) => names?.[i] ?? (typeof value === "boolean" ? (value ? "ON" : "OFF") : `${Math.round(value * 100)}%`));
+    const selectedIndex = values.indexOf(selected);
+    return `<fieldset class="settings-options render-options"><legend>${label}</legend><div role="radiogroup" aria-label="${label}">${values.map((value, i) => `<button type="button" role="radio" aria-checked="${value === selected}" data-render-action="${action}" data-render-choice="${i}" ${optionHint(action, i, optionLabels[i], label)}>${optionLabels[i]}</button>`).join("")}</div>${selectedIndex < 0 ? '' : selectedOptionHint(action, selectedIndex, optionLabels[selectedIndex], label)}</fieldset>`;
   }
   function paint() {
     devExpanded =

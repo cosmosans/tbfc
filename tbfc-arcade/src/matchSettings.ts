@@ -1,5 +1,4 @@
 import { divisionLabel } from "./difficulty.ts";
-import { setting } from './settingsService';
 import {padBadge} from "./screenUI";
 import matchConfirmMarkup from "./matchConfirm.html?raw";
 import type { Fixture } from "./opponentSquads";
@@ -24,7 +23,7 @@ export type MatchSettings = {
 };
 export const defaultSettings = (): MatchSettings => ({
   difficulty: preferredDivision(),
-  speed: setting('halfSpeed'),
+  speed: 10,
   time: "Day",
   weather: "Sun",
 });

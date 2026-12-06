@@ -1,3 +1,5 @@
+import {menuCursor} from '../menuCursor'
+import '../pauseMenu.css'
 import chapters from './script.json'
 import crest from '../art/ground/crest.png?url'
 import { menuPad } from '../menuPad'
@@ -9,7 +11,7 @@ import '../menuLegend.css'
 import { template, element, bind, chapterCard } from './templates'
 
 type Line = { speaker: string; text: string }
-type Hooks = { camera: () => HTMLButtonElement; pause: (on: boolean) => void; reset: () => void; exit: () => void; chapter: (index: number) => void; ready: () => boolean }
+type Hooks = { settings: () => Promise<void>; camera: () => HTMLButtonElement; pause: (on: boolean) => void; reset: () => void; exit: () => void; chapter: (index: number) => void; ready: () => boolean }
 const controls: Record<string, [string, string]> = {
  move: ['WASD', 'LS'], pass: ['J', 'A'], shot: ['K', 'B'], cross: ['X', 'X'],
  through: ['Y', 'Y'], sprint: ['Shift', 'RT'], switch: ['→', 'LB'], curve: ['C', 'RB'],
@@ -26,6 +28,8 @@ export class TutorialDirector {
  private afterDialogue: (() => void) | undefined
  private revealed = false
  private revealAt = 0
+ private settingsOpen = false
+ private pauseCursor: ReturnType<typeof menuCursor> | undefined
  private menuOpen = false
  private menuPage: 'main' | 'chapters' = 'main'
  private ending = false
@@ -114,12 +118,24 @@ export class TutorialDirector {
   if (this.finished) return
   this.menuPage = 'main'; this.menuOpen = !this.menuOpen; this.hooks.pause(this.menuOpen); this.draw()
  }
+ private async openSettings() {
+  if (this.settingsOpen) return
+  this.settingsOpen = true
+  try { await this.hooks.settings() }
+  finally {
+   this.inputRouter = new TutorialInput(menuPad())
+   this.inputRouter.read(menuPad(), true, true)
+   this.settingsOpen = false
+   this.root.querySelector<HTMLButtonElement>('[data-settings]')?.focus()
+  }
+ }
  private menuBack() {
   if (this.menuPage === 'chapters') { this.menuPage = 'main'; this.draw(); this.root.querySelector<HTMLButtonElement>('[data-open-chapters]')?.focus() }
   else this.resume()
  }
  private resume() { this.menuPage = 'main'; this.menuOpen = false; this.hooks.pause(false); this.draw() }
  private draw() {
+  this.pauseCursor?.destroy(); this.pauseCursor = undefined
   this.root.replaceChildren()
   if (this.finished) {
    const view = template('completion'); element<HTMLImageElement>(view, '[data-crest]').src = crest; bind(view, '[data-exit]', () => this.hooks.exit()); this.root.append(view); return
@@ -163,15 +179,17 @@ export class TutorialDirector {
    } else {
     bind(panel, '[data-hint]', () => { this.resume(); this.say(chapter.hint.length ? chapter.hint : [{ speaker: 'Jeremy', text: chapter.prompt }], true) })
     bind(panel, '[data-open-chapters]', () => { this.menuPage = 'chapters'; this.draw() })
+    bind(panel, '[data-settings]', () => { void this.openSettings() })
     bind(panel, '[data-exit]', () => this.hooks.exit())
    }
    if (this.menuPage === 'main') element(panel, '.controller-legend').append(this.hooks.camera())
-   this.root.append(panel); this.root.querySelector<HTMLButtonElement>('.ft-options button:enabled')?.focus()
+   this.root.append(panel); this.pauseCursor = menuCursor(this.root.querySelector<HTMLElement>(".ft-pause-page")!); this.root.querySelector<HTMLButtonElement>('.ft-options button:enabled')?.focus()
   }
 
   this.status = `${this.tracker.demonstrated(chapter.events)}:${this.tracker.storageAvailable}`
  }
  private key = (event: KeyboardEvent) => {
+  if (this.settingsOpen) return
   const code = event.code
   if (code === 'Escape') { event.preventDefault(); event.stopImmediatePropagation(); if (!event.repeat) { if (this.menuOpen) this.menuBack(); else this.options() } return }
   if (this.menuOpen) {
@@ -203,16 +221,18 @@ export class TutorialDirector {
  }
  /** Called before gameplay input. Return true for the whole frame that consumes A/B. */
  input(pad: Gamepad | undefined) {
+  if (this.settingsOpen) return true
+  if (this.menuOpen) this.pauseCursor?.update(pad, performance.now())
   const captured = this.capturesInput
   for (const command of this.inputRouter.read(pad, this.menuOpen, this.capturesInput)) {
    if (command === 'options') this.options()
    else if (command === 'camera') this.root.querySelector<HTMLButtonElement>('[data-camera]')?.click()
-   else if (command === 'select') (document.activeElement as HTMLButtonElement)?.click()
+   else if (command === 'select') this.pauseCursor?.click()
    else if (command === 'resume') this.menuBack()
    else if (command === 'advance') this.advance()
    else if (command === 'dismiss') this.dismiss()
    else if (command === 'next') this.next()
-   else this.navigate(command)
+   else if (!this.menuOpen) this.navigate(command)
   }
   return captured || this.capturesInput
  }

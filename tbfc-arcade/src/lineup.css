@@ -381,7 +381,7 @@
 #lineup .lu-sim-confirm p {
   margin: 0;
   color: #ceb79e;
-  font-size: clamp(16px, 1.3vw, 22px);
+  font-size: 1vw;
 }
 #lineup .lu-sim-confirm > .controller-legend {
   margin: 20px auto 0;
@@ -1012,9 +1012,26 @@
   flex: none;
 }
 
-.lu-settings fieldset div:has([data-setting="difficulty"]) { flex-wrap: wrap; }
+.lu-settings fieldset div:has([data-setting="difficulty"]) {
+  flex-wrap: wrap;
+}
 .lu-settings button[data-setting="difficulty"] {
   flex: 1 0 max-content;
   white-space: nowrap;
   font-size: clamp(14px, 1.1vw, 19px);
 }
+
+/* Match setup shares the Settings field / choices / description layout. */
+.lu-settings fieldset { margin: 24px 0; min-width: 0; }
+.lu-settings legend { color: #fff3d8; font: 24px/1.2 Upheaval, monospace; margin-bottom: 12px; }
+.lu-settings fieldset div[data-options] { display: flex; flex-wrap: nowrap; gap: 10px; }
+.lu-settings fieldset button[data-setting] {
+  flex: 1 1 0; min-width: 0; padding: 12px;
+  font: 600 20px/1.2 var(--ui-font, sans-serif);
+  white-space: normal; border: 2px solid #6b4438; background: #0e0b0a; color: #fff3d8;
+}
+.lu-settings fieldset button[data-setting][aria-pressed="true"] { background: var(--burner-orange); border-color: #ffae73; }
+.lu-settings .match-setting-description, .lu-settings .lu-division-detail {
+  text-align: left; font: 16px/1.5 var(--ui-font, sans-serif); color: #cbbfb5; margin: 10px 0 0;
+}
+.lu-settings > .match-settings-panel { max-height: calc(90dvh - 60px); overflow-y: auto; padding: 24px; }

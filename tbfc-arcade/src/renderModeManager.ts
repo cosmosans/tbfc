@@ -186,7 +186,15 @@ export function installRenderModes(renderer: T.WebGLRenderer) {
     /** Native-resolution shape markers, independent of restricted kit colours. */
     identify(object: T.Object3D, side: 'home' | 'away' | 'ball' | 'official', keeper = false) {
       const element = document.createElement('span');
-      element.textContent = side === 'ball' ? '' : keeper ? (side === 'home' ? '●K' : '◆K') : side === 'home' ? '●' : side === 'away' ? '◆' : 'R';
+      element.textContent = side === 'official' ? 'R' : '';
+      if (side === 'home' || side === 'away') {
+        // Explicit silhouettes avoid font-dependent dots/diamonds converging at small sizes.
+        element.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="display:block;overflow:visible">${side === 'home'
+          ? '<path d="M8 1 L15 14 H1 Z" fill="#fffbe2" stroke="#101a12" stroke-width="2" stroke-linejoin="miter"/>'
+          : '<rect x="2" y="2" width="12" height="12" fill="#101a12" stroke="#101a12" stroke-width="4"/><rect x="2" y="2" width="12" height="12" fill="none" stroke="#fffbe2" stroke-width="2"/>'}</svg>`;
+        if (keeper) { const label = document.createElement('b'); label.textContent = 'K'; element.append(label); }
+        Object.assign(element.style, { display:'inline-flex', alignItems:'center', gap:'2px' });
+      }
       Object.assign(element.style, { position: 'absolute', transform: 'translate(-50%, -50%)', color: '#fffbe2', textShadow: '0 1px 2px #101a12, 1px 0 2px #101a12, -1px 0 2px #101a12', font: 'bold 11px sans-serif', lineHeight: '1', ...(side === 'ball' ? { width: '9px', height: '9px', border: '1px solid #fffbe2', borderRadius: '50%', boxShadow: '0 0 0 1px #182c20' } : {}) });
       overlay.append(element); markers.push({ object, element, ball: side === 'ball' });
     },

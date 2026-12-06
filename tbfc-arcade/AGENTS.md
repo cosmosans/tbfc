@@ -4,6 +4,10 @@ Keep Debug sandboxes and their tuning out of the public change log. When a featu
 
 Tag each release note bullet with one or two small uppercase labels inside a `.change-tags` span. Use the existing `.change-tag--*` styles in `src/mainMenu.css`: BUG FIX, VISUALS, ENVIRONMENTS, FEATURE, MECHANIC TWEAK, or UI. Choose the labels that best describe the player-facing change, and never put more than two on one bullet.
 
+## Changelog headlines and timestamps
+
+Every release-note bullet must begin with a short, descriptive `<strong class="change-headline">Headline</strong>` announcing the change. Write an editorial headline (usually 4–9 words), not a truncated first sentence or a generic label like “Update.” Keep the explanatory copy separate and retain the existing one or two tags. The same headline appears in the main-menu carousel and full changelog. Include `data-updated-at` on new bullets using the actual publication time as an ISO timestamp with the America/New_York offset. Preserve timestamps on historical entries; if a past bullet has no timestamp, show its section date only rather than inventing a time. The tile order is headline, muted date/time, body copy, then a separate tag row beneath the persistent Around the Turf title.
+
 ## Visual direction
 
 Prioritize the intended aesthetic, consistent material color, texture detail, and surface sheen. Use environment reflections selectively when they improve the look. For metals, favor a readable brushed or polished finish with controlled highlights; reduce reflection strength or metallic response when sky or pitch reflections overpower the intended color. Judge materials in-engine under day and night lighting.

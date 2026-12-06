@@ -5,7 +5,7 @@ import { defaultSettingsValues, normalizeSettings, settingsDefinitions } from '.
 test('invalid schemas and corrupt values fall back without importing progression',()=>{
   for(const input of [null,[],{version:2,values:{renderScale:.5}}]) assert.deepEqual(normalizeSettings(input),defaultSettingsValues());
   const p=normalizeSettings({version:1,values:{renderScale:100,masterVolume:Infinity,halfSpeed:3.5,teamSymbols:'yes',career:{xp:900},autoReplay:false}});
-  assert.equal(p.renderScale,1);assert.equal(p.masterVolume,100);assert.equal(p.halfSpeed,10);assert.equal(p.teamSymbols,false);assert.equal(p.autoReplay,false);assert.equal('career' in p,false);
+  assert.equal(p.renderScale,1);assert.equal(p.masterVolume,100);assert.equal('halfSpeed' in p,false);assert.equal(p.teamSymbols,false);assert.equal(p.autoReplay,false);assert.equal('career' in p,false);
 });
 test('all supported values survive persistence and defaults are valid',()=>{
   for(const [key,def] of Object.entries(settingsDefinitions)) {

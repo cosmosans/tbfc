@@ -12,7 +12,7 @@ export function pauseSettings(music:MenuMusic):Promise<void>{
   const dialog=document.createElement('dialog');dialog.id='main-menu';dialog.dataset.screen='settings';dialog.setAttribute('aria-label','Paused match settings');
   dialog.style.cssText='width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#080b0de8';
   const style=document.createElement('style');style.textContent=css;
-  const shell=document.createElement('div');shell.className='menu-shell';shell.innerHTML=launchSettingsMarkup()+`<div class="menu-legend controller-legend"><button data-close-settings>${padBadge('B')} Back to Pause</button><span>${padBadge('LS')} Cursor</span><span>${padBadge('RS')} Scroll</span><span>${padBadge('A')} Select</span><span>${padBadge('LB')} ${padBadge('RB')} Category</span><span>${padBadge('X')} Compare Clean</span></div>`;
+  const shell=document.createElement('div');shell.className='menu-shell';shell.innerHTML=launchSettingsMarkup()+`<div class="menu-legend controller-legend"><button data-close-settings>${padBadge('B')} Back to Pause</button><span>${padBadge('LS')} Cursor</span><span>${padBadge('RS')} Scroll</span><span>${padBadge('A')} Select</span><span>${padBadge('LB')} ${padBadge('RB')} Category</span></div>`;
   dialog.append(style,shell);document.body.append(dialog);dialog.showModal();
   const settings=mountLaunchSettings(shell,music,'');
   const cursor=menuCursor(dialog);

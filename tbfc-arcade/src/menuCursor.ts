@@ -5,7 +5,12 @@ export function menuCursor(root: HTMLElement) {
   const pointer = document.createElement('div');
   pointer.className = 'house-pad-cursor house-pad-cursor-pulse';
   pointer.setAttribute('aria-hidden', 'true');
-  document.body.append(pointer);
+  // Settings surfaces may be panels inside a native modal rather than dialogs
+  // themselves. Keep the pointer in that modal's top layer from its first frame.
+  const pointerHost = (surface: HTMLElement) =>
+    surface.closest<HTMLDialogElement>('dialog[open]') ??
+    root.closest<HTMLDialogElement>('dialog[open]') ?? document.body;
+  pointerHost(root).append(pointer);
   let x = innerWidth / 2;
   let y = innerHeight / 2;
   pointer.style.transform = `translate(${x}px, ${y}px)`;
@@ -14,7 +19,7 @@ export function menuCursor(root: HTMLElement) {
   let lastTime = 0;
   let wasMoving = false;
   let hovered: HTMLElement | null = null;
-  const clearHover = () => { hovered?.classList.remove('house-cursor-hover'); hovered = null; };
+  const clearHover = () => { hovered?.classList.remove('house-cursor-hover'); hovered?.dispatchEvent(new Event('menu-cursor-leave', { bubbles: true })); hovered = null; };
   const pulse = () => {
     pointer.classList.remove('house-pad-cursor-pulse');
     void pointer.offsetWidth;
@@ -37,7 +42,7 @@ export function menuCursor(root: HTMLElement) {
   return {
     update(pad: Gamepad | undefined, now: number, surface: HTMLElement = root) {
       // Native dialogs occupy the top layer; their cursor must live there too.
-      const host = surface instanceof HTMLDialogElement ? surface : document.body;
+      const host = pointerHost(surface);
       if (pointer.parentElement !== host) host.append(pointer);
       const dt = lastTime ? Math.min((now - lastTime) / 1000, .05) : 1 / 60;
       lastTime = now;

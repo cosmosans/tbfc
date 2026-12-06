@@ -1,3 +1,5 @@
+import {menuCursor} from './menuCursor'
+import './pauseMenu.css'
 import {pauseSettings} from './pauseSettings'
 import type {MenuMusic} from './menuMusic'
 import {cameraButton, type CameraControl} from './matchCamera'
@@ -27,17 +29,18 @@ export function pauseMenu(home:Club,away:Club,goals:number[],period:number,secon
 })
 })
  document.body.append(dialog);dialog.showModal()
+ const cursor=menuCursor(dialog)
  const section=dialog.querySelector('section')!
  return new Promise(resolve=>{
   let confirming=false,requesting=false,frame=0,settingsOpen=false
-  const done=(choice:Choice)=>{cancelAnimationFrame(frame);dialog.close();dialog.remove();resolve(choice)}
+  const done=(choice:Choice)=>{cancelAnimationFrame(frame);cursor.destroy();dialog.close();dialog.remove();resolve(choice)}
   const button=(choice:string,text:string)=>`<button data-choice="${choice}">${text}</button>`
   function draw(){
    section.innerHTML=confirming?
     '<h3>Simulate Rest of Match?</h3><p>The AI will finish both teams’ remaining time. Your score and match events will count, and the final result will be saved before returning to Central.</p>'+button('simulate','Simulate Rest of Match'):
     requesting?'<h3>Request Sub</h3><p>Your Burner will leave the field and a teammate will take their place. Watch From Sideline switches you straight into Spectator while the AI plays on, or you can simulate the remaining time. While watching, Pause → Y cycles cameras, including Spectator (LS walk, RS look).</p>'+button('watch','Watch From Sideline')+button('ask','Simulate Rest of Match'):
     (canQuit?button('quit',practice?'Quit Practice':'Quit Match'):'')+(canSim&&(!canRequestSub||canRequestOn)?button('ask','Simulate Rest of Match'):'')+(canSides?button('sides','Side Select'):'')+(canSub?button('squad','Manage Subs'):'')+(canRequestSub?button('request-sub','Request Sub'):'')
-   if(!confirming&&!requesting&&music)section.insertAdjacentHTML('beforeend','<button data-choice="settings" style="display:block;width:100%;border:2px solid #a46643;border-radius:0;padding:14px 24px;margin-top:12px;background:#231b16;color:#fff3df">SETTINGS</button>')
+   if(!confirming&&!requesting&&music)section.insertAdjacentHTML('beforeend',button('settings','Settings'))
    if(playground && !confirming){
     const panel=document.createElement('fieldset')
     panel.className='weather-tuning'
@@ -79,7 +82,7 @@ export function pauseMenu(home:Club,away:Club,goals:number[],period:number,secon
     const title=document.createElement('h3');title.textContent='HOUSE RULES';rules.append(title);
     const text=document.createElement('p');text.className='house-rules-text';text.textContent=rulesSummary.slice(1).join(' • ');rules.append(text);section.prepend(rules);
    }
-   section.insertAdjacentHTML('beforeend',`<div class="menu-legend controller-legend"><button data-choice="back">${hint('Esc','B')} Back</button><span>${hint('Arrows','LS')} Move</span><span>${hint('Enter','A')} Select</span>${requesting||confirming?'':`<button data-choice="resume">${hint('Esc','Menu')} Resume</button>`}</div>`)
+   section.insertAdjacentHTML('beforeend',`<div class="menu-legend controller-legend"><button data-choice="back">${hint('Esc','B')} Back</button><span>${hint('Arrows','LS')} Cursor</span><span>${hint('Enter','A')} Select</span>${requesting||confirming?'':`<button data-choice="resume">${hint('Esc','Menu')} Resume</button>`}</div>`)
    if(camera && !confirming && !requesting) section.querySelector('.controller-legend')!.insertBefore(cameraButton(camera,hint('Y','Y')),section.querySelector('[data-choice=resume]'))
    section.querySelector<HTMLButtonElement>(requesting||confirming?'[data-choice=watch], [data-choice=simulate]':'[data-choice=resume]')!.focus()
   }
@@ -114,14 +117,11 @@ export function pauseMenu(home:Club,away:Club,goals:number[],period:number,secon
    if(!dialog.isConnected)return
    if(settingsOpen){frame=requestAnimationFrame(poll);return}
    const pad=menuPad(),pressed=buttons(pad),next=pad?menuDirection(pad):''
-   if(next&&next!==dir){
-    if(document.activeElement instanceof HTMLInputElement && (next==='l'||next==='r'))adjust(next==='l'?-1:1)
-    else move(next==='u'||next==='l'?-1:1)
-   }
+   cursor.update(pad,performance.now(),dialog)
    if(pressed[2]&&!previous[2]){if(requesting||confirming)back();else done('resume')}
    else if(pressed[1]&&!previous[1])back()
    else if(pressed[3]&&!previous[3])section.querySelector<HTMLButtonElement>('[data-camera]')?.click()
-   else if(pressed[0]&&!previous[0])(document.activeElement as HTMLButtonElement)?.click()
+   else if(pressed[0]&&!previous[0])cursor.click()
    previous=pressed;dir=next;if(dialog.isConnected)frame=requestAnimationFrame(poll)
   }
   draw();reveal(dialog,'h2,.pause-score,section');frame=requestAnimationFrame(poll)

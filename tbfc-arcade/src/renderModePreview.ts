@@ -15,6 +15,17 @@ export function mountRenderModePreview(shell: HTMLElement) {
     source = undefined;
     frame.classList.remove('preview-ready');
   }
+  let playPending = false;
+  function play() {
+    if (playPending || disposed) return;
+    playPending = true;
+    void video.play().catch(() => {
+      if (!disposed) {
+        frame.classList.remove('preview-ready');
+        placeholder.textContent = 'CONNECTING TO MATCH…';
+      }
+    }).finally(() => { playPending = false; });
+  }
   function connect() {
     if (disposed) return;
     if (motion.matches || document.hidden) {
@@ -30,7 +41,10 @@ export function mountRenderModePreview(shell: HTMLElement) {
         placeholder.textContent = 'LIVE PREVIEW UNAVAILABLE';
         return;
       }
-      if (canvas === source && stream?.active) return;
+      if (canvas === source && stream?.active) {
+        if (video.paused) play();
+        return;
+      }
       stop();
       // captureStream receives each completed WebGL frame before its buffer clears.
       // It adds no scene render, second renderer, or audio track.
@@ -39,9 +53,7 @@ export function mountRenderModePreview(shell: HTMLElement) {
       video.muted = true;
       video.srcObject = stream;
       placeholder.textContent = 'CONNECTING TO MATCH…';
-      void video.play().catch(() => {
-        if (!disposed) placeholder.textContent = 'LIVE PREVIEW UNAVAILABLE';
-      });
+      play();
     } catch {
       stop();
       placeholder.textContent = 'LIVE PREVIEW UNAVAILABLE';

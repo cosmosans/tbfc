@@ -1114,13 +1114,25 @@
       [data-controller] .pad-direction {
         display: inline;
       }
-      kbd.pad-hint[data-pad="LS"] {
+      kbd.pad-hint:is([data-pad="LS"], [data-pad="RS"]) {
         border-radius: 50%;
         width: 1.7em;
+        height: 1.7em;
+        flex-shrink: 0;
         padding: 0;
       }
       kbd.pad-hint:is([data-pad="RB"], [data-pad="LB"], [data-pad="RT"]) {
         border-radius: 8px 8px 3px 3px;
+      }
+      html[data-clean-capture] body > :not(main),
+      html[data-clean-capture] main > :not(canvas) {
+        visibility: hidden !important;
+      }
+      html[data-clean-capture], html[data-clean-capture] * {
+        cursor: none !important;
+      }
+      html[data-clean-capture] main > canvas {
+        filter: none !important;
       }
       html[data-broadcast] main {
         width: 100vw;

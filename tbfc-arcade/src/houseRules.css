@@ -59,7 +59,7 @@
   border: 2px solid #6b4438;
   padding: 12px;
   font:
-    1.5rem Upheaval,
+    0.5vw Upheaval,
     monospace;
   cursor: pointer;
   transition: background-color 120ms ease;

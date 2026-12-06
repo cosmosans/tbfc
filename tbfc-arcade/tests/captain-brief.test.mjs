@@ -9,7 +9,7 @@ const report=(score=[2,1])=>({score,goals:[],shots:[0,0],played:['Daniel'],simul
 test('Player Matchday only; deterministic, bounded and independent of game RNG',()=>{
  const c=career(), seed=c.seed;c.day=4;assert.equal(ensureCaptainBrief(c),false);c.day=5;
  assert.equal(ensureCaptainBrief(c),true);assert.equal(c.seed,seed);assert.equal(c.captainBrief.captain,'Steven');
- assert.match(c.captainBrief.text,/First time|new to us/);assert.equal(ensureCaptainBrief(c),false);
+ assert.match(c.captainBrief.text,/first time|new to us/i);assert.equal(ensureCaptainBrief(c),false);
  const loaded=JSON.parse(JSON.stringify(c));assert.equal(ensureCaptainBrief(loaded),false);assert.deepEqual(c.captainBrief,loaded.captainBrief);
  assert.ok(JSON.stringify(c.captainBrief).length<2000);
  const manager=career();manager.careerType='team';assert.equal(ensureCaptainBrief(manager),false);
@@ -29,7 +29,7 @@ test('historical club mapping, orientation, shootout outcome, duplicate and futu
 test('availability uses resolved votes, Late remains available, keeper is conditional',()=>{
  const c=career();c.week.events=roster.slice(0,8).map(name=>({name,day:5,answer:'Yes',message:''}));c.week.events.push({name:'Sean',day:5,answer:'Late',message:''});
  const p=previewCaptainBrief(c);assert.equal(p.context.bench,1);assert.ok(p.context.available.includes('Sean'));assert.ok(p.selected.some(s=>s.profile==='short-bench'));
- const seed=c.seed;ensureCaptainBrief(c);const before=c.captainBrief.text;c.week.events.push({name:'Nadia',day:5,answer:'Yes',message:''});assert.equal(ensureCaptainBrief(c),true);assert.equal(c.seed,seed);assert.notEqual(c.captainBrief.text,before);
+ const seed=c.seed;ensureCaptainBrief(c);const before=c.captainBrief.signature;c.week.events.push({name:'Nadia',day:5,answer:'Yes',message:''});assert.equal(ensureCaptainBrief(c),true);assert.equal(c.seed,seed);assert.notEqual(c.captainBrief.signature,before);
 });
 test('personal praise requires recorded human performance; poor games stay supportive',()=>{
  const c=career();c.round=1;const g=c.schedule[0].find(g=>g.a===0||g.b===0);g.score=[3,1];const r=report();r.individual={stars:4,minutes:30,stats:{Goals:3},changes:{}};c.reports=[r];
@@ -68,4 +68,12 @@ test('new fixtures vary routine phrases and retain only bounded recent selection
  c.round=1;ensureCaptainBrief(c);
  for(const id of c.captainBrief.selections.filter(id=>id.startsWith('hello:')||id.startsWith('sign-off:')))assert.ok(!old.includes(id));
  c.briefRecent=Array.from({length:100},(_,i)=>`old:${i}`);c.round=2;ensureCaptainBrief(c);assert.ok(c.briefRecent.length<=28);
+});
+
+test('older saved wording refreshes once without changing fixture or gameplay RNG',()=>{
+ const c=career();ensureCaptainBrief(c);const seed=c.seed,fixture=c.captainBrief.fixtureId;
+ c.captainBrief.signature='previous-wording';c.captainBrief.text='Old brief';
+ assert.equal(ensureCaptainBrief(c),true);assert.notEqual(c.captainBrief.text,'Old brief');
+ assert.equal(c.captainBrief.fixtureId,fixture);assert.equal(c.seed,seed);
+ assert.equal(ensureCaptainBrief(c),false);
 });

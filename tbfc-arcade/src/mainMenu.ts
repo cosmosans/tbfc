@@ -1,3 +1,4 @@
+import { mountMenuBroadcast } from "./menuBackdropLifecycle";
 import {carouselStick} from "./carouselStick";
 import { applyMenuPhotos } from "./mainMenuPhotos";
 import { mountLaunchSettings, launchSettingsMarkup } from "./launchSettings";
@@ -31,19 +32,18 @@ function latestUpdateMarkup(index = 0) {
     notes.content.querySelectorAll(".menu-release-notes section li"),
   ).slice(0, 10);
   const entry = entries[index];
-  const loggedAt = entry?.getAttribute("data-updated-at");
-  const loggedDate = loggedAt ? new Date(loggedAt) : null;
-  const loggedTime = loggedDate && Number.isFinite(loggedDate.getTime())
-    ? new Intl.DateTimeFormat("en-US", {
-        timeZone: "America/New_York",
-        hour: "numeric",
-        minute: "2-digit",
-        timeZoneName: "short",
-      }).format(loggedDate)
-    : "";
   const tags = entry?.querySelector(".change-tags")?.outerHTML ?? "";
+  const headline = entry?.querySelector(".change-headline")?.outerHTML ?? "";
+  const timestamp = entry?.getAttribute("data-updated-at");
+  const day = entry?.closest("section")?.querySelector("time")?.getAttribute("datetime");
+  const date = timestamp ? new Date(timestamp) : day ? new Date(`${day}T12:00:00Z`) : null;
+  const dateLabel = date && !Number.isNaN(date.getTime())
+    ? new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York",month:"numeric",day:"numeric",year:"2-digit"}).format(date)
+      + (timestamp ? " · " + new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York",hour:"numeric",minute:"2-digit",hour12:true,timeZoneName:"short"}).format(date) : "")
+    : "";
   const copy = entry?.cloneNode(true) as HTMLElement | undefined;
   copy?.querySelector(".change-tags")?.remove();
+  copy?.querySelector(".change-headline")?.remove();
   const text = copy?.textContent?.trim() ?? "More updates coming soon.";
   const summary =
     entry?.getAttribute("data-menu-summary") ??
@@ -53,7 +53,7 @@ function latestUpdateMarkup(index = 0) {
   const safe = document.createElement("span");
   safe.textContent = summary;
   return `<article class="home-updates" aria-label="Recent updates">
-    <button class="home-update-open" data-action="changeLog"><span class="home-update-title">Around the Turf</span><span class="home-update-story"><span class="home-update-slide"><span class="home-update-date">${entry?.closest("section")?.querySelector("time")?.textContent ?? ""}${loggedTime ? ` · ${loggedTime}` : ""}</span><span class="home-update-copy" aria-live="polite">${safe.innerHTML}</span>${tags}</span></span><span class="home-update-link">Full change log ↗</span>
+    <button class="home-update-open" data-action="changeLog"><span class="home-update-title">Around the Turf</span><span class="home-update-story"><span class="home-update-slide">${headline}<span class="home-update-date">${dateLabel}</span><span class="home-update-copy" aria-live="polite">${safe.innerHTML}</span>${tags}</span></span><span class="home-update-link">Full change log ↗</span>
     <span class="home-update-controls" aria-label="Right stick to browse updates">${padBadge("RS")}<span class="home-pips" aria-hidden="true">${entries.map((_, i) => `<i class="${i === index ? "active" : ""}"></i>`).join("")}</span></span></button>
   </article>`;
 }
@@ -122,45 +122,8 @@ export function mountMenuBackdrop(mode: "menu" | "career" = "menu") {
       { ready: Promise.resolve() },
     );
   }
-  let feed: HTMLIFrameElement | undefined;
-  let finishReady = () => {};
-  const ready = new Promise<void>((resolve) => {
-    finishReady = resolve;
-  });
-  let observer: MutationObserver | undefined;
-  let fallback = 0;
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    feed = document.createElement("iframe");
-    const url = new URL(location.href);
-    url.searchParams.set("broadcast", "1");
-    feed.src = url.href;
-    feed.className = "menu-broadcast";
-    feed.title = "Background match";
-    feed.inert = true;
-    feed.tabIndex = -1;
-    feed.setAttribute("aria-hidden", "true");
-    document.body.append(feed);
-    observer = new MutationObserver(() => {
-      if (!feed?.classList.contains("feed-live")) return;
-      observer?.disconnect();
-      clearTimeout(fallback);
-      finishReady();
-    });
-    observer.observe(feed, { attributes: true, attributeFilter: ["class"] });
-    // If the demo cannot render, keep the menu usable rather than loading forever.
-    fallback = window.setTimeout(() => {
-      observer?.disconnect();
-      feed?.remove();
-      finishReady();
-    }, 15000);
-  } else finishReady();
-  const remove = () => {
-    observer?.disconnect();
-    clearTimeout(fallback);
-    feed?.remove();
-    style.remove();
-  };
-  return Object.assign(remove, { ready });
+  const broadcast = mountMenuBroadcast();
+  return Object.assign(() => { broadcast(); style.remove(); }, { ready: broadcast.ready });
 }
 
 export function mainMenu(
@@ -327,9 +290,9 @@ export function mainMenu(
           next === "achievements"
             ? `<span>${padBadge("LS")} Page / Scroll</span><span class="mode-carousel-jump"><button data-action="challenge-prev" aria-label="Jump back three challenge pages">${padBadge("LB")}</button><button data-action="challenge-next" aria-label="Jump forward three challenge pages">${padBadge("RB")}</button><span>Jump</span></span><button data-action="challenge-filter">${padBadge("X")} <span data-challenge-filter-label>Filter • All Challenges</span></button><button data-action="challenge-sort">${padBadge("Y")} <span data-challenge-sort-label>Sort • NAME</span></button>${backControl}`
             : next === "settings"
-              ? `${backControl}<span>${padBadge("LS")} Cursor</span><span>${padBadge("RS")} Scroll</span><span>${padBadge("A")} Select</span><span>${padBadge("LB")} ${padBadge("RB")} Category</span><span>${padBadge("X")} Compare Clean</span>`
+              ? `${backControl}<span>${padBadge("LS")} Cursor</span><span>${padBadge("RS")} Scroll</span><span>${padBadge("A")} Select</span><span>${padBadge("LB")} ${padBadge("RB")} Category</span>`
               : isScrollingPage
-                ? `<span>${padBadge("LS")} Cursor</span><span>${padBadge("RS")} Scroll</span><span>${padBadge("A")} Select</span>${backControl}`
+                ? `<span>${padBadge("LS")} Cursor</span><span>${padBadge("RS")} Scroll</span>${backControl}`
                 : `${backControl}<span>${padBadge("LS")} ${next === "menu" ? "Cursor" : "Move"}</span><span>${padBadge("A")} Select</span>`;
         shell.insertAdjacentHTML(
           "beforeend",
@@ -628,7 +591,10 @@ export function mainMenu(
     function move(step: number) {
       if (controlsDialog) return;
       if (screen === "changeLog" || screen === "achievements") {
-        root.scrollBy(0, step * root.clientHeight * 0.75);
+        const scroller = screen === "changeLog"
+          ? shell.querySelector<HTMLElement>(".menu-release-notes")!
+          : root;
+        scroller.scrollBy(0, step * scroller.clientHeight * 0.75);
         return;
       }
       const choices = Array.from(
@@ -766,14 +732,7 @@ export function mainMenu(
         loadingReady(shell, enterMenu);
       });
     } else {
-      const timeout = setTimeout(
-        enterMenu,
-        Math.max(0, 2500 - (performance.now() - openedAt)),
-      );
-      void backdropReady.then(() => {
-        clearTimeout(timeout);
-        enterMenu();
-      });
+      void backdropReady.then(enterMenu);
     }
     const confirm = (pad?: Gamepad) =>
       !!(pad?.buttons[0]?.pressed || pad?.buttons[9]?.pressed);
@@ -809,6 +768,7 @@ export function mainMenu(
       if (controllerStatus && controllerStatus.textContent !== padStatus)
         controllerStatus.textContent = padStatus;
       if (screen === "changeLog") {
+        const scroller = shell.querySelector<HTMLElement>(".menu-release-notes")!;
         const now = performance.now();
         const dt = scrollTime
           ? Math.min((now - scrollTime) / 1000, 0.05)
@@ -817,10 +777,10 @@ export function mainMenu(
         const axis = pad?.axes[3] ?? 0;
         const amount = Math.max(0, (Math.abs(axis) - 0.18) / 0.82);
         const target =
-          Math.sign(axis) * amount ** 1.5 * root.clientHeight * 1.2;
+          Math.sign(axis) * amount ** 1.5 * scroller.clientHeight * 1.2;
         scrollVelocity += (target - scrollVelocity) * (1 - Math.exp(-18 * dt));
         if (Math.abs(scrollVelocity) > 0.5)
-          root.scrollTop += scrollVelocity * dt;
+          scroller.scrollTop += scrollVelocity * dt;
         changeLogCursor?.update(pad, now);
       }
       if (screen === "menu") {

@@ -1,3 +1,4 @@
+import { createAimIndicators, type AimIndicatorTarget } from "./aimIndicator";
 import { setting } from './settingsService';
 import { installRenderModes } from "./renderModeManager";
 import { retainCareerHighlights, clearCareerHighlights } from "./careerHighlightSession";
@@ -188,6 +189,7 @@ import { spriteGroundPadding } from "./spriteGround";
 import { createChipBins } from "./chipBins";
 import { practiceMenu } from "./tutorial/practiceMenu";
 import { TutorialDirector } from "./tutorial/director";
+import { pauseSettings } from "./pauseSettings";
 import type { TutorialLaunch } from "./tutorial/progress";
 import {
   TutorialCoaching,
@@ -3365,6 +3367,7 @@ async function start() {
   );
   ring.rotation.x = -Math.PI / 2;
   scene.add(ring);
+  const aimIndicators = createAimIndicators(scene);
   const matchBallSheet = () => (useSnowBall() ? snowBallSheet : ballSheet);
   const ballLoader = new T.TextureLoader();
   const ballMap = await ballLoader.loadAsync(matchBallSheet());
@@ -7867,7 +7870,7 @@ async function start() {
     if (!team[current] || team[current].reactionTime > 0) return;
     const next = directionalMate(
       team,
-      team[current].sprite.position,
+      setting('rightStickSwitching') === 'ball' ? ball.position : team[current].sprite.position,
       view.end ? -z * attackSign : x,
       view.end ? x * attackSign : z,
       (i) =>
@@ -9597,6 +9600,7 @@ async function start() {
       });
     }
     tutorial = new TutorialDirector(tutorialLaunch, headshots, {
+      settings: () => pauseSettings(music),
       camera: () => cameraButton(cameraControl, hint("Y", "Y")),
       pause: (on) => {
         cancelCharge();
@@ -9768,6 +9772,13 @@ async function start() {
     });
   }
   addEventListener("keydown", (e) => {
+    // Developer screenshot toggle: presentation only, never pause the simulation.
+    if (e.code === "KeyQ" && isLocalChallengePreview() &&
+        !(e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable="true"]'))) {
+      e.preventDefault();
+      if (!e.repeat) document.documentElement.toggleAttribute("data-clean-capture");
+      return;
+    }
     if ((curveLab || proCameraMatch) && e.target instanceof HTMLElement && e.target.closest(".arcade-playground")) return;
     if (keeperPanel && !paused && !squadOpen && !e.repeat) {
       if (e.code === "KeyR") {
@@ -14494,6 +14505,20 @@ async function start() {
     const lockedActor = lockedSeat && lockedSeat.actor >= 0 ? players[lockedSeat.actor] : undefined;
     const watching = playerLocked && !lockedActor;
     const controlled = lockedActor ?? (keeperGather > 0 ? keeperActor() : players[active]);
+    const aimTargets: AimIndicatorTarget[] = [];
+    if (setting('passShotAimIndicator') && !broadcast && !simulation && !paused && !celebrating && replay.cut < 0 && phase === "play") {
+      if (seats) {
+        for (const seat of seats) {
+          const actor = seat.side === -1 ? players[seat.actor] : seat.side === 1 ? opponents[seat.actor] : undefined;
+          if (!actor || actor.penalty || (playerLocked && watching && seat.side === -1)) continue;
+          const target = seat.side === -1 && seat === keeperSeat && keeperGather > 0 ? keeperActor() : actor;
+          aimTargets.push({position:target.sprite.position,aim:seatAim(seat),facing:dirs[target.face]});
+        }
+      } else if (!aiHome && !watching) {
+        aimTargets.push({position:controlled.sprite.position,aim:readAim(menuPad()),facing:dirs[controlled.face]});
+      }
+    }
+    aimIndicators.update(aimTargets);
     const possessor = held ? players[ballPlayer] : blueCarrier >= 0 ? opponents[blueCarrier] : undefined;
     nameplateActor = watching ? possessor ?? controlled : controlled;
     const controlledLabel = watching && !possessor ? `${lockedPlayerName} · WATCHING` : nameplateActor.displayName;
@@ -14703,6 +14728,12 @@ async function start() {
         (shotDirection === 1 ? attackingGoal : homeGoal).rippleTime,
       );
     renderer.render(scene, camera);
+    // Parent watchdog observes completed rendering, not just iframe/network loading.
+    if (broadcast && window.frameElement && !renderer.getContext().isContextLost()) {
+      const frame = window.frameElement as HTMLElement;
+      const second = String(Math.floor(Date.now() / 1000));
+      if (frame.dataset.broadcastFrame !== second) frame.dataset.broadcastFrame = second;
+    }
     if (revealFirstFrame || (broadcast && !matchView.dataset.live))
       matchView.removeAttribute("data-loading");
     if (revealFirstFrame) {
