@@ -1,154 +1,788 @@
 /* Entry screens have their own composition. Career hubs use career.css for shared chrome. */
-#career:is(.cc-path-open,.cc-creation-open,.cc-election-open) { overflow: hidden; }
-#career:is(.cc-path-open,.cc-creation-open,.cc-election-open) .cr-shell {
-  height: 100dvh; min-height: 0; display: flex; flex-direction: column;
-  padding: clamp(14px,2.5vh,32px) clamp(18px,4vw,70px); gap: 12px;
+#career:is(.cc-path-open, .cc-creation-open, .cc-election-open) {
+  overflow: hidden;
 }
-#career:is(.cc-path-open,.cc-creation-open,.cc-election-open) .cr-help {
-  flex: 0 0 auto; margin: 0; padding: 10px 0 0; border-top: 1px solid #ffffff26;
-  font-size: clamp(12px,1vw,18px);
+#career:is(.cc-path-open, .cc-creation-open, .cc-election-open) .cr-shell {
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 2.5vh, 32px) clamp(18px, 4vw, 70px);
+  gap: 12px;
 }
-#career:is(.cc-path-open,.cc-creation-open,.cc-election-open) h1 { margin: 0; }
-#career .cc-path-heading { flex: 0 0 auto; text-align: center; }
-#career .cc-path-heading p { font-size: clamp(13px,1.2vw,20px); margin: 8px 0; }
-#career .cc-paths { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px,1vw,22px); }
+#career:is(.cc-path-open, .cc-creation-open, .cc-election-open) .cr-help {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid #ffffff26;
+  font-size: clamp(12px, 1vw, 18px);
+}
+#career:is(.cc-path-open, .cc-creation-open, .cc-election-open) h1 {
+  margin: 0;
+}
+#career .cc-path-heading {
+  flex: 0 0 auto;
+  text-align: center;
+}
+#career .cc-path-heading p {
+  font-size: clamp(13px, 1.2vw, 20px);
+  margin: 8px 0;
+}
+#career .cc-paths {
+  flex: 0 1 auto;
+  min-height: 0;
+  width: min(74vw, 1460px);
+  height: min(52dvh, 470px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 1vw, 22px);
+}
 #career .cc-path-tile {
-  display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: auto;
-  padding: 0; text-align: left; background: #171917; border: 1px solid #d99350;
-  box-shadow: 0 12px 28px #0005; transition: border-color 120ms, box-shadow 120ms;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  padding: 0;
+  text-align: left;
+  background: #171917;
+  border: 0.1vw solid var(--burner-orange);
+  box-shadow: 0 12px 28px #0005;
+  transition:
+    border-color 120ms,
+    box-shadow 120ms;
 }
-#career .cc-path-tile:is(:hover,:focus-visible) { outline: none; border-color: #f89b4e; box-shadow: 0 0 0 2px #f89b4e55,0 12px 32px #0008; }
+#career .cc-path-tile:is(:hover, :focus-visible) {
+  outline: none;
+  border-color: #f89b4e;
+  box-shadow:
+    0 0 0 2px #f89b4e55,
+    0 12px 32px #0008;
+}
 #career .cc-path-art {
-  display: block; flex: 1 0 30%; min-height: 110px; overflow: hidden; position: relative;
-  background: linear-gradient(0deg,#171917 0%,#151e2455 45%,#131e2499),var(--career-field) center/cover;
+  display: block;
+  flex: 1 0 30%;
+  min-height: 110px;
+  overflow: hidden;
+  position: relative;
+  background:
+    linear-gradient(0deg, #171917 0%, #151e2455 45%, #131e2499),
+    var(--career-field) center/cover;
 }
 #career .cc-path-art .cc-solo {
-  position: absolute; width: clamp(90px,12vw,210px); height: auto; aspect-ratio: 1;
-  left: 50%; top: 52%; transform: translate(-50%,-50%); image-rendering: pixelated;
-  background-size: 800% 100%; background-position: 0 0; filter: drop-shadow(0 10px 6px #0008);
+  position: absolute;
+  width: clamp(80px, 8vw, 145px);
+  height: auto;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  image-rendering: pixelated;
+  background-size: 800% 100%;
+  background-position: 0 0;
+  filter: drop-shadow(0 10px 6px #0008);
 }
-#career .cc-path-art .cr-ceremony { position:absolute; left:4%; right:4%; top:50%; height:45%; max-height:220px; transform:translateY(-50%); aspect-ratio:auto; border:0; background:none; }
-#career .cc-path-art .cr-ceremony::before { display:none; }
-#career .cc-path-copy { display:grid; gap:8px; padding:16px 18px 30px; font-size:clamp(12px,.75vw,15px); }
-#career .cc-path-copy > strong { font:clamp(24px,1.8vw,34px)/1.05 Upheaval,monospace; color:#f89b4e; }
-#career .cc-path-copy > em { border-top:1px solid #ffffff22; padding-top:12px; color:#aaa99f; font-size:clamp(11px,.95vw,16px); font-style:normal; }
-#career.cc-creation-open .cr-setup { flex:1; min-height:0; max-width:none; width:100%; align-self:stretch; overflow:auto; }
-#career.cc-creation-open .cr-setup-details { min-height:0; overflow:auto; }
-#career.cc-creation-open .cr-select-panel { overflow:auto; min-height:0; }
-#career .cc-election { flex:1; min-height:0; overflow:auto; text-align:center; width:min(1050px,100%); margin:auto; }
-#career .cc-election > h1 { font-size:clamp(42px,6vw,80px); margin:12px 0; }
-#career .cc-election .cr-ceremony { width:min(700px,100%); margin:16px auto; max-height:27vh; }
-#career .cc-welcome { text-align:left; width:min(750px,100%); margin:16px auto; font-size:clamp(13px,1vw,18px); }
-#career.cc-hub-open .cr-hub-content { flex:1; min-height:0; overflow:auto; width:100%; }
-#career .cc-overview { display:grid; }
-#career .cc-command { background:linear-gradient(155deg,#38291c,#171c18); }
-#career .cc-metrics { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid #ffffff22; padding-top:18px; gap:12px; }
-#career .cc-metrics strong { display:block; font:clamp(24px,3vw,46px) Upheaval,monospace; color:#f89b4e; }
-#career .cc-metrics small { font-size:clamp(10px,.75vw,14px); }
-#career .cc-day-updates ul { padding-left:20px; }
-#career .cc-day-updates li { margin:12px 0; }
-#career .cc-captain-record { margin-top:22px; padding-top:18px; border-top:1px solid #ffffff22; }
-#career .cc-captain-record progress { width:100%; accent-color:#ee8738; }
-#career .cc-captain-record small { display:block; margin-top:8px; }
-#career .cc-footer-actions { margin-top:16px; }
-#career .cc-sleep-dialog { width:min(560px,90vw); max-height:80dvh; overflow:auto; color:#fff1db; background:#191a17; border:2px solid #ec8d40; padding:28px; font:16px/1.5 Oxanium,sans-serif; }
-#career .cc-sleep-dialog::backdrop { background:#000b; }
-@media(max-width:900px) {
-  #career .cc-overview { grid-template-columns:1fr 1fr; }
+#career .cc-path-art .cr-ceremony {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 50%;
+  height: 45%;
+  max-height: 220px;
+  transform: translateY(-50%);
+  aspect-ratio: auto;
+  border: 0;
+  background: none;
 }
-@media(max-width:550px) {
-  #career .cc-paths { gap:10px; }
-  #career .cc-path-copy { padding:12px; }
-  #career .cc-path-copy > strong { font-size:25px; }
-  #career .cc-path-copy > em { display:none; }
-  #career .cc-overview { grid-template-columns:1fr; }
+#career .cc-path-art .cr-ceremony::before {
+  display: none;
+}
+#career .cc-path-copy {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px 16px;
+  font-size: clamp(11px, 0.65vw, 13px);
+}
+#career .cc-path-copy > strong {
+  color: var(--burner-orange);
+  font-family: "Upheaval";
+  font-size: 1.25vw;
+}
+#career .cc-path-copy > em {
+  border-top: 1px solid #ffffff22;
+  padding-top: 12px;
+  color: #aaa99f;
+  font-size: clamp(11px, 0.95vw, 16px);
+  font-style: normal;
+}
+#career.cc-creation-open .cr-setup {
+  flex: 1;
+  min-height: 0;
+  max-width: none;
+  width: 100%;
+  align-self: stretch;
+  overflow: auto;
+}
+#career.cc-creation-open .cr-setup-details {
+  min-height: 0;
+  overflow: auto;
+}
+#career.cc-creation-open .cr-select-panel {
+  overflow: auto;
+  min-height: 0;
+}
+#career .cc-election {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  text-align: center;
+  width: min(1050px, 100%);
+  margin: auto;
+}
+#career .cc-election > h1 {
+  font-size: clamp(42px, 6vw, 80px);
+  margin: 12px 0;
+}
+#career .cc-election .cr-ceremony {
+  width: min(700px, 100%);
+  margin: 16px auto;
+  max-height: 27vh;
+}
+#career .cc-welcome {
+  text-align: left;
+  width: min(750px, 100%);
+  margin: 16px auto;
+  font-size: clamp(13px, 1vw, 18px);
+}
+#career.cc-hub-open .cr-hub-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  width: 100%;
+}
+#career .cc-overview {
+  display: grid;
+}
+#career .cc-command {
+  background: linear-gradient(155deg, #38291c, #171c18);
+}
+#career .cc-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #ffffff22;
+  padding-top: 18px;
+  gap: 12px;
+}
+#career .cc-metrics strong {
+  display: block;
+  font:
+    clamp(24px, 3vw, 46px) Upheaval,
+    monospace;
+  color: #f89b4e;
+}
+#career .cc-metrics small {
+  font-size: clamp(10px, 0.75vw, 14px);
+}
+#career .cc-day-updates ul {
+  padding-left: 20px;
+}
+#career .cc-day-updates li {
+  margin: 15px 0;
+  font-size: 16px;
+}
+#career .cc-captain-record {
+  margin-top: 0;
+}
+#career .cc-captain-record progress {
+  width: 100%;
+  accent-color: #ee8738;
+}
+#career .cc-captain-record small {
+  display: block;
+  margin-top: 8px;
+}
+#career .cc-footer-actions {
+  margin-top: 16px;
+}
+#career .cc-sleep-dialog {
+  max-height: 80dvh;
+  overflow: auto;
+  color: #fff1db;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  outline: none;
+  text-align: center;
+  font:
+    16px/1.5 Oxanium,
+    sans-serif;
+}
+#career .cc-sleep-panel {
+  background: #191a17;
+  border: 0.1vw solid var(--burner-orange);
+  padding: 28px;
+  text-align: center;
+}
+#career .cc-sleep-dialog::backdrop {
+  background: #000b;
+}
+@media (max-width: 900px) {
+  #career .cc-overview {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 550px) {
+  #career .cc-paths {
+    gap: 10px;
+    width: 100%;
+  }
+  #career .cc-path-copy {
+    padding: 12px;
+  }
+  #career .cc-path-copy > strong {
+    font-size: 25px;
+  }
+  #career .cc-path-copy > em {
+    display: none;
+  }
+  #career .cc-overview {
+    grid-template-columns: 1fr;
+  }
 }
 
-#career:is(.cc-path-open,.cc-creation-open,.cc-election-open) { font-size:clamp(13px,1vw,18px); }
-#career .cc-path-copy { font-family:Oxanium,system-ui,sans-serif; }
-#career:is(.cc-path-open,.cc-creation-open,.cc-election-open) .cr-help,
-#career:is(.cc-path-open,.cc-creation-open,.cc-election-open) .cr-help button,
-#career:is(.cc-path-open,.cc-creation-open,.cc-election-open) .cr-help > span { font:clamp(12px,1vw,18px)/1.3 Oxanium,system-ui,sans-serif; }
-#career.cc-creation-open .cr-heading h1 { font-size:clamp(26px,3vw,48px); }
-#career.cc-creation-open h2 { font-size:clamp(20px,1.8vw,32px); }
-#career.cc-creation-open .cr-select-panel > p { font-size:clamp(12px,1vw,18px); }
-#career.cc-creation-open .cr-setup-details > .primary { flex:0 0 auto; min-height:48px; font-size:clamp(15px,1.2vw,22px); }
-#career.cc-creation-open .cr-player-info-grid { height:auto; }
+#career:is(.cc-path-open, .cc-creation-open, .cc-election-open) {
+  font-size: clamp(13px, 1vw, 18px);
+}
+#career .cc-path-copy {
+  font-family: Oxanium, system-ui, sans-serif;
+}
+#career:is(.cc-path-open, .cc-creation-open, .cc-election-open) .cr-help,
+#career:is(.cc-path-open, .cc-creation-open, .cc-election-open) .cr-help button,
+#career:is(.cc-path-open, .cc-creation-open, .cc-election-open)
+  .cr-help
+  > span {
+  font:
+    clamp(12px, 1vw, 18px)/1.3 Oxanium,
+    system-ui,
+    sans-serif;
+}
+#career.cc-creation-open .cr-heading h1 {
+  font-size: clamp(26px, 3vw, 48px);
+}
+#career.cc-creation-open h2 {
+  font-size: clamp(20px, 1.8vw, 32px);
+}
+#career.cc-creation-open .cr-select-panel > p {
+  font-size: clamp(12px, 1vw, 18px);
+}
+#career.cc-creation-open .cr-setup-details > .primary {
+  flex: 0 0 auto;
+  min-height: 48px;
+  font-size: clamp(15px, 1.2vw, 22px);
+}
+#career.cc-creation-open .cr-player-info-grid {
+  height: auto;
+}
 
-#career .cc-captain-record .cr-xp-flame { width:72px; height:auto; display:block; margin:12px auto; }
-#career .cc-recap-flame .cr-xp-flame { width:96px; height:auto; display:block; margin:18px auto; }
-#career .cc-captain-record .cr-xp-flame-grid { --flame-cell:10px; }
-#career .cc-recap-flame .cr-xp-flame-grid { --flame-cell:7px; }
-#career:is(.cc-path-open,.cc-creation-open,.cc-election-open) .cr-help { zoom:1; }
-#career.cc-hub-open .cc-overview h3 { font-size:clamp(18px,1.5vw,26px); }
+#career .cc-captain-record .cr-xp-flame {
+  width: 72px;
+  height: auto;
+  display: block;
+  margin: 12px auto;
+}
+#career .cc-recap-flame .cr-xp-flame {
+  width: 96px;
+  height: auto;
+  display: block;
+  margin: 18px auto;
+}
+#career .cc-captain-record .cr-xp-flame-grid {
+  --flame-cell: 10px;
+}
+#career .cc-recap-flame .cr-xp-flame-grid {
+  --flame-cell: 7px;
+}
+#career:is(.cc-path-open, .cc-creation-open, .cc-election-open) .cr-help {
+  zoom: 1;
+}
+#career.cc-hub-open .cc-overview h3 {
+  font-size: clamp(18px, 1.5vw, 26px);
+}
 
 /* Compact heading and quiet copy leave the field artwork as the focus. */
-#career.cc-path-open .cr-shell { padding:18px 2vw; gap:10px; }
-#career.cc-path-open .cc-path-heading h1 { font-size:clamp(22px,1.5vw,28px); margin:6px 0; }
-#career.cc-path-open .cc-path-heading small { font-size:10px; }
-#career.cc-path-open .cc-path-heading p { font-size:clamp(12px,.8vw,15px); margin:6px 0; }
-#career .cc-path-copy > span { padding-bottom:12px; border-bottom:1px solid #ffffff14; }
+#career.cc-path-open .cr-shell {
+  padding: 18px 2vw;
+  gap: 10px;
+  justify-content: center;
+}
+#career.cc-path-open .cc-path-heading h1 {
+  font-size: 2.8vw;
+  margin: 6px 0;
+}
+#career.cc-path-open .cc-path-heading small {
+  font-size: 10px;
+}
+#career.cc-path-open .cc-path-heading p {
+  font-size: clamp(12px, 0.8vw, 15px);
+  margin: 6px 0;
+}
+#career .cc-path-copy > span {
+  padding-bottom: 12px;
+  font-size: 0.5vw;
+  border-bottom: 1px solid #ffffff14;
+}
 
 /* One setup screen: roster on the left, biography and settings on the right. */
-#career.cc-creation-open .cr-setup-details { display:flex; flex-direction:column; gap:12px; }
-#career.cc-creation-open .cr-setup-details > .cr-panel { flex:0 0 auto; }
-#career.cc-creation-open .cr-player-info-grid { grid-template-columns:minmax(110px,.65fr) minmax(0,1.35fr); }
-#career.cc-creation-open .cr-bars { font:clamp(13px,1vw,18px)/1.5 Oxanium,system-ui,sans-serif; }
-#career.cc-creation-open .cr-bars h3 { font-size:clamp(18px,1.6vw,28px); }
-#career.cc-creation-open .cr-career-description { font-size:clamp(12px,.9vw,16px); }
-#career.cc-creation-open .cr-season-settings { padding:clamp(12px,1.2vw,24px); }
-#career.cc-creation-open .cr-season-settings fieldset { margin:10px 0; }
-#career.cc-creation-open .cr-season-settings .cr-options button { min-height:38px; font-size:clamp(13px,1vw,18px); }
+#career.cc-creation-open .cr-setup-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#career.cc-creation-open .cr-setup-details > .cr-panel {
+  flex: 0 0 auto;
+}
+#career.cc-creation-open .cr-player-info-grid {
+  grid-template-columns: minmax(110px, 0.65fr) minmax(0, 1.35fr);
+}
+#career.cc-creation-open .cr-bars {
+  font:
+    clamp(13px, 1vw, 18px)/1.5 Oxanium,
+    system-ui,
+    sans-serif;
+}
+#career.cc-creation-open .cr-bars h3 {
+  font-size: clamp(18px, 1.6vw, 28px);
+}
+#career.cc-creation-open .cr-career-description {
+  font-size: clamp(12px, 0.9vw, 16px);
+}
+#career.cc-creation-open .cr-season-settings {
+  padding: clamp(12px, 1.2vw, 24px);
+}
+#career.cc-creation-open .cr-season-settings fieldset {
+  margin: 10px 0;
+}
+#career.cc-creation-open .cr-season-settings .cr-options button {
+  min-height: 38px;
+  font-size: clamp(13px, 1vw, 18px);
+}
 
 /* Share the Player Career standings presentation, including row movement. */
-#career .cc-command-column { display:flex; flex-direction:column; min-width:0; }
-#career .cc-captain-avatar { position:relative; width:130px; height:140px; margin:18px auto; }
-#career .cc-captain-avatar .cr-xp-flame { width:130px; margin:0; }
-#career .cc-captain-avatar > .cr-dev-sprite { position:absolute; z-index:2; inset:10px 0 0; width:130px; height:130px; margin:0; border:0; filter:drop-shadow(0 3px 3px #000); }
-#career dialog.cc-sleep-dialog { width:min(760px,calc(100vw - 40px)); max-width:calc(100vw - 40px); box-sizing:border-box; }
-#career .cc-sleep-dialog .cr-actions { display:flex; flex-wrap:wrap; gap:12px; }
-#career .cc-sleep-dialog .cr-actions button { flex:1 1 240px; white-space:nowrap; font-size:clamp(16px,1.5vw,24px); }
+#career .cc-command-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#career .cc-captain-avatar {
+  position: relative;
+  width: 130px;
+  height: 140px;
+  margin: 18px auto;
+}
+#career .cc-captain-avatar .cr-xp-flame {
+  width: 130px;
+  margin: 0;
+}
+#career .cc-captain-avatar > .cr-dev-sprite {
+  position: absolute;
+  z-index: 2;
+  inset: 10px 0 0;
+  width: 130px;
+  height: 130px;
+  margin: 0;
+  border: 0;
+  filter: drop-shadow(0 3px 3px #000);
+}
+#career dialog.cc-sleep-dialog {
+  width: min(760px, calc(100vw - 40px));
+  max-width: calc(100vw - 40px);
+  box-sizing: border-box;
+}
+#career .cc-sleep-dialog .cr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#career .cc-sleep-dialog .cr-actions button {
+  flex: 1 1 240px;
+  white-space: nowrap;
+  font-size: clamp(16px, 1.5vw, 24px);
+}
 /* Lineup Lab fills the shared hub frame, with the career tabs always available. */
-#career.cc-lineup-open .cr-hub-content { overflow:hidden; display:flex; }
-#career .cc-lineup-host { flex:1; min-height:0; min-width:0; }
-#career.cc-lineup-open > .cr-shell > .cr-help { display:none; }
-#career #lineup[data-embedded] { position:relative; inset:auto; z-index:auto; height:100%; background:none; font:18px Upheaval,monospace; }
-#career #lineup[data-embedded] .lu-wrap { --legend-parent-scale:1; width:100%; height:100%; padding:0; }
-#career #lineup[data-embedded] .lu-heading { display:none; }
-#career #lineup[data-embedded] .lu-layout { grid-template-columns:minmax(0,2fr) minmax(280px,1fr); gap:1vw; }
-#career #lineup[data-embedded] .lu-field { height:clamp(280px,48vh,800px); }
-#career #lineup[data-embedded] .lu-legend { padding-top:10px; }
+#career.cc-lineup-open .cr-hub-content {
+  overflow: hidden;
+  display: flex;
+}
+#career .cc-lineup-host {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+#career.cc-lineup-open > .cr-shell > .cr-help {
+  display: none;
+}
+#career #lineup[data-embedded] {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  height: 100%;
+  background: none;
+  font:
+    18px Upheaval,
+    monospace;
+}
+#career #lineup[data-embedded] .lu-wrap {
+  --legend-parent-scale: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+#career #lineup[data-embedded] .lu-heading {
+  display: none;
+}
+#career #lineup[data-embedded] .lu-layout {
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 1vw;
+}
+#career #lineup[data-embedded] .lu-field {
+  height: clamp(280px, 48vh, 800px);
+}
+#career #lineup[data-embedded] .lu-legend {
+  padding-top: 10px;
+}
 /* Fill the available hub height; the legend stays anchored below pitch and bench. */
-#career #lineup[data-embedded] .lu-layout { overflow:hidden; align-items:stretch; }
-#career #lineup[data-embedded] .lu-layout > div:first-child { display:flex; flex-direction:column; min-height:0; }
-#career #lineup[data-embedded] .lu-field { flex:1; height:auto; min-height:0; aspect-ratio:auto; }
-#career #lineup[data-embedded] .lu-bench { flex:none; }
-#career #lineup[data-embedded] .lu-details { min-height:0; overflow:auto; }
-#career #lineup[data-embedded] .lu-legend { justify-content:center; gap:6px 18px; padding:0.5vw 0 0; }
-#career #lineup[data-embedded] .lu-legend > :is(span,button) { flex:none; margin:0; }
-#career #lineup[data-embedded] .lu-details { max-height:100%; box-sizing:border-box; }
+#career #lineup[data-embedded] .lu-layout {
+  overflow: hidden;
+  align-items: stretch;
+}
+#career #lineup[data-embedded] .lu-layout > div:first-child {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#career #lineup[data-embedded] .lu-field {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+#career #lineup[data-embedded] .lu-bench {
+  flex: none;
+}
+#career #lineup[data-embedded] .lu-details {
+  min-height: 0;
+  overflow: auto;
+}
+#career #lineup[data-embedded] .lu-legend {
+  justify-content: center;
+  gap: 6px 18px;
+  padding: 0.5vw 0 0;
+}
+#career #lineup[data-embedded] .lu-legend > :is(span, button) {
+  flex: none;
+  margin: 0;
+}
+#career #lineup[data-embedded] .lu-details {
+  max-height: 100%;
+  box-sizing: border-box;
+}
 
-.cc-growth-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
-.cc-growth-player{padding:1rem;text-align:left;background:#100b08d9;border:2px solid #70513c;color:var(--warm-white,#fff)}
-.cc-growth-player:hover,.cc-growth-player:focus-visible{border-color:var(--burner-orange)}
-.cc-growth-player .cr-dev-table-player{margin-bottom:1rem}
-.cc-growth-attribute{display:grid;grid-template-columns:1fr auto;gap:.3rem;margin:.6rem 0;font-family:inherit}
-.cc-growth-attribute .cr-next-development{grid-column:1/-1}.cc-growth-attribute small{color:#89cc94}
-.cc-growth-controls,.cc-chart-values{display:flex;gap:.6rem;flex-wrap:wrap}
-.cc-growth-controls button{padding:.6rem;color:inherit;background:#160c07;border:1px solid #77543b}
-.cc-growth-controls [aria-pressed=true]{background:var(--burner-orange)}
-.cc-growth-chart svg{width:100%;max-height:260px;display:block}.cc-growth-chart text{fill:#eee;font:14px sans-serif}
-.cc-growth-line{stroke-dasharray:1;animation:cc-chart-reveal .7s ease-out}
-@keyframes cc-chart-reveal{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.cc-chart-values{max-height:100px;overflow:auto}.cc-chart-values span{padding:.4rem;border-bottom:1px solid #70513c}.cc-chart-values b{display:block;color:#ffc28a}
-.cc-xp-breakdown{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem 0}.cc-xp-breakdown span{display:grid;gap:.4rem}.cc-xp-breakdown b{color:#ffc28a}
-.cc-growth-dialog{width:min(1000px,90vw);max-height:88dvh;padding:1.3rem;background:#120e0bf5;color:#fff;border:2px solid var(--burner-orange)}
-.cc-growth-dialog article{max-height:70dvh;overflow:auto}.cc-growth-dialog .menu-legend{position:static;margin-top:1rem}
-.cc-growth-history table{width:100%;text-align:left;border-collapse:collapse}.cc-growth-history td,.cc-growth-history th{padding:.6rem;border-bottom:1px solid #70513c}
-@media(prefers-reduced-motion:reduce){.cc-growth-line{animation:none}}
+.cc-growth-roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.cc-growth-player {
+  padding: 1rem;
+  text-align: left;
+  background: #100b08d9;
+  border: 2px solid #70513c;
+  color: var(--warm-white, #fff);
+}
+.cc-growth-player:hover,
+.cc-growth-player:focus-visible {
+  border-color: var(--burner-orange);
+}
+.cc-growth-player .cr-dev-table-player {
+  margin-bottom: 1rem;
+}
+.cc-growth-attribute {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem;
+  margin: 0.6rem 0;
+  font-family: inherit;
+}
+.cc-growth-attribute .cr-next-development {
+  grid-column: 1/-1;
+}
+.cc-growth-attribute small {
+  color: #89cc94;
+}
+.cc-growth-controls,
+.cc-chart-values {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.cc-growth-controls button {
+  padding: 0.6rem;
+  color: inherit;
+  background: #160c07;
+  border: 1px solid #77543b;
+}
+.cc-growth-controls [aria-pressed="true"] {
+  background: var(--burner-orange);
+}
+.cc-growth-chart svg {
+  width: 100%;
+  max-height: 260px;
+  display: block;
+}
+.cc-growth-chart text {
+  fill: #eee;
+  font: 14px sans-serif;
+}
+.cc-growth-line {
+  stroke-dasharray: 1;
+  animation: cc-chart-reveal 0.7s ease-out;
+}
+@keyframes cc-chart-reveal {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.cc-chart-values {
+  max-height: 100px;
+  overflow: auto;
+}
+.cc-chart-values span {
+  padding: 0.4rem;
+  border-bottom: 1px solid #70513c;
+}
+.cc-chart-values b {
+  display: block;
+  color: #ffc28a;
+}
+.cc-xp-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+.cc-xp-breakdown span {
+  display: grid;
+  gap: 0.4rem;
+}
+.cc-xp-breakdown b {
+  color: #ffc28a;
+}
+.cc-growth-dialog {
+  width: min(1000px, 90vw);
+  max-height: 88dvh;
+  padding: 1.3rem;
+  background: #120e0bf5;
+  color: #fff;
+  border: 2px solid var(--burner-orange);
+}
+.cc-growth-dialog article {
+  max-height: 70dvh;
+  overflow: auto;
+}
+.cc-growth-dialog .menu-legend {
+  position: static;
+  margin-top: 1rem;
+}
+.cc-growth-history table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+.cc-growth-history td,
+.cc-growth-history th {
+  padding: 0.6rem;
+  border-bottom: 1px solid #70513c;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-growth-line {
+    animation: none;
+  }
+}
 
-#career .cc-team-development{display:flex;flex-direction:column;gap:1rem;min-width:0}
-#career .cc-team-development>.cr-panel{width:100%;box-sizing:border-box;flex:none}
-#career .cc-team-development .cc-growth-player{min-width:0}
-#career .cc-team-development .cc-growth-chart{max-width:1100px;margin:auto}
-#career .cc-team-development .cc-growth-controls{justify-content:center}
+#career .cc-team-development {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+#career .cc-team-development > .cr-panel {
+  width: 100%;
+  box-sizing: border-box;
+  flex: none;
+}
+#career .cc-team-development .cc-growth-player {
+  min-width: 0;
+}
+#career .cc-team-development .cc-growth-chart {
+  max-width: 1100px;
+  margin: auto;
+}
+#career .cc-team-development .cc-growth-controls {
+  justify-content: center;
+}
+
+.cc-inbox {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.7fr) minmax(0, 2fr);
+  gap: var(--cr-gap, 20px);
+  align-items: start;
+}
+.cc-inbox-people {
+  position: sticky;
+  top: 0;
+}
+.cc-inbox-people button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  margin-block: 6px;
+}
+.cc-inbox-people button[aria-pressed="true"] {
+  border-color: var(--burner-orange);
+  background: #a6401b;
+}
+.cc-inbox-people button[data-preview="true"]:not([aria-pressed="true"]) {
+  border-color: var(--burner-orange);
+}
+.cc-inbox-people img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.cc-inbox-people small {
+  margin-left: auto;
+}
+.cc-private-message {
+  border-top: 1px solid #695344;
+  padding: 20px 0;
+}
+.cc-private-message p,
+.cc-commitments p {
+  line-height: 1.5;
+}
+.cc-private-reply {
+  border-left: 4px solid var(--burner-orange);
+  padding: 12px 18px;
+  background: #bd4b201a;
+  margin-bottom: 16px;
+}
+.cc-private-message .cr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cc-commitments {
+  border-left: 4px solid var(--burner-orange);
+  background: #090909cc;
+  padding: 12px 18px;
+  margin-bottom: 12px;
+}
+.cc-commitments p {
+  margin: 6px 0 0;
+}
+.cc-commitment-status {
+  color: var(--burner-orange);
+}
+@media (max-width: 700px) {
+  .cc-inbox {
+    grid-template-columns: 1fr;
+  }
+  .cc-inbox-people {
+    position: static;
+  }
+}
+#career.cc-lineup-open .cr-hub-content {
+  flex-direction: column;
+}
+#career.cc-lineup-open .cc-commitments {
+  flex: none;
+}
+#career.cc-hub-open .cr-sections button:not(.menu-bumper) {
+  padding-inline: 6px;
+  font-size: clamp(13px, 1.2vw, 24px);
+  white-space: normal;
+}
+
+/* Match / captain, news / poll, standings: the same three-column dashboard rhythm. */
+#career .cc-news-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0;
+}
+#career .cc-command-column {
+  gap: 0;
+}
+#career .cc-overview > .cr-league-card {
+  align-self: start;
+  min-width: 0;
+}
+#career .cc-inbox-preview .cr-chat-preview-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+#career .cc-sleep-dialog .cc-sleep-legend {
+  margin: 12px 0 0;
+  padding: 0 0 6px;
+}
+#career .cc-sleep-legend.controller-legend > button {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+}
+#career
+  .cc-sleep-legend.controller-legend
+  > button:is(:focus, :focus-visible, :hover, :active, .house-cursor-hover) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Use the Player Development profile layout for the captain's leadership XP. */
+#career .cc-captain-profile h3 {
+  color: var(--burner-orange);
+}
+#career .cc-captain-profile .cc-captain-avatar {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+}
+#career .cc-captain-profile .cr-xp-flame {
+  width: 100%;
+}
+#career .cc-captain-profile .cr-dev-sprite {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#career.cc-hub-open .cc-captain-profile .cr-dashboard-player-identity h3 {
+  font-size: 1.7vw;
+}
+#career .cc-captain-profile .cr-xp-flame-grid {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 13 / 14;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  grid-template-rows: repeat(14, minmax(0, 1fr));
+}

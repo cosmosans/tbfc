@@ -7,7 +7,8 @@
 #career .cr-report-stats {
   display: grid;
   gap: 0.75vw;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0.5vw;
 }
 
 #career .cr-report-stats > div {
@@ -18,7 +19,7 @@
 }
 
 #career .cr-report-stats b {
-  font-size: 2.5vw;
+  font-size: 2vw;
   font-family: "Upheaval";
   text-align: center;
   letter-spacing: 5px;
@@ -37,6 +38,11 @@
 #career .cr-individual-events time {
   min-width: 3ch;
   color: #ffd0a0;
+}
+
+#career .cr-report-stat-groups-container {
+  display: flex;
+  gap: 2vw;
 }
 #career .cr-report-rating {
   display: flex;
@@ -126,6 +132,16 @@
 #career .cr-report-feedback-section {
   padding: 0.5vw;
 }
+#career .cr-report-feedback-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75vw;
+}
+@media (max-width: 700px) {
+  #career .cr-report-feedback-row {
+    grid-template-columns: 1fr;
+  }
+}
 
 #career .cr-report-feedback-section-star-rating h3 {
   color: var(--burner-orange);
@@ -162,6 +178,11 @@
 #career .cr-report-stats > .cr-report-stat {
   box-sizing: border-box;
   border: 0.1vw solid transparent;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 #career .cr-report-stats > .cr-report-stat--nonzero {
   border-color: var(--burner-orange);
@@ -180,7 +201,7 @@
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 1px;
-  font-size: 0.6vw;
+  font-size: 0.45vw;
 }
 
 #career .cr-report-feedback-list {
@@ -205,4 +226,12 @@
   border-top: 2px solid currentColor;
   border-right: 2px solid currentColor;
   transform: rotate(45deg);
+}
+
+#career .cr-report-stat-group h3 {
+  margin: 0 0 0.6vw;
+  color: var(--burner-orange);
+}
+#career .cr-report-stat:not(.cr-report-stat--nonzero) {
+  color: #a69d91;
 }

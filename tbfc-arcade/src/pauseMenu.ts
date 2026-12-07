@@ -13,7 +13,7 @@ import {menuDirection,menuPad} from './menuPad'
 import {hint,reveal} from './screenUI'
 
 type Choice='resume'|'squad'|'sides'|'simulate'|'watch'|'quit'|'sub-on'
-export function pauseMenu(home:Club,away:Club,goals:number[],period:number,seconds:number,canSub:boolean,canSim:boolean,canQuit:boolean,practice=false,playground?:WeatherPlayground,formatLabel?:string,clockLabel?:string,rulesSummary?:string[],canSides=false,camera?:CameraControl,canRequestSub=false,canRequestOn=false,music?:MenuMusic):Promise<Choice>{
+export function pauseMenu(home:Club,away:Club,goals:number[],period:number,seconds:number,canSub:boolean,canSim:boolean,canQuit:boolean,practice=false,playground?:WeatherPlayground,formatLabel?:string,clockLabel?:string,rulesSummary?:string[],canSides=false,camera?:CameraControl,canRequestSub=false,canRequestOn=false,music?:MenuMusic,watchingCareer=false):Promise<Choice>{
  const dialog=document.createElement('dialog')
  dialog.className='career-whistle pause-menu';dialog.setAttribute('aria-label',practice?'Practice Paused':'Match Paused')
  const clock=clockLabel??Math.floor(seconds/60)+':'+String(Math.floor(seconds)%60).padStart(2,'0')
@@ -38,8 +38,8 @@ export function pauseMenu(home:Club,away:Club,goals:number[],period:number,secon
   function draw(){
    section.innerHTML=confirming?
     '<h3>Simulate Rest of Match?</h3><p>The AI will finish both teams’ remaining time. Your score and match events will count, and the final result will be saved before returning to Central.</p>'+button('simulate','Simulate Rest of Match'):
-    requesting?'<h3>Request Sub</h3><p>Your Burner will leave the field and a teammate will take their place. Watch From Sideline switches you straight into Spectator while the AI plays on, or you can simulate the remaining time. While watching, Pause → Y cycles cameras, including Spectator (LS walk, RS look).</p>'+button('watch','Watch From Sideline')+button('ask','Simulate Rest of Match'):
-    (canQuit?button('quit',practice?'Quit Practice':'Quit Match'):'')+(canSim&&(!canRequestSub||canRequestOn)?button('ask','Simulate Rest of Match'):'')+(canSides?button('sides','Side Select'):'')+(canSub?button('squad','Manage Subs'):'')+(canRequestSub?button('request-sub','Request Sub'):'')
+    requesting?'<h3>Watch From Sideline</h3><p>Your career player will stay on the bench, with an available teammate taking their place if they are on the field. Watch From Sideline switches you straight into Spectator while the AI plays on, or you can simulate the remaining time. While watching, Pause → Y cycles cameras, including Spectator (LS walk, RS look).</p>'+button('watch','Watch From Sideline')+button('ask','Simulate Rest of Match'):
+    (canQuit?button('quit',practice?'Quit Practice':'Quit Match'):'')+(canSim?button('ask','Simulate Rest of Match'):'')+(canSides?button('sides','Side Select'):'')+(canSub?button('squad','Manage Subs'):'')+(canRequestSub?button('request-sub',canRequestOn?'Watch From Sideline':'Leave the Field'):'')+(watchingCareer&&canRequestOn?button('sub-on','Return to the Field'):'')
    if(!confirming&&!requesting&&music)section.insertAdjacentHTML('beforeend',button('settings','Settings'))
    if(playground && !confirming){
     const panel=document.createElement('fieldset')
@@ -89,7 +89,7 @@ export function pauseMenu(home:Club,away:Club,goals:number[],period:number,secon
   function back(){if(confirming){confirming=false;draw()}else if(requesting){requesting=false;draw()}else done('resume')}
   section.onclick=e=>{const action=(e.target as Element).closest('button')?.dataset.choice
    if(action==='settings'&&music){settingsOpen=true;void pauseSettings(music).finally(()=>{settingsOpen=false;previous=buttons();dir='';section.querySelector<HTMLButtonElement>('[data-choice=settings]')?.focus()});return}
-   if(action==='request-sub'){if(canRequestOn)done('sub-on');else{requesting=true;draw()}}else if(action==='ask'){confirming=true;draw()}else if(action==='back')back();else if(action)done(action as Choice)
+   if(action==='request-sub'){requesting=true;draw()}else if(action==='ask'){confirming=true;draw()}else if(action==='back')back();else if(action)done(action as Choice)
   }
   dialog.oncancel=e=>{e.preventDefault();back()}
   function move(step:number){const buttons=Array.from(section.querySelectorAll<HTMLElement>('button,input'));buttons[(buttons.indexOf(document.activeElement as HTMLButtonElement)+step+buttons.length)%buttons.length].focus()}

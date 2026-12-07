@@ -1,3 +1,4 @@
+import { settleCaptainInbox } from './captainInbox.ts';
 import { finalizeSquadDevelopment, type SquadGrowth } from './squadDevelopment.ts';
 import { awardCaptainMatch, initializeCaptain, protectCaptainAvailability, type CaptainState } from './captainCareer.ts';
 import type {CaptainBrief} from "./captainBrief.ts";
@@ -738,6 +739,7 @@ export function finishRound(c: Career, report: Report, ratings: number[]) {
   finalizeIndividual(c,report);
   finalizeSquadDevelopment(c, report);
   awardCaptainMatch(c, report);
+  settleCaptainInbox(c, report);
   if (c.captain) delete report.experience;
   report.recapPending = true;
   c.reaction = matchConversation(

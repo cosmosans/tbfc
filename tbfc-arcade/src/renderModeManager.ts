@@ -1,3 +1,4 @@
+import { setMarkerVisibility } from './renderMarkerVisibility';
 import { setting } from './settingsService';
 import * as T from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
@@ -165,7 +166,9 @@ export function installRenderModes(renderer: T.WebGLRenderer) {
       marker.object.getWorldPosition(position);
       position.y += marker.ball ? 0 : .08;
       position.project(camera);
-      marker.element.hidden = (mode !== 'pocket-retro' && !(marker.ball ? setting('enhancedBall') : setting('teamSymbols'))) || !visible || !marker.object.parent || position.z < -1 || position.z > 1;
+      setMarkerVisibility(marker.element,
+        (mode === 'pocket-retro' || (marker.ball ? setting('enhancedBall') : setting('teamSymbols'))) &&
+        visible && !!marker.object.parent && position.z >= -1 && position.z <= 1);
       marker.element.style.left = `${(position.x*.5+.5)*100}%`;
       marker.element.style.top = `${(-position.y*.5+.5)*100}%`;
     }
@@ -196,6 +199,7 @@ export function installRenderModes(renderer: T.WebGLRenderer) {
         Object.assign(element.style, { display:'inline-flex', alignItems:'center', gap:'2px' });
       }
       Object.assign(element.style, { position: 'absolute', transform: 'translate(-50%, -50%)', color: '#fffbe2', textShadow: '0 1px 2px #101a12, 1px 0 2px #101a12, -1px 0 2px #101a12', font: 'bold 11px sans-serif', lineHeight: '1', ...(side === 'ball' ? { width: '9px', height: '9px', border: '1px solid #fffbe2', borderRadius: '50%', boxShadow: '0 0 0 1px #182c20' } : {}) });
+      setMarkerVisibility(element, false);
       overlay.append(element); markers.push({ object, element, ball: side === 'ball' });
     },
   };

@@ -29,13 +29,14 @@ const key = (label: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/-$/, "");
 
-/** Display order for nonzero statistics. Keys match saved report data. */
+/** Display order for statistics. Keys match saved report data. */
 export const reportStatOrder = [
   "Goals",
   "Assists",
   "Own goals",
   "Passes attempted",
   "Passes completed",
+      "Interceptions",
   "Perfect passes",
   "Passing accuracy",
   "Chances created",
@@ -51,18 +52,22 @@ export const reportStatOrder = [
 
 export function reportStatTemplate(label: string, value: number | null) {
   const id = key(label);
-  const title =
-    label === "Distance (metres)"
-      ? "Distance (Miles)"
-      : label === "Fouls"
-        ? "Fouls Committed"
-        : label.replace(/\b[a-z]/g, (c) => c.toUpperCase());
+  const displayLabels: Record<string, string> = {
+    "Distance (metres)": "Distance (Miles)",
+    "Fouls": "Fouls Committed",
+    "Passes attempted": "Attempted",
+    "Passes completed": "Completed",
+    "Interceptions": "Interceptions",
+    "Passing accuracy": "Accuracy",
+    "Shot accuracy": "Accuracy",
+  };
+  const title = displayLabels[label] ?? label.replace(/\b[a-z]/g, (c) => c.toUpperCase());
   const display =
     value === null
       ? "N/A"
       : label === "Distance (metres)"
         ? (value / 1609.344).toFixed(2)
-        : `${value}${label === "Passing accuracy" ? "%" : ""}`;
+        : `${value}${label === "Passing accuracy" || label === "Shot accuracy" ? "%" : ""}`;
   return `
     <div class="cr-report-stat cr-report-stat--${id}${value != null && value !== 0 ? " cr-report-stat--nonzero" : ""}" data-stat="${id}">
       <span class="cr-report-stat-label">${text(title)}</span>
@@ -159,12 +164,54 @@ export function careerReportTemplate(
       : latest.mode === "team"
         ? "Play as Team"
         : "Simulated Match";
-  const statKeys = [
-    ...reportStatOrder.filter((label) => label in report.stats),
-    ...Object.keys(report.stats).filter(
-      (label) => !reportStatOrder.includes(label),
-    ),
-  ].filter((label) => report.stats[label] != null && report.stats[label] !== 0);
+  const shots = report.stats.Shots;
+  const onTarget = report.stats["Shots on target"];
+  const stats = {
+    ...report.stats,
+    "Shot accuracy":
+      shots == null || onTarget == null
+        ? null
+        : shots > 0
+          ? Math.round((onTarget / shots) * 100)
+          : 0,
+  };
+  const attacking = {
+    title: "Shooting",
+    labels: [
+      "Goals",
+      "Assists",
+      "Shots",
+      "Shots on target",
+      "Shot accuracy",
+      "Own goals",
+    ],
+  };
+  const passing = {
+    title: "Passing",
+    labels: [
+      "Passes attempted",
+      "Passes completed",
+      "Interceptions",
+      "Perfect passes",
+      "Passing accuracy",
+      "Chances created",
+    ],
+  };
+  const defending = {
+    title: "Defending",
+    labels: [
+      "Tackles",
+      "Fouls",
+      "Fouls drawn",
+      "Yellow cards",
+      "Distance (metres)",
+      "Minutes",
+    ],
+  };
+  const groups =
+    position === "Defender" || position === "Goalkeeper"
+      ? [defending, passing, attacking]
+      : [attacking, passing, defending];
 
   return `
     <section class="cr-panel cr-full-report">
@@ -199,8 +246,35 @@ export function careerReportTemplate(
           ${reportRatingTemplate(report.stars, performance)}
           <p class="cr-report-overall">${text(overall)}</p>
         </section>
-        <div class="cr-report-stats">
-          ${statKeys.map((label) => reportStatTemplate(label, report.stats[label])).join("")}
+
+      <div class="cr-report-stat-groups-container">
+        ${groups
+          .map(
+            (group) =>
+              `<section class="cr-report-stat-group"><h3>${group.title}</h3><div class="cr-report-stats">${[
+                ...group.labels,
+              ]
+                .sort(
+                  (a, b) =>
+                    Number(stats[b] != null && stats[b] !== 0) -
+                    Number(stats[a] != null && stats[a] !== 0),
+                )
+                .map((label) => reportStatTemplate(label, stats[label] ?? null))
+                .join("")}</div></section>`,
+          )
+          .join("")}
+      </div>
+
+        ${highlightsAvailable ? '<div class="cr-report-highlights"><button data-action="watch-career-highlights">Watch Highlights</button></div>' : ""}
+        <div class="cr-report-feedback-row">
+          <section class="cr-report-feedback-section cr-report-feedback--positive">
+            <h3 class="cr-report-feedback-title">What Went Well</h3>
+            ${feedbackList(highlights.length ? highlights : ["The Captain couldn't identify any specific standout moments during your playtime."])}
+          </section>
+          <section class="cr-report-feedback-section cr-report-feedback--opportunity">
+            <h3 class="cr-report-feedback-title">Development Opportunity</h3>
+            ${feedbackList([opportunities])}
+          </section>
         </div>
         ${
           report.events.length
@@ -210,16 +284,7 @@ export function careerReportTemplate(
         </section>`
             : ""
         }
-        ${highlightsAvailable ? '<div class="cr-report-highlights"><button data-action="watch-career-highlights">Watch Highlights</button></div>' : ""}
-        <section class="cr-report-feedback-section cr-report-feedback--positive">
-          <h3 class="cr-report-feedback-title">What Went Well</h3>
-          ${feedbackList(highlights.length ? highlights : ["The Captain couldn't identify any specific standout moments during your playtime."])}
-        </section>
-        <section class="cr-report-feedback-section cr-report-feedback--opportunity">
-          <h3 class="cr-report-feedback-title">Development Opportunity</h3>
-          ${feedbackList([opportunities])}
-        </section>
-        <p class="cr-report-coverage">Goals, assists and events cover the whole fixture. Other statistics and the performance rating cover the played portion; zero and unavailable statistics are omitted. Automatic development only credits your human-controlled actions.</p>
+        <p class="cr-report-coverage">Goals, assists and events cover the whole fixture. Other statistics and the performance rating cover the played portion; Zero values remain visible; unavailable statistics are marked N/A. Automatic development only credits your human-controlled actions.</p>
       </div>
       `
       }

@@ -63,6 +63,7 @@ export const developmentConfig = {
     chanceCreated: 3,
     sprintSecond: 0.08,
     tackleWon: 3,
+    interception: 3,
     goal: 4,
     onTarget: 2,
     resistedTackle: 3,

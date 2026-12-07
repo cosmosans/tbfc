@@ -17,5 +17,15 @@ export function spectatorAxis(value: number) {
 }
 
 export function careerSpectatorAllowed(watchingFromBench: boolean, mode: string | undefined, careerType: string | undefined, onBench: boolean, onPitch: boolean) {
-  return watchingFromBench && mode === 'burner' && careerType !== 'team' && onBench && !onPitch;
+  return watchingFromBench && careerSidelineSupported(mode, careerType) && onBench && !onPitch;
+}
+
+/** A named career Burner can leave either control mode; simulations have no human to withdraw. */
+export function careerSidelineSupported(mode: string | undefined, careerType: string | undefined) {
+  return (mode === 'burner' || mode === 'team') && (careerType === 'player' || careerType === 'captain');
+}
+
+/** Side Select's empty list is explicit AI-only play, regardless of game mode. */
+export function spectatorCameraAvailable(humanCount: number, watchingCareer = false) {
+  return humanCount === 0 || watchingCareer;
 }

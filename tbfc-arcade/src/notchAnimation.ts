@@ -21,12 +21,13 @@ export function animateNotches(scope: ParentNode, replay = false) {
     const match = wrapper.dataset.notchMode === 'match';
     const total = Number(wrapper.dataset.notchSegments);
     const capped = wrapper.dataset.notchMax === 'true';
+    const upgrades = match ? Number(wrapper.dataset.notchUpgrades ?? 0) : 0;
     const steps = match ? earned : count;
     const bricks = Array.from(wrapper.querySelectorAll<HTMLElement>('.cr-notch-brick'));
     const badge = wrapper.querySelector<HTMLElement>('.cr-notch-award');
     const showCount = (n: number) => bricks.forEach((brick, i) => { brick.style.opacity = i < n ? '1' : '0'; });
     showCount(count);
-    if (capped || steps <= 0) { resolve(); return; }
+    if ((capped && !upgrades) || steps <= 0) { resolve(); return; }
     if (reduced) {
       badge?.animate([{ opacity: 1 }, { opacity: 1, offset: .9 }, { opacity: 0 }], { duration: 3500 });
       resolve();
@@ -36,7 +37,34 @@ export function animateNotches(scope: ParentNode, replay = false) {
     const start = performance.now() + (barIndex + 1) * 100;
     // A steady beat: short bars finish quickly instead of stretching to a shared deadline.
     const interval = 300;
-    const badgeAt = (steps - 1) * interval + 500;
+    const arrival = (step: number) => step * interval +
+      (match ? Math.min(upgrades, Math.floor((before + step) / total)) * 650 : 0);
+    const badgeAt = arrival(steps - 1) + 500 + (upgrades && (before + steps) % total === 0 ? 650 : 0);
+    const burst = () => {
+      const tile = wrapper.closest<HTMLElement>('.cr-recap-development > div > div, .cr-attribute-tile') ?? wrapper;
+      tile.animate([
+        { backgroundColor: 'var(--burner-orange)', boxShadow: '0 0 28px #e6612e', transform: 'translate(0,0)' },
+        { backgroundColor: '#ffb568', transform: 'translate(-5px,3px)', offset: .12 },
+        { backgroundColor: 'var(--burner-orange)', transform: 'translate(5px,-3px)', offset: .25 },
+        { transform: 'translate(-3px,2px)', offset: .4 },
+        { transform: 'translate(2px,-1px)', offset: .6 },
+        { transform: 'translate(0,0)' },
+      ], { duration: 650, easing: 'ease-out' });
+      audio.lineupDrop(); // Shared explosion-1.mp3 impact.
+      for (let p = 0; p < 32; p++) {
+        const chip = document.createElement('span');
+        chip.className = 'cr-notch-chip';
+        chip.style.cssText = `left:${Math.random() * 100}%;top:50%;width:${3 + p % 4}px;height:${3 + p % 4}px;background:${['#e6612e','#ffad36','#fff0a3'][p % 3]};z-index:5;pointer-events:none`;
+        wrapper.append(chip);
+        const dx = (Math.random() - .5) * 160, dy = -30 - Math.random() * 85;
+        const effect = chip.animate([
+          { opacity: 1, transform: 'translate(0,0) scale(1.7)' },
+          { opacity: 1, transform: `translate(${dx * .6}px,${dy}px)`, offset: .45 },
+          { opacity: 0, transform: `translate(${dx}px,${dy + 80}px) scale(.2)` },
+        ], { duration: 650, easing: 'ease-out' });
+        effect.onfinish = () => chip.remove();
+      }
+    };
     let launched = 0;
     let sounded = 0;
     const particles = (index: number, delay: number) => {
@@ -59,7 +87,7 @@ export function animateNotches(scope: ParentNode, replay = false) {
     const tick = (now: number) => {
       if (!wrapper.isConnected || runs.get(wrapper) !== run) { resolve(); return; }
       const elapsed = now - start;
-      while (launched < steps && elapsed >= launched * interval) {
+      while (launched < steps && elapsed >= arrival(launched)) {
         const index = ((match ? before : 0) + launched) % total;
         if (index === 0) showCount(0);
         const brick = bricks[index];
@@ -77,14 +105,17 @@ export function animateNotches(scope: ParentNode, replay = false) {
         particles(index, 215);
         launched++;
       }
-      while (sounded < launched && elapsed >= sounded * interval + 215) {
+      while (sounded < launched && elapsed >= arrival(sounded) + 215) {
         audio.notchImpact();
+        if (match && upgrades > 0 && (before + sounded + 1) % total === 0 &&
+            Math.floor((before + sounded + 1) / total) <= upgrades) burst();
         sounded++;
       }
-      if (sounded === steps) resolve();
+
       if (elapsed >= badgeAt && !finished) {
         finished = true;
         showCount(count);
+        resolve();
         if (badge) {
           const entrance = 340, hold = 3000, dissolve = 665;
           const duration = entrance + hold + dissolve;

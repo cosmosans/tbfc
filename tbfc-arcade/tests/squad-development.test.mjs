@@ -85,3 +85,18 @@ test('growth remains saved independently for every player and future fixtures ad
  assert.equal(p.history.length,2);assert.equal(p.development.progress.Tackling,progress*2);
  assert.ok(Object.values(restored.captain.development).filter(p=>p.name!=='Pam').every(p=>p.history.length===0));
 });
+
+test('interceptions grow Tackling and sprint recoveries add Pace without counting tackles',()=>{
+ const t=new SquadMatchEvidence(3.5);t.minutes('Pam',50);t.minutes('Jan',50);
+ t.regain('Jan',false,5,true);
+ t.movement('Pam',2,2,true,true,3);t.regain('Pam',false,5,true);
+ assert.equal(t.evidence.Pam.interceptions,1);assert.equal(t.evidence.Pam.tackles,0);
+ assert.equal(t.evidence.Pam.humanInterceptions,1);
+ const sprint=developmentContributions(t.evidence.Pam,1),standing=developmentContributions(t.evidence.Jan,1);
+ assert.equal(sprint.breakdown.Tackling.base,3);
+ assert.equal(standing.breakdown.Tackling.base,3);
+ assert.ok(sprint.breakdown.Pace.combinationBonus>0);
+ assert.equal(standing.breakdown.Pace.combinationBonus,0);
+ t.regain('Pam',true,10);assert.equal(t.evidence.Pam.interceptions,1);assert.equal(t.evidence.Pam.tackles,1);
+ t.regain('Pam',false,11);assert.equal(t.evidence.Pam.interceptions,1);
+});

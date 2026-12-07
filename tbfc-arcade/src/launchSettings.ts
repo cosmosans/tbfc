@@ -40,6 +40,8 @@ import { padBadge } from "./screenUI";
 import type { MenuMusic } from "./menuMusic";
 import css from "./launchSettings.css?inline";
 
+const cursorSpeedLabel = (value: number) =>
+  ["SLOWER", "SLOW", "NORMAL", "FASTER", "FAST"][Math.max(0, Math.min(4, Math.floor((value - 800) / 320)))];
 const row = (id: string, label: string, value: string, description: string) =>
   `<button type="button" class="settings-row" data-setting="${id}" data-description="${description}"><span>${label}</span><b>${value}</b></button>`;
 const optionRow = (
@@ -106,8 +108,8 @@ export function mountLaunchSettings(
       .map((key) => {
         const def = settingsDefinitions[key];
         const index = (def.values as readonly unknown[]).indexOf(setting(key));
-        return key.endsWith("Volume")
-          ? `<div class="settings-volume" role="button" tabindex="0" aria-label="Adjust ${def.label}" data-volume-box="${key}" data-cursor-action data-description="${def.description}"><span>${def.label}</span><output>${setting(key)}%</output><input aria-label="${def.label}" type="range" min="0" max="100" step="1" value="${setting(key)}" data-volume="${key}" style="--volume-fill:${setting(key)}%"></div>`
+        return key.endsWith("Volume") || key === "cursorSpeed"
+          ? `<div class="settings-volume" role="button" tabindex="0" aria-label="Adjust ${def.label}" data-volume-box="${key}" data-cursor-action data-description="${def.description}"><span>${def.label}</span><output>${key === "cursorSpeed" ? cursorSpeedLabel(Number(setting(key))) : `${setting(key)}%`}</output><input aria-label="${def.label}" type="range" min="${key === "cursorSpeed" ? 800 : 0}" max="${key === "cursorSpeed" ? 2400 : 100}" step="1" value="${setting(key)}" data-volume="${key}" style="--volume-fill:${key === "cursorSpeed" ? (Number(setting(key))-800)/16 : setting(key)}%"></div>`
           : `<fieldset class="settings-options" data-description="${def.description} Applies: ${def.policy.toLowerCase()}."><legend>${def.label}</legend><div role="radiogroup" aria-label="${def.label}">${def.values.map((value, i) => `<button role="radio" aria-checked="${value === setting(key)}" data-setting="${key}" data-value-index="${i}" ${optionHint(key, i, def.labels[i], def.description)}>${def.labels[i]}</button>`).join("")}</div>${selectedOptionHint(key, index, def.labels[index], def.description)}</fieldset>`;
       })
       .join("");
@@ -259,7 +261,7 @@ export function mountLaunchSettings(
       setSetting(volumeEdit.key, volumeEdit.initial as never);
       volumeEdit = undefined;
       paint(true);
-      notice("Volume adjustment cancelled.");
+      notice("Adjustment cancelled.");
       return true;
     }
     if (confirm.hidden) return false;
@@ -596,7 +598,7 @@ export function mountLaunchSettings(
     if (!volumeEdit) return false;
     volumeEdit = undefined;
     body.querySelector(".is-adjusting")?.classList.remove("is-adjusting");
-    notice("Volume set.");
+    notice("Saved.");
     return true;
   }
   function controller(pad: Gamepad | undefined, now: number) {
@@ -621,23 +623,26 @@ export function mountLaunchSettings(
         ? 1
         : pad.axes[0] || 0;
     if (Math.abs(x) > 0.18) {
+      const cursorSpeed = volumeEdit.key === "cursorSpeed";
+      const min = cursorSpeed ? 800 : 0, max = cursorSpeed ? 2400 : 100, step = 1;
       volumeEdit.value = Math.max(
-        0,
+        min,
         Math.min(
-          100,
+          max,
           volumeEdit.value +
-            ((Math.sign(x) * (Math.abs(x) - 0.18)) / 0.82) * 45 * dt,
+            ((Math.sign(x) * (Math.abs(x) - 0.18)) / 0.82) * (max-min) * .45 * dt,
         ),
       );
-      const value = Math.round(volumeEdit.value);
+      const value = min + Math.round((volumeEdit.value-min)/step)*step;
       if (value !== setting(volumeEdit.key)) {
         setSetting(volumeEdit.key, value as never);
         const el = body.querySelector(`[data-volume-box="${volumeEdit.key}"]`)!;
-        el.querySelector("output")!.textContent = `${value}%`;
+        const output = el.querySelector("output");
+        if (output) output.textContent = cursorSpeed ? cursorSpeedLabel(value) : `${value}%`;
         el.querySelector("input")!.value = String(value);
         el.querySelector("input")!.style.setProperty(
           "--volume-fill",
-          `${value}%`,
+          `${(value-min)/(max-min)*100}%`,
         );
       }
     }
@@ -646,13 +651,13 @@ export function mountLaunchSettings(
   const volumeInput = (event: Event) => {
     const input = event.target as HTMLInputElement;
     if (!input.dataset.volume) return;
-    input.style.setProperty("--volume-fill", `${input.value}%`);
+    input.style.setProperty("--volume-fill", `${(Number(input.value)-Number(input.min))/(Number(input.max)-Number(input.min))*100}%`);
     const saved = setSetting(
       input.dataset.volume as SettingId,
       Number(input.value) as never,
     );
-    input.parentElement!.querySelector("output")!.textContent =
-      `${input.value}%`;
+    const output = input.parentElement!.querySelector("output");
+    if (output) output.textContent = input.dataset.volume === "cursorSpeed" ? cursorSpeedLabel(Number(input.value)) : `${input.value}%`;
     notice(saved ? "Saved" : "Storage unavailable · applied for this session");
   };
   shell.addEventListener("input", volumeInput);
@@ -674,7 +679,7 @@ export function mountLaunchSettings(
       const range = document.activeElement as HTMLInputElement;
       if (range?.dataset.volume) {
         range.value = String(
-          Math.max(0, Math.min(100, Number(range.value) + direction)),
+          Math.max(Number(range.min), Math.min(Number(range.max), Number(range.value) + direction * Number(range.step))),
         );
         range.dispatchEvent(new Event("input", { bubbles: true }));
         return;

@@ -1,3 +1,4 @@
+import { setting } from "./settingsService";
 /** Free-moving controller pointer for settings screens. Coordinates are viewport pixels. */
 import "./menuCursor.css";
 
@@ -67,7 +68,8 @@ export function menuCursor(root: HTMLElement) {
       if (pointer.hidden) return;
       if (moving) {
         // Gentle deflection is precise; full deflection crosses the panel quickly.
-        const speed = 850 * Math.pow((Math.min(1, magnitude) - .18) / .82, 1.5);
+        const deflection = (Math.min(1, magnitude) - .18) / .82;
+        const speed = setting("cursorSpeed") * Math.pow(deflection, 1.5);
         x += ax / magnitude * speed * dt;
         y += ay / magnitude * speed * dt;
       }

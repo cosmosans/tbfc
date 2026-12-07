@@ -28,8 +28,8 @@ export function careerPlayerHeaderTemplate(career: Career, portrait: string) {
            </h3>
 
       </div>
-        <small class="cr-details-text-xp">${career.xp}<i>XP</i>Career</span></small>
-        <small class="cr-details-text-xp">${xpToNextLevel}<i>XP</i><span>To Next Level</span></small>
+        <div class="cr-rating cr-profile-xp"><b>${career.xp} XP</b></div>
+        <small class="cr-profile-xp-next">${xpToNextLevel} XP to next level</small>
       </div>
     </div>`;
 }

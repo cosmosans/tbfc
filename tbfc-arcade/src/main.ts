@@ -6,7 +6,7 @@ import { retainCareerHighlights, clearCareerHighlights } from "./careerHighlight
 import { loadingOverlay } from "./loading";
 import {burnerFormationRoles} from './burnerPositions.ts';
 import {isLocalChallengePreview} from "./achievements/ui";
-import { walkOutsidePitch, spectatorAxis, careerSpectatorAllowed } from './spectatorCamera';
+import { walkOutsidePitch, spectatorAxis, careerSpectatorAllowed, careerSidelineSupported, spectatorCameraAvailable } from './spectatorCamera';
 import { mountThursdayCameraTuner } from './thursdayCameraTuner';
 import proCameraDemoStyle from './arcadePlayground.css?inline';
 import { defaultThursdayTuning, thursdayNightYaw, cameraRelativeInput, thursdayNightPose } from './thursdayNightCamera';
@@ -1656,6 +1656,8 @@ async function start() {
   let spectatorActive = false;
   let careerWatchingFromBench = false;
   let careerReturnCamera: CameraId = "sideline";
+  let careerReturnSeats: Seat[] | null = null;
+  let careerReturnAiHome = false;
   let spectatorSeats: Seat[] | null = null;
   let spectatorStickHeld: boolean | undefined;
   const spectatorPosition = new T.Vector3();
@@ -2850,9 +2852,15 @@ async function start() {
     auditCareer("combination-bonus", {stat, amount, multiplier: developmentConfig.combinations.multiplier});
   }
   function careerRegain(actor: typeof sean, reason: string, humanTackle = false) {
-    if (squadEvidence && players.includes(actor) && reason === "LOOSE BALL") squadEvidence.regain(actor.displayName, false, careerClock());
+    const interception = ["LOOSE BALL", "INTERCEPTED", "BLOCKED"].includes(reason);
+    if (players.includes(actor)) squadEvidence?.regain(actor.displayName, reason === "TACKLE WON", careerClock(), interception);
+    if (interception && actor.displayName === ticket?.career.player) {
+      careerEvidence.interceptions = (careerEvidence.interceptions ?? 0) + 1;
+      if (careerHuman(actor)) careerEvidence.humanInterceptions = (careerEvidence.humanInterceptions ?? 0) + 1;
+      auditCareer("interception", {reason, player: actor.displayName, human: careerHuman(actor)});
+    }
     if (!careerHuman(actor)) return;
-    const bonus = careerCombinations.regain(careerClock(), humanTackle ? developmentConfig.sources.tackleWon*careerDurationScale() : 0);
+    const bonus = careerCombinations.regain(careerClock(), (humanTackle ? developmentConfig.sources.tackleWon : interception ? developmentConfig.sources.interception : 0)*careerDurationScale());
     if (bonus) auditCareer("recovery-regain", {reason, player: actor.displayName});
     careerCombinationBonus("Pace", bonus);
   }
@@ -7672,7 +7680,6 @@ async function start() {
     meters[1].pair = "";
     if (["TACKLE WON", "SPRINT STRIP", "INTERCEPTED", "BLOCKED"].includes(reason))
       careerRegain(players[index], reason, reason === "TACKLE WON" && careerTackleOwners.get(players[index]) === ticket?.career.player);
-    if (["TACKLE WON", "SPRINT STRIP", "INTERCEPTED", "BLOCKED"].includes(reason)) squadEvidence?.regain(players[index].displayName, reason === "TACKLE WON", careerClock());
     if (reason === "TACKLE WON") {
       facts.tackles[0]++;
       if(players[index].displayName===ticket?.career.player){careerEvidence.tackles++;auditCareer('possession-won',{reason,human:careerTackleOwners.get(players[index])===ticket?.career.player});}
@@ -8500,11 +8507,27 @@ async function start() {
       !!ticket && managedSlots.some(actor => actor.displayName === ticket.career.player));
   }
   function careerBurnerCanEnter() {
-    if (ticket?.mode !== "burner" || ticket.career.careerType === "team") return false;
+    if (!ticket || !careerSidelineSupported(ticket.mode, ticket.career.careerType)) return false;
     const name = ticket.career.player;
     return matchBench.includes(name) && squad.has(name) && !squad.get(name)!.penalty &&
       !managedSlots.some(actor => actor.displayName === name) &&
       managedSlots.some((actor, index) => index !== 6 && !actor.penalty);
+  }
+  function canUseSpectatorCamera() {
+    return spectatorCameraAvailable(seats?.length ?? (simulation || broadcast ? 0 : 1), careerSpectatorAvailable());
+  }
+  function watchCareerFromSideline() {
+    if (careerWatchingFromBench) return;
+    careerReturnCamera = selectedCamera;
+    careerReturnSeats = seats;
+    careerReturnAiHome = aiHome;
+    cancelCharge(); cancelRush(); airSeatShots.clear();
+    for (const seat of seats ?? []) for (const index of [0,1,2,3]) deliveryButtons.up("seat" + seat.number + "-" + index);
+    keys.clear(); couchKeys.clear(); axisX = axisZ = 0;
+    seats = [];
+    aiHome = true;
+    careerWatchingFromBench = true;
+    setMatchCamera("spectator");
   }
   async function matchMenu() {
     if (intro) {
@@ -8560,13 +8583,13 @@ async function start() {
         house ? houseSummary(house.config) : undefined,
         (!playerLocked || ticket?.mode === "burner") && !careerWatchingFromBench && !standalonePractice && !beatTheClock,
         rules.mode === "penaltyShootout" || proCameraMatch ? undefined : cameraControl,
-        ticket?.mode === "burner" && !careerWatchingFromBench &&
-          ticket.career.careerType !== "team" &&
+        !!ticket && careerSidelineSupported(ticket.mode, ticket.career.careerType) && !careerWatchingFromBench &&
           ((managedSlots.some(actor => actor.displayName === ticket.career.player && !actor.penalty) &&
-            matchBench.some(name => bios[name]?.[1] !== "Goalkeeper")) ||
+            matchBench.some(name => bios[name]?.[1] !== "Goalkeeper" && !squad.get(name)?.penalty)) ||
            careerBurnerCanEnter()),
         careerBurnerCanEnter(),
         music,
+        careerWatchingFromBench,
       );
       if (standalonePractice) {
         if (choice === "quit") exitPractice();
@@ -8577,7 +8600,7 @@ async function start() {
         exitSimulation();
         return;
       }
-      if (choice === "sub-on" && ticket?.mode === "burner") {
+      if (choice === "sub-on" && ticket && careerSidelineSupported(ticket.mode, ticket.career.careerType)) {
         const incoming = ticket.career.player;
         const options = managedSlots.map((actor, index) => ({ actor, index }))
           .filter(({ actor, index }) => index !== 6 && !actor.penalty);
@@ -8590,6 +8613,7 @@ async function start() {
           const starters = managedSlots.map(actor => actor.displayName);
           const outgoing = starters[replacement.index];
           starters[replacement.index] = incoming;
+          if (careerWatchingFromBench) { seats = careerReturnSeats; aiHome = careerReturnAiHome; careerReturnSeats = null; }
           applyTeam(starters, [...matchBench.filter(name => name !== incoming), outgoing]);
           if (careerWatchingFromBench) {
             careerWatchingFromBench = false;
@@ -8601,11 +8625,11 @@ async function start() {
         pause(false);
         return;
       }
-      if ((choice === "watch" || choice === "simulate") && ticket?.mode === "burner" && ticket.career.careerType !== "team" &&
+      if ((choice === "watch" || (choice === "simulate" && matchBench.some(name => bios[name]?.[1] !== "Goalkeeper" && !squad.get(name)?.penalty))) && ticket && careerSidelineSupported(ticket.mode, ticket.career.careerType) &&
           managedSlots.some(actor => actor.displayName === ticket.career.player && !actor.penalty)) {
         const outgoing = ticket.career.player;
         const index = managedSlots.findIndex((actor) => actor.displayName === outgoing);
-        const eligible = matchBench.filter((name) => bios[name]?.[1] !== "Goalkeeper");
+        const eligible = matchBench.filter((name) => bios[name]?.[1] !== "Goalkeeper" && !squad.get(name)?.penalty);
         const role = bios[outgoing]?.[1];
         eligible.sort((a, b) =>
           Number(bios[b]?.[1] === role) - Number(bios[a]?.[1] === role) ||
@@ -8628,13 +8652,14 @@ async function start() {
         applyTeam(starters, [...matchBench.filter((name) => name !== incoming), outgoing]);
         el("message").textContent = `${outgoing} is off; ${incoming} is on.`;
         if (choice === "watch") {
-          careerReturnCamera = selectedCamera;
-          careerWatchingFromBench = true;
-          setMatchCamera("spectator");
+          watchCareerFromSideline();
           audio.menu("close");
           pause(false);
           return;
         }
+      }
+      if (choice === "watch" && ticket && matchBench.includes(ticket.career.player)) {
+        watchCareerFromSideline(); audio.menu("close"); pause(false); return;
       }
       if (choice === "simulate" && ticket) {
         commitCareerSubstitutions();
@@ -8818,8 +8843,8 @@ async function start() {
   function pause(on: boolean) {
     if (phase === "fulltime") return;
     if (!on) commitCareerSubstitutions();
-    if (proCameraMatch || careerSpectatorAvailable()) {
-      const seat = (proCameraMatch && spectatorActive ? spectatorSeats : seats)?.[0];
+    if (proCameraMatch || spectatorActive) {
+      const seat = (proCameraMatch && spectatorActive ? spectatorSeats : careerWatchingFromBench ? careerReturnSeats : seats)?.[0];
       const pad = seat && seat.device >= 0 ? navigator.getGamepads()[seat.device] : menuPad();
       spectatorStickHeld = !!pad?.buttons[11]?.pressed;
     }
@@ -8937,7 +8962,7 @@ async function start() {
     refreshProCameraReadout?.();
   }
   function setMatchCamera(id: CameraId) {
-    selectedCamera = validCamera(id, (seats?.length ?? 1) > 1, careerSpectatorAvailable());
+    selectedCamera = validCamera(id, (seats?.length ?? 1) > 1, canUseSpectatorCamera());
     if (!proCameraMatch) {
       const entering = selectedCamera === "spectator" && !spectatorActive;
       spectatorActive = selectedCamera === "spectator";
@@ -8959,7 +8984,7 @@ async function start() {
     else frameAction(camera, view, camTarget, viewportAspect(), view.end ? attackSign : 1, view.end ? 0.8 : 0);
     renderer.render(scene, camera);
   }
-  const cameraControl = {current: () => selectedCamera, multiplayer: () => (seats?.length ?? 1) > 1, canSpectate: careerSpectatorAvailable, change: setMatchCamera};
+  const cameraControl = {current: () => selectedCamera, multiplayer: () => (seats?.length ?? 1) > 1, canSpectate: canUseSpectatorCamera, change: setMatchCamera};
   let labIndex = 0;
   let labControls: ReturnType<typeof celebrationControls> | undefined;
   el("skipReplay").onclick = skipGoalPresentation;
@@ -11662,8 +11687,8 @@ async function start() {
         !paused && phase === "play" && !celebrating,
       );
     }
-    if (proCameraMatch || careerSpectatorAvailable()) {
-      const seat = (proCameraMatch && spectatorActive ? spectatorSeats : seats)?.[0];
+    if (proCameraMatch || spectatorActive) {
+      const seat = (proCameraMatch && spectatorActive ? spectatorSeats : careerWatchingFromBench ? careerReturnSeats : seats)?.[0];
       const spectatorPad = seat && seat.device >= 0 ? navigator.getGamepads()[seat.device] : connectedPad;
       updateSpectator(spectatorPad, elapsed);
     }
@@ -13662,6 +13687,7 @@ async function start() {
               blueDecisionTime = difficulty().reactionDelayMs / 1000;
             } else blueWins(blueCollector, matchOpponent.name + " BALL");
           } else if (collector >= 0) {
+            if (lastBlue) careerRegain(players[collector], "LOOSE BALL");
             lastBlue = false;
             clearanceLoose = false;
             endFollowUpRuns();

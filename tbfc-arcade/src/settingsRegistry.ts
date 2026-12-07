@@ -21,28 +21,28 @@ const volume = (label: string, description: string) =>
   }) as const;
 export const settingsDefinitions = {
   masterVolume: volume(
-    "Master volume",
+    "Master Volume",
     "Overall audio level. Individual channel settings are retained.",
   ),
-  musicVolume: volume("Music volume", "Menu and interval music level."),
+  musicVolume: volume("Music Volume", "Menu and interval music level."),
   gameplayVolume: volume(
-    "Gameplay effects",
+    "Gameplay Effects",
     "Kicks, tackles, whistles and other match action.",
   ),
   ambienceVolume: volume(
-    "Stadium ambience",
+    "Stadium Ambience",
     "Looping stadium crowd and introduction soundtracks.",
   ),
   menuVolume: volume(
-    "Menu effects",
+    "Menu Effects",
     "Navigation, start cues and development feedback.",
   ),
   challengeVolume: volume(
-    "Challenge sounds",
+    "Challenge Sounds",
     "Challenge completion fanfares. Tracking and unlocks continue at zero volume.",
   ),
   celebrationVolume: volume(
-    "Celebration sounds",
+    "Celebration Sounds",
     "Goal crowd and goal fire sound effects.",
   ),
   muteUnfocused: {
@@ -99,6 +99,27 @@ export const settingsDefinitions = {
     labels: ["OFF", "ON"],
     policy: "Immediate",
     scope: "device",
+  },
+  cursorSpeed: {
+    category: "accessibility",
+    label: "Cursor Speed",
+    description:
+      "Controller cursor speed at full stick deflection. Smaller movements remain precise. Applies immediately across menus.",
+    default: 1600,
+    values: Array.from({ length: 1601 }, (_, i) => 800 + i),
+    labels: [
+      "800 px/s",
+      "1000 px/s",
+      "1200 px/s",
+      "1400 px/s",
+      "1600 px/s",
+      "1800 px/s",
+      "2000 px/s",
+      "2200 px/s",
+      "2400 px/s",
+    ],
+    policy: "Immediate",
+    scope: "player",
   },
   passShotAimIndicator: {
     category: "accessibility",

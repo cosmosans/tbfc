@@ -120,8 +120,17 @@
   outline-offset: 4px;
 }
 
-/* Triggers have a flat base, distinct from the round stick badges. */
+/* The inner edge scoops inward like the physical Xbox triggers. */
 kbd.pad-hint:is([data-pad="LT"], [data-pad="RT"]) {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+  width: 2.2em;
+  min-width: 2.2em;
+  height: 1.8em;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: url("./art/trigger-right.svg") center / 100% 100% no-repeat;
+}
+kbd.pad-hint[data-pad="LT"] {
+  background-image: url("./art/trigger-left.svg");
 }

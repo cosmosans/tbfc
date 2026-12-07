@@ -41,6 +41,27 @@ test('career Spectator is available only after choosing to watch a requested sub
  assert.equal(allowed(false,'burner','player',true,false),false);
  assert.equal(allowed(true,'burner','player',true,true),false);
  assert.equal(allowed(true,'burner','player',false,false),false);
- for(const mode of ['team','sim',undefined])assert.equal(allowed(true,mode,'player',true,false),false);
+ assert.equal(allowed(true,'team','player',true,false),true);
+ assert.equal(allowed(true,'team','captain',true,false),true);
+ assert.equal(allowed(true,'burner','captain',true,false),true);
+ for(const mode of ['sim',undefined])assert.equal(allowed(true,mode,'player',true,false),false);
  assert.equal(allowed(true,'burner','team',true,false),false);
+});
+
+test('zero-human Side Select enables Spectator without a game-mode exception',async()=>{
+ const {spectatorCameraAvailable:available}=await import('../src/spectatorCamera.ts');
+ const {availableCameras,validCamera}=await import('../src/matchCamera.ts');
+ assert.equal(available(0),true);
+ for(const humans of [1,2,4]) assert.equal(available(humans),false);
+ assert.equal(available(1,true),true);
+ assert.ok(availableCameras(false,available(0)).some(c=>c.id==='spectator'));
+ assert.equal(validCamera('spectator',false,available(1)),'sideline');
+ assert.equal(validCamera('spectator',false,available(0)),'spectator');
+});
+test('both career control modes support leaving the named Burner, but simulation and legacy team saves do not',async()=>{
+ const {careerSidelineSupported:supported}=await import('../src/spectatorCamera.ts');
+ for(const type of ['player','captain']) for(const mode of ['burner','team']) assert.equal(supported(mode,type),true);
+ assert.equal(supported('sim','captain'),false);
+ assert.equal(supported('team','team'),false);
+ assert.equal(supported(undefined,undefined),false);
 });

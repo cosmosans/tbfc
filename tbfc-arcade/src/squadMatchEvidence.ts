@@ -44,9 +44,10 @@ export class SquadMatchEvidence {
     if (result === 'Goal') e.humanGoals++;
     this.shot = null;
   }
-  regain(name: string, tackle: boolean, at: number) {
+  regain(name: string, tackle: boolean, at: number, interception = false) {
     if (tackle) { this.get(name).tackles++; this.get(name).humanTackles++; }
-    this.bonus(name, 'Pace', this.combo(name).regain(at, tackle ? config.sources.tackleWon * this.scale() : 0));
+    if (interception) { const e = this.get(name); e.interceptions = (e.interceptions ?? 0) + 1; e.humanInterceptions = (e.humanInterceptions ?? 0) + 1; }
+    this.bonus(name, 'Pace', this.combo(name).regain(at, (tackle ? config.sources.tackleWon : interception ? config.sources.interception : 0) * this.scale()));
   }
   resisted(name: string, at: number) {
     if (at - (this.resistance.get(name) ?? -Infinity) < config.filtering.resistanceCooldownSeconds) return;

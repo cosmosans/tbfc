@@ -413,6 +413,7 @@ button {
   display: block;
   font-family: var(--ui-font);
   color: #cdbcae;
+  font-size: 0.55vw;
 }
 #career .cr-keypad {
   position: fixed;
@@ -466,7 +467,8 @@ button {
 #career .cr-training b {
   display: block;
   color: #ffcc9e;
-  margin-top: 4px;
+  font-size: 1.25vw;
+  color: white;
 }
 #career .cr-training .cr-attribute-summary:disabled {
   color: #c6b5a8;
@@ -847,6 +849,7 @@ button {
   font:
     clamp(16px, 2.5vw, 26px)/1 Upheaval,
     monospace;
+  margin-bottom: 0.15vw;
 }
 #career .cr-saves small,
 #career .cr-saves button > span:last-child {
@@ -1004,7 +1007,7 @@ button {
 }
 #career .cr-dev-profile small {
   display: block;
-  margin-top: 4px;
+  margin-top: -5px;
 }
 #career .cr-dashboard .cr-training {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1015,30 +1018,44 @@ button {
   grid-template-columns: 1fr auto;
   gap: 3px;
   text-align: left;
+  font-size: 1vw;
+  font-family: "Upheaval";
 }
+
+.cr-report-event-related {
+  font-size: 0.6vw;
+}
+
+#career .cr-training .cr-attribute-summary .upgrade-arrow {
+  font-style: normal;
+  font-size: medium;
+  position: relative;
+  top: -4px;
+}
+
 #career .cr-training .cr-attribute-summary:disabled {
   background: transparent;
   border-color: transparent;
   opacity: 1;
 }
-#career .cr-training b {
-  margin: 0;
-}
 #career .cr-training .cr-track {
-  height: 4px;
+  height: 10px;
 }
 #career .cr-summary-notches {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(var(--notches), minmax(0, 1fr));
   gap: 2px;
-  height: 6px;
+  height: 10px;
 }
 #career .cr-summary-notches i {
   background: #333;
+  height: 10px;
 }
 #career .cr-summary-notches i.is-filled {
-  background: #31d976;
+  background: #15aa51;
+  border-bottom: 2px solid #0f8b41;
+  border-top: 2px solid #3ebb76;
 }
 @media (min-width: 701px) {
   #career .cr-dashboard > aside {
@@ -1618,7 +1635,6 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   font-weight: 300;
   opacity: 0.7;
   font-size: 0.5vw;
-  margin-top: -0.25vw;
 }
 
 #career.cr-slots-open .cr-help {
@@ -2683,12 +2699,11 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   font-style: normal;
   font-weight: bold;
   font-size: 0.4vw;
-  background-color: var(--burner-orange);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 25px;
-  height: 25px;
+  width: 10px;
+  height: 10px;
   line-height: 42px;
   margin-left: 5px;
   margin-right: 10px;
@@ -2839,6 +2854,7 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   gap: 8px;
 }
 
+#career .cr-growth-current.has-grown,
 #career .cr-latest-gain {
   color: #10aa51;
 }
@@ -2887,6 +2903,15 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   right: 2px;
   top: -27px;
 }
+
+#career .cr-recap-development {
+  margin-top: 15px;
+}
+
+#career .cr-recap .cr-player-card-details h3 {
+  top: -4px;
+}
+
 #career .cr-recap-development > div {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3093,7 +3118,8 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   z-index: 3;
 }
 
-/* Save cards: southeast pose, running only while the card is targeted. */
+/* Save cards: hold the first running frame until targeted. The same sheet and
+   measured bounds keep the stationary and animated poses aligned. */
 #career .cr-saves .cr-save-figure {
   display: block;
   position: relative;
@@ -3104,9 +3130,9 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
 #career .cr-saves .cr-save-sprite {
   position: absolute;
   inset: 0;
-  background-image: var(--save-idle);
-  background-size: 800% 100%;
-  background-position: 14.285714% 0;
+  background-image: var(--save-run);
+  background-size: 800% 800%;
+  background-position: 0 14.285714%;
   background-repeat: no-repeat;
   image-rendering: pixelated;
   transform: translate(var(--run-x), var(--run-y)) scale(var(--run-scale));
@@ -3120,16 +3146,6 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
     .cr-save-sprite {
     animation: cr-player-run 650ms steps(8) infinite;
   }
-}
-
-#career .cr-saves button:is(:hover, .house-cursor-hover) .cr-save-sprite,
-#career:not(.house-cursor-active)
-  .cr-saves
-  button:focus-visible
-  .cr-save-sprite {
-  background-image: var(--save-run);
-  background-size: 800% 800%;
-  background-position: 0 14.285714%;
 }
 
 #career .cr-next-development .cr-notch-award {
@@ -3280,4 +3296,125 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   font-size: clamp(16px, 1vw, 22px);
   line-height: 1.45;
   overflow-wrap: anywhere;
+}
+
+/* Both dashboard development cards share the larger portrait/flame column. */
+#career .cr-dashboard .cr-dev-profile,
+#career .cc-captain-profile {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+  gap: 1vw;
+  margin: 0.8vw 0;
+}
+
+/* My Career shows current XP without replaying the Development tab animation. */
+#career .cr-dashboard-dev-avatar {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+#career .cr-dashboard-dev-avatar .cr-xp-flame-grid {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 13 / 14;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  grid-template-rows: repeat(14, minmax(0, 1fr));
+}
+#career .cr-dashboard-dev-avatar > .cr-dev-sprite {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  filter: drop-shadow(0 3px 3px #000);
+}
+
+#career .cr-dashboard-player-identity {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.65vw;
+  gap: 0.65vw;
+}
+#career .cr-dashboard-player-identity .player-card-level-number {
+  flex: none;
+  margin: 0;
+}
+#career .cr-dashboard-player-identity h3 {
+  margin: 0;
+  margin-top: -20px;
+  color: var(--burner-orange);
+  min-width: 0;
+}
+#career .cr-dashboard-player-identity h3 small {
+  color: var(--warm-white, #fff);
+  font: 400 0.6vw/1.4 var(--ui-font);
+  text-transform: uppercase;
+  margin-top: -0.5vw;
+  font-size: 0.5vw;
+}
+
+/* Match the dashboard's plain XP total and quieter next-level line. */
+#career .cr-player-card-details .cr-profile-xp {
+  font-family: var(--ui-font);
+  font-size: 1vw;
+  color: var(--warm-white, #fff);
+  line-height: 1.4;
+}
+#career .cr-player-card-details .cr-profile-xp-next {
+  display: block;
+  margin-top: -5px;
+  font-family: var(--ui-font);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #d3b9a0;
+}
+
+/* Match performance: career total and the match award share one baseline. */
+#career .cr-recap-player .cr-profile-xp {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: calc(1.5 * var(--card-unit));
+  margin-top: calc(1.5 * var(--card-unit));
+  font-size: calc(2.2 * var(--card-unit));
+}
+#career .cr-recap-player .cr-recap-xp {
+  display: block;
+  margin: 0;
+}
+#career .cr-recap-player .cr-recap-xp b {
+  font:
+    400 calc(3 * var(--card-unit))/1 Upheaval,
+    monospace;
+  color: var(--burner-orange);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#career .cr-recap-player .cr-profile-xp-next {
+  margin-top: calc(0.4 * var(--card-unit));
+  font-size: calc(0.8 * var(--card-unit));
+}
+
+/* Rating and next-upgrade progress use equal-height stacked bars. */
+#career .cr-attribute-tile .cr-next-development {
+  --attribute-bar-height: 12px;
+}
+#career .cr-attribute-rating-track,
+#career .cr-attribute-tile .cr-notch-track {
+  height: var(--attribute-bar-height);
+}
+#career .cr-attribute-rating-track {
+  width: 100%;
+  margin-bottom: 3px;
+  background: #0a0a08;
+  overflow: hidden;
+}
+#career .cr-attribute-rating-track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--burner-orange);
+  transform-origin: left;
 }

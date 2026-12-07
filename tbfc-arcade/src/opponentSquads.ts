@@ -321,7 +321,7 @@ export type Fixture = {
 
 const accents = [
   "#f47738",
-  "#88c6ed",
+  "#1C6494",
   "#9c6cdb",
   "#e74939",
   "#e0b859",
