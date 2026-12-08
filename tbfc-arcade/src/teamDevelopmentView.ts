@@ -172,26 +172,33 @@ export function fitSquadGraph(root: HTMLElement) {
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     svg.removeAttribute('preserveAspectRatio');
     svg.innerHTML = original;
-    const x = (n: number) => 40 + (n - 40) / 740 * (width - 55);
-    const y = (n: number) => 20 + (n - 20) / 760 * (height - 65);
+    const scale = Number(getComputedStyle(root).getPropertyValue('--career-canvas-scale')) || 1;
+    const x = (n: number) => 40 * scale + (n - 40) / 740 * (width - 55 * scale);
+    const y = (n: number) => 20 * scale + (n - 20) / 760 * (height - 65 * scale);
     svg.querySelectorAll('text').forEach(t => {
       if(t.classList.contains('cc-season-label')) {
         t.setAttribute('x', String(x(Number(t.getAttribute('x')))));
-        t.setAttribute('y', String(height - 15));
+        t.setAttribute('y', String(height - 15 * scale));
       } else t.setAttribute('y', String(y(Number(t.getAttribute('y')))));
     });
     svg.querySelectorAll('line').forEach(l => {
       for(const a of ['x1','x2']) l.setAttribute(a, String(x(Number(l.getAttribute(a)))));
-      l.setAttribute('y2', String(height - 45));
+      l.setAttribute('y1', String(20 * scale));
+      l.setAttribute('y2', String(height - 45 * scale));
+      l.setAttribute('stroke-width', String(scale));
     });
-    svg.querySelector('path')?.setAttribute('d', `M40 20 V${height - 45} H${width - 15}`);
+    svg.querySelector('path')?.setAttribute('d', `M${40 * scale} ${20 * scale} V${height - 45 * scale} H${width - 15 * scale}`);
+    svg.querySelector('path')?.setAttribute('stroke-width', String(scale));
     const line = svg.querySelector('polyline');
+    line?.setAttribute('stroke-width', String(4 * scale));
     if (line) line.setAttribute('points', line.getAttribute('points')!.split(' ').map(pair => {
       const [a,b] = pair.split(',').map(Number); return `${x(a)},${y(b)}`;
     }).join(' '));
     svg.querySelectorAll('rect').forEach(r => {
-      r.setAttribute('x', String(x(Number(r.getAttribute('x')) + 5) - 5));
-      r.setAttribute('y', String(y(Number(r.getAttribute('y')) + 5) - 5));
+      r.setAttribute('x', String(x(Number(r.getAttribute('x')) + 5) - 5 * scale));
+      r.setAttribute('y', String(y(Number(r.getAttribute('y')) + 5) - 5 * scale));
+      r.setAttribute('width', String(10 * scale));
+      r.setAttribute('height', String(10 * scale));
     });
   });
   observer.observe(svg);

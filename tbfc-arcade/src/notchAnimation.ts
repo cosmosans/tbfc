@@ -39,11 +39,27 @@ export function animateNotches(scope: ParentNode, replay = false, simultaneous =
     const total = Number(wrapper.dataset.notchSegments);
     const capped = wrapper.dataset.notchMax === 'true';
     const upgrades = match ? Number(wrapper.dataset.notchUpgrades ?? 0) : 0;
+    const ratingTile = wrapper.closest<HTMLElement>('.cr-attribute-tile');
+    const rating = ratingTile?.querySelector<HTMLElement>(':scope > b');
+    // Keep the authoritative final value on the element so replays can reset
+    // the presentation without changing career progress.
+    const finalRating = Number(rating?.dataset.finalRating ?? rating?.textContent);
+    if (rating && upgrades > 0 && Number.isFinite(finalRating)) {
+      rating.dataset.finalRating = String(finalRating);
+    }
+    let revealedUpgrades = 0;
+    const showRating = (value: number) => {
+      if (!rating || !Number.isFinite(finalRating)) return;
+      rating.textContent = String(value);
+      const fill = ratingTile?.querySelector<HTMLElement>('.cr-attribute-rating-track i');
+      if (fill) fill.style.transform = `scaleX(${value / 100})`;
+    };
     const steps = match ? earned : count;
     const bricks = Array.from(wrapper.querySelectorAll<HTMLElement>('.cr-notch-brick'));
     const badge = wrapper.querySelector<HTMLElement>('.cr-notch-award');
     const showCount = (n: number) => bricks.forEach((brick, i) => { brick.style.opacity = i < n ? '1' : '0'; });
     showCount(count);
+    if (upgrades > 0) showRating(finalRating);
     if ((capped && !upgrades) || steps <= 0) { resolve(); return; }
     if (reduced) {
       badge?.animate([{ opacity: 1 }, { opacity: 1, offset: .9 }, { opacity: 0 }], { duration: 3500 });
@@ -51,6 +67,7 @@ export function animateNotches(scope: ParentNode, replay = false, simultaneous =
       return;
     }
     showCount(match ? before : 0);
+    if (upgrades > 0) showRating(finalRating - upgrades);
     const start = randomStaggerMs > 0 ? sharedStart + barIndex * randomStaggerMs : simultaneous ? sharedStart : performance.now() + (barIndex + 1) * 100;
     // A steady beat: short bars finish quickly instead of stretching to a shared deadline.
     const interval = 300;
@@ -58,6 +75,7 @@ export function animateNotches(scope: ParentNode, replay = false, simultaneous =
       (match ? Math.min(upgrades, Math.floor((before + step) / total)) * 650 : 0);
     const badgeAt = arrival(steps - 1) + (compactSequence ? 250 : 500) + (upgrades && (before + steps) % total === 0 ? 650 : 0);
     const burst = () => {
+      if (upgrades > 0) showRating(finalRating - upgrades + ++revealedUpgrades);
       const tile = wrapper.closest<HTMLElement>('.cr-recap-development > div > div, .cr-attribute-tile') ?? wrapper;
       tile.animate([
         { backgroundColor: 'var(--burner-orange)', boxShadow: '0 0 28px #e6612e', transform: 'translate(0,0)' },
@@ -132,6 +150,7 @@ export function animateNotches(scope: ParentNode, replay = false, simultaneous =
       if (elapsed >= badgeAt && !finished) {
         finished = true;
         showCount(count);
+        if (upgrades > 0) showRating(finalRating);
         resolve();
         if (badge) {
           const entrance = 340, hold = 3000, dissolve = 665;

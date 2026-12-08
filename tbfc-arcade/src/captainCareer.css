@@ -315,9 +315,6 @@
 #career .cc-recap-flame .cr-xp-flame-grid {
   --flame-cell: 7px;
 }
-#career:is(.cc-path-open, .cc-creation-open, .cc-election-open) .cr-help {
-  zoom: 1;
-}
 #career.cc-hub-open .cc-overview h3 {
   font-size: clamp(18px, 1.5vw, 26px);
 }
@@ -1500,16 +1497,28 @@
 #career .cc-xp-source.is-zero {
   opacity: 0.4;
 }
-#career .cc-xp-development {
-  border-top: 1px solid #70513c;
-  padding-top: 16px;
-  text-align: center;
-  font-size: clamp(12px, 0.8vw, 22px);
+
+#career .cc-news-item { display:flex; align-items:center; gap:8px; font-size:.55vw; }
+#career .cc-news-item .cr-face { flex:none; }
+#career .cc-news-item .cc-rsvp-other { color:#c6b69c; }
+
+#career .cc-matchday-copy,
+#career .cc-captain-profile > div > small {
+  font-size: .75vw;
+  font-family: Oxanium, sans-serif;
 }
-#career .cc-xp-development strong {
-  display: block;
-  color: #54b780;
-  font-family: "Upheaval";
-  font-size: clamp(26px, 2vw, 52px);
-  margin-top: 8px;
-}
+
+#career .cc-captain-mode { width: min(94vw,1800px); max-width:94vw; }
+#career .cc-captain-mode .cr-mode { display:grid; grid-template-columns:1.1fr 1fr; gap:20px; }
+#career .cc-captain-mode .cr-mode h1 { grid-column:1/-1; }
+#career .cc-captain-mode .cr-mode-options { display:grid; grid-template-columns:1fr; min-height:0; }
+#career .cc-captain-mode .cr-mode-options button { display:grid; grid-template-columns:35% 1fr; align-items:center; text-align:left; min-height:0; padding:12px; aspect-ratio:auto; }
+#career .cc-captain-mode .cr-mode-art { height:clamp(65px,13vh,180px); width:100%; }
+#career .cc-mode-lineup { position:relative; min-height:48vh; background:repeating-linear-gradient(#254936 0 12%,#2b503d 12% 24%); border:2px solid #7b9780; }
+#career .cc-mode-lineup::before { content:''; position:absolute; inset:50% 0 auto; border-top:1px solid #91a18a; }
+#career .cc-mode-lineup::after { content:''; position:absolute; width:18%; aspect-ratio:1; border:1px solid #91a18a; border-radius:50%; left:41%; top:50%; transform:translateY(-50%); pointer-events:none; }
+#career .cc-mode-lineup-row { position:absolute; left:0; right:0; display:flex; justify-content:space-evenly; transform:translateY(-50%); z-index:1; }
+#career .cc-mode-lineup-player { display:flex; flex-direction:column; align-items:center; }
+#career .cc-mode-lineup-player .cr-mode-sprite { position:static; transform:none; width:clamp(30px,3vw,65px); height:clamp(38px,4vw,80px); }
+#career .cc-mode-lineup-player b { background:#100b08; padding:3px 6px; font-family:"Upheaval"; font-size:clamp(12px,1vw,24px); }
+#career .cc-mode-lineup-player small { font-size:clamp(10px,.8vw,18px); }

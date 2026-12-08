@@ -39,7 +39,7 @@ const occupiedCells = new Set(pixels.map(({x, y}) => `${x},${y}`));
 
 export function xpFlameTemplate(levelXp: number, player: string, nextLevel: number) {
   const count = Math.round(Math.max(0, Math.min(100, levelXp)) / 100 * pixels.length);
-  return `<span class="cr-xp-flame" data-flame-count="${count}" data-level="${nextLevel - 1}" role="progressbar" aria-label="${player}: ${levelXp} of 100 XP toward level ${nextLevel}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelXp}"><span class="cr-xp-flame-grid" aria-hidden="true">${pixels.map(({x, y, color}, index) => `<i class="cr-xp-flame-pixel${index < count ? " is-filled" : ""}" style="grid-column:${x + 1};grid-row:${y + 1};--flame-color:${flameColors[color]};--edge-right:${occupiedCells.has(`${x + 1},${y}`) ? 0 : 1}px;--edge-bottom:${occupiedCells.has(`${x},${y + 1}`) ? 0 : 1}px"><span class="cr-xp-flame-fill"></span></i>`).join("")}</span></span>`;
+  return `<span class="cr-xp-flame" data-flame-count="${count}" data-level="${nextLevel - 1}" role="progressbar" aria-label="${player}: ${levelXp} of 100 XP toward level ${nextLevel}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelXp}"><span class="cr-xp-flame-grid" aria-hidden="true">${pixels.map(({x, y, color}, index) => `<i class="cr-xp-flame-pixel${index < count ? " is-filled" : ""}" style="grid-column:${x + 1};grid-row:${y + 1};--flame-color:${flameColors[color]};--edge-right:${occupiedCells.has(`${x + 1},${y}`) ? 0 : 1};--edge-bottom:${occupiedCells.has(`${x},${y + 1}`) ? 0 : 1}"><span class="cr-xp-flame-fill"></span></i>`).join("")}</span></span>`;
 }
 
 const runs = new WeakMap<HTMLElement, object>();

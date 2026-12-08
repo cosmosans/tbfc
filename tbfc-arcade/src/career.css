@@ -1807,8 +1807,8 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
 }
 #career .cr-mode-options b {
   display: block;
-  font-size: 24px;
-  color: #fff3d8;
+  font-size: 1.5vw;
+  color: var(--burner-orange);
 }
 #career .cr-mode-options small {
   display: block;
@@ -2808,7 +2808,8 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   box-sizing: border-box;
   border: solid #777;
   /* Neighbors supply shared edges; exposed edges close the flame outline. */
-  border-width: 1px var(--edge-right) var(--edge-bottom) 1px;
+  border-width: 1px calc(var(--edge-right) * 1px) calc(var(--edge-bottom) * 1px)
+    1px;
   pointer-events: none;
 }
 #career .cr-xp-flame-fill {
@@ -3435,10 +3436,12 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
 }
 #career .cr-dashboard-player-identity h3 small {
   color: var(--warm-white, #fff);
-  font: 400 0.6vw/1.4 var(--ui-font);
+  font:
+    400 0.75vw/1.4 Oxanium,
+    sans-serif;
   text-transform: uppercase;
   margin-top: -0.5vw;
-  font-size: 0.5vw;
+  font-size: 0.75vw;
 }
 
 /* Match the dashboard's plain XP total and quieter next-level line. */

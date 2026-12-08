@@ -40,7 +40,7 @@
         image-rendering: pixelated;
       }
       .match-hud,
-      footer {
+      main > footer[data-debug] {
         position: absolute;
         left: max(16px, env(safe-area-inset-left));
         right: max(16px, env(safe-area-inset-right));
@@ -54,7 +54,7 @@
         top: 12px;
       }
       .match-hud strong,
-      footer span {
+      main > footer[data-debug] span {
         background: #102b25eb;
         padding: 8px 12px;
         border-radius: 4px;
@@ -71,7 +71,7 @@
         cursor: pointer;
         pointer-events: auto;
       }
-      footer {
+      main > footer[data-debug] {
         bottom: 10px;
         font-size: 13px;
       }
@@ -221,7 +221,7 @@
         #through {
           display: block;
         }
-        footer {
+        main > footer[data-debug] {
           display: none;
         }
       }
@@ -1215,7 +1215,7 @@
         font: 600 13px var(--ui-font);
       }
       main[data-simulation]
-        :is(#stick, #kick, #pass, #cross, #through, #switchPlayer, footer) {
+        :is(#stick, #kick, #pass, #cross, #through, #switchPlayer, footer[data-debug]) {
         display: none !important;
       }
       #burnHud {

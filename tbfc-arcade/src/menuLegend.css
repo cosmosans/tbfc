@@ -41,8 +41,8 @@
    scopes keep legacy button/footer styles from restoring boxes or display fonts.
    Actions remain real buttons for mouse, keyboard and accessible activation. */
 :is(:root, #team-select, #lineup, #career, #main-menu) .controller-legend {
-  /* Match Kick Off's effective scale in both zoomed menus and standalone overlays. */
-  zoom: calc(min(var(--menu-scale, 1), 1.15) / var(--legend-parent-scale, 1));
+  /* Scale icons, labels, and spacing together; compensate for zoomed parents. */
+  zoom: calc(var(--controller-legend-scale, 1) / var(--legend-parent-scale, 1));
   font-weight: 400;
   line-height: 1.4;
   display: flex;
