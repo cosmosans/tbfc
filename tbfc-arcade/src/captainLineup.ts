@@ -3,7 +3,7 @@ import type { Selection } from './lineup.ts';
 import { classicFormations } from './lineupRoles.ts';
 import { captainAvailability } from './captainCareer.ts';
 
-export type CaptainLineupDraft = Selection & { fixture: string };
+export type CaptainLineupDraft = Selection & { fixture: string; beganIncomplete?:boolean };
 const fixtureKey = (c: Career) => `${c.season}:${c.round}`;
 
 /** Only information already revealed to the captain can authorize a selection. */
@@ -26,6 +26,7 @@ export function captainLineup(c: Career, roster: string[]): Selection {
 
 export function saveCaptainLineup(c: Career, roster: string[], selection: Selection) {
   if (!c.captain) throw Error('Lineup Lab requires a captain.');
-  c.captain.lineupDraft = { ...structuredClone(selection), fixture: fixtureKey(c) };
-  c.captain.lineupDraft = { ...captainLineup(c, roster), fixture: fixtureKey(c) };
+  const beganIncomplete=(c.captain.lineupDraft?.fixture===fixtureKey(c)&&c.captain.lineupDraft.beganIncomplete)||selection.starters.filter(Boolean).length<=4;
+  c.captain.lineupDraft = { ...structuredClone(selection), fixture: fixtureKey(c), beganIncomplete };
+  c.captain.lineupDraft = { ...captainLineup(c, roster), fixture: fixtureKey(c), beganIncomplete };
 }

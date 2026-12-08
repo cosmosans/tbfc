@@ -148,7 +148,7 @@ export function trainingCard(
               "personal",
               "Promise to Lead",
               false,
-              o.commitment?.kind === "personal",
+              s?.status !== "scheduled" && o.commitment?.kind === "personal",
             )
           : "",
         delegate: button(
@@ -162,7 +162,7 @@ export function trainingCard(
               "arrange",
               "Promise to Arrange",
               false,
-              o.commitment?.kind === "arrange",
+              s?.status !== "scheduled" && o.commitment?.kind === "arrange",
             )
           : "",
       });

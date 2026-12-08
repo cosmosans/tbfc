@@ -14,7 +14,9 @@ export function mountChallengeCarousel(root: HTMLElement) {
   const cards = Array.from(
     root.querySelectorAll<HTMLElement>(".challenge-card"),
   );
-  for (const checkbox of root.querySelectorAll<HTMLInputElement>("[data-challenge-verify]")) {
+  for (const checkbox of root.querySelectorAll<HTMLInputElement>(
+    "[data-challenge-verify]",
+  )) {
     checkbox.onchange = () => {
       const card = checkbox.closest<HTMLElement>(".challenge-card");
       if (!card?.dataset.challengeId) return;
@@ -22,29 +24,39 @@ export function mountChallengeCarousel(root: HTMLElement) {
         checkbox.checked = !checkbox.checked;
         return;
       }
-      card.dataset.challengeStatus = checkbox.checked ? "Verified" : card.dataset.challengeBaseStatus;
-      card.querySelector<HTMLElement>(".challenge-development-status")!.textContent = `Status: ${card.dataset.challengeStatus}`;
+      card.dataset.challengeStatus = checkbox.checked
+        ? "Verified"
+        : card.dataset.challengeBaseStatus;
+      card.querySelector<HTMLElement>(
+        ".challenge-development-status",
+      )!.textContent = `Status: ${card.dataset.challengeStatus}`;
       rebuild();
       audio.menu("nav");
     };
   }
   const pipContainer = root.querySelector<HTMLElement>(".mode-carousel-pips")!;
-  const categorySelect = root.querySelector<HTMLSelectElement>("[data-challenge-category-filter]");
+  const categorySelect = root.querySelector<HTMLSelectElement>(
+    "[data-challenge-category-filter]",
+  );
   let category = "";
-  const statusSelect = root.querySelector<HTMLSelectElement>("[data-challenge-status-filter]");
+  const statusSelect = root.querySelector<HTMLSelectElement>(
+    "[data-challenge-status-filter]",
+  );
   let status = "";
-  if (statusSelect) statusSelect.onchange = () => {
-    status = statusSelect.value;
-    selected = 0;
-    rebuild();
-    audio.menu("nav");
-  };
-  if (categorySelect) categorySelect.onchange = () => {
-    category = categorySelect.value;
-    selected = 0;
-    rebuild();
-    audio.menu("nav");
-  };
+  if (statusSelect)
+    statusSelect.onchange = () => {
+      status = statusSelect.value;
+      selected = 0;
+      rebuild();
+      audio.menu("nav");
+    };
+  if (categorySelect)
+    categorySelect.onchange = () => {
+      category = categorySelect.value;
+      selected = 0;
+      rebuild();
+      audio.menu("nav");
+    };
   const filters = ["All", "Completed", "Locked"] as const;
   const sorts = ["Name", "Progress", "Date Completed"] as const;
   let sort = 2;
@@ -64,7 +76,9 @@ export function mountChallengeCarousel(root: HTMLElement) {
   function rebuild() {
     const matching = cards
       .filter((card) => !status || card.dataset.challengeStatus === status)
-      .filter((card) => !category || card.dataset.challengeCategory === category)
+      .filter(
+        (card) => !category || card.dataset.challengeCategory === category,
+      )
       .filter(
         (card) =>
           filter === 0 ||
@@ -137,10 +151,10 @@ export function mountChallengeCarousel(root: HTMLElement) {
         category || status
           ? "No challenges match these filters."
           : filter === 1
-          ? "No completed challenges yet."
-          : filter === 2
-          ? "No locked challenges available."
-          : "No challenges available.";
+            ? "No completed challenges yet."
+            : filter === 2
+              ? "No locked challenges available."
+              : "No challenges available.";
       viewport.append(empty);
     }
     count.textContent = `${pages.length ? selected + 1 : 0} / ${pages.length}`;

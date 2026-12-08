@@ -1,3 +1,4 @@
+import {recordCareerSleep, type SleepProgress} from './achievements/careerRoutine.ts';
 import { syncTraining, type TrainingState } from "./captainTraining.ts";
 import type { VibeState } from "./captainVibe.ts";
 import { syncCaptainInbox, type CaptainInbox } from "./captainInbox.ts";
@@ -10,6 +11,7 @@ import { bios } from "./lineupRoles.ts";
 import type { Career, Report } from "./careerSeason.ts";
 
 export type CaptainState = {
+  sleepProgress?: SleepProgress;
   version: 1;
   training?: TrainingState;
   vibes?: Record<string, VibeState>;
@@ -175,6 +177,7 @@ export function advanceCaptainDay(c: Career) {
   if (c.day >= 5 || c.reports.length !== c.round)
     throw Error("Resolve matchday before going to sleep.");
   c.day++;
+  recordCareerSleep(c);
   syncTraining(c);
   syncCaptainInbox(c);
   const arrivals = c.week.events.filter(

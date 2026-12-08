@@ -4,9 +4,26 @@ import { audio } from "./matchAudio";
 const runs = new WeakMap<HTMLElement, object>();
 
 /** Resolves after the final notch impact; award badges continue independently. */
-export function animateNotches(scope: ParentNode, replay = false) {
+export function animateNotches(scope: ParentNode, replay = false, simultaneous = false, selector = '[data-notch-count]', combineSounds = true, compactSequence = false, randomStaggerMs = 0) {
+  const sharedStart = performance.now() + (compactSequence ? 0 : 100);
+  const lastSound = new Map<string, number>();
+  const impact = (kind: "notch" | "upgrade") => {
+    const now = performance.now();
+    if (simultaneous && combineSounds && now - (lastSound.get(kind) ?? -Infinity) < 50) return;
+    lastSound.set(kind, now);
+    if (kind === "upgrade") audio.lineupDrop();
+    else audio.notchImpact();
+  };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return Promise.all(Array.from(scope.querySelectorAll<HTMLElement>('[data-notch-count]')).map((wrapper, barIndex) => new Promise<void>(resolve => {
+  let bars = Array.from(scope.querySelectorAll<HTMLElement>(selector));
+  if (randomStaggerMs > 0) {
+    bars = bars.filter(bar => (!bar.dataset.notchAnimated || replay) && Number(bar.dataset.notchEarned) > 0);
+    for (let i = bars.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [bars[i], bars[j]] = [bars[j], bars[i]];
+    }
+  }
+  return Promise.all(bars.map((wrapper, barIndex) => new Promise<void>(resolve => {
     if (wrapper.dataset.notchAnimated && !replay) { resolve(); return; }
     const run = {};
     runs.set(wrapper, run);
@@ -34,12 +51,12 @@ export function animateNotches(scope: ParentNode, replay = false) {
       return;
     }
     showCount(match ? before : 0);
-    const start = performance.now() + (barIndex + 1) * 100;
+    const start = randomStaggerMs > 0 ? sharedStart + barIndex * randomStaggerMs : simultaneous ? sharedStart : performance.now() + (barIndex + 1) * 100;
     // A steady beat: short bars finish quickly instead of stretching to a shared deadline.
     const interval = 300;
     const arrival = (step: number) => step * interval +
       (match ? Math.min(upgrades, Math.floor((before + step) / total)) * 650 : 0);
-    const badgeAt = arrival(steps - 1) + 500 + (upgrades && (before + steps) % total === 0 ? 650 : 0);
+    const badgeAt = arrival(steps - 1) + (compactSequence ? 250 : 500) + (upgrades && (before + steps) % total === 0 ? 650 : 0);
     const burst = () => {
       const tile = wrapper.closest<HTMLElement>('.cr-recap-development > div > div, .cr-attribute-tile') ?? wrapper;
       tile.animate([
@@ -50,7 +67,7 @@ export function animateNotches(scope: ParentNode, replay = false) {
         { transform: 'translate(2px,-1px)', offset: .6 },
         { transform: 'translate(0,0)' },
       ], { duration: 650, easing: 'ease-out' });
-      audio.lineupDrop(); // Shared explosion-1.mp3 impact.
+      impact("upgrade"); // Shared explosion-1.mp3 impact.
       for (let p = 0; p < 32; p++) {
         const chip = document.createElement('span');
         chip.className = 'cr-notch-chip';
@@ -106,7 +123,7 @@ export function animateNotches(scope: ParentNode, replay = false) {
         launched++;
       }
       while (sounded < launched && elapsed >= arrival(sounded) + 215) {
-        audio.notchImpact();
+        impact("notch");
         if (match && upgrades > 0 && (before + sounded + 1) % total === 0 &&
             Math.floor((before + sounded + 1) / total) <= upgrades) burst();
         sounded++;

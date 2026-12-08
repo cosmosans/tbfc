@@ -27,13 +27,13 @@ test('booking and promise replace each other without losing a later promise',()=
  const c=create(),w=currentTraining(c),o=w.opportunities[0];
  assert.equal(trainingPromise(c,o.id,'personal'),true);
  assert.equal(queueTraining(c,o.id,'lead'),true);
- assert.equal(o.commitment,undefined);
+ assert.equal(o.commitment.status,'scheduled');
  assert.equal(w.sessions.find(s=>s.opportunityId===o.id).status,'scheduled');
  assert.equal(trainingPromise(c,o.id,'arrange'),true);
  assert.equal(o.commitment.kind,'arrange');
  assert.equal(w.sessions.find(s=>s.opportunityId===o.id).status,'canceled');
  assert.equal(queueTraining(c,o.id,'delegate'),true);
- assert.equal(o.commitment,undefined);
+ assert.equal(o.commitment.status,'scheduled');
  assert.equal(w.sessions.find(s=>s.opportunityId===o.id).mode,'delegate');
 });
 test('weekly selections survive waiting and legacy dates do not gate practice',()=>{
@@ -45,7 +45,7 @@ test('weekly selections survive waiting and legacy dates do not gate practice',(
  advanceCaptainDay(c);advanceCaptainDay(c);
  assert.equal(allocatedSessions(w),3);
  assert.equal(w.sessions[0].status,'scheduled');
- assert.equal(o.commitment,undefined);
+ assert.equal(o.commitment.status,'scheduled');
  assert.equal(c.captain.leadershipXp,0);
  assert.equal(startTraining(c),true);
  assert.equal(simulateTraining(c,o.id),true);
@@ -79,7 +79,7 @@ test('abandonment preserves completed rewards but discards unfinished work and l
  assert.equal(abandonTraining(c),true);
  assert.deepEqual(w.sessions[0].result,result);assert.equal(c.captain.leadershipXp,xp);assert.equal(JSON.stringify(c.captain.development),development);
  assert.equal(s.status,'scheduled');assert.equal(s.metrics,undefined);assert.equal(s.attemptOpen,undefined);
- assert.equal(unfinished.commitment,undefined);assert.equal(s.result,undefined);
+ assert.equal(unfinished.commitment.status,'scheduled');assert.equal(s.result,undefined);
  assert.equal(finishTrainingSession(c,unfinished.id),false);assert.equal(abandonTraining(c),false);
  assert.equal(startTraining(c),true);assert.equal(beginTrainingSession(c,unfinished.id),true);assert.equal(s.metrics.attempts,0);
  assert.equal(finishTrainingSession(c,first.id),false);
@@ -93,5 +93,28 @@ test('failed drill earns no notches, XP, or fulfilled promise',()=>{
  w.sessions[0].metrics={attempts:8,deliveries:0,shots:8,onTarget:0,goals:0};
  assert.equal(finishTrainingSession(c,o.id),true);
  assert.equal(w.sessions[0].result.tier,'Failed');assert.equal(w.sessions[0].earned,0);
- assert.equal(c.captain.leadershipXp,0);assert.equal(o.commitment,undefined);
+ assert.equal(c.captain.leadershipXp,0);assert.equal(o.commitment.status,'scheduled');
+});
+test('promised arrangement survives booking and fulfills once; personal promise cannot be fulfilled by delegation',()=>{
+ for(const kind of ['arrange','personal']){
+  const c=create(),w=currentTraining(c),o=w.opportunities[0];trainingPromise(c,o.id,kind);
+  for(const x of w.opportunities.slice(0,3))queueTraining(c,x.id,'delegate');
+  assert.equal(o.commitment.status,'scheduled');startTraining(c);assert.equal(simulateTraining(c,o.id),true);
+  assert.equal(o.commitment.status,kind==='arrange'?'fulfilled':'scheduled');
+  expireTrainingWeek(c,w);assert.equal(o.commitment.status,kind==='arrange'?'fulfilled':'unfulfilled');
+  const history=JSON.stringify(o.commitment);expireTrainingWeek(c,w);assert.equal(JSON.stringify(o.commitment),history);
+  if(kind==='personal')assert.equal(trainingPromise(c,o.id,'arrange'),false);
+ }
+});
+test('personally completing promised practice fulfills the retained obligation',()=>{
+ const c=create(),w=currentTraining(c),o=w.opportunities[0];trainingPromise(c,o.id,'personal');queueTraining(c,o.id,'lead');
+ for(const x of w.opportunities.slice(1,3))queueTraining(c,x.id,'delegate');
+ startTraining(c);beginTrainingSession(c,o.id);w.sessions[0].metrics={attempts:8,deliveries:8,shots:8,onTarget:8,goals:8};
+ assert.equal(finishTrainingSession(c,o.id),true);assert.equal(o.commitment.status,'fulfilled');
+ assert.equal(o.commitment.history.filter(h=>h.status==='fulfilled').length,1);
+ assert.equal(finishTrainingSession(c,o.id),false);
+});
+test('existing saves start complete promise-season tracking next season',()=>{
+ const c=create();delete c.captain.training.promiseTrackingFromSeason;c.revision=5;syncTraining(c);
+ assert.equal(c.captain.training.promiseTrackingFromSeason,c.season+1);
 });

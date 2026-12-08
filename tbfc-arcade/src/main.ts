@@ -1,3 +1,4 @@
+import {spectatorChallengeTime} from './achievements/careerLive.ts';
 import {CareerTakeOns,CareerTackleEscapes} from "./careerTakeOns";
 import {careerStadium} from "./careerStadiums";
 import { drillId, drillLayout, type DrillLayout } from './captainDrills';
@@ -2881,7 +2882,13 @@ async function start() {
   let facts = newFacts();
   let careerEvidence = {...emptyEvidence(),auditEnabled:isLocalChallengePreview(),halfMinutes:rules.halfMinutes??halfMinutesForSpeed[settings.speed]};
   let squadEvidence = ticket?.career.captain ? new SquadMatchEvidence(careerEvidence.halfMinutes, careerEvidence.auditEnabled) : undefined;
-  let careerPass: {sender:string;receiver:string;human:boolean;distance:number;perfect?:boolean;kind?:string} | null = null;
+  let careerPass: {requested?:boolean;sender:string;receiver:string;human:boolean;distance:number;perfect?:boolean;kind?:string} | null = null;
+  let requestedShotActor: typeof sean | undefined;
+  let requestedShotUntil = 0;
+  let careerEncouragedShot = false;
+  let careerSpectatorSeconds = 0;
+  const careerChallenge = () => careerEvidence.careerChallenges ??= {};
+  const playerCareerLive = () => ticket?.mode === 'burner' && ticket.career.careerType === 'player';
   let careerShotHuman = false;
   let careerShotPlayer = false;
   const careerStrikeOwners = new WeakMap<object,{name:string;human:boolean}>();
@@ -2953,6 +2960,8 @@ async function start() {
   function commitCareerSubstitutions() {
     if (!ticket || !pendingCareerLineup) return;
     const after = managedSlots.map(actor => actor.displayName);
+    if(playerCareerLive() && !managingAway && pendingCareerLineup.includes(ticket!.career.player) && !after.includes(ticket!.career.player) && homeScore===awayScore)
+      careerChallenge().subbedOffWhileUndecided=true;
     careerEvents.push(...careerSubstitutionEvents(
       pendingCareerLineup, after, matchMinute(), managingAway ? opponent(ticket.career) : 0,
     ));
@@ -6114,6 +6123,7 @@ async function start() {
     tutorialReturnKicker = -1;
     const receiver = players[collector].displayName;
     if (homePasser && homePasser !== receiver && (inFlight || rollingPass)) {
+      if(playerCareerLive() && careerPass?.requested && careerPass.sender===homePasser && careerPass.receiver===receiver && receiver===ticket?.career.player)careerChallenge().calledPassReceived=true;
       facts.passes[0]++;
       tutorial?.record("receive");
       tutorial?.record(
@@ -6319,6 +6329,8 @@ async function start() {
     actor.shooting = true;
   }
   function beginCareerShot(actor: typeof sean, away: boolean) {
+    careerEncouragedShot=!away && actor===requestedShotActor && performance.now()<=requestedShotUntil;
+    requestedShotActor=undefined;
     if(captainPractice&&away)tutorial?.record("shot",actor.displayName);
     const initiator=careerStrikeOwners.get(actor)??{name:actor.displayName,human:careerHuman(actor)};
     squadEvidence?.beginShot(away ? null : initiator.name, careerClock(), lastDelivery);
@@ -6336,6 +6348,8 @@ async function start() {
   }
   function finishCareerShot(result: string) {
     squadEvidence?.finishShot(result, careerClock());
+    if(careerEncouragedShot && result==='Goal' && playerCareerLive())careerChallenge().encouragedGoal=true;
+    careerEncouragedShot=false;
     const onTarget=result==='Goal'||result==='Save';
     if(careerShotPlayer||careerShotChance)auditCareer('shot-outcome',{result,onTarget,human:careerShotHuman,protagonistShot:careerShotPlayer,chance:careerShotChance&&onTarget,humanChance:careerShotHumanChance&&onTarget});
     if(careerShotChance && onTarget)careerEvidence.chances++;
@@ -8421,7 +8435,7 @@ async function start() {
     if (target < 0) return;
     const to = players[target].sprite.position;
     careerChance = null;
-    careerPass = {sender:sender.displayName,receiver:players[target].displayName,human:careerHuman(sender),distance:from.distanceTo(to)};
+    careerPass = {requested:playerCareerLive() && careerRequestKind===kind && players[target].displayName===ticket?.career.player,sender:sender.displayName,receiver:players[target].displayName,human:careerHuman(sender),distance:from.distanceTo(to)};
     squadEvidence?.passAttempt(sender.displayName);
     if(sender.displayName===ticket?.career.player)careerEvidence.passesAttempted++;
     if (careerPass.human) careerEvidence.humanPassAttempts++;
@@ -8915,6 +8929,7 @@ async function start() {
     }
   }
   function pause(on: boolean) {
+    if(on)careerSpectatorSeconds=0;
     if (phase === "fulltime") return;
     if (!on) commitCareerSubstitutions();
     if (proCameraMatch || spectatorActive) {
@@ -9003,6 +9018,9 @@ async function start() {
     const down = !!pad?.buttons[11]?.pressed;
     if (spectatorStickHeld !== undefined && down && !spectatorStickHeld) toggleSpectator();
     spectatorStickHeld = down;
+    const eligibleSpectator=!!playerCareerLive() && spectatorActive && !paused && !squadOpen && !document.hidden && !intro && !fullTimeScreen && phase!=="fulltime" && !managedSlots.some(a=>a.displayName===ticket?.career.player) && careerEvents.some(e=>e.kind==='substitution'&&e.club===0&&e.player===ticket?.career.player);
+    careerSpectatorSeconds=spectatorChallengeTime(careerSpectatorSeconds,elapsed,eligibleSpectator);
+    if(careerSpectatorSeconds>=15)careerChallenge().spectatedAfterSub=true;
     if (!spectatorActive || paused || squadOpen || document.hidden || intro || fullTimeScreen) return;
     const dt = Math.min(.05, elapsed);
     spectatorYaw -= spectatorAxis(pad?.axes[2] ?? 0) * dt * 1.8;
@@ -9036,6 +9054,7 @@ async function start() {
     refreshProCameraReadout?.();
   }
   function setMatchCamera(id: CameraId) {
+    careerSpectatorSeconds=0;
     selectedCamera = validCamera(id, (seats?.length ?? 1) > 1, canUseSpectatorCamera());
     if (!proCameraMatch) {
       const entering = selectedCamera === "spectator" && !spectatorActive;
@@ -10669,7 +10688,10 @@ async function start() {
         const request = careerRequestKind;
         careerRequestKind = null;
         if (request === "shot") {
-          if (Math.hypot(fieldX - pos.x * attackSign, pos.z) < 17) kick();
+          if (Math.hypot(fieldX - pos.x * attackSign, pos.z) < 17) {
+            if(playerCareerLive()){requestedShotActor=players[active];requestedShotUntil=performance.now()+3000;}
+            kick();
+          }
         } else {
           const receiver = players[passCallIndex];
           if (receiver && !receiver.penalty) {

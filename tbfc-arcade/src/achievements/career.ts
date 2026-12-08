@@ -1,3 +1,13 @@
+import {liveCareerChallenges} from './careerLive.ts';
+import {teamQualityChallenges} from './careerTeamQuality.ts';
+import {routineChallenges} from './careerRoutine.ts';
+import {lineupChallenges} from './careerLineups.ts';
+import {promiseChallenges} from './careerPromises.ts';
+import {trainingChallenges} from './careerTraining.ts';
+import {cultureChallenges} from './careerCulture.ts';
+import {seasonChallenges} from './careerSeasons.ts';
+import {careerMatchChallenges} from './careerMatches.ts';
+import {recognitionChallenges} from './careerRecognition.ts';
 import {ratingLabels} from '../playerRatings.ts';
 import type {Career} from '../careerSeason.ts';
 import {careerLevel, type Attribute} from '../careerDevelopment.ts';
@@ -9,6 +19,7 @@ export function syncCareerChallenges(storage: Storage, career: Career) {
   if (career.careerType !== 'player' && career.careerType !== 'captain') return {unlocked, saved:true};
   try {
     const state = readState(storage);
+    const countersBefore = JSON.stringify(state.counters);
     const candidates = new Set<string>();
     if (career.careerType === 'player') {
     candidates.add('CM-001');
@@ -59,6 +70,7 @@ export function syncCareerChallenges(storage: Storage, career: Career) {
       if (level >= threshold) candidates.add(id);
     } else {
       candidates.add('CM-047');
+      for (const id of recognitionChallenges(career)) candidates.add(id);
       const captainXp = career.captain?.leadershipXp;
       if (typeof captainXp === 'number' && Number.isFinite(captainXp)) {
         const level = careerLevel(captainXp);
@@ -108,12 +120,21 @@ export function syncCareerChallenges(storage: Storage, career: Career) {
       if (completed >= 25) candidates.add('CM-075');
       if (completed >= 50) candidates.add('CM-076');
     }
+    for (const id of careerMatchChallenges(career)) candidates.add(id);
+    for (const id of seasonChallenges(career, state)) candidates.add(id);
+    for (const id of cultureChallenges(career)) candidates.add(id);
+    for (const id of trainingChallenges(career)) candidates.add(id);
+    for (const id of promiseChallenges(career)) candidates.add(id);
+    for (const id of lineupChallenges(career)) candidates.add(id);
+    for (const id of routineChallenges(career)) candidates.add(id);
+    for (const id of teamQualityChallenges(career)) candidates.add(id);
+    for (const id of liveCareerChallenges(career)) candidates.add(id);
     const now = new Date().toISOString();
     for (const id of candidates) if (!state.unlocked[id]) {
       state.unlocked[id] = now;
       unlocked.push(id);
     }
-    if (unlocked.length) storage.setItem(storageKey, JSON.stringify(state));
+    if (unlocked.length || JSON.stringify(state.counters) !== countersBefore) storage.setItem(storageKey, JSON.stringify(state));
     return {unlocked, saved:true};
   } catch (error) {
     // A challenge-storage failure must not invalidate a successfully saved career.

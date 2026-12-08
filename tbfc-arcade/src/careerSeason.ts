@@ -1,3 +1,4 @@
+import {snapshotCareerLineup, type LineupEvidence} from './achievements/careerLineups.ts';
 import { prepareRecognition } from "./captainRecognition.ts";
 import { snapshotCaptainAttendance } from './burnerProfileData.ts';
 import {careerStadium, type CareerStadium} from "./careerStadiums.ts";
@@ -44,6 +45,7 @@ export type PlayerPerformance = {
   xpAfter: number;
 };
 export type Report = {
+  lineupEvidence?: LineupEvidence;
   captainAttendance?: Record<string, 'available' | 'unavailable' | 'vibe-break' | 'unknown'>;
   stadium?: CareerStadium;
   squadSize?: number;
@@ -54,7 +56,9 @@ export type Report = {
   xpPresented?: boolean;
   growthPresented?: boolean;
   levelUpFlamePresented?: boolean;
+  captainXpPresented?: boolean;
   standingsPresented?: boolean;
+  squadGrowthPresented?: boolean;
   evidence?: MatchEvidence;
   individual?: IndividualReport;
   events?: { kind: "yellow" | "substitution"; minute: number; club: number; player: string; incoming?: string }[];
@@ -106,6 +110,7 @@ type LeagueRow = {
 type OtherLeague = { clubs: number[]; schedule: Game[][] };
 export type Week = { conditions: Conditions; events: Vote[]; sheet: Sheet };
 export type Career = {
+  leagueTableSeen?: string;
   captainBrief?: CaptainBrief;
   briefRecent?: string[];
   chatClearedForMatch?: boolean;
@@ -635,6 +640,7 @@ export function kickoffTime(minute: number) {
 export function finishRound(c: Career, report: Report, ratings: number[]) {
   if (c.reports.length !== c.round || c.day !== 5)
     throw Error("This game is already settled or is not due.");
+  report.lineupEvidence ??= snapshotCareerLineup(c);
   clearWeeklyChat(c);
   c.chatClearedForMatch = false;
   bookRound(c, ratings);

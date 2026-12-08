@@ -540,7 +540,9 @@
   border: 2px solid #70513c;
   color: var(--warm-white, #fff);
 }
-#career .cc-team-development .cc-growth-player:is(:hover, :focus-visible, .house-cursor-hover) {
+#career
+  .cc-team-development
+  .cc-growth-player:is(:hover, :focus-visible, .house-cursor-hover) {
   border-color: var(--burner-orange);
 }
 .cc-growth-player .cr-dev-table-player {
@@ -553,8 +555,8 @@
   font-family: inherit;
 }
 
-.cc-growth-attribute .cr-next-development {
-  margin-top: 5px;
+#career .cc-growth-attribute .cr-next-development {
+  margin-top: 2px;
 }
 
 .cc-growth-attribute .cr-next-development {
@@ -585,7 +587,8 @@
 }
 .cc-growth-chart text {
   fill: #eee;
-  font: 14px sans-serif;
+  font-family: "Upheaval";
+  font-size: 28px;
 }
 .cc-growth-line {
   stroke-dasharray: 1;
@@ -1297,10 +1300,15 @@
 #career.cc-squad-growth-open .cc-growth-layout {
   align-items: start;
 }
+#career .cc-squad-chart-heading span {
+  font-size: 0.55vw;
+  opacity: 0.65;
+  font-weight: 300;
+}
 #career.cc-squad-growth-open .cc-growth-graph-panel {
   position: sticky;
   top: 0;
-  height: calc(73vh - 23px);
+  height: calc(61.155vh);
   min-height: 0;
   box-sizing: border-box;
   padding: clamp(10px, 1vw, 24px);
@@ -1374,9 +1382,134 @@
 }
 #career .cc-growth-cards-panel .cc-growth-player .cc-vibe-notches {
   grid-column: 1 / -1;
-  margin-top: 8px;
+  margin-top: 10px;
+  margin-bottom: 15px;
 }
 #career .cc-growth-cards-panel .cc-growth-player > .cc-growth-attribute,
-#career .cc-growth-cards-panel .cc-growth-player > small {
+#career .cc-growth -cards-panel .cc-growth-player > small {
   grid-column: 1 / -1;
+  font-family: "Oxanium";
+}
+
+#career .cc-growth-graph-panel h2 {
+  text-align: center;
+  color: var(--burner-orange);
+}
+#career .cc-squad-chart-heading {
+  flex: none;
+  text-align: center;
+  margin: 8px 0;
+}
+#career .cc-squad-chart-heading h3 {
+  font-family: "Upheaval";
+  color: var(--warm-white, #fff);
+  margin-bottom: -15px;
+}
+
+#career button.cc-lineup-blocked {
+  position: relative;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+#career .cc-lineup-tooltip {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: min(340px, 70vw);
+  padding: 12px;
+  background: #100b08;
+  border: 2px solid var(--burner-orange);
+  color: #fff6da;
+  font: 16px var(--ui-font, sans-serif);
+  z-index: 10;
+  text-transform: none;
+}
+#career .cc-lineup-blocked-wrap {
+  position: relative;
+  display: inline-grid;
+  flex: 1;
+  min-width: 0;
+}
+#career .cc-lineup-blocked-wrap > button {
+  width: 100%;
+}
+#career .cc-lineup-blocked-wrap:hover > .cc-lineup-tooltip,
+#career
+  .cc-lineup-blocked:is(:focus-visible, .house-cursor-hover)
+  + .cc-lineup-tooltip {
+  display: block;
+}
+
+#career .cc-latest-xp {
+  min-width: 0;
+  overflow: auto;
+}
+#career .cc-latest-xp h2 {
+  text-align: center;
+  color: var(--burner-orange);
+}
+#career .cc-xp-caption {
+  display: block;
+  text-align: center;
+  color: #c6b69c;
+  font-size: clamp(11px, 0.7vw, 18px);
+}
+#career .cc-xp-total {
+  display: block;
+  text-align: center;
+  font-family: "Upheaval";
+  font-size: clamp(36px, 3.5vw, 90px);
+  color: var(--burner-orange);
+  line-height: 1;
+}
+.xp-composition {
+  width: 100%;
+  height: clamp(14px, 1.2vw, 28px);
+  background: #ffffff0b;
+}
+.xp-composition-fill {
+  display: flex;
+  gap: 3px;
+  height: 100%;
+}
+.xp-composition-fill > span {
+  min-width: 0;
+}
+#career .cc-xp-sources {
+  display: grid;
+  gap: clamp(8px, 1vh, 18px);
+  margin: 20px 0;
+  font-family: "Oxanium", sans-serif;
+  font-size: clamp(12px, 0.85vw, 24px);
+}
+#career .cc-xp-source {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+#career .cc-xp-source i {
+  width: 10px;
+  height: 10px;
+}
+#career .cc-xp-source b {
+  color: #ffe4bb;
+  text-align: right;
+}
+#career .cc-xp-source.is-zero {
+  opacity: 0.4;
+}
+#career .cc-xp-development {
+  border-top: 1px solid #70513c;
+  padding-top: 16px;
+  text-align: center;
+  font-size: clamp(12px, 0.8vw, 22px);
+}
+#career .cc-xp-development strong {
+  display: block;
+  color: #54b780;
+  font-family: "Upheaval";
+  font-size: clamp(26px, 2vw, 52px);
+  margin-top: 8px;
 }

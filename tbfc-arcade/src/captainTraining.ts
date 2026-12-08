@@ -14,7 +14,7 @@ export type TrainingCommitment = { kind:'personal'|'arrange'; status:'pending'|'
 export type PracticeOpportunity = { id:string; playerId:string; name:string; participants:string[]; attribute:Attribute; drillId?:DrillId; drill:string; chapter:number; event:string; source:'Player Request'|'Performance Insight'|'Growth Opportunity'|'Partnership Opportunity'|'Collective Opportunity'; reason:string; evidence:string[]; requestId?:string; commitment?:TrainingCommitment; deferred?:boolean; expired?:boolean };
 export type PracticeSession = { opportunityId:string; mode:TrainingMode; day:number; status:'scheduled'|'inProgress'|'completed'|'missed'|'canceled'; completed?:boolean; earned?:number; result?:TrainingResult; metrics?:TrainingMetrics; attemptOpen?:boolean; attemptDelivered?:boolean; attemptShot?:boolean; log:{day:number;event:string}[] };
 export type TrainingWeek = { vibeSettled?:boolean; key:string; season:number; round:number; opportunities:PracticeOpportunity[]; sessions:PracticeSession[]; started:boolean };
-export type TrainingState = { version:2; weeks:TrainingWeek[] };
+export type TrainingState = { version:2; promiseTrackingFromSeason?:number; weeks:TrainingWeek[] };
 export const trainingKey=(c:Career)=>`${c.season}:${c.round}`;
 export const currentTraining=(c:Career)=>c.captain?.training?.weeks.find(w=>w.key===trainingKey(c));
 export const emptyTrainingMetrics=():TrainingMetrics=>({attempts:0,deliveries:0,shots:0,goals:0,onTarget:0});
@@ -30,6 +30,7 @@ export function syncTraining(c:Career) {
   const before=JSON.stringify([c.captain.training,c.captain.vibes]);
   initializeSquadDevelopment(c); initializeVibes(c);
   const state=c.captain.training ??= {version:2,weeks:[]};
+  state.promiseTrackingFromSeason ??= c.revision===0 && state.weeks.length===0 ? c.season : c.season+1;
   // Migrate the unpublished prototype without discarding any earned growth.
   if ((state as {version:number}).version!==2) {
     state.version=2;
@@ -108,21 +109,23 @@ export function queueTraining(c:Career,id:string,mode:TrainingMode) {
   if(old&&['missed','canceled'].includes(old.status)){delete s.metrics;delete s.result;delete s.attemptOpen;delete s.attemptDelivered;delete s.attemptShot;}
   s.mode=mode;s.day=c.day;s.status='scheduled';s.log.push({day:c.day,event:'scheduled'});
   if(!old)w.sessions.push(s);
-  // A direct booking replaces any promise made for this request.
-  delete o.commitment;
+  // The booking replaces the selected action, not the underlying obligation.
+  if(o.commitment && ['pending','scheduled','renegotiated'].includes(o.commitment.status)){
+    o.commitment.status='scheduled';o.commitment.history.push({day:c.day,status:`booked-${mode}`});
+  }
   const msg=c.captain?.inbox?.items.find(i=>i.id===o.requestId);
-  if(msg)delete msg.reply;
+  if(msg&&!o.commitment)delete msg.reply;
   o.deferred=false;return true;
 }
 export function cancelTraining(c:Career,id:string) {
   const w=currentTraining(c),s=w?.sessions.find(s=>s.opportunityId===id),o=w?.opportunities.find(o=>o.id===id);
   if(!s||!o||s.completed||s.status==='inProgress'||!isOpen(c))return false;
   s.status='canceled';s.log.push({day:c.day,event:'canceled'});
-  if(o.commitment){o.commitment.status='renegotiated';o.commitment.history.push({day:c.day,status:'canceled'});}return true;
+  if(o.commitment){o.commitment.status='pending';o.commitment.history.push({day:c.day,status:'canceled'});}return true;
 }
 export function trainingPromise(c:Career,id:string,kind:'personal'|'arrange'|'renegotiate') {
   const w=currentTraining(c),o=w?.opportunities.find(o=>o.id===id),s=w?.sessions.find(s=>s.opportunityId===id);
-  if(!o||!isOpen(c)||currentTraining(c)?.sessions.some(s=>s.opportunityId===id&&s.completed))return false;
+  if(!o||o.expired||o.commitment?.status==='unfulfilled'||!isOpen(c)||currentTraining(c)?.sessions.some(s=>s.opportunityId===id&&s.completed))return false;
   if(s?.status==='inProgress')return false;
   // The promise is a future obligation, so it releases a scheduled booking.
   if(s?.status==='scheduled'){s.status='canceled';s.log.push({day:c.day,event:'replaced-by-promise'});}
@@ -135,9 +138,9 @@ export function expireTrainingWeek(c:Career,w=currentTraining(c)) {
   if(!w)return;
   for(const o of w.opportunities){
     const s=w.sessions.find(s=>s.opportunityId===o.id);
-    if(s?.completed)continue;
-    if(s&&active(s)){s.status='missed';s.log.push({day:c.day,event:'week-ended'});}
-    if(o.commitment&&['pending','scheduled'].includes(o.commitment.status))o.commitment.status='unfulfilled';
+    if(s?.completed&&(!o.commitment||o.commitment.status==='fulfilled'))continue;
+    if(s&&!s.completed&&active(s)){s.status='missed';s.log.push({day:c.day,event:'week-ended'});}
+    if(o.commitment&&['pending','scheduled','renegotiated'].includes(o.commitment.status)){o.commitment.status='unfulfilled';o.commitment.history.push({day:c.day,status:'unfulfilled'});}
     if(!w.vibeSettled && (o.requestId || o.commitment?.status==='unfulfilled') && !o.expired && w.season===c.season && w.round===c.round) recordVibeEvent(c,o.playerId,`unmet-request:${w.key}:${o.requestId}`,o.commitment?.status==='unfulfilled'?'broken-promise':'unmet-request');
     if(!o.requestId)o.expired=true;
   }
@@ -224,7 +227,7 @@ export function finishTrainingSession(c:Career,id:string) {
   s.result={tuning:{training:structuredClone(trainingConfig),development:structuredClone(developmentConfig)},tier,metrics:{...s.metrics},simulated:s.mode==='delegate',season:c.season,round:c.round,day:c.day,captainId:c.captain.playerId,xp,changes};
   s.completed=true;s.status='completed';s.earned=earned;s.log.push({day:c.day,event:'completed'});
   c.captain.leadershipXp+=xp;c.captain.rewardedEvents.push(id);
-  if(o.commitment){o.commitment.status='fulfilled';o.commitment.history.push({day:c.day,status:'fulfilled'});}
+  if(o.commitment&&['pending','scheduled','renegotiated'].includes(o.commitment.status)&&(o.commitment.kind==='arrange'||s.mode==='lead')){o.commitment.status='fulfilled';o.commitment.history.push({day:c.day,status:'fulfilled'});}
   const box=c.captain.inbox??={version:1,items:[],processed:[]};
   for(const pid of o.participants){const x=changes[pid]?.[o.attribute];if(!x||!Object.values(changes[pid]).some(x=>x.earned>0))continue;
     const phrases=s.mode==='delegate'?["Got that extra work in. Thanks for setting it up!","Glad we got some practice in. Appreciate you arranging it."]:["Appreciate you getting out there with me. Those extra touches helped.","Felt better toward the end! Thanks for making time."];

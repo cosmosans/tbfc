@@ -7,9 +7,9 @@ import {saveSlot, loadSlot} from '../src/careerStore.ts';
 const ids=['CM-001','CM-002','CM-003','CM-004','CM-008','CM-009','CM-010','CM-011'];
 const storage=()=>{const data=new Map();return {getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};};
 const career=(extra={})=>({careerType:'player',player:'Felipe',xp:0,reports:[],history:[],...extra});
-const report=(extra={})=>({played:['Felipe'],goals:[],...extra});
+const report=(extra={})=>({played:['Felipe'],goals:[],score:[0,0],...extra});
 test('only implemented career challenges are live',()=>{
- assert.deepEqual(definitions.filter(d=>d.id.startsWith('CM-')&&d.live).map(d=>d.id),[...ids,'CM-077','CM-080','CM-087','CM-088','CM-089','CM-090','CM-091','CM-005','CM-006','CM-034','CM-041','CM-047','CM-053','CM-054','CM-055','CM-056','CM-007','CM-069','CM-072','CM-073','CM-074','CM-075','CM-076','CM-079',...Array.from({length:8},(_,i)=>`CM-${String(i+25).padStart(3,'0')}`),...Array.from({length:11},(_,i)=>`CM-${String(i+13).padStart(3,'0')}`)].sort());
+ assert.deepEqual(definitions.filter(d=>d.id.startsWith('CM-')&&d.live).map(d=>d.id),[...ids,'CM-038','CM-039','CM-044','CM-045','CM-106','CM-078','CM-092','CM-046','CM-049','CM-126','CM-035','CM-036','CM-057','CM-059','CM-061','CM-062','CM-063','CM-066','CM-067','CM-068','CM-107','CM-108','CM-109','CM-081','CM-082','CM-084','CM-085','CM-101','CM-104','CM-105','CM-132','CM-113','CM-114','CM-117','CM-118','CM-120','CM-122','CM-124','CM-128','CM-037','CM-040','CM-042','CM-051','CM-052','CM-111','CM-125','CM-131','CM-097','CM-098','CM-099','CM-100','CM-102','CM-103','CM-077','CM-080','CM-087','CM-088','CM-089','CM-090','CM-091','CM-005','CM-006','CM-034','CM-041','CM-047','CM-053','CM-054','CM-055','CM-056','CM-007','CM-069','CM-072','CM-073','CM-074','CM-075','CM-076','CM-079',...Array.from({length:8},(_,i)=>`CM-${String(i+25).padStart(3,'0')}`),...Array.from({length:11},(_,i)=>`CM-${String(i+13).padStart(3,'0')}`)].sort());
 });
 test('Player Career creation qualifies; captain, team, and unspecified careers do not',()=>{
  for(const type of ['team',undefined])assert.deepEqual(syncCareerChallenges(storage(),career({careerType:type,xp:1900})).unlocked,[]);
@@ -201,4 +201,56 @@ test('Superstars needs five different improved teammates in one save, not five a
  syncCareerChallenges(s,c);assert.equal(readState(s).unlocked['CM-091'],undefined);
  c.captain.development.e=squadPlayer(Array(6).fill(70),[90,70,70,70,70,70]);assert.ok(syncCareerChallenges(s,c).unlocked.includes('CM-091'));
  assert.deepEqual(syncCareerChallenges(s,c).unlocked,[]);
+});
+const recognition=(extra={})=>({status:'awarded',season:1,round:0,captainId:'captain',nominees:[{playerId:'tbfc:1',name:'Sean'}],award:{recipientId:'tbfc:1',before:9,after:10,adjustment:1},...extra});
+test('recognition awards use saved recipient, match report, and Vibe snapshot',()=>{
+ const c=captain([]),s=storage();c.season=1;c.captain.recognition=[recognition()];c.reports=[report({played:['Sean'],score:[0,1]})];
+ const got=syncCareerChallenges(s,c).unlocked;
+ for(const id of ['CM-097','CM-098','CM-099','CM-100','CM-102','CM-103'])assert.ok(got.includes(id),id);
+ assert.deepEqual(syncCareerChallenges(s,c).unlocked,[]);
+});
+test('pending, skipped, and self-recognition do not earn recognition challenges',()=>{
+ for(const entry of [recognition({status:'pending'}),recognition({status:'skipped'}),recognition({award:{recipientId:'captain',before:9,after:10,adjustment:1}})]){
+  const c=captain([]);c.captain.recognition=[entry];assert.deepEqual(syncCareerChallenges(storage(),c).unlocked,['CM-047']);
+ }
+});
+test('recognition needs original report for stats and defeat; assists exclude no-contribution award',()=>{
+ const c=captain([]);c.season=2;c.captain.recognition=[recognition()];
+ let got=syncCareerChallenges(storage(),c).unlocked;assert.equal(got.includes('CM-098'),false);assert.equal(got.includes('CM-100'),false);
+ c.history=[{season:1,reports:[report({played:['Sean'],score:[1,1],pens:[2,3],goals:[{club:0,player:'Felipe',assist:'Sean'}]})]}];
+ got=syncCareerChallenges(storage(),c).unlocked;assert.equal(got.includes('CM-098'),false);assert.ok(got.includes('CM-100'));
+ c.history[0].reports[0].pens=[3,2];assert.equal(syncCareerChallenges(storage(),c).unlocked.includes('CM-100'),false);
+});
+test('recognition Vibe challenges require historical thresholds, not current Vibe or old scale',()=>{
+ for(const [before,after,adjustment,frustrated,promoted] of [[7,8,1,true,false],[12,13,1,false,true],[15,15,0,false,false],[70,80,10,false,false],[9,10,0,true,false]]){
+  const c=captain([]);c.captain.recognition=[recognition({award:{recipientId:'tbfc:1',before,after,adjustment}})];
+  const got=syncCareerChallenges(storage(),c).unlocked;assert.equal(got.includes('CM-102'),frustrated);assert.equal(got.includes('CM-103'),promoted);
+ }
+});
+test('live career match awards require correct mode, participant, and nonsimulated goals',()=>{
+ const r=report({mode:'burner',simulated:false,score:[2,1],goals:[{club:0,player:'Felipe',minute:30}],events:[{kind:'substitution',club:0,incoming:'Felipe',minute:20}]});
+ for(const [type,expected] of [['player',['CM-037','CM-040','CM-042','CM-111']],['captain',['CM-051','CM-125','CM-131','CM-111']]]){
+  const c=career({careerType:type,reports:[r]});const got=syncCareerChallenges(storage(),c).unlocked;
+  for(const id of expected)assert.ok(got.includes(id),id);
+ }
+ for(const changes of [{mode:'team'},{simulated:true},{played:[]}]){
+  const got=syncCareerChallenges(storage(),career({reports:[{...r,...changes}]})).unlocked;
+  assert.equal(got.includes('CM-037'),false);assert.equal(got.includes('CM-040'),false);
+ }
+ const got=syncCareerChallenges(storage(),career({reports:[{...r,goals:[{...r.goals[0],simulated:true}]}]})).unlocked;
+ assert.equal(got.includes('CM-040'),false);
+});
+test('substitute scoring requires a later goal and own-team incoming substitution',()=>{
+ for(const [minute,club,qualifies] of [[20,0,false],[19,0,false],[21,0,true],[21,1,false]]){
+  const c=career({reports:[report({goals:[{club:0,player:'Felipe',minute}],events:[{kind:'substitution',club,incoming:'Felipe',minute:20}]})]});
+  assert.equal(syncCareerChallenges(storage(),c).unlocked.includes('CM-042'),qualifies);
+ }
+});
+test('simulated captain wins include shootouts but do not grant live awards; playoffs are not league wins',()=>{
+ const c=captain([]);c.reports=Array.from({length:6},()=>report());
+ c.reports.push(report({mode:'sim',simulated:true,score:[1,1],pens:[4,3]}));
+ const got=syncCareerChallenges(storage(),c).unlocked;
+ assert.ok(got.includes('CM-052'));assert.equal(got.includes('CM-051'),false);assert.equal(got.includes('CM-111'),false);
+ c.reports[6].score=[2,1];assert.equal(syncCareerChallenges(storage(),c).unlocked.includes('CM-111'),false);
+ c.history=[{season:1,reports:[report({score:[1,0]})]}];assert.ok(syncCareerChallenges(storage(),c).unlocked.includes('CM-111'));
 });
