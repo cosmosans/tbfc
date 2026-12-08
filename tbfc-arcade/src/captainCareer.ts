@@ -13,6 +13,8 @@ export type CaptainState = {
   version: 1;
   training?: TrainingState;
   vibes?: Record<string, VibeState>;
+  vibeTrackingFrom?: {season:number;round:number};
+  recognition?: import("./captainRecognition.ts").Recognition[];
   inbox?: CaptainInbox;
   development?: Record<string, SquadPlayerDevelopment>;
   lineupDraft?: CaptainLineupDraft;

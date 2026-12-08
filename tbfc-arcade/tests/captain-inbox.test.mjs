@@ -4,10 +4,12 @@ import {createCareer} from '../src/careerSeason.ts';
 import {bios} from '../src/lineupRoles.ts';
 import {syncCaptainInbox,respondToInbox,settleCaptainInbox,inboxCommitments,inboxUnread,markCaptainMessagesRead} from '../src/captainInbox.ts';
 import {captainInboxView} from '../src/captainInboxView.ts';
+import {initializeVibes} from '../src/captainVibe.ts';
 const create=()=>createCareer('Pam','beginnerLeague',42,Object.keys(bios),new Set(['Meghan','Pam','Jan','Mandy','Nadia']),6,true,'captain');
 function request() {
  const c=create(); c.round=2;c.reports=[{played:['Pam']},{played:['Pam']}];
  c.week.events=[{name:'Jan',day:-1,answer:'Yes',message:"I'm in!"}];syncCaptainInbox(c);
+ initializeVibes(c);
  return {c,item:c.captain.inbox.items.find(i=>i.kind==='opportunity')};
 }
 test('catch-up shows only revealed events, never the captain, and reloads are idempotent',()=>{
@@ -45,6 +47,7 @@ test('a promise is not a reward and resolves once from actual participation in l
  assert.equal(respondToInbox(c,item.id,'accept'),false);
  const report={played:['Jan'],simulated,squadGrowth:{}};
  settleCaptainInbox(c,report);assert.equal(item.outcome,'fulfilled');assert.equal(inboxCommitments(c).length,0);
+ assert.equal(c.captain.vibes[item.playerId].score,12);
  const snapshot=JSON.stringify(c);settleCaptainInbox(c,report);assert.equal(JSON.stringify(c),snapshot);
  assert.equal(c.captain.leadershipXp,xp);
  }
@@ -55,17 +58,19 @@ test('unavailable players excuse promises; an available unplayed player gets a f
  if(unavailable)c.week.events.push({name:'Jan',day:5,answer:'No',message:'Unavailable'});
  settleCaptainInbox(c,{played:[],squadGrowth:{}});
  assert.equal(item.outcome,unavailable?'excused':'unfulfilled');assert.equal(item.read,false);
+ assert.equal(c.captain.vibes[item.playerId].score,unavailable?11:9);
  }
 });
 test('unanswered requests expire and cannot be accepted after the fixture',()=>{
  const {c,item}=request();settleCaptainInbox(c,{played:[],squadGrowth:{}});
  assert.equal(item.outcome,'expired');assert.equal(respondToInbox(c,item.id,'accept'),false);
+ assert.equal(c.captain.vibes[item.playerId].score,10);
 });
 test('recognition comes only from earned notches, excludes the captain, and cannot award XP or duplicate',()=>{
  const c=create();const changes={Passing:{before:60,after:61,earned:2}};
  const report={played:['Jan','Pam'],squadGrowth:{Jan:{changes},Pam:{changes},Meghan:{changes:{Passing:{before:60,after:60,earned:0}}}}};
  settleCaptainInbox(c,report);const item=c.captain.inbox.items[0];
- assert.equal(c.captain.inbox.items.length,1);assert.match(item.text,/passing \+2 notches \(now 61\)/);
+ assert.equal(c.captain.inbox.items.length,1);assert.match(item.text,/\+2 Passing/);
  assert.equal(respondToInbox(c,item.id,'encourage'),true);
  assert.equal(respondToInbox(c,item.id,'encourage'),false);assert.equal(c.captain.leadershipXp,0);
  settleCaptainInbox(c,report);assert.equal(c.captain.inbox.items.length,1);
@@ -84,4 +89,17 @@ test('normal career persistence retains replies and commitments without replayin
  assert.equal(restored.captain.inbox.items.find(i=>i.id===item.id).reply,item.reply);
  const count=restored.captain.inbox.items.length;
  syncCaptainInbox(restored);assert.equal(restored.captain.inbox.items.length,count);
+});
+
+test('private chat roster always lists fifteen teammates in jersey order, unchanged by reading',()=>{
+ const {c,item}=request();
+ const ids=html=>[...html.matchAll(/data-action="inbox-player-(\d+)"/g)].map(m=>Number(m[1]));
+ const before=ids(captainInboxView(c,item.playerId,()=>''));
+ assert.equal(before.length,15);
+ assert.ok(!before.includes(bios.Pam[0]));
+ assert.deepEqual(before,[...before].sort((a,b)=>a-b));
+ markCaptainMessagesRead(c,item.playerId);
+ assert.deepEqual(ids(captainInboxView(c,item.playerId,()=>'')),before);
+ c.captain.inbox.items=[];
+ assert.deepEqual(ids(captainInboxView(c,item.playerId,()=>'')),before);
 });

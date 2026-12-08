@@ -1011,7 +1011,8 @@ button {
   display: block;
   margin-top: -5px;
 }
-#career .cr-dashboard .cr-training {
+#career .cr-dashboard .cr-training,
+#career .cc-captain-record .cr-training {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 10px 0 0;
 }
@@ -1519,7 +1520,7 @@ body:has(> .career-backdrop) #career nav {
 #career section.cr-panel {
   max-width: none;
   margin-bottom: 0.8vw;
-  padding: 1vw;
+  padding: 0.5vw;
   border-width: 0.1vw;
   background: rgb(7 8 7 / 83%);
 }
@@ -1585,7 +1586,8 @@ body:has(> .career-backdrop) #career nav {
 #career .cr-dev-profile h3 {
   font-size: 1.7vw;
 }
-#career .cr-dashboard .cr-training {
+#career .cr-dashboard .cr-training,
+#career .cc-captain-record .cr-training {
   margin-top: 0.5vw;
   gap: 0.35vw;
 }

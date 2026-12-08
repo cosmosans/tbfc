@@ -4,7 +4,6 @@ import nameTemplate from "./templates/captain-training/name.html?raw";
 import participantTemplate from "./templates/captain-training/participant.html?raw";
 import currentNotchTemplate from "./templates/captain-training/current-notch.html?raw";
 import bookingTemplate from "./templates/captain-training/booking.html?raw";
-import actionsTemplate from "./templates/captain-training/actions.html?raw";
 import buttonTemplate from "./templates/captain-training/button.html?raw";
 import status_detailTemplate from "./templates/captain-training/status-detail.html?raw";
 import resultTemplate from "./templates/captain-training/result.html?raw";
@@ -23,7 +22,7 @@ import {
   type PracticeOpportunity,
   type PracticeSession,
 } from "./captainTraining.ts";
-import { vibeMarkup } from "./captainVibe.ts";
+import { vibeMarkup, vibeConfig } from "./captainVibe.ts";
 const esc = (s: string) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 const num = (n: number) => Number(n.toFixed(2));
@@ -45,8 +44,6 @@ function trainingButton(
 }
 const detail = (kind: string, text: string) =>
   render(status_detailTemplate, { kind: esc(kind), text: esc(text) });
-const actionGroup = (className: string, buttons: string) =>
-  render(actionsTemplate, { className, buttons });
 
 export function trainingResultView(
   c: Career,
@@ -140,32 +137,35 @@ export function trainingCard(
   ) =>
     trainingButton(kind, `training-${kind}-${o.id}`, label, disabled, pressed);
 
+  const hasPromises = Boolean(o.requestId && !s?.completed && !locked);
   const booking = completed
     ? ""
     : render(bookingTemplate, {
         benefit: "1–2",
-        lead: button("lead", "Lead Drill", locked || full, s?.mode === "lead"),
+        lead: button("lead", "Lead Drill", locked || full, s?.status === "scheduled" && s.mode === "lead"),
+        personal: hasPromises
+          ? button(
+              "personal",
+              "Promise to Lead",
+              false,
+              o.commitment?.kind === "personal",
+            )
+          : "",
         delegate: button(
           "delegate",
           "Delegate",
-          locked || full || o.commitment?.kind === "personal",
-          s?.mode === "delegate",
+          locked || full,
+          s?.status === "scheduled" && s.mode === "delegate",
         ),
-        cancel: s && !locked ? button("cancel", "Cancel session") : "",
+        arrange: hasPromises
+          ? button(
+              "arrange",
+              "Promise to Arrange",
+              false,
+              o.commitment?.kind === "arrange",
+            )
+          : "",
       });
-  const promises =
-    o.requestId && !s?.completed && !locked
-      ? actionGroup(
-          "cc-training-promise-actions",
-          [
-            button("arrange", "Promise to arrange practice"),
-            button("personal", "Promise to lead personally"),
-            o.commitment?.kind === "personal"
-              ? button("renegotiate", "Arrange practice instead")
-              : "",
-          ].join(""),
-        )
-      : "";
 
   return render(cardTemplate, {
     id: esc(o.id),
@@ -175,13 +175,13 @@ export function trainingCard(
         render(nameTemplate, {
           portrait: face(p.name),
           name: esc(p.name),
-          vibe: vibeMarkup(c.captain?.vibes?.[p.development.rosterId]),
+          vibe: vibeMarkup(c.captain?.vibes?.[p.development.rosterId], {preview: !completed && o.requestId && p.development.rosterId === o.playerId && s?.status === "scheduled" ? (s.mode === "lead" ? vibeConfig.adjustments["personal-training"] : vibeConfig.adjustments["delegated-training"]) : 0, from: completed ? c.captain?.vibes?.[p.development.rosterId]?.events.find(e => e.id === `${o.id}:completed`)?.before : undefined}),
         }),
       )
       .join(""),
     source: esc(o.source),
     drill: esc(o.drill),
-    reason: esc(o.reason),
+    reason: esc(o.reason) + (o.requestId && !completed ? '<span class="cc-vibe-request-note">Unanswered request: −1 Vibe at week’s end. Broken promise: −2, including the unanswered-request penalty.</span>' : ""),
     participants: participants
       .map((p) =>
         render(participantTemplate, {
@@ -211,7 +211,6 @@ export function trainingCard(
       : "",
     results: s?.result ? trainingResultView(c, o, s) : "",
     booking,
-    promises,
   });
 }
 export function trainingView(
@@ -245,7 +244,7 @@ export function trainingHistoryView(c: Career, id: string) {
 export function trainingSummary(c: Career) {
   const w = currentTraining(c);
   if (!w) return "";
-  return `<button data-action="tab1" class="cc-training-summary">Team Practice · ${3 - allocatedSessions(w)} sessions available${dueTraining(c).length ? ` · ${dueTraining(c).length} ready to practice` : ""}</button>`;
+  return `<button data-action="tab3" class="cc-training-summary">Team Practice · ${3 - allocatedSessions(w)} sessions available${dueTraining(c).length ? ` · ${dueTraining(c).length} ready to practice` : ""}</button>`;
 }
 
 export function trainingNotches(

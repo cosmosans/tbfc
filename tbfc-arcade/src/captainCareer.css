@@ -550,10 +550,14 @@
 .cc-growth-attribute {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 0.3rem;
   margin: 0.6rem 0;
   font-family: inherit;
 }
+
+.cc-growth-attribute .cr-next-development {
+  margin-top: 5px;
+}
+
 .cc-growth-attribute .cr-next-development {
   grid-column: 1/-1;
 }
@@ -708,8 +712,19 @@
   object-fit: contain;
   image-rendering: pixelated;
 }
-.cc-inbox-people small {
-  margin-left: auto;
+#career .cc-inbox .cc-inbox-people small {
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  background: var(--burner-orange);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1vw;
+  padding: 0.5vw;
 }
 .cc-private-message {
   border-top: 1px solid #695344;
@@ -720,8 +735,16 @@
   margin-top: 0;
 }
 
-#career .cc-private-message .cc-training-benefit {
+#career .cc-training-choice-grid .cc-private-message .cr-actions {
+  flex-direction: row;
+}
+
+#career .cc-training-benefit {
   margin-top: -20px;
+}
+
+#career .cc-private-message .cc-training-choice-side .cr-actions {
+  flex-direction: row !important;
 }
 
 .cc-private-message p {
@@ -916,4 +939,445 @@
 }
 .cc-vibe-4 {
   color: #54b780;
+}
+
+.cc-vibe-meter {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+  max-width: 100%;
+  font-family: Oxanium, system-ui;
+}
+.cc-vibe-notches {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+}
+.cc-vibe-notches i {
+  height: 9px;
+  background: #333;
+}
+
+.cc-vibe-notches .is-filled {
+  background: currentColor;
+}
+.cc-vibe-notches .is-preview {
+  outline: 1px solid currentColor;
+  outline-offset: -1px;
+}
+.cc-vibe-notches .is-changing {
+  animation: cc-vibe-change 0.7s ease-out;
+}
+.cc-vibe-expanded {
+  width: 100%;
+}
+.cc-vibe-expanded .cc-vibe-notches i {
+  height: 14px;
+}
+@keyframes cc-vibe-change {
+  from {
+    opacity: 0.2;
+    transform: scaleY(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-vibe-notches .is-changing {
+    animation: none;
+  }
+}
+
+#career .cc-recognition-dialog {
+  width: 94vw;
+  max-width: 1600px;
+  height: 90dvh;
+  max-height: 90dvh;
+  padding: clamp(12px, 2vw, 28px);
+  background: #100d0a;
+  color: #fff1db;
+  border: 2px solid var(--burner-orange);
+}
+#career .cc-recognition-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cc-recognition-dialog::backdrop {
+  background: #000b;
+}
+.cc-recognition-dialog article {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.cc-recognition-dialog header {
+  text-align: center;
+}
+.cc-recognition-dialog header p {
+  margin: 6px;
+}
+.cc-recognition-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+#career .cc-recognition-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #191510;
+  border: 3px solid #59483e;
+  white-space: normal;
+  font:
+    clamp(13px, 1.1vw, 20px)/1.4 Oxanium,
+    system-ui;
+}
+#career .cc-recognition-card[aria-pressed="true"],
+#career .cc-recognition-card:hover,
+#career .cc-recognition-card:focus-visible {
+  border-color: var(--burner-orange);
+  background: #3c2317;
+}
+#career .cc-recognition-card strong {
+  font:
+    clamp(24px, 2.5vw, 42px)/1 Upheaval,
+    monospace;
+}
+.cc-recognition-art .cr-face {
+  width: clamp(70px, 9vw, 150px);
+  height: clamp(70px, 9vw, 150px);
+}
+.cc-recognition-card.is-dim {
+  opacity: 0.35;
+}
+.cc-recognition-preview,
+.cc-recognition-result {
+  padding: 16px;
+  background: #251c14;
+}
+.cc-recognition-result {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.cc-recognition-dialog footer {
+  flex: none;
+  flex-wrap: wrap;
+}
+.cc-recognition-particle {
+  position: absolute;
+  left: calc(var(--i) * 8% + 4%);
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: #ffc65b;
+  animation: cc-recognition-burst 0.8s ease-out both;
+  animation-delay: calc(var(--i) * 0.015s);
+  pointer-events: none;
+}
+@keyframes cc-recognition-burst {
+  from {
+    transform: translateY(30px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-90px) rotate(120deg);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-recognition-particle {
+    display: none;
+  }
+}
+.cc-vibe-history p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid #49342d;
+  padding: 10px 0;
+}
+.cc-vibe-history p strong {
+  margin-left: auto;
+}
+.cc-training-vibe .cc-vibe-meter {
+  width: 100%;
+}
+.cc-growth-player > .cc-vibe-meter {
+  width: 100%;
+}
+#career .cc-recognition-dialog {
+  font:
+    clamp(14px, 1.15vw, 20px)/1.4 Oxanium,
+    system-ui;
+}
+#career .cc-recognition-dialog h1 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 48px);
+}
+#career .cc-recognition-art .cr-face {
+  width: clamp(70px, 9vw, 150px);
+  height: clamp(70px, 9vw, 150px);
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+#career .cc-recognition-card {
+  justify-content: flex-start;
+}
+#career .cc-recognition-card .cc-vibe-meter {
+  margin-top: auto;
+}
+#career .cc-recognition-card.is-winner {
+  opacity: 1;
+}
+#career .cc-training-identity {
+  flex-wrap: wrap;
+}
+#career .cc-training-vibe {
+  flex-basis: 100%;
+}
+.cc-vibe-request-note {
+  display: block;
+  margin-top: 8px;
+}
+#career .cc-recognition-dialog footer,
+#career .cc-recognition-dialog footer button {
+  font:
+    clamp(12px, 1vw, 18px)/1.3 Oxanium,
+    system-ui;
+}
+#career .cc-recognition-dialog footer [data-recognition="award"] {
+  padding: 12px 18px;
+  border: 2px solid #f3a270;
+  background: #a44220;
+}
+#career .cc-recognition-dialog footer [data-recognition="award"]:disabled {
+  opacity: 0.45;
+}
+
+/* Squad Growth: one tall graph beside all fifteen Burners. */
+#career .cc-growth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+#career .cc-growth-layout > .cr-panel {
+  min-width: 0;
+  margin: 0;
+}
+#career .cc-growth-graph-panel {
+  display: flex;
+  flex-direction: column;
+}
+#career .cc-growth-graph-panel .cc-growth-chart {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+#career .cc-growth-graph-panel svg {
+  max-height: none;
+  flex: 1;
+  min-height: 400px;
+}
+#career .cc-growth-cards-panel {
+  padding: 10px;
+}
+#career .cc-growth-cards-panel .cc-growth-roster {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5vw;
+}
+#career .cc-growth-cards-panel .cc-growth-player {
+  padding: 8px;
+  font-size: clamp(9px, 0.65vw, 15px);
+}
+#career .cc-growth-cards-panel .cr-dev-table-player {
+  margin-bottom: 8px;
+  gap: 4px;
+}
+#career .cc-growth-cards-panel .cr-face {
+  width: 28px;
+  height: 28px;
+}
+#career .cc-growth-cards-panel .cc-vibe-meter {
+  min-width: 0;
+  font-size: clamp(9px, 0.65vw, 15px);
+}
+#career .cc-growth-cards-panel .cc-vibe {
+  flex-wrap: wrap;
+}
+#career .cc-growth-cards-panel .cc-growth-attribute {
+  margin: 8px 0;
+}
+@media (max-width: 1100px) {
+  #career .cc-growth-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Fixed teammate list; private conversations own the scrolling. */
+#career.cc-messages-open .cr-hub-content {
+  overflow: hidden;
+  display: flex;
+}
+#career.cc-messages-open .cc-inbox {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  align-items: stretch;
+}
+#career.cc-messages-open .cc-inbox-people {
+  position: static;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto repeat(15, minmax(0, 1fr));
+  gap: 3px;
+  padding: clamp(6px, 0.6vw, 18px);
+  container-type: size;
+}
+#career.cc-messages-open .cc-inbox-people h2 {
+  margin: 0 0 4px;
+  font-size: clamp(14px, 3cqh, 28px);
+}
+#career.cc-messages-open .cc-inbox-people button {
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 8px;
+  gap: 8px;
+  font-size: clamp(10px, 2.3cqh, 24px);
+  line-height: 1;
+  white-space: nowrap;
+}
+#career.cc-messages-open .cc-inbox-people .cr-face {
+  width: clamp(14px, 4cqh, 42px);
+  height: clamp(14px, 4cqh, 42px);
+  flex-shrink: 0;
+}
+#career.cc-messages-open .cc-inbox-thread {
+  min-height: 0;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+#career .cc-inbox-people button > span:not(.cr-face) {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+#career .cc-growth-controls .cc-growth-trigger {
+  flex: 0 0 auto;
+  padding: 4px;
+  background: transparent;
+  border: 0;
+}
+
+/* The graph fits the remaining hub viewport, independently of roster height. */
+#career.cc-squad-growth-open .cr-hub-content {
+  container-type: size;
+}
+#career.cc-squad-growth-open .cc-growth-layout {
+  align-items: start;
+}
+#career.cc-squad-growth-open .cc-growth-graph-panel {
+  position: sticky;
+  top: 0;
+  height: calc(73vh - 23px);
+  min-height: 0;
+  box-sizing: border-box;
+  padding: clamp(10px, 1vw, 24px);
+}
+#career.cc-squad-growth-open .cc-growth-graph-panel h2 {
+  flex: none;
+  margin: 0 0 clamp(8px, 1cqh, 20px);
+}
+#career.cc-squad-growth-open .cc-growth-graph-panel .cc-growth-controls {
+  flex: none;
+}
+#career.cc-squad-growth-open .cc-growth-graph-panel .cc-growth-chart {
+  min-height: 0;
+  flex: 1 1 0;
+}
+#career.cc-squad-growth-open .cc-growth-graph-panel svg {
+  flex: 1 1 0;
+  height: 0;
+  min-height: 0;
+  max-height: none;
+  width: 100%;
+}
+#career.cc-squad-growth-open .cc-growth-graph-panel .cc-growth-chart > p {
+  flex: none;
+  margin: 8px 0;
+  font-size: clamp(12px, 0.85vw, 24px);
+}
+#career.cc-squad-growth-open .cc-growth-graph-panel .cc-chart-values {
+  flex: none;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  min-width: 0;
+}
+#career.cc-squad-growth-open .cc-growth-graph-panel .cc-chart-values > span {
+  flex: none;
+}
+@media (max-width: 1100px) {
+  #career.cc-squad-growth-open .cc-growth-graph-panel {
+    position: static;
+  }
+}
+
+/* Keep the teammate identity and Vibe state together in the card header. */
+#career .cc-growth-cards-panel .cc-growth-player {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  column-gap: 6px;
+}
+#career .cc-growth-cards-panel .cc-growth-player > .cr-dev-table-player {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  margin: 0;
+}
+#career .cc-growth-cards-panel .cc-growth-player > .cc-vibe-meter {
+  display: contents;
+}
+#career .cc-growth-cards-panel .cc-growth-player .cc-vibe {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  flex-wrap: nowrap;
+  font-size: clamp(9px, 0.5vw, 12px);
+  gap: 4px;
+}
+#career .cc-growth-cards-panel .cc-growth-player .cc-vibe-icon {
+  width: 18px;
+  height: 18px;
+}
+#career .cc-growth-cards-panel .cc-growth-player .cc-vibe-notches {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+#career .cc-growth-cards-panel .cc-growth-player > .cc-growth-attribute,
+#career .cc-growth-cards-panel .cc-growth-player > small {
+  grid-column: 1 / -1;
 }

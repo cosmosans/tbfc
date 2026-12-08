@@ -23,8 +23,18 @@ test('three completions permanently consume capacity, another week resets alloca
  const c=create(),w=select(c);for(const s of w.sessions)assert.equal(simulateTraining(c,s.opportunityId),true);assert.equal(queueTraining(c,w.opportunities[4].id,'delegate'),false);
  c.round++;c.reports.push({});syncTraining(c);assert.equal(allocatedSessions(currentTraining(c)),0);assert.equal(currentTraining(c).opportunities.length,5);assert.equal(simulateTraining(c,w.sessions[0].opportunityId),false);
 });
-test('personal promises require renegotiation before delegation; completion fulfills request',()=>{
- const c=create(),w=currentTraining(c),o=w.opportunities[0];assert.equal(trainingPromise(c,o.id,'personal'),true);assert.equal(queueTraining(c,o.id,'delegate'),false);assert.equal(trainingPromise(c,o.id,'renegotiate'),true);select(c);simulateTraining(c,o.id);assert.equal(o.commitment.status,'fulfilled');assert.equal(c.captain.inbox.items.find(i=>i.id===o.requestId).outcome,'fulfilled');
+test('booking and promise replace each other without losing a later promise',()=>{
+ const c=create(),w=currentTraining(c),o=w.opportunities[0];
+ assert.equal(trainingPromise(c,o.id,'personal'),true);
+ assert.equal(queueTraining(c,o.id,'lead'),true);
+ assert.equal(o.commitment,undefined);
+ assert.equal(w.sessions.find(s=>s.opportunityId===o.id).status,'scheduled');
+ assert.equal(trainingPromise(c,o.id,'arrange'),true);
+ assert.equal(o.commitment.kind,'arrange');
+ assert.equal(w.sessions.find(s=>s.opportunityId===o.id).status,'canceled');
+ assert.equal(queueTraining(c,o.id,'delegate'),true);
+ assert.equal(o.commitment,undefined);
+ assert.equal(w.sessions.find(s=>s.opportunityId===o.id).mode,'delegate');
 });
 test('weekly selections survive waiting and legacy dates do not gate practice',()=>{
  const c=create(),w=currentTraining(c),o=w.opportunities[0];
@@ -35,14 +45,14 @@ test('weekly selections survive waiting and legacy dates do not gate practice',(
  advanceCaptainDay(c);advanceCaptainDay(c);
  assert.equal(allocatedSessions(w),3);
  assert.equal(w.sessions[0].status,'scheduled');
- assert.equal(o.commitment.status,'scheduled');
+ assert.equal(o.commitment,undefined);
  assert.equal(c.captain.leadershipXp,0);
  assert.equal(startTraining(c),true);
  assert.equal(simulateTraining(c,o.id),true);
  assert.equal(w.sessions[0].result.day,c.day);
 });
 test('generic unselected opportunities expire without Vibe loss; requests carry forward once',()=>{
- const c=create(),w=currentTraining(c),request=w.opportunities[0];expireTrainingWeek(c);assert.ok(w.opportunities[1].expired);c.round++;c.reports.push({});syncTraining(c);assert.ok(currentTraining(c).opportunities.some(o=>o.requestId===request.requestId));assert.equal(c.captain.inbox.items.filter(i=>i.id===request.requestId).length,1);assert.ok(Object.values(c.captain.vibes).every(v=>v.score===70));
+ const c=create(),w=currentTraining(c),request=w.opportunities[0];expireTrainingWeek(c);assert.ok(w.opportunities[1].expired);c.round++;c.reports.push({});syncTraining(c);assert.ok(currentTraining(c).opportunities.some(o=>o.requestId===request.requestId));assert.equal(c.captain.inbox.items.filter(i=>i.id===request.requestId).length,1);assert.equal(c.captain.vibes[request.playerId].score,10);assert.ok(Object.values(c.captain.vibes).every(v=>v.score>=10&&v.score<=11));
 });
 test('99 cap earns no fake growth or XP, global profiles are untouched',()=>{
  const c=create(),w=select(c),o=w.opportunities[0];c.captain.development[o.playerId].attributes[o.attribute]=99;assert.equal(simulateTraining(c,o.id),true);assert.equal(w.sessions[0].earned,0);assert.equal(w.sessions[0].result.xp,0);assert.equal(c.captain.development[o.playerId].attributes[o.attribute],99);
@@ -69,7 +79,7 @@ test('abandonment preserves completed rewards but discards unfinished work and l
  assert.equal(abandonTraining(c),true);
  assert.deepEqual(w.sessions[0].result,result);assert.equal(c.captain.leadershipXp,xp);assert.equal(JSON.stringify(c.captain.development),development);
  assert.equal(s.status,'scheduled');assert.equal(s.metrics,undefined);assert.equal(s.attemptOpen,undefined);
- assert.equal(unfinished.commitment.status,'scheduled');assert.equal(s.result,undefined);
+ assert.equal(unfinished.commitment,undefined);assert.equal(s.result,undefined);
  assert.equal(finishTrainingSession(c,unfinished.id),false);assert.equal(abandonTraining(c),false);
  assert.equal(startTraining(c),true);assert.equal(beginTrainingSession(c,unfinished.id),true);assert.equal(s.metrics.attempts,0);
  assert.equal(finishTrainingSession(c,first.id),false);
@@ -83,5 +93,5 @@ test('failed drill earns no notches, XP, or fulfilled promise',()=>{
  w.sessions[0].metrics={attempts:8,deliveries:0,shots:8,onTarget:0,goals:0};
  assert.equal(finishTrainingSession(c,o.id),true);
  assert.equal(w.sessions[0].result.tier,'Failed');assert.equal(w.sessions[0].earned,0);
- assert.equal(c.captain.leadershipXp,0);assert.notEqual(o.commitment.status,'fulfilled');
+ assert.equal(c.captain.leadershipXp,0);assert.equal(o.commitment,undefined);
 });

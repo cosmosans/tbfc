@@ -13,7 +13,7 @@ export type TrainingResult = { tuning?: {training:typeof trainingConfig;developm
 export type TrainingCommitment = { kind:'personal'|'arrange'; status:'pending'|'scheduled'|'fulfilled'|'renegotiated'|'unfulfilled'; history:{day:number;status:string}[] };
 export type PracticeOpportunity = { id:string; playerId:string; name:string; participants:string[]; attribute:Attribute; drillId?:DrillId; drill:string; chapter:number; event:string; source:'Player Request'|'Performance Insight'|'Growth Opportunity'|'Partnership Opportunity'|'Collective Opportunity'; reason:string; evidence:string[]; requestId?:string; commitment?:TrainingCommitment; deferred?:boolean; expired?:boolean };
 export type PracticeSession = { opportunityId:string; mode:TrainingMode; day:number; status:'scheduled'|'inProgress'|'completed'|'missed'|'canceled'; completed?:boolean; earned?:number; result?:TrainingResult; metrics?:TrainingMetrics; attemptOpen?:boolean; attemptDelivered?:boolean; attemptShot?:boolean; log:{day:number;event:string}[] };
-export type TrainingWeek = { key:string; season:number; round:number; opportunities:PracticeOpportunity[]; sessions:PracticeSession[]; started:boolean };
+export type TrainingWeek = { vibeSettled?:boolean; key:string; season:number; round:number; opportunities:PracticeOpportunity[]; sessions:PracticeSession[]; started:boolean };
 export type TrainingState = { version:2; weeks:TrainingWeek[] };
 export const trainingKey=(c:Career)=>`${c.season}:${c.round}`;
 export const currentTraining=(c:Career)=>c.captain?.training?.weeks.find(w=>w.key===trainingKey(c));
@@ -103,13 +103,15 @@ export function queueTraining(c:Career,id:string,mode:TrainingMode) {
   if(!w||!o||!isOpen(c)||o.expired||o.participants.some(id=>!trainingEligible(c,id)))return false;
   const old=w.sessions.find(s=>s.opportunityId===id);
   if(old?.status==='inProgress'||old?.completed)return false;
-  if(o.commitment?.kind==='personal'&&mode==='delegate')return false;
   if((!old||!active(old))&&allocatedSessions(w)>=trainingConfig.capacity)return false;
   const s:PracticeSession=old??{opportunityId:id,mode,day:c.day,status:'scheduled',log:[]};
   if(old&&['missed','canceled'].includes(old.status)){delete s.metrics;delete s.result;delete s.attemptOpen;delete s.attemptDelivered;delete s.attemptShot;}
   s.mode=mode;s.day=c.day;s.status='scheduled';s.log.push({day:c.day,event:'scheduled'});
   if(!old)w.sessions.push(s);
-  if(o.commitment){o.commitment.status='scheduled';o.commitment.history.push({day:c.day,status:'scheduled'});}
+  // A direct booking replaces any promise made for this request.
+  delete o.commitment;
+  const msg=c.captain?.inbox?.items.find(i=>i.id===o.requestId);
+  if(msg)delete msg.reply;
   o.deferred=false;return true;
 }
 export function cancelTraining(c:Career,id:string) {
@@ -122,7 +124,8 @@ export function trainingPromise(c:Career,id:string,kind:'personal'|'arrange'|'re
   const w=currentTraining(c),o=w?.opportunities.find(o=>o.id===id),s=w?.sessions.find(s=>s.opportunityId===id);
   if(!o||!isOpen(c)||currentTraining(c)?.sessions.some(s=>s.opportunityId===id&&s.completed))return false;
   if(s?.status==='inProgress')return false;
-  if(kind==='personal'&&s?.mode==='delegate'&&s.status==='scheduled')return false;
+  // The promise is a future obligation, so it releases a scheduled booking.
+  if(s?.status==='scheduled'){s.status='canceled';s.log.push({day:c.day,event:'replaced-by-promise'});}
   o.commitment={kind:kind==='personal'?'personal':'arrange',status:kind==='renegotiate'?'renegotiated':'pending',history:[...(o.commitment?.history??[]),{day:c.day,status:kind}]};
   const msg=c.captain?.inbox?.items.find(i=>i.id===o.requestId);
   if(msg){msg.read=true;msg.reply=kind==='personal'?"I'll come practice with you this week.":"I'll arrange a practice session for you this week.";}
@@ -134,9 +137,11 @@ export function expireTrainingWeek(c:Career,w=currentTraining(c)) {
     const s=w.sessions.find(s=>s.opportunityId===o.id);
     if(s?.completed)continue;
     if(s&&active(s)){s.status='missed';s.log.push({day:c.day,event:'week-ended'});}
-    if(o.commitment&&['pending','scheduled'].includes(o.commitment.status)){o.commitment.status='unfulfilled';recordVibeEvent(c,o.playerId,`${o.id}:unfulfilled`,'unfulfilled-training');}
+    if(o.commitment&&['pending','scheduled'].includes(o.commitment.status))o.commitment.status='unfulfilled';
+    if(!w.vibeSettled && (o.requestId || o.commitment?.status==='unfulfilled') && !o.expired && w.season===c.season && w.round===c.round) recordVibeEvent(c,o.playerId,`unmet-request:${w.key}:${o.requestId}`,o.commitment?.status==='unfulfilled'?'broken-promise':'unmet-request');
     if(!o.requestId)o.expired=true;
   }
+  w.vibeSettled=true;
 }
 export function startTraining(c:Career) {
   const w=currentTraining(c);
@@ -212,7 +217,7 @@ export function finishTrainingSession(c:Career,id:string) {
     if(!change)continue;changes[pid]=change;
     for(const x of Object.values(change)){earned+=x.earned;xp+=x.earned+(x.after-x.before)*4;}
 
-    recordVibeEvent(c,pid,`${id}:completed`,s.mode==='lead'?'personal-training':'delegated-training');
+    if(o.requestId && pid===o.playerId) recordVibeEvent(c,pid,`${id}:completed`,s.mode==='lead'?'personal-training':'delegated-training');
   }
   if(earned>0)xp+=3;
   xp=Math.round(xp*100)/100;

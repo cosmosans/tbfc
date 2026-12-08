@@ -53,7 +53,10 @@ test('exit discards partial attempts, retains unresolved request, and survives r
  const memory=new Map();globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)};
  const c=make(),w=currentTraining(c),o=w.opportunities[0];trainingPromise(c,o.id,'personal');queueTraining(c,o.id,'lead');for(const x of w.opportunities.slice(1,3))queueTraining(c,x.id,'delegate');startTraining(c);saveSlot(0,c);const launch={slot:0,careerId:c.id,week:w.key};
  practiceEvent(launch,o.id,'begin');practiceEvent(launch,o.id,'delivery');assert.equal(abandonPractice(launch),true);
- const saved=loadSlot(0),session=currentTraining(saved).sessions[0];assert.equal(saved.captain.leadershipXp,0);assert.equal(session.metrics,undefined);assert.equal(session.result,undefined);assert.equal(readPractice(launch),null);assert.equal(currentTraining(saved).opportunities[0].commitment.status,'scheduled');
+ const saved=loadSlot(0),session=currentTraining(saved).sessions[0];assert.equal(saved.captain.leadershipXp,0);assert.equal(session.metrics,undefined);assert.equal(session.result,undefined);assert.equal(readPractice(launch),null);
+ // Direct booking replaces the promise, but abandoning practice must retain the opportunity.
+ const opportunity=currentTraining(saved).opportunities.find(x=>x.id===o.id);
+ assert.ok(opportunity);assert.equal(opportunity.expired,undefined);assert.equal(opportunity.commitment,undefined);
 });
 test('delegated seasons rotate through the catalog while respecting three completions per week',()=>{
  const c=make(),seen=new Set();

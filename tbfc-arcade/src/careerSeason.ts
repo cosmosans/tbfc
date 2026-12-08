@@ -1,3 +1,4 @@
+import { prepareRecognition } from "./captainRecognition.ts";
 import {careerStadium, type CareerStadium} from "./careerStadiums.ts";
 import { trainingMatchFollowups } from './captainTraining.ts';
 import { simulateSquadEvidence } from './captainSimulation.ts';
@@ -750,6 +751,7 @@ export function finishRound(c: Career, report: Report, ratings: number[]) {
   awardCaptainMatch(c, report);
   settleCaptainInbox(c, report);
   trainingMatchFollowups(c,report);
+  prepareRecognition(c, report);
   expireTrainingWeek(c);
   if (c.captain) delete report.experience;
   report.recapPending = true;

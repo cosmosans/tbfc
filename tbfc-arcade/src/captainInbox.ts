@@ -1,3 +1,4 @@
+import { recordVibeEvent } from "./captainVibe.ts";
 import type { Career, Report } from './careerSeason.ts';
 import { bios } from './lineupRoles.ts';
 
@@ -82,6 +83,25 @@ export function respondToInbox(c: Career, id: string, response: NonNullable<Inbo
   return true;
 }
 
+const progressOpenings = [
+  "some progress from that match: ",
+  "I really found my footing that match: ",
+  "wanted to share my progress: ",
+  "check it out: ",
+  "here's a progress breakdown for me: ",
+  "hard work has been paying off: ",
+];
+const progressClosings = [
+  "Feels good to see the work adding up!",
+  "Feels great!",
+  "I'm definitely growing as a player.",
+  "I almost feel like a new player.",
+  "I'm proud of myself!",
+  "I'm pretty proud of that performance.",
+  "That was playtime well spent.",
+];
+const randomPhrase = (phrases: string[]) => phrases[Math.floor(Math.random() * phrases.length)];
+
 /** Called once the match report and actual growth are final, before the fixture rolls forward. */
 export function settleCaptainInbox(c: Career, report: Report) {
   if (!c.captain) return;
@@ -96,16 +116,18 @@ export function settleCaptainInbox(c: Career, report: Report) {
       item.followup = item.outcome === 'fulfilled' ? 'Thanks for getting me out there, Captain. I appreciate the opportunity.'
         : item.outcome === 'excused' ? "I couldn't make this one after all. Let's leave that playing-time plan for another day."
         : "I didn't get on the field this time. Can we keep that in mind when we plan the next one?";
+      if(item.outcome==='fulfilled') recordVibeEvent(c,item.playerId,`playing-time:${key}:${item.id}`,'fulfilled-playing-time');
+      if(item.outcome==='unfulfilled') recordVibeEvent(c,item.playerId,`playing-time:${key}:${item.id}`,'broken-promise');
       item.read = false;
-    } else if (!item.response) { item.outcome = 'expired'; item.followup = 'Match finished before a playing-time commitment was made.'; }
+    } else if (!item.response) { item.outcome = 'expired'; item.followup = 'Match finished before a playing-time commitment was made.'; if(confirmed(c,inboxName(item.playerId),5)) recordVibeEvent(c,item.playerId,`playing-time:${key}:${item.id}`,'unmet-request'); }
   }
   for (const [name,growth] of Object.entries(report.squadGrowth ?? {})) {
     if (name === c.player || !bios[name]) continue;
     const earned = Object.entries(growth.changes).filter(([,change]) => change && change.earned > 0);
     if (!earned.length) continue;
-    const details = earned.map(([label,change]) => `${label.toLowerCase()} +${change!.earned} notch${change!.earned === 1 ? '' : 'es'}${change!.after > change!.before ? ` (now ${change!.after})` : ''}`).join(', ');
+    const details = earned.map(([label,change]) => `+${change!.earned} ${label}`).join(', ');
     box.items.push({id:`growth:${key}:${idFor(name)}`,playerId:idFor(name),season:c.season,round:c.round,day:5,
-      kind:'growth',read:false,text:`Hey ${c.player}, some progress from that match: ${details}. Feels good to see the work adding up!`});
+      kind:'growth',read:false,text:`Hey ${c.player}, ${randomPhrase(progressOpenings)}${details}. ${randomPhrase(progressClosings)}`});
   }
   box.processed.push(key);
 }
