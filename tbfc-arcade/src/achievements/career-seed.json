@@ -1,0 +1,2082 @@
+[
+  {
+    "id": "CM-001",
+    "sourceId": "CM-001",
+    "category": "Career: The beginning of a legacy",
+    "name": "Born to Burn",
+    "condition": "Start your first Player Career.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "N/A",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Career lifecycle, player stats, match grades, XP and level progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-002",
+    "sourceId": "CM-002",
+    "category": "Career: The beginning of a legacy",
+    "name": "The Debut",
+    "condition": "Make your first career appearance.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Career lifecycle, player stats, match grades, XP and level progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-003",
+    "sourceId": "CM-003",
+    "category": "Career: The beginning of a legacy",
+    "name": "Opening Your Account",
+    "condition": "Score your first career goal.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Career lifecycle, player stats, match grades, XP and level progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-004",
+    "sourceId": "CM-004",
+    "category": "Career: The beginning of a legacy",
+    "name": "With a Little Help",
+    "condition": "Record your first career assist.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Career lifecycle, player stats, match grades, XP and level progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-005",
+    "sourceId": "CM-005",
+    "category": "Career: The beginning of a legacy",
+    "name": "Making an Impression",
+    "condition": "Earn 3.5 star or higher match rating.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Career lifecycle, player stats, match grades, XP and level progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-006",
+    "sourceId": "CM-006",
+    "category": "Career: The beginning of a legacy",
+    "name": "Player of the Match",
+    "condition": "Earn a 5 star match rating.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Career lifecycle, player stats, match grades, XP and level progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-007",
+    "sourceId": "CM-007",
+    "category": "Career: The beginning of a legacy",
+    "name": "Finding My Feet",
+    "condition": "Increase your first attribute.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Career lifecycle, player stats, match grades, XP and level progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-008",
+    "sourceId": "CM-008",
+    "category": "Career: The beginning of a legacy",
+    "name": "Starting to Sizzle",
+    "condition": "Reach Career Level 5.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Career lifecycle, player stats, match grades, XP and level progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-009",
+    "sourceId": "CM-009",
+    "category": "Career: The beginning of a legacy",
+    "name": "Making a Name",
+    "condition": "Reach Career Level 10.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Career lifecycle, player stats, match grades, XP and level progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-010",
+    "sourceId": "CM-010",
+    "category": "Career: The beginning of a legacy",
+    "name": "Local Legend",
+    "condition": "Reach Career Level 15.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Career lifecycle, player stats, match grades, XP and level progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-011",
+    "sourceId": "CM-011",
+    "category": "Career: The beginning of a legacy",
+    "name": "Immortalized in Orange",
+    "condition": "Reach Career Level 20.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Career lifecycle, player stats, match grades, XP and level progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-013",
+    "sourceId": "CM-013",
+    "category": "Career: Individual development",
+    "name": "The Distributor",
+    "condition": "Reach 90 Passing.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Attribute progression and starting-value snapshots",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-014",
+    "sourceId": "CM-014",
+    "category": "Career: Individual development",
+    "name": "Catch Me If You Can",
+    "condition": "Reach 90 Pace.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Attribute progression and starting-value snapshots",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-015",
+    "sourceId": "CM-015",
+    "category": "Career: Individual development",
+    "name": "Gimme Dat",
+    "condition": "Reach 90 Tackling.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Attribute progression and starting-value snapshots",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-016",
+    "sourceId": "CM-016",
+    "category": "Career: Individual development",
+    "name": "Deadly Intentions",
+    "condition": "Reach 90 Finishing.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Attribute progression and starting-value snapshots",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-017",
+    "sourceId": "CM-017",
+    "category": "Career: Individual development",
+    "name": "Glue on My Cleats",
+    "condition": "Reach 90 Dribbling.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Attribute progression and starting-value snapshots",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-018",
+    "sourceId": "CM-018",
+    "category": "Career: Individual development",
+    "name": "Unlimited Fuel",
+    "condition": "Reach 90 Stamina.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Attribute progression and starting-value snapshots",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-019",
+    "sourceId": "CM-019",
+    "category": "Career: Individual development",
+    "name": "Peak Performance",
+    "condition": "Reach 99 in any attribute.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Attribute progression and starting-value snapshots",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-020",
+    "sourceId": "CM-020",
+    "category": "Career: Individual development",
+    "name": "Double Threat",
+    "condition": "Reach 99 in two attributes.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Attribute progression and starting-value snapshots",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-021",
+    "sourceId": "CM-021",
+    "category": "Career: Individual development",
+    "name": "Complete Burner",
+    "condition": "Reach at least 90 in all six attributes.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Attribute progression and starting-value snapshots",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-022",
+    "sourceId": "CM-022",
+    "category": "Career: Individual development",
+    "name": "Built, Not Born",
+    "condition": "Increase your combined attribute ratings by 10 points from your career starting values.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Attribute progression and starting-value snapshots",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-023",
+    "sourceId": "CM-023",
+    "category": "Career: Individual development",
+    "name": "Weakness to Weapon",
+    "condition": "Raise your lowest starting attribute by 15 points.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Attribute progression and starting-value snapshots",
+    "notes": "Persist initial ratings and define ties for the lowest starting attribute.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-025",
+    "sourceId": "CM-025",
+    "category": "Career: Career statistics and consistency",
+    "name": "Ten and Counting",
+    "condition": "Score 10 career goals.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Persistent player match history and career counters",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-026",
+    "sourceId": "CM-026",
+    "category": "Career: Career statistics and consistency",
+    "name": "Quarter Century",
+    "condition": "Score 25 career goals.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Persistent player match history and career counters",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-027",
+    "sourceId": "CM-027",
+    "category": "Career: Career statistics and consistency",
+    "name": "Half a Hundred",
+    "condition": "Score 50 career goals.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Persistent player match history and career counters",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-028",
+    "sourceId": "CM-028",
+    "category": "Career: Career statistics and consistency",
+    "name": "Century of Burning",
+    "condition": "Score 100 career goals.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Persistent player match history and career counters",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-029",
+    "sourceId": "CM-029",
+    "category": "Career: Career statistics and consistency",
+    "name": "The Provider",
+    "condition": "Record 25 career assists.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Persistent player match history and career counters",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-030",
+    "sourceId": "CM-030",
+    "category": "Career: Career statistics and consistency",
+    "name": "Generosity Personified",
+    "condition": "Record 50 career assists.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Persistent player match history and career counters",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-031",
+    "sourceId": "CM-031",
+    "category": "Career: Career statistics and consistency",
+    "name": "Always on the Team Sheet",
+    "condition": "Make 15 career appearances.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Persistent player match history and career counters",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-032",
+    "sourceId": "CM-032",
+    "category": "Career: Career statistics and consistency",
+    "name": "Club Stalwart",
+    "condition": "Make 30 career appearances.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Persistent player match history and career counters",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-034",
+    "sourceId": "CM-034",
+    "category": "Career: Career statistics and consistency",
+    "name": "Creature of Habit",
+    "condition": "Earn an 4 star match rating in 5 consecutive appearances.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Streak within career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Persistent player match history and career counters",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-035",
+    "sourceId": "CM-035",
+    "category": "Career: Career statistics and consistency",
+    "name": "That's My Spot",
+    "condition": "Make 20 career starts in your preferred position.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Persistent player match history and career counters",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-036",
+    "sourceId": "CM-036",
+    "category": "Career: Career statistics and consistency",
+    "name": "The Utility Bill",
+    "condition": "Make career starts in 3 different positions.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Persistent player match history and career counters",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-037",
+    "sourceId": "CM-037",
+    "category": "Career: Be a Burner",
+    "name": "In Their Cleats",
+    "condition": "Complete a match using Play as Burner.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "No",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Player-locked controls, gameplay events, substitutions and match grades",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-038",
+    "sourceId": "CM-038",
+    "category": "Career: Be a Burner",
+    "name": "Over Here!",
+    "condition": "Successfully call for and receive a pass.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "No",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Player-locked controls, gameplay events, substitutions and match grades",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-039",
+    "sourceId": "CM-039",
+    "category": "Career: Be a Burner",
+    "name": "HIT IT!",
+    "condition": "Encourage a teammate to shoot and have them score from the resulting attempt.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "No",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Player-locked controls, gameplay events, substitutions and match grades",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-040",
+    "sourceId": "CM-040",
+    "category": "Career: Be a Burner",
+    "name": "One of Our Own",
+    "condition": "Score your first goal while using Play as Burner.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Career save",
+    "simulationEligibility": "No",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Player-locked controls, gameplay events, substitutions and match grades",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-041",
+    "sourceId": "CM-041",
+    "category": "Career: Be a Burner",
+    "name": "Doing My Part",
+    "condition": "Earn an 4 star match rating without scoring or assisting.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "No",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Player-locked controls, gameplay events, substitutions and match grades",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-042",
+    "sourceId": "CM-042",
+    "category": "Career: Be a Burner",
+    "name": "Worth the Wait",
+    "condition": "Score after entering the match as a substitute.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "No",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Player-locked controls, gameplay events, substitutions and match grades",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-044",
+    "sourceId": "CM-044",
+    "category": "Career: Be a Burner",
+    "name": "Great Game Tonight",
+    "condition": "Walk around the sideline and watch a career match after being subbed off.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "No",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Player-locked controls, gameplay events, substitutions and match grades",
+    "notes": "Walking duration and distance are unspecified. Define a threshold without changing the source text.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-045",
+    "sourceId": "CM-045",
+    "category": "Career: Be a Burner",
+    "name": "I Trust Y'all",
+    "condition": "Win a match after being substituted while the result is still undecided.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "No",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Player-locked controls, gameplay events, substitutions and match grades",
+    "notes": "Define undecided (tied, trailing, or any non-final result) at substitution time.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-046",
+    "sourceId": "CM-046",
+    "category": "Career: Be a Burner",
+    "name": "Main Character Energy",
+    "condition": "Complete an entire season using Play as Burner for every match.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Player",
+    "trackingScope": "Season",
+    "simulationEligibility": "No",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Player-locked controls, gameplay events, substitutions and match grades",
+    "notes": "Define the eligible population and snapshot timing; handle roster changes explicitly.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-047",
+    "sourceId": "CM-047",
+    "category": "Career: Becoming captain",
+    "name": "The Chosen One",
+    "condition": "Start your first Captain Career.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "N/A",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Captain lifecycle, daily calendar, lineup validation and captain XP",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-049",
+    "sourceId": "CM-049",
+    "category": "Career: Becoming captain",
+    "name": "Sweet Dreams, Captain",
+    "condition": "Use Go to Sleep for the first time.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "N/A",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Captain lifecycle, daily calendar, lineup validation and captain XP",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-051",
+    "sourceId": "CM-051",
+    "category": "Career: Becoming captain",
+    "name": "Leading by Example",
+    "condition": "Win your first match using Play as Captain.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "No",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Captain lifecycle, daily calendar, lineup validation and captain XP",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-052",
+    "sourceId": "CM-052",
+    "category": "Career: Becoming captain",
+    "name": "Trust the Process",
+    "condition": "Win your first simulated match as captain.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "Required",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Captain lifecycle, daily calendar, lineup validation and captain XP",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-053",
+    "sourceId": "CM-053",
+    "category": "Career: Becoming captain",
+    "name": "Finding Your Voice",
+    "condition": "Reach Captain Level 5.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Captain lifecycle, daily calendar, lineup validation and captain XP",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-054",
+    "sourceId": "CM-054",
+    "category": "Career: Becoming captain",
+    "name": "Respect the Armband",
+    "condition": "Reach Captain Level 10.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Captain lifecycle, daily calendar, lineup validation and captain XP",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-055",
+    "sourceId": "CM-055",
+    "category": "Career: Becoming captain",
+    "name": "Natural Born Leader",
+    "condition": "Reach Captain Level 15.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Captain lifecycle, daily calendar, lineup validation and captain XP",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-056",
+    "sourceId": "CM-056",
+    "category": "Career: Becoming captain",
+    "name": "The People's Captain",
+    "condition": "Reach Captain Level 20.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Captain lifecycle, daily calendar, lineup validation and captain XP",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-057",
+    "sourceId": "CM-057",
+    "category": "Career: Lineup Lab and tactical management",
+    "name": "Piece by Piece",
+    "condition": "Begin a provisional lineup with at least three positions still open and complete it before kickoff.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "N/A",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Lineup snapshots, availability, formations, substitutions and match results",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-059",
+    "sourceId": "CM-059",
+    "category": "Career: Lineup Lab and tactical management",
+    "name": "Some Assembly Required",
+    "condition": "Complete a valid lineup using 2 players outside their preferred positions.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "N/A",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Lineup snapshots, availability, formations, substitutions and match results",
+    "notes": "Number of out-of-position players is unspecified. Confirm whether one qualifies.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-061",
+    "sourceId": "CM-061",
+    "category": "Career: Lineup Lab and tactical management",
+    "name": "The Tinkerer",
+    "condition": "Use all four supported formations across a Captain Career.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Lineup snapshots, availability, formations, substitutions and match results",
+    "notes": "Verify the four supported formations and whether use means kickoff or any in-match use.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-062",
+    "sourceId": "CM-062",
+    "category": "Career: Lineup Lab and tactical management",
+    "name": "If It Ain't Broke",
+    "condition": "Win two consecutive matches using the same starting VII and formation.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Streak within career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Lineup snapshots, availability, formations, substitutions and match results",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-063",
+    "sourceId": "CM-063",
+    "category": "Career: Lineup Lab and tactical management",
+    "name": "Mad Scientist",
+    "condition": "Win a match after changing your formation from the previous match.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Streak within career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Lineup snapshots, availability, formations, substitutions and match results",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-066",
+    "sourceId": "CM-066",
+    "category": "Career: Lineup Lab and tactical management",
+    "name": "Right People, Right Places",
+    "condition": "Win a match with every starter in a preferred position.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Lineup snapshots, availability, formations, substitutions and match results",
+    "notes": "Define the eligible population and snapshot timing; handle roster changes explicitly.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-067",
+    "sourceId": "CM-067",
+    "category": "Career: Lineup Lab and tactical management",
+    "name": "Everybody Plays",
+    "condition": "Give every eligible, available squad member playing time across one match week.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Week",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Lineup snapshots, availability, formations, substitutions and match results",
+    "notes": "Define the eligible population and snapshot timing; handle roster changes explicitly.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-068",
+    "sourceId": "CM-068",
+    "category": "Career: Lineup Lab and tactical management",
+    "name": "Y'all Got This",
+    "condition": "Win a match without putting your captain in the starting lineup.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Lineup snapshots, availability, formations, substitutions and match results",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-069",
+    "sourceId": "CM-069",
+    "category": "Career: Training and individual attention",
+    "name": "Extra Touches",
+    "condition": "Complete your first career training session.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Training history, execution method, session results and attribute gains",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-072",
+    "sourceId": "CM-072",
+    "category": "Career: Training and individual attention",
+    "name": "Quality Time",
+    "condition": "Complete all three available training sessions in a week.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Week",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Training history, execution method, session results and attribute gains",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-073",
+    "sourceId": "CM-073",
+    "category": "Career: Training and individual attention",
+    "name": "Practice Makes Progress",
+    "condition": "Increase a teammate's attribute through training.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Training history, execution method, session results and attribute gains",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-074",
+    "sourceId": "CM-074",
+    "category": "Career: Training and individual attention",
+    "name": "The Extra Mile",
+    "condition": "Personally lead 10 training sessions.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "No",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Training history, execution method, session results and attribute gains",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-075",
+    "sourceId": "CM-075",
+    "category": "Career: Training and individual attention",
+    "name": "Regular at the Park",
+    "condition": "Complete 25 training sessions through either execution method.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Training history, execution method, session results and attribute gains",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-076",
+    "sourceId": "CM-076",
+    "category": "Career: Training and individual attention",
+    "name": "Professor of Burning",
+    "condition": "Complete 50 training sessions through either execution method.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Training history, execution method, session results and attribute gains",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-077",
+    "sourceId": "CM-077",
+    "category": "Career: Training and individual attention",
+    "name": "Football School",
+    "condition": "Complete a session for each of the six development attributes.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Training history, execution method, session results and attribute gains",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-078",
+    "sourceId": "CM-078",
+    "category": "Career: Training and individual attention",
+    "name": "Teaching the Teacher",
+    "condition": "Help a teammate reach an attribute rating higher than your captain's corresponding rating.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Training history, execution method, session results and attribute gains",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-079",
+    "sourceId": "CM-079",
+    "category": "Career: Training and individual attention",
+    "name": "Something Finally Clicked",
+    "condition": "Earn an Excellent result in a personally led training session.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "No",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Training history, execution method, session results and attribute gains",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-080",
+    "sourceId": "CM-080",
+    "category": "Career: Training and individual attention",
+    "name": "Straight A Student",
+    "condition": "Earn Excellent results in all three weekly sessions.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Week",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Training history, execution method, session results and attribute gains",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-081",
+    "sourceId": "CM-081",
+    "category": "Career: Training and individual attention",
+    "name": "No Burner Left Behind",
+    "condition": "Complete at least one targeted training session for every eligible non-captain squad member.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Training history, execution method, session results and attribute gains",
+    "notes": "Define the eligible population and snapshot timing; handle roster changes explicitly.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-082",
+    "sourceId": "CM-082",
+    "category": "Career: Training and individual attention",
+    "name": "That's What We Worked On!",
+    "condition": "Have a teammate score in their next appearance after completing Finishing Clinic.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Training history, execution method, session results and attribute gains",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-084",
+    "sourceId": "CM-084",
+    "category": "Career: Training and individual attention",
+    "name": "Hands-Off Hero",
+    "condition": "Complete a season using only delegated training, with at least 10 sessions completed.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Season",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Training history, execution method, session results and attribute gains",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-085",
+    "sourceId": "CM-085",
+    "category": "Career: Squad development and chemistry",
+    "name": "Rising Together",
+    "condition": "Have 2 different teammates increase an attribute in the same week.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Week",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Squad attribute history, roster snapshots and chemistry progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-087",
+    "sourceId": "CM-087",
+    "category": "Career: Squad development and chemistry",
+    "name": "The Developer",
+    "condition": "Increase the squad's combined attribute ratings by 25 points.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Squad attribute history, roster snapshots and chemistry progression",
+    "notes": "Persist a roster-adjusted baseline. Do not count roster changes as attribute development.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-088",
+    "sourceId": "CM-088",
+    "category": "Career: Squad development and chemistry",
+    "name": "The Academy",
+    "condition": "Increase the squad's combined attribute ratings by 50 points.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Squad attribute history, roster snapshots and chemistry progression",
+    "notes": "Persist a roster-adjusted baseline. Do not count roster changes as attribute development.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-089",
+    "sourceId": "CM-089",
+    "category": "Career: Squad development and chemistry",
+    "name": "Diamond in the Rough",
+    "condition": "Help a teammate increase an attribute to 90.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Squad attribute history, roster snapshots and chemistry progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-090",
+    "sourceId": "CM-090",
+    "category": "Career: Squad development and chemistry",
+    "name": "Made a Monster",
+    "condition": "Develop a teammate to 99 in any attribute.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Squad attribute history, roster snapshots and chemistry progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-091",
+    "sourceId": "CM-091",
+    "category": "Career: Squad development and chemistry",
+    "name": "A Squad of Superstars",
+    "condition": "Have five different teammates reach 90 in at least one attribute.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Squad attribute history, roster snapshots and chemistry progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-092",
+    "sourceId": "CM-092",
+    "category": "Career: Squad development and chemistry",
+    "name": "Better Together",
+    "condition": "Reach 90 team chemistry with a complete starting VII.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Squad attribute history, roster snapshots and chemistry progression",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-097",
+    "sourceId": "CM-097",
+    "category": "Career: Vibe, recognition and club culture",
+    "name": "Who Deserves Some Love?",
+    "condition": "Award your first Captain's Player of the Match.",
+    "hidden": false,
+    "status": "Reviewing",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "REVIEWING",
+    "careerMode": "Captain",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Recognition history, Vibe transitions, commitments and squad eligibility",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-098",
+    "sourceId": "CM-098",
+    "category": "Career: Vibe, recognition and club culture",
+    "name": "Not Everything Is a Goal",
+    "condition": "Recognize a player who recorded no goals or assists.",
+    "hidden": false,
+    "status": "Reviewing",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "REVIEWING",
+    "careerMode": "Captain",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Recognition history, Vibe transitions, commitments and squad eligibility",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-099",
+    "sourceId": "CM-099",
+    "category": "Career: Vibe, recognition and club culture",
+    "name": "Safe Hands, Big Heart",
+    "condition": "Award Captain's Player of the Match to a goalkeeper.",
+    "hidden": false,
+    "status": "Reviewing",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "REVIEWING",
+    "careerMode": "Captain",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Recognition history, Vibe transitions, commitments and squad eligibility",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-100",
+    "sourceId": "CM-100",
+    "category": "Career: Vibe, recognition and club culture",
+    "name": "Credit Where It's Due",
+    "condition": "Recognize a teammate following a defeat.",
+    "hidden": false,
+    "status": "Reviewing",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "REVIEWING",
+    "careerMode": "Captain",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Recognition history, Vibe transitions, commitments and squad eligibility",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-101",
+    "sourceId": "CM-101",
+    "category": "Career: Vibe, recognition and club culture",
+    "name": "Sharing the Love",
+    "condition": "Award recognition to five different teammates across five consecutive matches.",
+    "hidden": false,
+    "status": "Reviewing",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "REVIEWING",
+    "careerMode": "Captain",
+    "trackingScope": "Streak within career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Recognition history, Vibe transitions, commitments and squad eligibility",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-102",
+    "sourceId": "CM-102",
+    "category": "Career: Vibe, recognition and club culture",
+    "name": "I See You",
+    "condition": "Recognize a teammate whose current Vibe is Frustrated.",
+    "hidden": false,
+    "status": "Reviewing",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "REVIEWING",
+    "careerMode": "Captain",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Recognition history, Vibe transitions, commitments and squad eligibility",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-103",
+    "sourceId": "CM-103",
+    "category": "Career: Vibe, recognition and club culture",
+    "name": "A Little Appreciation",
+    "condition": "Cause a player to advance a Vibe tier through recognition.",
+    "hidden": false,
+    "status": "Reviewing",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "REVIEWING",
+    "careerMode": "Captain",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Recognition history, Vibe transitions, commitments and squad eligibility",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-104",
+    "sourceId": "CM-104",
+    "category": "Career: Vibe, recognition and club culture",
+    "name": "Good Vibes Only",
+    "condition": "Have every non-captain squad member reach Thriving simultaneously.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Recognition history, Vibe transitions, commitments and squad eligibility",
+    "notes": "Define the eligible population and snapshot timing; handle roster changes explicitly.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-105",
+    "sourceId": "CM-105",
+    "category": "Career: Vibe, recognition and club culture",
+    "name": "The Comeback Kid",
+    "condition": "Help a Disengaging teammate return to Settled or higher.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Recognition history, Vibe transitions, commitments and squad eligibility",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-106",
+    "sourceId": "CM-106",
+    "category": "Career: Vibe, recognition and club culture",
+    "name": "More Than a Team",
+    "condition": "Help a teammate return from a Vibe-related break and eventually reach Thriving.",
+    "hidden": false,
+    "status": "Reviewing",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "REVIEWING",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Recognition history, Vibe transitions, commitments and squad eligibility",
+    "notes": "Require recovery history. Never reward deliberately causing a Vibe-related break.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-107",
+    "sourceId": "CM-107",
+    "category": "Career: Vibe, recognition and club culture",
+    "name": "A Captain of My Word",
+    "condition": "Fulfill your first player commitment.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "N/A",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Recognition history, Vibe transitions, commitments and squad eligibility",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-108",
+    "sourceId": "CM-108",
+    "category": "Career: Vibe, recognition and club culture",
+    "name": "You Can Count on Me",
+    "condition": "Fulfill 10 player commitments.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "N/A",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Recognition history, Vibe transitions, commitments and squad eligibility",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-109",
+    "sourceId": "CM-109",
+    "category": "Career: Vibe, recognition and club culture",
+    "name": "Promises Kept",
+    "condition": "Fulfill every commitment made during a season, with a minimum of five commitments.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Season",
+    "simulationEligibility": "N/A",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Recognition history, Vibe transitions, commitments and squad eligibility",
+    "notes": "Define the eligible population and snapshot timing; handle roster changes explicitly.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-111",
+    "sourceId": "CM-111",
+    "category": "Career: Seasons, divisions and sporting success",
+    "name": "Three Points, Baby",
+    "condition": "Win your first career league match.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Both",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "League results, season completion, divisions, championships and playoffs",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-113",
+    "sourceId": "CM-113",
+    "category": "Career: Seasons, divisions and sporting success",
+    "name": "Champions of the Turf",
+    "condition": "Win your first league championship.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Both",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "League results, season completion, divisions, championships and playoffs",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-114",
+    "sourceId": "CM-114",
+    "category": "Career: Seasons, divisions and sporting success",
+    "name": "Back-to-Back Burners",
+    "condition": "Win consecutive league championships.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Both",
+    "trackingScope": "Streak within career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "League results, season completion, divisions, championships and playoffs",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-117",
+    "sourceId": "CM-117",
+    "category": "Career: Seasons, divisions and sporting success",
+    "name": "What a Turnaround",
+    "condition": "Win a championship after ending the first half of the season outside the playoff positions.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Both",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "League results, season completion, divisions, championships and playoffs",
+    "notes": "Persist midpoint standings and playoff cutoff. Define midpoint for odd-length seasons.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-118",
+    "sourceId": "CM-118",
+    "category": "Career: Seasons, divisions and sporting success",
+    "name": "Playoff Heroes",
+    "condition": "Win a playoff match.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Both",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "League results, season completion, divisions, championships and playoffs",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-120",
+    "sourceId": "CM-120",
+    "category": "Career: Seasons, divisions and sporting success",
+    "name": "The Long Haul",
+    "condition": "Complete five seasons within one career save.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Both",
+    "trackingScope": "Career save",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "League results, season completion, divisions, championships and playoffs",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-122",
+    "sourceId": "CM-122",
+    "category": "Career: Seasons, divisions and sporting success",
+    "name": "Both Sides of the Armband",
+    "condition": "Win a championship in both Player Career and Captain Career.",
+    "hidden": false,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Both",
+    "trackingScope": "Account",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "League results, season completion, divisions, championships and playoffs",
+    "notes": "Explicit cross-mode exception to save-specific tracking. Persist account-level championship evidence.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-124",
+    "sourceId": "CM-124",
+    "category": "Career: Seasons, divisions and sporting success",
+    "name": "Spreadsheet FC",
+    "condition": "Win a championship while simulating every match and delegating every completed training session.",
+    "hidden": true,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Season",
+    "simulationEligibility": "Required",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "League results, season completion, divisions, championships and playoffs",
+    "notes": "Define the championship tracking window. Source specifies no minimum training count; resolve zero-session eligibility.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-125",
+    "sourceId": "CM-125",
+    "category": "Career: Lineup Lab and tactical management",
+    "name": "Put Me In, Coach. Wait, That's Me.",
+    "condition": "Substitute yourself into a match while playing Captain Career.",
+    "hidden": true,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "No",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "Lineup snapshots, availability, formations, substitutions and match results",
+    "notes": "Require a user-initiated self-substitution; simulation eligibility is proposed.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-126",
+    "sourceId": "CM-126",
+    "category": "Career: Becoming captain",
+    "name": "I Have Work Tomorrow",
+    "condition": "Advance seven consecutive career days using Go to Sleep.",
+    "hidden": true,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Streak within career save",
+    "simulationEligibility": "N/A",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Captain lifecycle, daily calendar, lineup validation and captain XP",
+    "notes": "",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-128",
+    "sourceId": "CM-128",
+    "category": "Career: Seasons, divisions and sporting success",
+    "name": "Who Needs a Captain?",
+    "condition": "Win a championship without your captain scoring a single goal.",
+    "hidden": true,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Season",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Condition proposed",
+    "implementationDependencies": "League results, season completion, divisions, championships and playoffs",
+    "notes": "Define the scoring window and whether playoffs count. Captain Career mode is inferred.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-131",
+    "sourceId": "CM-131",
+    "category": "Career: Lineup Lab and tactical management",
+    "name": "Fine, I'll Do It Myself",
+    "condition": "Score a goal while using Play as Captain.",
+    "hidden": true,
+    "status": "Approved",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "CONFIRMED",
+    "careerMode": "Captain",
+    "trackingScope": "Career save",
+    "simulationEligibility": "No",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Lineup snapshots, availability, formations, substitutions and match results",
+    "notes": "Confirm that the controlled captain personally scores all three goals; compare existing hat-trick challenges.",
+    "policy": {
+      "class": "career"
+    }
+  },
+  {
+    "id": "CM-132",
+    "sourceId": "CM-132",
+    "category": "Career: Vibe, recognition and club culture",
+    "name": "Everybody Gets a Gold Star",
+    "condition": "Award every eligible teammate Captain's Player of the Match at least once.",
+    "hidden": true,
+    "status": "Reviewing",
+    "developmentStatus": "Needs Implementation",
+    "reviewDecision": "REVIEWING",
+    "careerMode": "Captain",
+    "trackingScope": "Match / event",
+    "simulationEligibility": "Yes",
+    "thresholdReview": "Proposed source threshold",
+    "implementationDependencies": "Recognition history, Vibe transitions, commitments and squad eligibility",
+    "notes": "Define eligible roster snapshot and treatment of new arrivals or unavailable teammates.",
+    "policy": {
+      "class": "career"
+    }
+  }
+]

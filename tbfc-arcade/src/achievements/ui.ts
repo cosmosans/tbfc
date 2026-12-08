@@ -76,7 +76,7 @@ export function achievementsMarkup() {
     ),
     active = definitions.filter((d) =>
       isLocalChallengePreview()
-        ? d.live || d.status === "Approved"
+        ? d.live || d.status === "Approved" || d.id.startsWith("CM-")
         : live.includes(d),
     ),
     earned = live.filter((d) => state.unlocked[d.id]).length;
@@ -108,7 +108,7 @@ export function challengeCardsMarkup(
   const revealSecrets = isLocalChallengePreview();
   return active
     .map((d) => {
-      const inDevelopment = revealSecrets && d.status === "Approved" && !d.live;
+      const inDevelopment = revealSecrets && !d.live && (d.status === "Approved" || d.id.startsWith("CM-"));
       const date = state.unlocked[d.id],
         secret = d.hidden && !date && !revealSecrets;
       const requirements = masteryRequirements[d.id];

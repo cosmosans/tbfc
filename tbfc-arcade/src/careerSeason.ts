@@ -1,3 +1,7 @@
+import {careerStadium, type CareerStadium} from "./careerStadiums.ts";
+import { trainingMatchFollowups } from './captainTraining.ts';
+import { simulateSquadEvidence } from './captainSimulation.ts';
+import { expireTrainingWeek } from "./captainTraining.ts";
 import { settleCaptainInbox } from './captainInbox.ts';
 import { finalizeSquadDevelopment, type SquadGrowth } from './squadDevelopment.ts';
 import { awardCaptainMatch, initializeCaptain, protectCaptainAvailability, type CaptainState } from './captainCareer.ts';
@@ -38,6 +42,7 @@ export type PlayerPerformance = {
   xpAfter: number;
 };
 export type Report = {
+  stadium?: CareerStadium;
   squadSize?: number;
   squadEvidence?: Record<string, MatchEvidence>;
   squadGrowth?: Record<string, SquadGrowth>;
@@ -119,6 +124,7 @@ export type Career = {
   seed: number;
   season: number;
   seasonConditions?: Conditions[];
+  seasonStadiums?: CareerStadium[];
   round: number;
   day: number;
   schedule: Game[][];
@@ -535,7 +541,7 @@ export function simulateMatch(
         player: names[Math.floor(roll(c) * names.length)],
       });
     }
-  return {
+  const report:Report = {
     score,
     goals: goals.sort((a, b) => a.minute - b.minute),
     shots: [
@@ -545,6 +551,8 @@ export function simulateMatch(
     played: [...c.week.sheet.starters],
     simulated: true,
   };
+  simulateSquadEvidence(c,report);
+  return report;
 }
 export function simulateRemainder(
   c: Career,
@@ -735,11 +743,14 @@ export function finishRound(c: Career, report: Report, ratings: number[]) {
   report.experience={before:xpBefore,after:c.xp,completion:completionXp,appearance:Number(report.played.includes(c.player))*10,
     goals:report.goals.filter(g=>!g.ownGoal&&g.club===0&&g.player===c.player).length*5,
     result:f>a?5:0,divisionMultiplier:developmentConfig.xpDivision[c.division]};
+  report.stadium ??= careerStadium(c);
   report.context={matchday:c.round+1,opponent:careerClubNames[c.leagueClubs?.[opponent(c)]??opponent(c)],date:calendarDate(c,5)};
   finalizeIndividual(c,report);
   finalizeSquadDevelopment(c, report);
   awardCaptainMatch(c, report);
   settleCaptainInbox(c, report);
+  trainingMatchFollowups(c,report);
+  expireTrainingWeek(c);
   if (c.captain) delete report.experience;
   report.recapPending = true;
   c.reaction = matchConversation(
@@ -934,6 +945,7 @@ export function nextWeek(
     c.leagueClubs = careerLeagueIndices(c.division, c.clubDivisions);
     c.season++;
     c.seasonConditions = undefined;
+    c.seasonStadiums = undefined;
     c.schedule = fixtures(c, 6);
     c.otherLeagues = makeOtherLeagues(c);
     c.reports = [];

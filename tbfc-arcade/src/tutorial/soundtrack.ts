@@ -3,7 +3,7 @@ import checkMyTeam from "../audio/first-touch/turning_pages-check-my-team-464442
 import eternalArcade from "../audio/first-touch/slimeyfox-eternal-arcade-487325.mp3?url";
 import secretLevel from "../audio/first-touch/kissan4-secret-level-reggae-571050.mp3?url";
 
-// First Touch only. Order is editable here; this playlist has its own saved cursor.
+// Shared by First Touch and Captain Career training. Order is editable here; this playlist has its own saved cursor.
 export const firstTouchTracks = [checkMyTeam, eternalArcade, secretLevel];
 export function firstTouchSoundtrack(enabled: () => boolean) {
   const cue = createMusicCue({

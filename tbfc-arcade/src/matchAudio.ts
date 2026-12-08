@@ -56,6 +56,7 @@ export class MatchAudio {
  private stopped=false
  private finalWhistle=false
  private quiet=false
+ private crowdEnabled=true
  private nearGoalIndex=0
  private kickIndex=0
  muted=false
@@ -202,8 +203,9 @@ export class MatchAudio {
   gain.cancelScheduledValues(now)
   if(this.stopped||this.muted)gain.setValueAtTime(0,now)
   else gain.setTargetAtTime(.83,now,.012)
-  this.bed!.gain.setTargetAtTime((this.finalWhistle?0:this.quiet?.09:.23)*audioLevel('ambienceVolume'),this.ctx.currentTime,.2)
+  this.bed!.gain.setTargetAtTime((!this.crowdEnabled||this.finalWhistle?0:this.quiet?.09:.23)*audioLevel('ambienceVolume'),this.ctx.currentTime,.2)
  }
+ setCrowdEnabled(enabled:boolean){this.crowdEnabled=enabled;this.sync()}
  finishMatch(){this.finalWhistle=true;this.sync()}
  restartMatch(){this.finalWhistle=false;this.sync()}
  setMuted(muted:boolean){
@@ -219,6 +221,7 @@ export class MatchAudio {
  }
  clear(){for(const s of this.voices)s.stop();this.voices.clear()}
  play(key:Sound,gain=.6,rate=1){
+  if(!this.crowdEnabled&&['stadium','cheer','goal','nearGoal1','nearGoal2'].includes(key))return
   const ctx=this.ctx,buffer=this.buffers.get(key)
   if(!ctx||!buffer||ctx.state!=='running'||this.muted||this.stopped||this.voices.size>=12)return
   const src=ctx.createBufferSource(),level=ctx.createGain()

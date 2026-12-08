@@ -1,3 +1,5 @@
+import { currentTraining } from "./captainTraining.ts";
+import { trainingCard } from "./captainTrainingView.ts";
 import type { Career } from "./careerSeason.ts";
 import { inboxCommitments, inboxName, inboxUnread } from "./captainInbox.ts";
 const esc = (s: string) =>
@@ -23,6 +25,10 @@ export function captainInboxView(
   const thread = items.filter((i) => i.playerId === selected);
   return `<div class="cc-inbox"><section class="cr-panel cc-inbox-people"><h2>Messages</h2>${players.map((id) => `<button data-action="inbox-player-${id.split(":")[1]}" aria-pressed="${selected === id}">${face(inboxName(id))}<span>${esc(inboxName(id))}</span><small>${items.filter((i) => i.playerId === id && !i.read).length || ""}</small></button>`).join("") || "<p>No private messages yet. Check back as the week unfolds.</p>"}</section><section class="cr-panel cc-inbox-thread" aria-label="Private conversation"><h2>${selected ? esc(inboxName(selected)) : "Your conversations"}</h2>${selected ? commitmentSummary(c, selected) : '<p style="font-size:.55vw">Hover over a Burner to preview their messages. Select them to read and respond. Promises are checked against the match report; replies do not award growth or XP.</p>'}${thread
     .map((item) => {
+      if (item.kind === 'training') {
+        const opportunity=currentTraining(c)?.opportunities.find(o=>o.id===item.trainingOpportunityId);
+        return `<article class="cc-private-message"><small>Practice request</small><p>${esc(item.text)}</p>${item.reply?`<p><strong>${esc(c.player)}</strong> · ${esc(item.reply)}</p>`:''}${opportunity?trainingCard(c,opportunity,face,true):'<p>This request belongs to a previous training week.</p>'}</article>`;
+      }
       const index = items.indexOf(item);
       const available = ["Yes", "Late"].includes(
         c.week.events

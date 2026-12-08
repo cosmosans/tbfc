@@ -1,4 +1,5 @@
 import seed from './seed.json' with {type:'json'};
+import careerSeed from './career-seed.json' with {type:'json'};
 import {expansionDefinitions, evaluateExpansion, freshPerformance} from './expansion.ts';
 import {masteryRequirements} from './mastery.ts';
 import type {AirFinish} from '../airBalls.ts';
@@ -8,7 +9,8 @@ import {eligible, invalidate, releaseModes, releaseStadiums, type Context, type 
 export const storageKey = 'tbfc.achievements.v1';
 const liveIds = [1,2,4,5,6,8,12,13,15,23,24,30,31,37,40,41,46,47,48,50,57,58,59,61,62,64,67,69,73,74,76,77,78,79,81,94,95,96,97,103,104,107,108,109,110,115];
 export const definitions = [...seed.map(d => ({...d, policy:d.policy as Policy,
-  live:d.status === 'Approved' && liveIds.includes(Number(d.sourceId.slice(4)))})), ...expansionDefinitions];
+  live:d.status === 'Approved' && liveIds.includes(Number(d.sourceId.slice(4)))})), ...expansionDefinitions,
+  ...careerSeed.map(d => ({...d, policy:d.policy as Policy, live:false}))];
 export type State = {version:1; counters:Record<string,number>; unlocked:Record<string,string>; processedMatches:Record<string,true>; liveCounters?:Record<string,Record<string,number>>};
 export type Storage = Pick<globalThis.Storage,'getItem'|'setItem'>;
 export const emptyState = (): State => ({version:1,counters:{},unlocked:{},processedMatches:{}});

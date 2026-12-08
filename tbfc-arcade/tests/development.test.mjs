@@ -198,14 +198,14 @@ test('eight good games grow a high attribute; idle fixtures do not count',()=>{
  const idle=developmentContributions({...emptyEvidence(),humanMinutes:50},1,c.attributes)
  assert.ok(Object.values(idle.earned).every(n=>n===0))
 })
-test('an exceptional scoring season can grow Finishing faster than one point per season',()=>{
+test('eight qualifying matches earn one Finishing attribute point',()=>{
  const c=developmentCareer(),before=c.attributes.Finishing;
  for(let i=0;i<8;i++){
  const goals=i<3?4:3;
  const evidence={...emptyEvidence(),humanMinutes:50,humanGoals:goals,humanShots:5,humanOnTarget:5};
  awardDevelopment(c,`banger-${i}`,developmentContributions(evidence,1,c.attributes).earned)
  }
- assert.equal(c.attributes.Finishing-before,2)
+ assert.equal(c.attributes.Finishing-before,1)
 })
 import {careerAudit} from '../src/careerAudit.ts'
 test('career audit exports current and archived evidence without chat or mutating the save',()=>{
@@ -222,11 +222,11 @@ test('rounded event minutes do not erase a goal scored just before simulation st
  finalizeIndividual(developmentCareer(),r);assert.ok(r.individual.feedbackProfiles.includes('Goal scored')||r.individual.feedbackProfiles.includes('Decisive winning goal'))
 })
 
-test('performance grades award exactly zero, one or two Notches',()=>{
- for(const [tackles,notches] of [[0,0],[3,1],[5,2]]){
+test('performance grades award exactly zero or one whole notch',()=>{
+ for(const [tackles,notches] of [[0,0],[3,1],[5,1]]){
   const result=developmentContributions({...emptyEvidence(),humanMinutes:50,humanTackles:tackles},1);
   assert.equal(result.earned.Tackling,notches);
-  assert.equal(result.breakdown.Tackling.grade,notches+1);
+  assert.equal(result.breakdown.Tackling.grade,tackles===5?3:notches+1);
  }
  assert.equal(developmentThreshold(70),8);assert.equal(developmentThreshold(98),8);
 })
@@ -248,7 +248,7 @@ test('Player of the Match label and feedback begin at four and a half stars',asy
 });
 
 test('Pace rewards observed sprint effort at 26 and 50 qualifying seconds',()=>{
- for(const [seconds,notches] of [[0,0],[25.9,0],[26,1],[33,1],[49.9,1],[50,2],[100,2]]){
+ for(const [seconds,notches] of [[0,0],[25.9,0],[26,1],[33,1],[49.9,1],[50,1],[100,1]]){
   const e={...emptyEvidence(),humanMinutes:40,sprintSeconds:seconds};
   assert.equal(developmentContributions(e,1,{Pace:71}).earned.Pace,notches,`${seconds} seconds`);
  }

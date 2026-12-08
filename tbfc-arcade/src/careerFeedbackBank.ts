@@ -22,7 +22,7 @@ export const feedbackBank = {
       "You were a constant threat in front of goal, finishing with {goals} goals.",
       "Hat trick heroics saw you dominate the attacking play.",
       "Scoring three times on a Thursday night is rare. You should be proud.",
-      "A prolific attacking display brought you a hat trick and a big contribution on the scoresheet",
+      "A prolific attacking display brought you a hat trick and a big contribution on the scoresheet.",
     ],
   },
   "Brace in a victory": {

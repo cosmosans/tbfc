@@ -1,0 +1,20 @@
+<!-- Move these sections to rearrange every training card, including Messages. -->
+<article
+  class="cc-training-option"
+  data-training-id="{{id}}"
+  data-status="{{status}}"
+>
+  <h4 class="cc-training-drill">{{drill}}</h4>
+  <header class="cc-training-header">
+    <h3 class="cc-training-names">{{names}}</h3>
+    <small style="display: none" class="cc-training-source">{{source}}</small>
+  </header>
+
+  <p class="cc-training-request">{{reason}}</p>
+
+  <p class="cc-training-status">{{date}}{{commitment}}</p>
+
+  <div class="cc-training-participants">{{participants}}</div>
+  <!-- Only the applicable section is supplied: results OR booking controls. -->
+  {{results}} {{booking}} {{promises}} {{openDevelopment}}
+</article>

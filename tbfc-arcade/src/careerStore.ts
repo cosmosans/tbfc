@@ -34,6 +34,9 @@ export function loadSlot(slot:number):Career|null{
  }
  if(!value.chatClearedForMatch)varyMessages(value.week.events,value.seed,true)
  initializeSquadDevelopment(value)
+ // Retire partial notches; keep completed notches and all earned attribute ratings.
+ for(const state of [value.development,...Object.values(value.captain?.development??{}).map(p=>p.development)])
+  if(state)for(const key of Object.keys(state.progress) as (keyof typeof state.progress)[])state.progress[key]=Math.floor(state.progress[key])
  protectCaptainAvailability(value)
  scheduleKickoffs(value)
  restoreOtherLeagues(value)

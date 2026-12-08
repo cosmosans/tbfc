@@ -81,7 +81,8 @@ test('captain completes multiple seasons without losing identity, attendance pro
   assert.equal(captainAvailability(c,roster).find(player=>player.name==='Jeremy').answer,'Yes');
  }
  assert.equal(c.history.length,2);assert.equal(c.captain.rewardedEvents.length,16);
- assert.equal(c.captain.leadershipXp,16*24);
+ assert.ok(c.captain.leadershipXp>=16*24);
+ assert.ok(Object.values(c.captain.development).some(p=>p.history.length>0));
 });
 
 const {captainLineup,saveCaptainLineup}=await import('../src/captainLineup.ts');

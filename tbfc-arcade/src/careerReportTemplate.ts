@@ -36,7 +36,7 @@ export const reportStatOrder = [
   "Own goals",
   "Passes attempted",
   "Passes completed",
-      "Interceptions",
+  "Interceptions",
   "Perfect passes",
   "Passing accuracy",
   "Chances created",
@@ -54,14 +54,15 @@ export function reportStatTemplate(label: string, value: number | null) {
   const id = key(label);
   const displayLabels: Record<string, string> = {
     "Distance (metres)": "Distance (Miles)",
-    "Fouls": "Fouls Committed",
+    Fouls: "Fouls Committed",
     "Passes attempted": "Attempted",
     "Passes completed": "Completed",
-    "Interceptions": "Interceptions",
+    Interceptions: "Interceptions",
     "Passing accuracy": "Accuracy",
     "Shot accuracy": "Accuracy",
   };
-  const title = displayLabels[label] ?? label.replace(/\b[a-z]/g, (c) => c.toUpperCase());
+  const title =
+    displayLabels[label] ?? label.replace(/\b[a-z]/g, (c) => c.toUpperCase());
   const display =
     value === null
       ? "N/A"
@@ -97,7 +98,7 @@ export function reportRatingTemplate(stars: number | null, label = "") {
         ).join("")}
       </span>
 
-      <div style="display:flex; align-items:center">
+      <div style="display:flex; align-items:center; position: relative; top: 5px;">
         <span class="cr-report-rating-value" aria-hidden="true">${stars.toFixed(1)}</span>
         <span class="cr-report-rating-label">${text(label)}</span>
       </div>

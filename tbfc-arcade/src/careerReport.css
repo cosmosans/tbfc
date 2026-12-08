@@ -44,6 +44,10 @@
   display: flex;
   gap: 2vw;
 }
+#career .cr-report-stat-group {
+  flex: 1 1 0;
+  min-width: 0;
+}
 #career .cr-report-rating {
   display: flex;
   align-items: center;
@@ -147,6 +151,13 @@
   color: var(--burner-orange);
 }
 
+#career .cr-report-feedback-section-star-rating {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
 #career .cr-report-feedback-text {
   font-size: 1.25rem;
   margin-bottom: 0.25vw;
@@ -230,6 +241,7 @@
 
 #career .cr-report-stat-group h3 {
   margin: 0 0 0.6vw;
+  text-align: center;
   color: var(--burner-orange);
 }
 #career .cr-report-stat:not(.cr-report-stat--nonzero) {

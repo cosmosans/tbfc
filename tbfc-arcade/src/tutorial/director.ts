@@ -1,3 +1,9 @@
+import { drillCatalog, drillId, DrillAttempt, type DrillFrame, type DrillLayout } from '../captainDrills';
+import type { Attribute } from '../careerDevelopment';
+import { animateNotches } from '../notchAnimation';
+import { trainingNotches } from '../captainTrainingView';
+import type { PracticeEvent, PracticeProgress } from "../captainPractice";
+import type { TrainingResult } from "../captainTraining";
 import {menuCursor} from '../menuCursor'
 import '../pauseMenu.css'
 import chapters from './script.json'
@@ -5,13 +11,13 @@ import crest from '../art/ground/crest.png?url'
 import { menuPad } from '../menuPad'
 import { TutorialInput } from './input'
 import { hint } from '../screenUI'
-import { TutorialProgressTracker, readProgress, isChapterCompleted, type TutorialLaunch } from './progress'
+import { TutorialProgressTracker, readProgress, freshProgress, isChapterCompleted, type TutorialLaunch } from './progress'
 import './tutorial.css'
 import '../menuLegend.css'
 import { template, element, bind, chapterCard } from './templates'
 
 type Line = { speaker: string; text: string }
-type Hooks = { settings: () => Promise<void>; camera: () => HTMLButtonElement; pause: (on: boolean) => void; reset: () => void; exit: () => void; chapter: (index: number) => void; ready: () => boolean }
+type Hooks = { settings: () => Promise<void>; camera: () => HTMLButtonElement; pause: (on: boolean) => void; reset: () => void; exit: () => void; chapter: (index: number) => void; ready: () => boolean; practiceComplete?: (id: string) => TrainingResult | null; practiceEvent?: (id:string,event:PracticeEvent,actor?:string,attribute?:Attribute,partner?:string) => PracticeProgress|null; practiceReset?: (step:NonNullable<TutorialLaunch["practice"]>[number],attempt:number) => DrillLayout; practiceFrame?:()=>DrillFrame; practiceMarker?:(index:number)=>void }
 const controls: Record<string, [string, string]> = {
  move: ['WASD', 'LS'], pass: ['J', 'A'], shot: ['K', 'B'], cross: ['X', 'X'],
  through: ['Y', 'Y'], sprint: ['Shift', 'RT'], switch: ['→', 'LB'], curve: ['C', 'RB'],
@@ -34,6 +40,14 @@ export class TutorialDirector {
  private menuPage: 'main' | 'chapters' = 'main'
  private ending = false
  private finished = false
+ private drillAttempt:DrillAttempt|undefined
+ private actionSecond=0
+ private practiceIndex = 0
+ private practiceElapsed = 0
+ private practiceTransition = 0
+ private practiceResult: TrainingResult | null = null
+ private practiceError = false
+ get practiceStep() { return this.launch.practice?.[this.practiceIndex] }
  private pendingSuccess = false
  private successShown = new Set<number>()
  private inputRouter: TutorialInput
@@ -46,20 +60,50 @@ export class TutorialDirector {
  private banter: Line | undefined
  private banterAt = 0
  constructor(readonly launch: TutorialLaunch, readonly portraits: Partial<Record<string, string>>, private hooks: Hooks) {
-  this.tracker = new TutorialProgressTracker(launch, readProgress())
+  this.tracker = new TutorialProgressTracker(launch, launch.practice ? freshProgress() : readProgress(), launch.practice ? () => true : undefined)
   this.inputRouter = new TutorialInput(menuPad())
   this.root.className = 'first-touch'
-  this.root.setAttribute('aria-label', 'First Touch tutorial')
+  this.root.setAttribute('aria-label', launch.practice?'Team Practice':'First Touch tutorial')
   document.querySelector('main')!.append(this.root)
   document.addEventListener('keydown', this.key, true)
   this.enter(this.tracker.chapter)
  }
  get chapter() { return this.tracker.chapter }
  get speaking() { return this.lines.length > 0 }
- get capturesInput() { return this.speaking || this.menuOpen || this.finished }
+ get capturesInput() { return this.speaking || this.menuOpen || this.finished || !!this.practiceResult || this.practiceError || (!!this.practiceStep&&(!this.practiceStep.progress.open||this.practiceElapsed<1)) }
  get isComplete() { return this.finished }
  get isPaused() { return this.menuOpen || this.finished }
- record(event: string) {
+ private updatePractice(event:PracticeEvent,actor?:string,attribute?:Attribute,partner?:string) {
+  const step=this.practiceStep;if(!step)return false;
+  try {
+   const progress=this.hooks.practiceEvent?.(step.id,event,actor,attribute,partner);
+   if(!progress){this.practiceError=true;this.draw();return false;}
+   step.progress=progress;this.practiceError=false;return true;
+  } catch {this.practiceError=true;this.draw();return false;}
+ }
+ record(event: string, actor?:string, receiver?:string) {
+  const step=this.practiceStep;
+  if(step) {
+   if(this.speaking||this.menuOpen||this.practiceResult||!step.progress.open)return;
+   if(!['passCompleted','throughReceived','crossReceived','shot','regain','practice-goal','practice-save','practice-miss'].includes(event))return;
+   const id=drillId(step),frame=this.hooks.practiceFrame?.();
+   if(['passCompleted','throughReceived','crossReceived'].includes(event)&&actor&&receiver){
+    if(id==='finishing'&&actor===step.captainName&&receiver===step.name&&!step.progress.delivered)this.updatePractice('delivery');
+    if(step.names.includes(actor))this.updatePractice('action',actor,'Passing');
+    if(step.names.includes(receiver))this.updatePractice('action',receiver,'Passing');
+    if(id==='combination')this.updatePractice('pair',actor,undefined,receiver);
+    if(frame&&this.drillAttempt?.pass(actor,receiver,frame))this.updatePractice('success');
+   }
+   if(event==='shot'&&actor){
+    if(id==='finishing'&&actor===step.name&&step.progress.delivered&&!step.progress.shot)this.updatePractice('shot');
+    if(id==='scrimmage'&&step.names.includes(actor))this.updatePractice('action',actor,'Finishing');
+   }
+   if(event==='regain'&&actor&&step.names.includes(actor))this.updatePractice('action',actor,'Tackling');
+   if(id==='finishing'&&event.startsWith('practice-')&&step.progress.shot){
+    this.updatePractice(event.slice(9) as PracticeEvent);this.practiceTransition=0;
+   }
+   this.draw();return;
+  }
   if (this.tracker.record(event) && this.tracker.demonstrated(chapters[this.chapter].events)) this.pendingSuccess = true
   if (this.chapter === 11 && performance.now() > this.banterAt) {
    const reaction = chapters[11].ambient.find(line => line.event === event)
@@ -67,11 +111,18 @@ export class TutorialDirector {
   }
  }
  private enter(index: number) {
+  this.practiceElapsed=0;this.practiceTransition=0;this.practiceResult=null;this.practiceError=false; if(this.practiceStep) this.tracker.events.clear();
   this.nextRequested = false; this.banter = undefined
   this.tracker.go(index); this.chapterTime = 0; this.announcedHint = false; this.scrimmageTime = 0
   this.pendingSuccess = this.tracker.demonstrated(chapters[index].events)
   this.hooks.chapter(index)
   const chapter = chapters[index]
+  if (this.practiceStep) {
+   const step=this.practiceStep;
+   this.updatePractice('resume');
+   this.say([{speaker:step.name,text:drillCatalog[drillId(step)].instruction+' {pass} Pass · {shot} Shoot · {sprint} Sprint.'}]);
+   return;
+  }
   this.say([...chapter.intro, { speaker: chapter.intro[0]?.speaker ?? 'Chris', text: chapter.prompt }, ...(chapter.afterPrompt ?? [])])
  }
  private say(lines: Line[], optional = false, after?: () => void) {
@@ -87,6 +138,7 @@ export class TutorialDirector {
   element(this.root, '[data-continue-label]').textContent = 'Continue'
  }
  advance() {
+  if(this.practiceResult){this.next();return;}
   if (this.finished) { this.hooks.exit(); return }
   if (!this.speaking) return
   if (!this.revealed) { this.finishReveal(); return }
@@ -99,6 +151,13 @@ export class TutorialDirector {
  dismiss() { if (this.optional) { this.lines = []; this.afterDialogue = undefined; this.draw() } }
  next() {
   if (this.speaking || this.finished) return
+  if (this.practiceStep) {
+   if(!this.practiceResult)return;
+   this.hooks.pause(false);
+   this.practiceIndex++;
+   if(!this.practiceStep){this.hooks.exit();return;}
+   this.enter(this.practiceStep.chapter);return;
+  }
   if (this.launch.mode === 'skill') { this.hooks.exit(); return }
   if (!this.hooks.ready()) { this.nextRequested = true; return }
   this.nextRequested = false
@@ -141,7 +200,7 @@ export class TutorialDirector {
    const view = template('completion'); element<HTMLImageElement>(view, '[data-crest]').src = crest; bind(view, '[data-exit]', () => this.hooks.exit()); this.root.append(view); return
   }
   const chapter = chapters[this.chapter], card = template('lesson')
-  element(card, '[data-title]').textContent = chapter.title
+  element(card, '[data-title]').textContent = this.practiceStep ? `Led Drill ${this.practiceIndex+1} / ${this.launch.practice!.length} · ${this.practiceStep.name} · ${this.practiceStep.attribute}` : chapter.title
   const prompt = element(card, '[data-prompt]')
   if (chapter.instructions) {
    for (const text of chapter.instructions) {
@@ -150,12 +209,19 @@ export class TutorialDirector {
     prompt.append(instruction, document.createTextNode(' '))
    }
   } else prompt.innerHTML = markup(chapter.prompt)
-  element(card, '[data-demonstrated]').hidden = !this.tracker.demonstrated(chapter.events)
+  element(card, '[data-demonstrated]').hidden = this.practiceStep ? !this.practiceResult : !this.tracker.demonstrated(chapter.events)
   element(card, '[data-storage]').hidden = this.tracker.storageAvailable
   bind(card, '[data-options]', () => this.options())
   element(card, '[data-next]').hidden = this.speaking
-  element(card, '[data-next-label]').textContent = this.launch.mode === 'skill' ? 'Return to drills' : this.chapter === 11 ? 'Finish when ready' : 'Continue when ready'
+  element(card, '[data-next-label]').textContent = this.practiceStep ? this.practiceResult ? 'Continue' : 'Complete all eight attempts' : this.launch.mode === 'skill' ? 'Return to drills' : this.chapter === 11 ? 'Finish when ready' : 'Continue when ready'
+  if(this.practiceStep){
+   const step=this.practiceStep,m=step.progress.metrics,def=drillCatalog[drillId(step)];
+   element(card,'[data-next]').hidden=!this.practiceResult;
+   prompt.innerHTML=this.practiceError?'Could not save practice. Exit and reopen your career to continue safely.':this.practiceResult?`<strong>${this.practiceResult.valid===false?'No credit · no qualifying activity':this.practiceResult.tier} · ${def.name}</strong><br>${m.attempts} rounds · ${drillId(step)==='finishing'?`${m.deliveries} services · ${m.shots} shots · ${m.goals} goals`:`${m.successes??0} successful rounds`}<br>${Object.entries(this.practiceResult.changes).map(([id,ch])=>`<strong>${escape(step.names[step.participants.indexOf(id)]??'Player')}</strong>${Object.entries(ch).filter(([,x])=>x.earned>0).map(([attr,x])=>`<div>${attr} ${x.before}${x.after>x.before?` → ${x.after}`:''} · +${Number(x.earned.toFixed(2))} notches ${trainingNotches(x)}</div>`).join('')}`).join('')}<br>+${this.practiceResult.xp} Captain XP`:`<strong>${def.name} · ${this.practiceElapsed<1&&step.progress.open?'READY…':'GO'}</strong><br>Round ${Math.min(def.attempts,m.attempts||1)} / ${def.attempts} · ${drillId(step)==='finishing'?`Service ${m.deliveries} · Goals ${m.goals}`:`Completed ${m.successes??0} · Gate ${(this.drillAttempt?.gate??0)+1}`}<br>${escape(def.instruction)}<br><span data-practice-clock>${Math.max(0,Math.ceil(def.seconds-this.practiceElapsed))}s</span>`;
+
+  }
   bind(card, '[data-next]', () => this.next()); this.root.append(card)
+  if(this.practiceResult)void animateNotches(this.root)
   if (this.speaking) {
    const line = this.lines[0], panel = template('dialogue'), portrait = element(panel, '[data-portrait]')
    portrait.setAttribute('aria-label', line.speaker)
@@ -171,15 +237,18 @@ export class TutorialDirector {
   }
   if (this.menuOpen) {
    const panel = template(this.menuPage === 'chapters' ? 'options-chapters' : 'options')
+   if(this.practiceStep){const heading=panel.querySelector('h2');if(heading)heading.textContent='TEAM PRACTICE · PAUSED';}
    if (this.menuPage === 'chapters') {
     const list = element(panel, '[data-chapters]')
     for (const c of chapters) list.append(chapterCard(c, isChapterCompleted(this.tracker.progress, c.id), () => {
      this.resume(); this.enter(c.id)
     }))
    } else {
-    bind(panel, '[data-hint]', () => { this.resume(); this.say(chapter.hint.length ? chapter.hint : [{ speaker: 'Jeremy', text: chapter.prompt }], true) })
+    bind(panel, '[data-hint]', () => { this.resume(); if(this.practiceStep){this.say([{speaker:this.practiceStep.name,text:drillCatalog[drillId(this.practiceStep)].instruction}],true);return;} this.say(chapter.hint.length ? chapter.hint : [{ speaker: 'Jeremy', text: chapter.prompt }], true) })
+    element(panel, '[data-open-chapters]').hidden = !!this.launch.practice
     bind(panel, '[data-open-chapters]', () => { this.menuPage = 'chapters'; this.draw() })
     bind(panel, '[data-settings]', () => { void this.openSettings() })
+    if(this.practiceStep)element(panel,'[data-exit]').textContent='Leave practice · unfinished drills earn nothing'
     bind(panel, '[data-exit]', () => this.hooks.exit())
    }
    if (this.menuPage === 'main') element(panel, '.controller-legend').append(this.hooks.camera())
@@ -243,6 +312,42 @@ export class TutorialDirector {
   if (this.nextRequested && naturalLull) { this.next(); return }
   this.chapterTime += dt
   this.idleTime = naturalLull ? this.idleTime + dt : 0
+  if(this.practiceStep){
+   if(this.speaking||this.menuOpen||this.practiceResult||this.practiceError||!playing)return;
+   const step=this.practiceStep,def=drillCatalog[drillId(step)];
+   if(!step.progress.open){
+    this.practiceTransition+=dt;if(this.practiceTransition<.8)return;
+    if(step.progress.metrics.attempts>=def.attempts){
+     try {this.practiceResult=this.hooks.practiceComplete?.(step.id)??null;this.practiceError=!this.practiceResult;}catch{this.practiceError=true;}
+     if(this.practiceResult)this.hooks.pause(true);
+     this.draw();return;
+    }
+    if(this.updatePractice('begin')){this.practiceElapsed=0;this.actionSecond=0;const layout=this.hooks.practiceReset?.(step,step.progress.metrics.attempts);this.drillAttempt=layout?new DrillAttempt(drillId(step),layout,layout.active,step.pace):undefined;this.draw();}
+   }else{
+    this.practiceElapsed+=dt;
+    const frame=this.hooks.practiceFrame?.();
+    if(frame&&this.practiceElapsed>=1){
+     const previousGate=this.drillAttempt?.gate??0;
+     const result=this.drillAttempt?.tick(dt,frame);
+     if(previousGate!==this.drillAttempt?.gate){this.hooks.practiceMarker?.(this.drillAttempt?.gate??0);this.draw();}
+     if(Math.floor(this.practiceElapsed)>this.actionSecond){
+      this.actionSecond=Math.floor(this.practiceElapsed);
+      for(const p of frame.actors){
+       if(!step.names.includes(p.name))continue;
+       if(p.sprinting)this.updatePractice('action',p.name,'Pace');
+       if(p.moving&&p.name===frame.owner)this.updatePractice('action',p.name,'Dribbling');
+       if(p.moving)this.updatePractice('action',p.name,'Stamina');
+      }
+     }
+     if(result){if(result==='success'&&drillId(step)!=='scrimmage')this.updatePractice('action',frame.active,step.attribute);this.updatePractice(result==='success'?'success':'timeout');this.practiceTransition=0;this.draw();}
+    }
+    const title=this.root.querySelector('[data-prompt] strong');if(title)title.textContent=`${def.name} · ${this.practiceElapsed<1?'READY…':'GO'}`;
+    const clock=this.root.querySelector('[data-practice-clock]');if(clock)clock.textContent=`${Math.max(0,Math.ceil(def.seconds-this.practiceElapsed))}s`;
+    if(step.progress.open&&this.practiceElapsed>=def.seconds+1){this.updatePractice(drillId(step)==='scrimmage'?'success':'timeout');this.practiceTransition=0;this.draw();}
+
+   }
+   return;
+  }
   if (this.chapter === 11 && playing) this.scrimmageTime += dt
   if (this.chapter === 11 && this.scrimmageTime >= 180 && this.idleTime > 1 && this.launch.mode === 'story') { this.end(); return }
   if (this.pendingSuccess && this.idleTime > 1.2 && !this.successShown.has(this.chapter)) {

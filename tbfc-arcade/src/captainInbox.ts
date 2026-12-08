@@ -3,7 +3,8 @@ import { bios } from './lineupRoles.ts';
 
 export type InboxItem = {
   id: string; playerId: string; season: number; round: number; day: number;
-  kind: 'availability' | 'growth' | 'opportunity';
+  kind: 'availability' | 'growth' | 'opportunity' | 'training';
+  trainingOpportunityId?: string;
   text: string; read: boolean;
   response?: 'accept' | 'decline' | 'encourage' | 'acknowledge';
   reply?: string; outcome?: 'fulfilled' | 'unfulfilled' | 'excused' | 'expired';

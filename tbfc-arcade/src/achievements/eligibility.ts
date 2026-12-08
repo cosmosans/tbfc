@@ -14,7 +14,8 @@ export type EligibilityClass =
   | "modeSpecific"
   | "environmental"
   | "participation"
-  | "training";
+  | "training"
+  | "career";
 export type Policy = {
   class: EligibilityClass;
   modes?: string[];
@@ -143,6 +144,7 @@ export function contextForRules(
   };
 }
 export function eligible(c: Context, p: Policy): boolean {
+  if (p.class === "career") return false; // Career unlock rules are not implemented yet.
   if (
     c.invalidated ||
     c.debug ||

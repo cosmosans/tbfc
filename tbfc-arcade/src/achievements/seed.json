@@ -209,21 +209,6 @@
     }
   },
   {
-    "id": "ACH-016",
-    "sourceId": "ACH-016",
-    "category": "Once a Burner",
-    "name": "The Unlikely Hero",
-    "condition": "Score with your goalkeeper.",
-    "hidden": false,
-    "status": "Cut",
-    "developmentStatus": "Needs Implementation",
-    "notes": "",
-    "policy": {
-      "class": "competitive",
-      "halfMinutes": [2, 3.5, 5]
-    }
-  },
-  {
     "id": "ACH-017",
     "sourceId": "ACH-017",
     "category": "Once a Burner",

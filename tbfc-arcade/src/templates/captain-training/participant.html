@@ -1,0 +1,16 @@
+<div class="cc-training-participant" data-player-id="{{playerId}}" aria-label="{{name}}">
+  <div class="cc-training-focus">
+    <div class="cc-training-attribute-heading">
+      <span class="cc-training-attribute">{{attribute}}</span>
+      <b class="cc-training-rating">{{rating}}</b>
+    </div>
+    <div class="cc-training-progress">
+      <div class="cr-attribute-rating-track" role="progressbar" aria-label="{{attribute}} rating" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{rating}}">
+        <i style="transform:scaleX({{ratingFraction}})"></i>
+      </div>
+      <div class="cr-next-progress cr-notch-track" style="--segments:8" role="progressbar" aria-label="{{attribute}} progress toward next rating" aria-valuemin="0" aria-valuemax="8" aria-valuenow="{{progress}}" aria-valuetext="{{progress}} of 8 notches">
+        {{notches}}
+      </div>
+    </div>
+  </div>
+</div>

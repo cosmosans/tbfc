@@ -1,3 +1,109 @@
+import careerSeed from './career-seed.json' with {type:'json'};
+import careerPlaceholder from '../art/challenges/career-placeholder.svg?url';
+import whoDeservesSomeLove from '../art/challenges/who-deserves-some-love.png?url';
+import notEverythingIsAGoal from '../art/challenges/not-everything-is-a-goal.png?url';
+import safeHandsBigHeart from '../art/challenges/safe-hands-big-heart.png?url';
+import sharingTheLove from '../art/challenges/sharing-the-love.png?url';
+import theComebackKid from '../art/challenges/the-comeback-kid.png?url';
+import moreThanATeam from '../art/challenges/more-than-a-team.png?url';
+import youCanCountOnMe from '../art/challenges/you-can-count-on-me.png?url';
+import promisesKept from '../art/challenges/promises-kept.png?url';
+import aCaptainOfMyWord from '../art/challenges/a-captain-of-my-word.png?url';
+import aLittleAppreciation from '../art/challenges/a-little-appreciation.png?url';
+import creditWhereItsDue from '../art/challenges/credit-where-its-due.png?url';
+import everybodyGetsAGoldStar from '../art/challenges/everybody-gets-a-gold-star.png?url';
+import goodVibesOnly from '../art/challenges/good-vibes-only.png?url';
+import iSeeYou from '../art/challenges/i-see-you.png?url';
+import theExtraMile from '../art/challenges/the-extra-mile.png?url';
+import qualityTime from '../art/challenges/quality-time.png?url';
+import regularAtThePark from '../art/challenges/regular-at-the-park.png?url';
+import somethingFinallyClicked from '../art/challenges/something-finally-clicked.png?url';
+import straightAStudent from '../art/challenges/straight-a-student.png?url';
+import teachingTheTeacher from '../art/challenges/teaching-the-teacher.png?url';
+import thatsWhatWeWorkedOn from '../art/challenges/thats-what-we-worked-on.png?url';
+import extraTouches from '../art/challenges/extra-touches.png?url';
+import footballSchool from '../art/challenges/football-school.png?url';
+import handsOffHero from '../art/challenges/hands-off-hero.png?url';
+import noBurnerLeftBehind from '../art/challenges/no-burner-left-behind.png?url';
+import practiceMakesProgress from '../art/challenges/practice-makes-progress.png?url';
+import professorOfBurning from '../art/challenges/professor-of-burning.png?url';
+import immortalizedInOrange from '../art/challenges/immortalized-in-orange.png?url';
+import makingAnImpression from '../art/challenges/making-an-impression.png?url';
+import startingToSizzle from '../art/challenges/starting-to-sizzle.png?url';
+import theDebut from '../art/challenges/the-debut.png?url';
+import withALittleHelp from '../art/challenges/with-a-little-help.png?url';
+import bornToBurn from '../art/challenges/born-to-burn.png?url';
+import findingMyFeet from '../art/challenges/finding-my-feet.png?url';
+import localLegend from '../art/challenges/local-legend.png?url';
+import makingAName from '../art/challenges/making-a-name.png?url';
+import openingYourAccount from '../art/challenges/opening-your-account.png?url';
+import playerOfTheMatch from '../art/challenges/player-of-the-match.png?url';
+import diamondInTheRough from '../art/challenges/diamond-in-the-rough.png?url';
+import aSquadOfSuperstars from '../art/challenges/a-squad-of-superstars.png?url';
+import betterTogether from '../art/challenges/better-together.png?url';
+import madeAMonster from '../art/challenges/made-a-monster.png?url';
+import risingTogether from '../art/challenges/rising-together.png?url';
+import theAcademy from '../art/challenges/the-academy.png?url';
+import theDeveloper from '../art/challenges/the-developer.png?url';
+import championsOfTheTurf from '../art/challenges/champions-of-the-turf.png?url';
+import careerTheLongHaul from '../art/challenges/career-the-long-haul.png?url';
+import whoNeedsACaptain from '../art/challenges/who-needs-a-captain.png?url';
+import backToBackBurners from '../art/challenges/back-to-back-burners.png?url';
+import bothSidesOfTheArmband from '../art/challenges/both-sides-of-the-armband.png?url';
+import playoffHeroes from '../art/challenges/playoff-heroes.png?url';
+import spreadsheetFc from '../art/challenges/spreadsheet-fc.png?url';
+import threePointsBaby from '../art/challenges/three-points-baby.png?url';
+import whatATurnaround from '../art/challenges/what-a-turnaround.png?url';
+import rightPeopleRightPlaces from '../art/challenges/right-people-right-places.png?url';
+import someAssemblyRequired from '../art/challenges/some-assembly-required.png?url';
+import theTinkerer from '../art/challenges/the-tinkerer.png?url';
+import yallGotThis from '../art/challenges/yall-got-this.png?url';
+import everybodyPlays from '../art/challenges/everybody-plays.png?url';
+import fineIllDoItMyself from '../art/challenges/fine-ill-do-it-myself.png?url';
+import ifItAintBroke from '../art/challenges/if-it-aint-broke.png?url';
+import madScientist from '../art/challenges/mad-scientist.png?url';
+import pieceByPiece from '../art/challenges/piece-by-piece.png?url';
+import putMeInCoachWaitThatsMe from '../art/challenges/put-me-in-coach-wait-thats-me.png?url';
+import catchMeIfYouCan from '../art/challenges/catch-me-if-you-can.png?url';
+import doubleThreat from '../art/challenges/double-threat.png?url';
+import glueOnMyCleats from '../art/challenges/glue-on-my-cleats.png?url';
+import peakPerformance from '../art/challenges/peak-performance.png?url';
+import theDistributor from '../art/challenges/the-distributor.png?url';
+import unlimitedFuel from '../art/challenges/unlimited-fuel.png?url';
+import builtNotBorn from '../art/challenges/built-not-born.png?url';
+import completeBurner from '../art/challenges/complete-burner.png?url';
+import deadlyIntentions from '../art/challenges/deadly-intentions.png?url';
+import fromWeaknessToWeapon from '../art/challenges/from-weakness-to-weapon.png?url';
+import gimmeDat from '../art/challenges/gimme-dat.png?url';
+import clubStalwart from '../art/challenges/club-stalwart.png?url';
+import halfAHundred from '../art/challenges/half-a-hundred.png?url';
+import thatsMySpot from '../art/challenges/thats-my-spot.png?url';
+import theProvider from '../art/challenges/the-provider.png?url';
+import theUtilityBill from '../art/challenges/the-utility-bill.png?url';
+import alwaysOnTheTeamSheet from '../art/challenges/always-on-the-team-sheet.png?url';
+import centuryOfBurning from '../art/challenges/century-of-burning.png?url';
+import creatureOfHabit from '../art/challenges/creature-of-habit.png?url';
+import generosityPersonified from '../art/challenges/generosity-personified.png?url';
+import quarterCentury from '../art/challenges/quarter-century.png?url';
+import tenAndCounting from '../art/challenges/ten-and-counting.png?url';
+import leadingByExample from '../art/challenges/leading-by-example.png?url';
+import sweetDreamsCaptain from '../art/challenges/sweet-dreams-captain.png?url';
+import theChosenOne from '../art/challenges/the-chosen-one.png?url';
+import thePeoplesCaptain from '../art/challenges/the-peoples-captain.png?url';
+import trustTheProcess from '../art/challenges/trust-the-process.png?url';
+import findingYourVoice from '../art/challenges/finding-your-voice.png?url';
+import respectTheArmband from '../art/challenges/respect-the-armband.png?url';
+import naturalBornLeader from '../art/challenges/natural-born-leader.png?url';
+import iHaveWorkInTheMorning from '../art/challenges/i-have-work-in-the-morning.png?url';
+import hitIt from '../art/challenges/hit-it.png?url';
+import mainCharacterEnergy from '../art/challenges/main-character-energy.png?url';
+import worthTheWait from '../art/challenges/worth-the-wait.png?url';
+import doingMyPart from '../art/challenges/doing-my-part.png?url';
+import greatGameOutHereTonight from '../art/challenges/great-game-out-here-tonight.png?url';
+import iTrustYall from '../art/challenges/i-trust-yall.png?url';
+import inTheirCleats from '../art/challenges/in-their-cleats.png?url';
+import oneOfOurOwn from '../art/challenges/one-of-our-own.png?url';
+import overHere from '../art/challenges/over-here.png?url';
 import volleywood from '../art/challenges/volleywood.png?url';
 import winterWonderland from '../art/challenges/winter-wonderland.png?url';
 import dancingOnIce from '../art/challenges/dancing-on-ice.png?url';
@@ -170,6 +276,111 @@ import littleLeague from '../art/challenges/little-league.png?url';
 
 /** Approved badge batches; challenges without artwork retain their text cards. */
 export const challengeBadges:Record<string,string> = {
+  ...Object.fromEntries(careerSeed.map(d => [d.id, careerPlaceholder])),
+  'CM-097': whoDeservesSomeLove,
+  'CM-098': notEverythingIsAGoal,
+  'CM-099': safeHandsBigHeart,
+  'CM-101': sharingTheLove,
+  'CM-105': theComebackKid,
+  'CM-106': moreThanATeam,
+  'CM-108': youCanCountOnMe,
+  'CM-109': promisesKept,
+  'CM-107': aCaptainOfMyWord,
+  'CM-103': aLittleAppreciation,
+  'CM-100': creditWhereItsDue,
+  'CM-132': everybodyGetsAGoldStar,
+  'CM-104': goodVibesOnly,
+  'CM-102': iSeeYou,
+  'CM-074': theExtraMile,
+  'CM-072': qualityTime,
+  'CM-075': regularAtThePark,
+  'CM-079': somethingFinallyClicked,
+  'CM-080': straightAStudent,
+  'CM-078': teachingTheTeacher,
+  'CM-082': thatsWhatWeWorkedOn,
+  'CM-069': extraTouches,
+  'CM-077': footballSchool,
+  'CM-084': handsOffHero,
+  'CM-081': noBurnerLeftBehind,
+  'CM-073': practiceMakesProgress,
+  'CM-076': professorOfBurning,
+  'CM-011': immortalizedInOrange,
+  'CM-005': makingAnImpression,
+  'CM-008': startingToSizzle,
+  'CM-002': theDebut,
+  'CM-004': withALittleHelp,
+  'CM-001': bornToBurn,
+  'CM-007': findingMyFeet,
+  'CM-010': localLegend,
+  'CM-009': makingAName,
+  'CM-003': openingYourAccount,
+  'CM-006': playerOfTheMatch,
+  'CM-089': diamondInTheRough,
+  'CM-091': aSquadOfSuperstars,
+  'CM-092': betterTogether,
+  'CM-090': madeAMonster,
+  'CM-085': risingTogether,
+  'CM-088': theAcademy,
+  'CM-087': theDeveloper,
+  'CM-113': championsOfTheTurf,
+  'CM-120': careerTheLongHaul,
+  'CM-128': whoNeedsACaptain,
+  'CM-114': backToBackBurners,
+  'CM-122': bothSidesOfTheArmband,
+  'CM-118': playoffHeroes,
+  'CM-124': spreadsheetFc,
+  'CM-111': threePointsBaby,
+  'CM-117': whatATurnaround,
+  'CM-066': rightPeopleRightPlaces,
+  'CM-059': someAssemblyRequired,
+  'CM-061': theTinkerer,
+  'CM-068': yallGotThis,
+  'CM-067': everybodyPlays,
+  'CM-131': fineIllDoItMyself,
+  'CM-062': ifItAintBroke,
+  'CM-063': madScientist,
+  'CM-057': pieceByPiece,
+  'CM-125': putMeInCoachWaitThatsMe,
+  'CM-014': catchMeIfYouCan,
+  'CM-020': doubleThreat,
+  'CM-017': glueOnMyCleats,
+  'CM-019': peakPerformance,
+  'CM-013': theDistributor,
+  'CM-018': unlimitedFuel,
+  'CM-022': builtNotBorn,
+  'CM-021': completeBurner,
+  'CM-016': deadlyIntentions,
+  'CM-023': fromWeaknessToWeapon,
+  'CM-015': gimmeDat,
+  'CM-032': clubStalwart,
+  'CM-027': halfAHundred,
+  'CM-035': thatsMySpot,
+  'CM-029': theProvider,
+  'CM-036': theUtilityBill,
+  'CM-031': alwaysOnTheTeamSheet,
+  'CM-028': centuryOfBurning,
+  'CM-034': creatureOfHabit,
+  'CM-030': generosityPersonified,
+  'CM-026': quarterCentury,
+  'CM-025': tenAndCounting,
+  'CM-051': leadingByExample,
+  'CM-049': sweetDreamsCaptain,
+  'CM-047': theChosenOne,
+  'CM-056': thePeoplesCaptain,
+  'CM-052': trustTheProcess,
+  'CM-053': findingYourVoice,
+  'CM-054': respectTheArmband,
+  'CM-055': naturalBornLeader,
+  'CM-126': iHaveWorkInTheMorning,
+  'CM-039': hitIt,
+  'CM-046': mainCharacterEnergy,
+  'CM-042': worthTheWait,
+  'CM-041': doingMyPart,
+  'CM-044': greatGameOutHereTonight,
+  'CM-045': iTrustYall,
+  'CM-037': inTheirCleats,
+  'CM-040': oneOfOurOwn,
+  'CM-038': overHere,
   'EXP-090': volleywood,
   'EXP-052': winterWonderland,
   'EXP-050': dancingOnIce,

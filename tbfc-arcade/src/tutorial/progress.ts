@@ -1,6 +1,6 @@
 /** Versioned, local-only tutorial progress, separate from Career saves. */
 export type TutorialMode = 'story' | 'skill'
-export type TutorialLaunch = { chapter: number; mode: TutorialMode }
+export type TutorialLaunch = { chapter: number; mode: TutorialMode; practice?: import("../captainPractice").PracticeStep[] }
 export type TutorialProgress = { version: 1; chapter: number; furthestChapter?: number; completed: boolean; completedChapters: number[]; demonstrated: string[] }
 export const progressKey = 'tbfc-first-touch-v1'
 export const chapterCount = 12

@@ -51,16 +51,16 @@ test('Captain XP rewards results, goals, notches, upgrades and breadth exactly o
  const c=create(),p=c.captain.development['tbfc:6'];p.development.progress.Finishing=7;
  const e={...emptyEvidence(),minutes:50,humanMinutes:50,humanGoals:1,humanShots:1,humanOnTarget:1};
  const r=report({Meghan:e});finalizeSquadDevelopment(c,r);awardCaptainMatch(c,r);
- assert.deepEqual(r.captainExperience,{before:0,after:33,result:20,teamGoals:4,notches:2,attributePoints:4,playersImproved:3});
- awardCaptainMatch(c,r);assert.equal(c.captain.leadershipXp,33);
+ assert.deepEqual(r.captainExperience,{before:0,after:32,result:20,teamGoals:4,notches:1,attributePoints:4,playersImproved:3});
+ awardCaptainMatch(c,r);assert.equal(c.captain.leadershipXp,32);
  assert.equal(p.history.length,1);
 });
-test('no participation means no growth; old reports and fully simulated matches are not backfilled',()=>{
+test('no participation means no growth; new instant simulations develop only participating players',()=>{
  const c=create();const r=report({Pam:{...emptyEvidence(),humanGoals:10}});finalizeSquadDevelopment(c,r);assert.deepEqual(r.squadGrowth,{});
  c.day=5;
- const simulated=simulateMatch(c,Array(6).fill(3),70,["Rival"]);finishRound(c,simulated,Array(6).fill(3));assert.deepEqual(simulated.squadGrowth,{});
- assert.ok(Object.values(c.captain.development).every(p=>p.history.length===0));
- assert.equal(simulated.captainExperience.notches,0);
+ const simulated=simulateMatch(c,Array(6).fill(3),70,["Rival"]);finishRound(c,simulated,Array(6).fill(3));assert.ok(Object.keys(simulated.squadGrowth).length>0);
+ assert.ok(Object.values(c.captain.development).filter(p=>!simulated.played.includes(p.name)).every(p=>p.history.length===0));
+ assert.ok(simulated.captainExperience.notches>0);
 });
 
 test('partial simulation preserves live growth without attributing simulated goals to live evidence',()=>{
@@ -69,9 +69,9 @@ test('partial simulation preserves live growth without attributing simulated goa
  const live=report(t.evidence);live.simulatedFrom=10;live.score=[6,1];live.goals=Array.from({length:5},()=>({club:0,player:'Pam',minute:40,simulated:true}));
  finishRound(c,live,Array(6).fill(3));
  assert.equal(live.squadEvidence.Pam.humanGoals,1);
- assert.equal(live.squadGrowth.Pam.changes.Finishing.earned,2);
+ assert.equal(live.squadGrowth.Pam.changes.Finishing.earned,1);
  assert.equal(live.captainExperience.teamGoals,12);
- assert.equal(live.captainExperience.notches,2);
+ assert.equal(live.captainExperience.notches,1);
 });
 
 test('growth remains saved independently for every player and future fixtures add history without resetting progress',async()=>{

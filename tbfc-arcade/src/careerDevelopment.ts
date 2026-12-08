@@ -1,3 +1,4 @@
+import {takeOnRules,tackleEscapeRules} from "./careerTakeOns.ts";
 import { ratingLabels } from "./playerRatings.ts";
 import type { Career } from "./careerSeason";
 export type Attribute = (typeof ratingLabels)[number];
@@ -67,6 +68,9 @@ export const developmentConfig = {
     goal: 4,
     onTarget: 2,
     resistedTackle: 3,
+    successfulTakeOn: 3,
+    tackleEscape: 3,
+    takeOnPaceBonus: 0.4,
     activeMinute: 0.3,
   },
   limits: {
@@ -104,7 +108,9 @@ export const developmentConfig = {
     minimumSprintSeconds: 1.5,
     maximumSprintSeconds: 8,
   },
-  tuningVersion: 5,
+  takeOns: takeOnRules,
+  tackleEscapes: tackleEscapeRules,
+  tuningVersion: 7,
 };
 export type AttributeValues = Record<Attribute, number>;
 export type DevelopmentState = {
@@ -182,11 +188,12 @@ export function awardDevelopment(
   > = {};
   for (const stat of ratingLabels) {
     const before = c.attributes?.[stat] ?? state.start[stat];
-    const progressBefore = state.progress[stat];
+    const progressBefore = Math.floor(state.progress[stat]);
+    state.progress[stat] = progressBefore;
     let current = before;
     const points = Math.max(
       0,
-      Number.isFinite(earned[stat]) ? earned[stat]! : 0,
+      Number.isFinite(earned[stat]) ? Math.floor(earned[stat]!) : 0,
     );
     state.progress[stat] += points;
     while (

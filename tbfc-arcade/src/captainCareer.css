@@ -1,3 +1,5 @@
+@import "./templates/captain-training/cards.css";
+
 /* Entry screens have their own composition. Career hubs use career.css for shared chrome. */
 #career:is(.cc-path-open, .cc-creation-open, .cc-election-open) {
   overflow: hidden;
@@ -14,7 +16,6 @@
   flex: 0 0 auto;
   margin: 0;
   padding: 10px 0 0;
-  border-top: 1px solid #ffffff26;
   font-size: clamp(12px, 1vw, 18px);
 }
 #career:is(.cc-path-open, .cc-creation-open, .cc-election-open) h1 {
@@ -40,6 +41,8 @@
 }
 #career .cc-path-tile {
   display: flex;
+  box-shadow: 0 5px 0 #080706;
+  border: 2px solid #805643;
   flex-direction: column;
   min-height: 0;
   min-width: 0;
@@ -47,8 +50,6 @@
   padding: 0;
   text-align: left;
   background: #171917;
-  border: 0.1vw solid var(--burner-orange);
-  box-shadow: 0 12px 28px #0005;
   transition:
     border-color 120ms,
     box-shadow 120ms;
@@ -105,7 +106,7 @@
   font-size: clamp(11px, 0.65vw, 13px);
 }
 #career .cc-path-copy > strong {
-  color: var(--burner-orange);
+  color: white;
   font-family: "Upheaval";
   font-size: 1.25vw;
 }
@@ -133,27 +134,40 @@
   min-height: 0;
 }
 #career .cc-election {
-  flex: 1;
+  flex: 0 1 auto;
   min-height: 0;
   overflow: auto;
   text-align: center;
-  width: min(1050px, 100%);
-  margin: auto;
+  width: 60vw;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+#career.cc-election-open .cr-shell {
+  justify-content: center;
+}
+#career.cc-election-open .cr-help {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+}
+#career.cc-election-open
+  .cr-help
+  > button:is(:hover, :focus, :focus-visible, :active, .house-cursor-hover) {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  background: transparent !important;
 }
 #career .cc-election > h1 {
   font-size: clamp(42px, 6vw, 80px);
   margin: 12px 0;
 }
 #career .cc-election .cr-ceremony {
-  width: min(700px, 100%);
-  margin: 16px auto;
-  max-height: 27vh;
-}
-#career .cc-welcome {
-  text-align: left;
-  width: min(750px, 100%);
-  margin: 16px auto;
-  font-size: clamp(13px, 1vw, 18px);
+  margin: 15px auto;
 }
 #career.cc-hub-open .cr-hub-content {
   flex: 1;
@@ -275,6 +289,7 @@
 }
 #career.cc-creation-open .cr-select-panel > p {
   font-size: clamp(12px, 1vw, 18px);
+  margin: 0;
 }
 #career.cc-creation-open .cr-setup-details > .primary {
   flex: 0 0 auto;
@@ -327,6 +342,10 @@
   font-size: clamp(12px, 0.8vw, 15px);
   margin: 6px 0;
 }
+
+.cc-inbox-people p {
+  font-size: 0.55vw;
+}
 #career .cc-path-copy > span {
   padding-bottom: 12px;
   font-size: 0.5vw;
@@ -338,12 +357,15 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: 35vw;
 }
 #career.cc-creation-open .cr-setup-details > .cr-panel {
-  flex: 0 0 auto;
+  flex: 1;
 }
 #career.cc-creation-open .cr-player-info-grid {
-  grid-template-columns: minmax(110px, 0.65fr) minmax(0, 1.35fr);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 #career.cc-creation-open .cr-bars {
   font:
@@ -351,6 +373,27 @@
     system-ui,
     sans-serif;
 }
+
+#career.cc-creation-open .cr-bars p {
+  margin: 0;
+}
+
+.cr-player-traits {
+  list-style-type: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.cr-player-traits li {
+  background-color: var(--burner-orange);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5px 10px;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
 #career.cc-creation-open .cr-bars h3 {
   font-size: clamp(18px, 1.6vw, 28px);
 }
@@ -650,6 +693,7 @@
   align-items: center;
   gap: 12px;
   width: 100%;
+  height: 3vw;
   text-align: left;
   padding: 12px;
   margin-block: 6px;
@@ -785,4 +829,82 @@
   aspect-ratio: 13 / 14;
   grid-template-columns: repeat(13, minmax(0, 1fr));
   grid-template-rows: repeat(14, minmax(0, 1fr));
+}
+
+#career .cc-training {
+  margin-bottom: 1vw;
+}
+#career .cc-training-options {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.7vw;
+  margin: 1vw 0;
+}
+@media (max-width: 900px) {
+  #career .cc-training-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+#career .cc-training-allocation {
+  display: flex;
+  gap: 0.6vw;
+}
+#career .cc-training-allocation span {
+  padding: 0.6vw 1vw;
+  border: 0.1vw solid #777;
+}
+#career .cc-training-allocation .reserved {
+  border-color: var(--burner-orange);
+}
+#career .cc-training-allocation .completed {
+  background: #177a43;
+}
+#career .cc-training-track {
+  height: 0.4vw;
+  background: #333;
+}
+#career .cc-training-track i {
+  display: block;
+  height: 100%;
+  background: var(--burner-orange);
+}
+
+.cc-training-name {
+  font-family: "Upheaval";
+  font-size: 1.25vw;
+}
+
+.cc-vibe {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: middle;
+  position: relative;
+  top: 2px;
+}
+.cc-vibe-icon {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  background-image: url("./art/vibe-icons.png");
+  background-repeat: no-repeat;
+  background-size: 500% 100%;
+  image-rendering: pixelated;
+  position: relative;
+  top: -1px;
+}
+.cc-vibe-0 {
+  color: #a6a2ae;
+}
+.cc-vibe-1 {
+  color: #d98b50;
+}
+.cc-vibe-2 {
+  color: #e0b84d;
+}
+.cc-vibe-3 {
+  color: #258b52;
+}
+.cc-vibe-4 {
+  color: #54b780;
 }

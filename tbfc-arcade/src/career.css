@@ -99,7 +99,6 @@
   border: 2px solid #513728;
   padding: 20px;
   margin: 0 0 12px;
-  max-width: 1000px;
 }
 
 #career section.cr-panel h2 {
@@ -279,11 +278,10 @@ button {
   background-position: -30px -4px;
 }
 #career .cr-setup {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   gap: 12px;
   max-width: 75vw;
-  align-self: anchor-center;
+  width: 80vw;
 }
 #career .cr-roster {
   display: grid;
@@ -615,10 +613,7 @@ button {
   background: #e6612e;
   transform-origin: left;
 }
-#career .cr-setup .cr-roster {
-  margin-bottom: 16px;
-  min-width: 450px;
-}
+
 #career .cr-setup > .cr-panel:last-child {
   display: flex;
   flex-direction: column;
@@ -710,13 +705,14 @@ button {
   border-top: 3px solid #80513a;
 }
 #career .cr-bracket-match {
-  border: 2px solid #80513a;
-  background: #2b201a;
+  border: 2px solid var(--burner-orange);
+  background: #000000;
   padding: 8px;
   min-width: 0;
 }
 #career .cr-bracket-match h3 {
-  font-size: 17px;
+  font-size: 0.5vw;
+  color: var(--burner-orange);
   margin: 0 0 5px;
   text-transform: uppercase;
 }
@@ -730,8 +726,8 @@ button {
   font-weight: 700;
 }
 #career .cr-bracket-entrant img {
-  width: 23px;
-  height: 23px;
+  width: 40px;
+  height: 35px;
   object-fit: contain;
   image-rendering: pixelated;
 }
@@ -740,6 +736,7 @@ button {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-family: "Upheaval", monospace;
 }
 #career .cr-bracket-entrant b {
   margin-left: auto;
@@ -747,10 +744,15 @@ button {
     22px/1 Upheaval,
     monospace;
 }
-#career .cr-bracket-winner {
-  color: #ffc18e;
-  background: #473023;
+
+#career .cr-season-wrap .cr-ceremony {
+  width: 100%;
 }
+
+#career .cr-season-wrap article small {
+  color: white;
+}
+
 #career .cr-bracket-empty,
 #career .cr-bracket-note {
   color: #bba18d;
@@ -1174,10 +1176,10 @@ button {
 }
 #career .cr-recap article {
   box-sizing: border-box;
-  width: min(100%, 700px);
   padding: 1vw;
   border: 2px solid var(--burner-orange);
   background: rgba(0, 0, 0, 0.75);
+  width: 30vw;
 }
 
 #career .cr-recap article dt {
@@ -1230,6 +1232,16 @@ button {
   accent-color: #ff9b58;
 }
 
+#career dialog.cr-season-wrap {
+  width: 52vw;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-x: hidden;
+}
+#career .cr-season-wrap article {
+  width: 100%;
+  min-width: 0;
+}
 #career .cr-season-wrap dl {
   grid-template-columns: 1fr 1fr;
 }
@@ -1243,7 +1255,44 @@ button {
 }
 #career .cr-season-wrap .cr-actions {
   justify-content: center;
+  flex-wrap: nowrap;
 }
+#career .cr-season-wrap .cr-actions button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.7vw;
+  font-size: 0.9vw;
+  white-space: nowrap;
+}
+
+#career .cr-player-archetype {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+  font:
+    400 0.9vw/1.2 Upheaval,
+    monospace;
+}
+#career .cr-player-archetype img {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+#career .cr-election-modal {
+  padding: 1vw 1.5vw;
+  background: rgba(0, 0, 0, 0.75);
+  border: 0.1vw solid var(--burner-orange);
+}
+
+#career .cr-election-modal h1 {
+  font-size: 2.5vw;
+}
+
 #career .cr-ceremony {
   position: relative;
   aspect-ratio: 2.5;
@@ -1254,7 +1303,8 @@ button {
     #214237 0 12.5%,
     #264a3b 12.5% 25%
   );
-  border-block: 2px solid #476448;
+  width: 30vw;
+  height: 30vh;
 }
 #career .cr-ceremony::before {
   content: "";
@@ -1802,7 +1852,7 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   align-items: stretch;
 }
 #career .cr-setup > .cr-select-panel {
-  max-width: none;
+  width: 70vw;
   margin-bottom: 0;
   display: flex;
   flex-direction: column;
@@ -1818,14 +1868,31 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   margin-bottom: 0;
   flex: 1 0 auto;
 }
+#career .cr-start-career {
+  align-self: center;
+  width: 100%;
+  min-height: 5vw;
+  padding: 0.7vw 1.5vw;
+  border: 2px solid #efa773;
+  background: var(--burner-orange);
+  color: #fff8ed;
+  font:
+    1.3vw/1 Upheaval,
+    sans-serif;
+  cursor: pointer;
+  flex: 0;
+}
+#career .cr-start-career:hover,
+#career .cr-start-career:focus-visible {
+  background: #f47c39;
+}
 #career .cr-setup .cr-roster {
   min-width: 0;
-  /* Four square rows fit below the banner with room for the footer legend. */
-  width: min(100%, 64dvh);
-  margin: auto;
+  width: 100%;
+  margin: 0;
   padding: 1dvh 0;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(6px, 1dvh, 22px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5vw;
 }
 #career .cr-setup .cr-roster button {
   aspect-ratio: 1;
@@ -1849,6 +1916,8 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
 #career .cr-player-identity {
   min-width: 0;
   text-align: center;
+  margin-top: -40px;
+  min-width: 310px;
 }
 #career .cr-player-info .cr-hero {
   transform: translate(var(--run-x, 0%), var(--run-y, 0%))
@@ -1865,6 +1934,15 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
 #career .cr-player-identity small {
   display: block;
   text-align: center;
+}
+#career .cr-player-info h3 {
+  font-size: 2vw;
+  color: var(--burner-orange);
+  margin-bottom: -20px;
+  margin-top: -35px;
+}
+#career .cr-player-identity small {
+  color: white;
 }
 #career .cr-player-info .cr-bars {
   display: grid;

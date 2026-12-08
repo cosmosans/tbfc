@@ -46,6 +46,7 @@ test('Six-team career has six league weeks and two top-four playoff weeks',()=>{
     c.day=5;const r=simulateMatch(c,stars,70,['Rival'])
     if(mode!=='random')r.score=(mode==='bottom'&&week<6)?[0,5]:[5,0]
     finishRound(c,r,stars)
+    assert.equal(r.stadium,c.seasonStadiums[week])
     if(week===5){
      const topFour=new Set(table(c,6).slice(0,4).map(row=>row.club))
      assert.ok(c.schedule[6].slice(0,2).every(game=>topFour.has(game.a)&&topFour.has(game.b)))
@@ -60,6 +61,8 @@ test('Six-team career has six league weeks and two top-four playoff weeks',()=>{
      const place=c.schedule[7].flatMap(outcome).indexOf(0)+1
      nextWeek(c,roster,women,mode!=='stay')
      const last=c.history.at(-1)
+     assert.equal(new Set(last.reports.map(r=>r.stadium)).size,6)
+     assert.equal(c.seasonStadiums,undefined)
      if(place===1&&before.division!=='terminusPremier'){
       assert.equal(last.promotedClub,mode==='stay'?outcome(before.schedule[7][0])[1]:0)
       assert.equal(last.relegatedClub,before.division==='beginnerLeague'?undefined:outcome(before.schedule[7].at(-1))[1])

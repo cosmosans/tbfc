@@ -1,3 +1,7 @@
+import {CareerTakeOns,CareerTackleEscapes} from "./careerTakeOns";
+import {careerStadium} from "./careerStadiums";
+import { drillId, drillLayout, type DrillLayout } from './captainDrills';
+import { readPractice, completePracticeStep, practiceEvent, abandonPractice, type PracticeLaunch } from "./captainPractice";
 import { SquadMatchEvidence } from './squadMatchEvidence.ts';
 import { createAimIndicators, type AimIndicatorTarget } from "./aimIndicator";
 import { setting } from './settingsService';
@@ -893,12 +897,16 @@ async function start() {
   let stadiumTest = false;
   let standalonePractice = false;
   let tutorialLaunch: TutorialLaunch | undefined;
+  let captainPractice: PracticeLaunch | undefined;
+  let practiceCareer: Ticket["career"] | undefined;
+  let practiceLayout: DrillLayout | undefined;
   let tutorial: TutorialDirector | undefined;
   let tutorialMusic: ReturnType<typeof firstTouchSoundtrack> | undefined;
   const tutorialCoaching = new TutorialCoaching();
   let tutorialTime = 0;
   let tutorialDefenders: string[] = [...tutorialScene.defendingTeam];
   function isTutorialParticipant(chapter: number, name: string, away: boolean) {
+    if(captainPractice&&practiceLayout)return (away?practiceLayout.away:practiceLayout.home).some(p=>p.name===name);
     return chapterParticipant(chapter, name, away, tutorialDefenders);
   }
   let seats: Seat[] | null = null;
@@ -1159,7 +1167,8 @@ async function start() {
           destination = "career";
           continue;
         }
-        kickOffVenue = randomStadium();
+        kickOffVenue = careerStadium(ticket.career);
+        saveSlot(ticket.slot, ticket.career);
         break;
       }
       if (destination === "simulate") {
@@ -1249,7 +1258,25 @@ async function start() {
           settings.time = "Evening";
         }
         history.replaceState({ ...history.state, practiceMenu: false }, "");
-        const choice = weatherTest
+        captainPractice = history.state?.captainPractice;
+        const practicePlan = captainPractice ? readPractice(captainPractice) : null;
+        if (captainPractice && (!practicePlan || !practicePlan.pending.length)) {
+          history.replaceState({...history.state, captainPractice:undefined, practiceMenu:false, arcadeCareer:captainPractice.slot}, "");
+          location.reload(); return;
+        }
+        if (practicePlan) {
+          practiceCareer=practicePlan.c;
+          const selected=[practicePlan.c.player,...practicePlan.steps.flatMap(step=>step.names)];
+          const keepers=Object.keys(burnerPortraits).filter(name=>!selected.includes(name));
+          tutorialScene.awayKeeper=keepers.includes('Sean')?'Sean':keepers[0];
+          tutorialScene.homeKeeper=keepers.find(name=>name!==tutorialScene.awayKeeper)!;
+          const pool=Object.keys(burnerPortraits).filter(name=>name!==tutorialScene.homeKeeper && name!==tutorialScene.awayKeeper);
+          tutorialScene.home=[...new Set([...selected,...tutorialScene.home,...pool])].slice(0,6);
+          tutorialScene.away=pool.filter(name=>!tutorialScene.home.includes(name)).slice(0,6);
+          tutorialScene.defendingPartners=tutorialScene.away.slice(0,2);
+          for (const name of tutorialScene.home) (tutorialScene.arrivals as Record<string,number>)[name]=0;
+        }
+        const choice = practicePlan ? {drill:freeDrill,names: tutorialScene.home,tutorial:{chapter:practicePlan.pending[0].chapter,mode:'skill' as const,practice:practicePlan.pending}} : weatherTest
           ? { drill: freeDrill, names: ["Chris", "Nadia", "Jeremy", "José"] }
           : curveLab
             ? { drill: freeDrill, names: ["José"] }
@@ -1564,7 +1591,7 @@ async function start() {
   function ability(name: string, stat: Attribute, clubName = fixture?.home.name) {
     const index = ratingLabels.indexOf(stat);
     const base = (clubName && squadRatings(clubName, name)?.[index]) ?? 75;
-    return careerRating(clubName === fixture?.home.name ? ticket?.career : undefined, name, stat, base);
+    return careerRating(clubName === fixture?.home.name ? ticket?.career ?? practiceCareer : undefined, name, stat, base);
   }
   function trainingFactor(name: string, stat: Attribute, clubName = fixture?.home.name) {
     return abilityFactor(ability(name, stat, clubName));
@@ -1580,7 +1607,8 @@ async function start() {
     broadcast || simulation || (!!seats && !seats.some((s) => s.side === -1));
   const { home, away: matchOpponent } = fixture;
   const homeLabel = home === burners ? "TBFC" : home.name;
-  const freePractice = selectedDrill === freeDrill;
+  const freePractice = selectedDrill === freeDrill && !captainPractice;
+  audio.setCrowdEnabled(!captainPractice);
   const house = rules.mode === "houseRules" ? resolveHouse(rules.house) : null;
   const snowpocalypse = rules.mode === "snowpocalypse" || !!house?.config.snow;
   let longRange =
@@ -2833,7 +2861,7 @@ async function start() {
   });
   let facts = newFacts();
   let careerEvidence = {...emptyEvidence(),auditEnabled:isLocalChallengePreview(),halfMinutes:rules.halfMinutes??halfMinutesForSpeed[settings.speed]};
-  let squadEvidence = ticket?.career.captain ? new SquadMatchEvidence(careerEvidence.halfMinutes) : undefined;
+  let squadEvidence = ticket?.career.captain ? new SquadMatchEvidence(careerEvidence.halfMinutes, careerEvidence.auditEnabled) : undefined;
   let careerPass: {sender:string;receiver:string;human:boolean;distance:number;perfect?:boolean;kind?:string} | null = null;
   let careerShotHuman = false;
   let careerShotPlayer = false;
@@ -2865,6 +2893,8 @@ async function start() {
     careerCombinationBonus("Pace", bonus);
   }
   const careerPassPairs = new Map<string,number>();
+  const careerTakeOns = new CareerTakeOns();
+  const careerEscapes = new CareerTackleEscapes();
   let careerLastResistance = -Infinity;
   const careerHuman = (actor: typeof sean) => !!ticket && actor.displayName === ticket.career.player &&
     (!!owner(-1,players.indexOf(actor)) || (!seats && !aiHome && players[active]===actor));
@@ -5813,7 +5843,7 @@ async function start() {
       return;
     }
     careerPass = {sender: sean.displayName, receiver: players[receiver].displayName, human: careerHuman(sean), distance: ball.position.distanceTo(target)};
-    squadEvidence?.passAttempt(sean.displayName);
+    squadEvidence?.passAttempt(sean.displayName, careerClock());
     homePasser = sean.displayName;
     lastDelivery = null;
     active = ballPlayer = receiver;
@@ -6061,7 +6091,7 @@ async function start() {
           ? "throughReceived"
           : passKind === "cross"
             ? "crossReceived"
-            : "passCompleted",
+            : "passCompleted", homePasser, receiver,
       );
       if (ticket && homePasser === ticket.career.player) facts.personalPasses++;
       if(careerPass && careerPass.sender===homePasser && careerPass.receiver===receiver)
@@ -6259,6 +6289,7 @@ async function start() {
     actor.shooting = true;
   }
   function beginCareerShot(actor: typeof sean, away: boolean) {
+    if(captainPractice&&away)tutorial?.record("shot",actor.displayName);
     const initiator=careerStrikeOwners.get(actor)??{name:actor.displayName,human:careerHuman(actor)};
     squadEvidence?.beginShot(away ? null : initiator.name, careerClock(), lastDelivery);
     careerStrikeOwners.delete(actor);
@@ -6274,7 +6305,7 @@ async function start() {
     if(careerShotHuman)careerEvidence.humanShots++;
   }
   function finishCareerShot(result: string) {
-    squadEvidence?.finishShot(result);
+    squadEvidence?.finishShot(result, careerClock());
     const onTarget=result==='Goal'||result==='Save';
     if(careerShotPlayer||careerShotChance)auditCareer('shot-outcome',{result,onTarget,human:careerShotHuman,protagonistShot:careerShotPlayer,chance:careerShotChance&&onTarget,humanChance:careerShotHumanChance&&onTarget});
     if(careerShotChance && onTarget)careerEvidence.chances++;
@@ -6377,7 +6408,7 @@ async function start() {
       beginStrikeWindup(shooter, style, true);
       return;
     }
-    tutorial?.record("shot");
+    tutorial?.record("shot", shooter.displayName);
     if (blast) tutorial?.record("special");
     if (blast) {
       shotMultiplier = blastMultiplier;
@@ -6688,6 +6719,9 @@ async function start() {
     actor.sprintTime = 0;
   }
   function blueWins(index: number, reason: string) {
+    careerEscapes.reset();
+    careerTakeOns.reset();
+    if(captainPractice)tutorial?.record("regain",opponents[index].displayName);
     if (airBalls) airLooseAttempt = null;
     if ((reason.includes("TACKLE WON") || reason === "SPRINT STRIP") && held)
       tackleReaction(players[ballPlayer]);
@@ -6790,6 +6824,7 @@ async function start() {
     );
   }
   function moveBlue(dt: number) {
+    if(captainPractice&&tutorial?.capturesInput)return;
     const ballPos = ball.position;
     const streetPlan = street
       ? streetTargets(
@@ -6914,7 +6949,7 @@ async function start() {
       }
       if (streetPlan && bluePass?.receiver !== i && o !== bankReceiver)
         o.goal.set(streetPlan.targets[i].x, 0, streetPlan.targets[i].z);
-      const coaching =
+      const coaching = captainPractice ? practiceLayout?.away.some(p=>p.name===o.displayName) ? undefined : tutorialTouchlineSpot(i,true) :
         tutorial &&
         tutorialCoaching.target(
           tutorial.chapter,
@@ -6936,7 +6971,7 @@ async function start() {
       )
         o.goal.copy(pos);
       if (
-        tutorial?.chapter === 5 &&
+        !captainPractice && tutorial?.chapter === 5 &&
         blueCarrier === i &&
         isTutorialParticipant(5, o.displayName, true)
       ) {
@@ -6948,6 +6983,7 @@ async function start() {
         );
         if (Math.abs(pos.z) > 7.5) dribbleSide = -Math.sign(pos.z);
       }
+      if(captainPractice&&tutorial?.practiceStep&&drillId(tutorial.practiceStep)==='defending'&&blueCarrier===i)o.goal.set(-attackSign*4,0,0);
       o.goal.x = T.MathUtils.clamp(
         o.goal.x,
         enclosed ? -runX : -20.4,
@@ -7461,6 +7497,7 @@ async function start() {
     return true;
   }
   function decideBlueAttack(dt: number, human?: Seat, action?: Action) {
+    if(captainPractice&&tutorial?.practiceStep&&drillId(tutorial.practiceStep)==='defending')return;
     if (peachShotWindup) return;
     if (opponents[blueCarrier]?.reactionTime > 0) return;
     if (!human && owner(1, blueCarrier)) return;
@@ -7665,6 +7702,12 @@ async function start() {
     blueCarrier = -1;
   }
   function winBack(index: number, reason: string) {
+    if (reason === "TACKLE WON" && blueCarrier >= 0 && careerHuman(players[index]) &&
+      careerTackleOwners.get(players[index]) === ticket?.career.player && !ticket?.career.captain) {
+      const p=players[index].sprite.position,d=opponents[blueCarrier];
+      careerEscapes.begin({x:p.x*attackSign,z:p.z},{id:d.displayName,x:d.sprite.position.x*attackSign,z:d.sprite.position.z},careerClock());
+      careerTakeOns.reset();
+    }
     if (airBalls) airLooseAttempt = null;
     if (
       (reason === "TACKLE WON" || reason === "SPRINT STRIP") &&
@@ -7689,6 +7732,7 @@ async function start() {
       if (tutorialTackler === players[index])
         tutorial?.record("playerTackleWon");
     }
+    if(captainPractice)tutorial?.record("regain",players[index].displayName);
     tutorialTackler = null;
     if (["WON BACK", "TACKLE WON", "INTERCEPTED"].includes(reason))
       changeBurn(6);
@@ -8236,7 +8280,7 @@ async function start() {
       from = sender.sprite.position;
     const [aimX, aimZ] = readAim(broadcast ? undefined : menuPad());
     const aimed = Math.hypot(aimX, aimZ) > 0.22;
-    if (tutorial?.chapter === 5 && kind === "pass") {
+    if (!captainPractice && tutorial?.chapter === 5 && kind === "pass") {
       // An explicit player pass starts keep-away. Keep control on the defending
       // side and let the existing loose-ball collision code decide who receives.
       const partners = opponents.filter(
@@ -8982,6 +9026,9 @@ async function start() {
     if (spectatorActive) frameSpectator();
     else if (playerFollowCameraActive()) frameThursdayPreview();
     else frameAction(camera, view, camTarget, viewportAspect(), view.end ? attackSign : 1, view.end ? 0.8 : 0);
+    if (!held || !players[ballPlayer] || !careerHuman(players[ballPlayer]) ||
+      phase !== "play" || outBall || keeperRestart || celebrating || replay.cut >= 0)
+      careerTakeOns.reset();
     renderer.render(scene, camera);
   }
   const cameraControl = {current: () => selectedCamera, multiplayer: () => (seats?.length ?? 1) > 1, canSpectate: canUseSpectatorCamera, change: setMatchCamera};
@@ -9130,6 +9177,12 @@ async function start() {
     training.render(players[practiceTarget].displayName);
   }
   function exitPractice() {
+    if (captainPractice) {
+      abandonPractice(captainPractice);
+      tutorialMusic?.finish();
+      history.replaceState({...history.state,captainPractice:undefined,practiceMenu:false,tutorialDrills:false,arcadeCareer:captainPractice.slot,arcadeMenu:true}, "");
+      music?.carryOver(); location.reload(); return;
+    }
     tutorialMusic?.finish();
     history.replaceState(
       {
@@ -9559,6 +9612,13 @@ async function start() {
     training.choose(selectedDrill);
     setupRep();
   }
+  const practiceMarkers=new T.Group();scene.add(practiceMarkers);
+  const practiceIdentities=new Map<string,ReturnType<typeof identity>>();
+  if(captainPractice&&tutorialLaunch?.practice){
+    for(const name of new Set(tutorialLaunch.practice.flatMap(s=>[s.captainName,...s.names]))){
+      const actor=await makeBurner(name);practiceIdentities.set(name,identity(actor));scene.remove(actor.sprite);
+    }
+  }
   if (tutorialLaunch) {
     // The opposing roster stays white for the entire afternoon. Swap only the
     // rendered map: gameplay and replay retain their original animation identities.
@@ -9616,7 +9676,7 @@ async function start() {
     tutorialMusic = firstTouchSoundtrack(() => music?.musicEnabled ?? false);
     renderer.domElement.setAttribute(
       "aria-label",
-      "Candler Park · First Touch playable pitch",
+      captainPractice ? "Candler Park · Team Practice" : "Candler Park · First Touch playable pitch",
     );
     matchView.classList.add("tutorial-session");
     meters[1].node.setAttribute("aria-label", "Park teammates Burn");
@@ -9655,7 +9715,48 @@ async function start() {
         el("message").textContent = "";
       },
       exit: exitPractice,
+      practiceEvent: (id,event,actor,attribute,partner) => captainPractice ? practiceEvent(captainPractice,id,event,actor,attribute,partner) : null,
+      practiceFrame: () => ({actors:[...players,...opponents].filter(p=>!p.penalty).map(p=>({name:p.displayName,x:p.sprite.position.x*attackSign,z:p.sprite.position.z,sprinting:p.sprintTime>0,moving:p.moving})),owner:held?players[ballPlayer]?.displayName:blueCarrier>=0?opponents[blueCarrier]?.displayName:undefined,active:players[active].displayName,ball:{x:ball.position.x*attackSign,z:ball.position.z}}),
+      practiceMarker: index => {practiceMarkers.children.forEach((mesh,i)=>{(mesh as T.Mesh<T.ConeGeometry,T.MeshBasicMaterial>).material.color.setHex(Math.floor(i/2)===index?0xffed7b:0xe6612e);});},
+      practiceReset: (step,attempt) => {
+        reset();phase="play";el("message").textContent="";
+        practiceLayout=drillLayout(drillId(step),step.captainName,step.names,attempt,fieldX);
+        for(const [side,slots] of [[practiceLayout.home,players],[practiceLayout.away,opponents]] as const){
+          slots.forEach((p,i)=>{
+            const selected=side[i];p.penalty=selected?0:9999;p.sprite.visible=!!selected;
+            if(!selected){p.sprite.position.set(0,0,runSouth+5);return;}
+            Object.assign(p,practiceIdentities.get(selected.name)!);p.penalty=0;p.sprite.material.map=p.maps[0];
+            p.sprite.position.set(attackSign*selected.point.x,0,selected.point.z);p.goal.copy(p.sprite.position);p.velocity.set(0,0,0);
+          });
+        }
+        active=Math.max(0,players.findIndex(p=>p.displayName===practiceLayout!.active&&!p.penalty));
+        ballPlayer=Math.max(0,players.findIndex(p=>p.displayName===practiceLayout!.owner&&!p.penalty));
+        blueCarrier=opponents.findIndex(p=>p.displayName===practiceLayout!.owner&&!p.penalty);held=blueCarrier<0;lastBlue=!held;
+        tutorialDefenders=practiceLayout.home.map(p=>p.name);
+        homeKeeper.visible=awayGK.sprite.visible=drillId(step)==='finishing'||drillId(step)==='scrimmage';
+        if(held)carry();else ball.position.copy(opponents[blueCarrier].sprite.position).add(new T.Vector3(0,.22,0));
+        for(const child of practiceMarkers.children){const mesh=child as T.Mesh<T.ConeGeometry,T.MeshBasicMaterial>;mesh.geometry.dispose();mesh.material.dispose();}
+        practiceMarkers.clear();
+        for(const g of practiceLayout.gates)for(const z of [-2.4,2.4]){
+          const cone=new T.Mesh(new T.ConeGeometry(.25,.7,5),new T.MeshBasicMaterial({color:0xe6612e}));
+          cone.position.set(attackSign*g.x,.35,g.z+z);practiceMarkers.add(cone);
+        }
+        return practiceLayout;
+      },
+      practiceComplete: (id) => {
+        if (!captainPractice) return null;
+        try { return completePracticeStep(captainPractice,id); }
+        catch (error) { el("message").textContent=String(error); return null; }
+      },
       chapter: (index) => {
+        if (captainPractice) {
+          const step=readPractice(captainPractice)?.pending[0];
+          const target=players.findIndex(p=>p.displayName===step?.captainName);
+          if(target>=0) {
+            cancelCharge(); active=ballPlayer=target; held=true; blueCarrier=-1;
+            players[target].sprite.position.set(0,0,0); carry();
+          }
+        }
         scoreboard.style.visibility = index === 11 ? "visible" : "hidden";
         tutorialTackler = null;
         if (index === 5) {
@@ -9694,10 +9795,12 @@ async function start() {
     audio.restartMatch();
     facts = newFacts();
     careerEvidence = {...emptyEvidence(),auditEnabled:isLocalChallengePreview(),halfMinutes:rules.halfMinutes??halfMinutesForSpeed[settings.speed]};
-    squadEvidence = ticket?.career.captain ? new SquadMatchEvidence(careerEvidence.halfMinutes) : undefined;
+    squadEvidence = ticket?.career.captain ? new SquadMatchEvidence(careerEvidence.halfMinutes, careerEvidence.auditEnabled) : undefined;
     careerPassPairs.clear();
     careerCombinations = new CareerCombinations();
     careerLastResistance=-Infinity;
+    careerTakeOns.clear();
+    careerEscapes.clear();
     careerPass = null;
     careerChance = null;
     careerShotChance = careerShotHuman = false;
@@ -11397,6 +11500,10 @@ async function start() {
     showChallengeAlerts(outcome.unlocked,outcome.error);
   }
   function tick(now: number) {
+    if (!held || !players[ballPlayer] || !careerHuman(players[ballPlayer]) ||
+      phase !== "play" || outBall || keeperRestart || celebrating || replay.cut >= 0) {
+      careerTakeOns.reset();careerEscapes.reset();
+    }
     achievementMatch.invalidate({humanTeams:achievementHumanTeams()});
     if (JSON.stringify(rules) !== achievementRulesSnapshot || JSON.stringify([settings.difficulty,settings.speed,settings.weather,settings.time]) !== achievementSettingsSnapshot)
       achievementMatch.invalidate({gameplayModifier:'changed-rules'});
@@ -12270,6 +12377,7 @@ async function start() {
           );
         }
       }
+      if(captainPractice&&tutorial?.capturesInput)x=z=0;
       const p = players[active],
         pos = p.sprite.position;
       if (
@@ -12388,7 +12496,9 @@ async function start() {
           snowVelocities.delete(partner);
           continue;
         }
-        const coaching =
+        const coaching = captainPractice && tutorial?.practiceStep ?
+          drillId(tutorial.practiceStep)==='scrimmage'?undefined:
+          practiceLayout?.home.find(p=>p.name===partner.displayName)? {x:attackSign*practiceLayout.home.find(p=>p.name===partner.displayName)!.point.x,z:practiceLayout.home.find(p=>p.name===partner.displayName)!.point.z} : tutorialTouchlineSpot(i,false) :
           tutorial &&
           tutorialCoaching.target(
             tutorial.chapter,
@@ -13183,6 +13293,7 @@ async function start() {
               const side = shotDirection === attackSign ? 0 : 1;
               careerShots[side]++;
               finishCareerShot(shot.result);
+              if (captainPractice) tutorial?.record(shot.result === "Goal" ? "practice-goal" : shot.result === "Save" ? "practice-save" : "practice-miss");
               if (shot.result === "Save") achievementMatch.action(`save:${++achievementEvent}`,1-side,(side===0 ? awayGK : sean).displayName,"saves");
               if (longRange && shot.points === 2) longAttempts[side]++;
               if (
@@ -13303,7 +13414,7 @@ async function start() {
                 homeScore += points;
                 tutorial?.record("goal");
               } else awayScore += points;
-              if (tutorial && tutorial.chapter < 11) {
+              if (tutorial && (captainPractice || tutorial.chapter < 11)) {
                 // Lessons keep their cast and camera. Use the ordinary boundary/keeper
                 // restart instead of the celebration -> replay -> full-team kickoff path.
                 goalEvent = null;
@@ -13470,6 +13581,7 @@ async function start() {
             bluePass.loft ? 8 : 5,
           );
           facts.passes[1]++;
+          if(captainPractice)tutorial?.record("passCompleted",bluePass.sender,opponents[bluePass.receiver].displayName);
           const aerialDelivery = airBalls && !!bluePass.loft;
           blueCarrier = bluePass.receiver;
           bluePass = null;
@@ -13719,6 +13831,30 @@ async function start() {
         }
       }
       if (canCollect()) keeperTouch();
+      const dribbler = held ? players[ballPlayer] : undefined;
+      const takeOnEligible = !!dribbler && careerHuman(dribbler) && !ticket?.career.captain &&
+        phase === "play" && !paused && !document.hidden && !squadOpen && !outBall &&
+        !keeperRestart && !celebrating && replay.cut < 0 && !dribbler.penalty &&
+        dribbler.sprite.position.distanceTo(dribbler.world) <= 10 * dt + .01;
+      const escaped = careerEscapes.update(
+        {x:(dribbler?.sprite.position.x??0)*attackSign,z:dribbler?.sprite.position.z??0},
+        opponents.filter(d=>d.sprite.visible&&!d.penalty).map(d=>({id:d.displayName,x:d.sprite.position.x*attackSign,z:d.sprite.position.z})),
+        !!dribbler && dribbler.sprintTime>0 && dribbler.moving, takeOnEligible, dt, careerClock());
+      if(escaped){
+        careerEvidence.tackleEscapes=(careerEvidence.tackleEscapes??0)+1;
+        careerTakeOns.cooldown(careerClock());
+        auditCareer("tackle-escape",{defender:escaped});
+      }
+      const beaten = careerTakeOns.update(
+        {x:(dribbler?.sprite.position.x??0)*attackSign,z:dribbler?.sprite.position.z??0},
+        opponents.filter(d=>d.sprite.visible&&!d.penalty).map(d=>({id:d.displayName,x:d.sprite.position.x*attackSign,z:d.sprite.position.z})),
+        !!dribbler && dribbler.sprintTime>0 && dribbler.moving, takeOnEligible && !careerEscapes.pending && !escaped, dt, careerClock());
+      if(beaten){
+        careerEscapes.cooldown(careerClock());
+        careerEvidence.successfulTakeOns=(careerEvidence.successfulTakeOns??0)+1;
+        careerCombinationBonus("Pace",developmentConfig.sources.takeOnPaceBonus);
+        auditCareer("successful-take-on",{defender:beaten,paceBonus:developmentConfig.sources.takeOnPaceBonus});
+      }
       if (phase !== "play" || outBall || keeperRestart || celebrating) squadEvidence?.breakPlay();
       else if (blueCarrier >= 0 || bluePass || (shot && shotDirection !== attackSign)) squadEvidence?.lostPossession();
       if (ticket && phase === "play" && !outBall && !keeperRestart && !celebrating) {
