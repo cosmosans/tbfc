@@ -18,6 +18,8 @@ export const playerRatings: Partial<Record<number, Ratings>> = {
   15: [89, 80, 81, 92, 86, 79],
   16: [79, 81, 84, 81, 80, 98],
   17: [82, 86, 79, 84, 84, 76],
+  // Provisional baseline until Felipe's individual design ratings arrive.
+  18: [75, 75, 75, 75, 75, 75],
   27: [93, 82, 86, 95, 90, 82],
   47: [79, 75, 85, 72, 76, 81],
 }

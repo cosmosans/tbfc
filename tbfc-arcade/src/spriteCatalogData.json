@@ -934,6 +934,62 @@
               "note": "Uses his standing celebration."
             }
           }
+        },
+        {
+          "name": "Felipe",
+          "gender": "Male",
+          "animations": {
+            "Idle (rotations)": {
+              "file": "felipe-idle.png",
+              "status": "Individual",
+              "note": ""
+            },
+            "Run": {
+              "file": "felipe-run.png",
+              "status": "Individual",
+              "note": ""
+            },
+            "Kick": {
+              "file": "felipe-kick.png",
+              "status": "Individual",
+              "note": ""
+            },
+            "Jump / header / air move": {
+              "file": "felipe-header.png",
+              "status": "Individual",
+              "note": ""
+            },
+            "Tackle": {
+              "file": "felipe-tackle.png",
+              "status": "Individual",
+              "note": "Nearest supplied direction used for omitted poses"
+            },
+            "Tackle reaction (stumble)": {
+              "file": "felipe-reaction.png",
+              "status": "Individual",
+              "note": ""
+            },
+            "Foul reaction (fall)": {
+              "file": "felipe-foul.png",
+              "status": "Individual",
+              "note": "Nearest supplied direction used for omitted poses"
+            },
+            "Running celebration": {
+              "file": "felipe-goal-run.png",
+              "status": "Individual",
+              "note": ""
+            },
+            "Standing celebration": {
+              "file": "felipe-goal.png",
+              "status": "Individual",
+              "note": ""
+            },
+            "Support celebration": {
+              "file": "felipe-goal-support.png",
+              "status": "Individual",
+              "note": ""
+            }
+          }
         }
       ]
     },
@@ -27495,6 +27551,76 @@
       "height": 512,
       "cell": 64,
       "columns": 13,
+      "rows": 8
+    },
+    "felipe-idle.png": {
+      "width": 448,
+      "height": 56,
+      "cell": 56,
+      "columns": 8,
+      "rows": 1
+    },
+    "felipe-run.png": {
+      "width": 576,
+      "height": 576,
+      "cell": 72,
+      "columns": 8,
+      "rows": 8
+    },
+    "felipe-kick.png": {
+      "width": 720,
+      "height": 576,
+      "cell": 72,
+      "columns": 10,
+      "rows": 8
+    },
+    "felipe-header.png": {
+      "width": 648,
+      "height": 576,
+      "cell": 72,
+      "columns": 9,
+      "rows": 8
+    },
+    "felipe-tackle.png": {
+      "width": 648,
+      "height": 576,
+      "cell": 72,
+      "columns": 9,
+      "rows": 8
+    },
+    "felipe-reaction.png": {
+      "width": 648,
+      "height": 576,
+      "cell": 72,
+      "columns": 9,
+      "rows": 8
+    },
+    "felipe-foul.png": {
+      "width": 648,
+      "height": 576,
+      "cell": 72,
+      "columns": 9,
+      "rows": 8
+    },
+    "felipe-goal-run.png": {
+      "width": 1800,
+      "height": 576,
+      "cell": 72,
+      "columns": 25,
+      "rows": 8
+    },
+    "felipe-goal.png": {
+      "width": 1224,
+      "height": 576,
+      "cell": 72,
+      "columns": 17,
+      "rows": 8
+    },
+    "felipe-goal-support.png": {
+      "width": 1224,
+      "height": 576,
+      "cell": 72,
+      "columns": 17,
       "rows": 8
     }
   }

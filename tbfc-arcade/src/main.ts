@@ -238,6 +238,16 @@ import nadiaHeader from "./art/nadia-new-header.png?url";
 import nadiaTackle from "./art/nadia-new-tackle.png?url";
 import nadiaReaction from "./art/nadia-new-reaction.png?url";
 import nadiaFall from "./art/nadia-new-foul.png?url";
+import felipeIdle from "./art/felipe-idle.png?url";
+import felipeRun from "./art/felipe-run.png?url";
+import felipeKick from "./art/felipe-kick.png?url";
+import felipeTackle from "./art/felipe-tackle.png?url";
+import felipeFoul from "./art/felipe-foul.png?url";
+import felipeReaction from "./art/felipe-reaction.png?url";
+import felipeHeader from "./art/felipe-header.png?url";
+import felipeGoalRunUrl from "./art/felipe-goal-run.png?url";
+import felipeGoalUrl from "./art/felipe-goal.png?url";
+import felipeGoalSupportUrl from "./art/felipe-goal-support.png?url";
 import nelsonIdle from "./art/nelson-idle.png?url";
 import nelsonRun from "./art/nelson-run.png?url";
 import nelsonKick from "./art/nelson-kick.png?url";
@@ -796,10 +806,12 @@ async function start() {
     Bjorn: [bjornIdle, bjornRun, bjornKick],
     Nelson: [nelsonIdle, nelsonRun, nelsonKick],
     Nadia: [nadiaIdle, nadiaRun, nadiaKick],
+    Felipe: [felipeIdle, felipeRun, felipeKick],
   };
   const fallSheets: Record<string, string | undefined> = {
     Pam: pamFoulUrl,
     Nadia: nadiaFall,
+    Felipe: felipeFoul,
     Stubbs: stubbsFall,
     Spencer: spencerFoul,
     Meghan: meghanFall,
@@ -2306,7 +2318,9 @@ async function start() {
       8,
       name === "Sean" ? 0.14 : 0.2,
       name === "Meghan" ? 3 : 1,
-      name === "Pam"
+      name === "Felipe"
+        ? felipeHeader
+        : name === "Pam"
         ? pamHeaderUrl
         : name === "Stubbs"
           ? stubbsHeader
@@ -2331,7 +2345,9 @@ async function start() {
                             : name === "Spencer"
                               ? spencerHeader
                               : undefined,
-      name === "Pam"
+      name === "Felipe"
+        ? felipeTackle
+        : name === "Pam"
         ? pamTackleUrl
         : name === "Stubbs"
           ? stubbsTackle
@@ -2358,7 +2374,9 @@ async function start() {
                               : name === "Spencer"
                                 ? spencerTackle
                                 : undefined,
-      name === "Pam"
+      name === "Felipe"
+        ? felipeReaction
+        : name === "Pam"
         ? pamReactionUrl
         : name === "Stubbs"
           ? stubbsReaction
@@ -3693,6 +3711,15 @@ async function start() {
   mandyGoal.repeat.set(68 / mandyGoal.image.width, 1 / 8);
   mandyGoal.userData.cell = 68;
   mandyGoal.userData.directionalCelebration = true;
+  const [felipeGoal, felipeGoalRun, felipeGoalSupport] = await Promise.all(
+    [felipeGoalUrl, felipeGoalRunUrl, felipeGoalSupportUrl].map(celebrationSheet),
+  );
+  for (const map of [felipeGoal, felipeGoalRun, felipeGoalSupport]) {
+    map.userData.cell = 72;
+    map.userData.directionalCelebration = true;
+    map.repeat.set(72 / map.image.width, 1 / 8);
+  }
+  felipeGoalRun.userData.useNativeRunScale = true;
   const celebrations: Partial<Record<string, T.Texture>> = {
     Sean: seanGroup,
     Pam: pamGoal,
@@ -3703,6 +3730,7 @@ async function start() {
     Nelson: nelsonGoal,
     Jan: janGoal,
     Nadia: nadiaGoalGroup,
+    Felipe: felipeGoal,
     Daniel: danielGoalGroup,
     Chris: chrisGoalStand,
     Jeremy: jeremyGoalGroup,
@@ -3718,6 +3746,7 @@ async function start() {
     Nelson: nelsonGoalSupport,
     Meghan: meghanGoal,
     Nadia: nadiaGoalSupport,
+    Felipe: felipeGoalSupport,
     Daniel: danielSupport,
     Chris: chrisGoalStand,
     Jeremy: jeremyGoalGroup,
@@ -10260,7 +10289,9 @@ async function start() {
       onsiderGoal?.run ??
       interGoal?.run ??
       (scoringClub === burners
-        ? scorer?.displayName === "Stubbs"
+        ? scorer?.displayName === "Felipe"
+          ? felipeGoalRun
+          : scorer?.displayName === "Stubbs"
           ? stubbsSlide
           : scorer?.displayName === "Meghan"
             ? meghanSkate
@@ -14347,6 +14378,7 @@ async function start() {
       if (spriteFace !== 0 && spriteFace !== 4)
         actor.lastSideFace = spriteFace < 4 ? 2 : 6;
       const directionalKick =
+        actor.maps[2]?.image.height === 448 ||
         actor.maps[2]?.image.height === 384 ||
         actor.maps[2]?.image.height === 480 ||
         actor.maps[2]?.image.height === 512 ||

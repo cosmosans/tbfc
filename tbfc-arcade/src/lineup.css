@@ -460,52 +460,6 @@
 .lu-details h3 {
   line-height: 1.1;
 }
-.lu-ratings {
-  clear: both;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  margin: 12px 0 2px;
-  padding-top: 10px;
-  border-top: 1px solid #49342d;
-}
-.lu-ratings > div {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 6px;
-  min-height: 26px;
-  padding: 2px 8px;
-  border: 2px solid #e6612e;
-  background: #0e0b0a;
-}
-.lu-ratings dt {
-  color: #fff3df;
-  font:
-    16px/1 "Upheaval",
-    sans-serif;
-  text-transform: uppercase;
-}
-.lu-ratings dd {
-  margin: 0;
-  font:
-    20px/1 "Upheaval",
-    sans-serif;
-  color: #fff3df;
-}
-.lu-ratings i {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    to right,
-    #e6612e var(--rating),
-    #0e0b0a var(--rating)
-  );
-}
-
 .lu-form[hidden] {
   display: none;
 }

@@ -16,6 +16,7 @@ export type PlayerRole = "Defender" | "Attacker" | "Goalkeeper";
 export const bios: Record<string, [number, PlayerRole]> = {
     Bjorn: [11, "Defender"],
     Nadia: [16, "Attacker"],
+    Felipe: [18, "Attacker"],
     Nelson: [7, "Attacker"],
     Daniel: [15, "Attacker"],
     Steven: [10, "Attacker"],

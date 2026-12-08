@@ -281,9 +281,6 @@
     system-ui,
     sans-serif;
 }
-#career.cc-creation-open .cr-heading h1 {
-  font-size: clamp(26px, 3vw, 48px);
-}
 #career.cc-creation-open h2 {
   font-size: clamp(20px, 1.8vw, 32px);
 }
@@ -717,6 +714,18 @@
 .cc-private-message {
   border-top: 1px solid #695344;
   padding: 20px 0;
+}
+
+#career .cc-private-message .cc-training-focus {
+  margin-top: 0;
+}
+
+#career .cc-private-message .cc-training-benefit {
+  margin-top: -20px;
+}
+
+.cc-private-message p {
+  font-size: 0.55vw;
 }
 .cc-private-message p,
 .cc-commitments p {

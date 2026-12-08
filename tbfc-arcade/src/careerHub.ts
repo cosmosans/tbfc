@@ -115,6 +115,9 @@ import nadiaRun from "./art/nadia-new-run.png?url";
 import { audio } from "./matchAudio";
 import meghanHead from "./art/headshots/meghan.png?url";
 import bjornHead from "./art/headshots/bjorn.png?url";
+import felipeHead from "./art/headshots/felipe.png?url";
+import felipeRunPreview from "./art/felipe-run-se-preview.png?url";
+import felipeIdleFront from "./art/felipe-idle-front.png?url";
 import nelsonHead from "./art/headshots/nelson.png?url";
 import mandyHead from "./art/headshots/mandy.png?url";
 import chrisHead from "./art/headshots/chris.png?url";
@@ -233,6 +236,7 @@ const playerRunSheets: Record<string, string> = {
   Bjorn: bjornRun,
   Nelson: nelsonRun,
   Nadia: nadiaRun,
+  Felipe: felipeRunPreview,
 };
 
 // Visible bounds across all eight frames of the preview's southeast run row.
@@ -256,6 +260,7 @@ const playerRunBounds: Record<
   Bjorn: [68, 23, 10, 54, 56],
   Nelson: [48, 9, 4, 39, 48],
   Nadia: [68, 23, 10, 54, 58],
+  Felipe: [72, 25, 9, 52, 61],
 };
 function playerRunStyle(name: string) {
   const [cell, left, top, right, bottom] = playerRunBounds[name];
@@ -293,6 +298,7 @@ const ceremonySheets: Partial<
   Pam: [pam_support, 9, 1, 48, 44],
   Stubbs: [stubbs_new_goal_support, 15, 8, 64, 42],
   Spencer: [spencer_idle, 1, 1, 68, 47],
+  Felipe: [felipeIdleFront, 1, 1, 56, 47],
 };
 const trophyLifts: Partial<
   Record<string, { url: string; figureHeight: number; frames: number }>
@@ -352,6 +358,7 @@ export const headshots: Partial<Record<string, string>> = {
   Steven: stevenHead,
   Daniel: danielHead,
   Nadia: nadiaHead,
+  Felipe: felipeHead,
   Jan: janHead,
   Jeremy: jeremyHead,
   José: joseHead,
@@ -1238,7 +1245,7 @@ export async function careerHub(
       const heading =
         screen === "slots"
           ? ""
-          : `<div class="cr-heading cr-hub-heading"><img src="${personalCareer ? headshots[state.player] : burners.crest}" alt="${personalCareer ? escapeMarkup(state.player) : ""}"><div><small>${burners.name}</small><h1>${screen === "setup" ? (setup.careerType === "Captain Career" ? "Elect Your Captain" : "Choose Your Burner") : personalCareer ? escapeMarkup(state.player) : "Career Mode"}</h1></div>${(screen === "hub" || screen === "mode") && state ? `<span class="cr-season-context">${state.careerType === "captain" ? "Captain" : state.careerType === "team" ? "Team" : "Player"} • ${seasonName(state.season)} • ${division(state.division)}</span>` : ""}</div>`;
+          : `<div class="cr-heading cr-hub-heading"><img src="${personalCareer ? headshots[state.player] : burners.crest}" alt="${personalCareer ? escapeMarkup(state.player) : ""}"><div><small>${burners.name}</small><h1>${screen === "setup" ? setup.careerType : personalCareer ? escapeMarkup(state.player) : "Career Mode"}</h1></div>${(screen === "hub" || screen === "mode") && state ? `<span class="cr-season-context">${state.careerType === "captain" ? "Captain" : state.careerType === "team" ? "Team" : "Player"} • ${seasonName(state.season)} • ${division(state.division)}</span>` : ""}</div>`;
       if (screen === "hub" && tab === "Development" && c?.captain)
         content =
           trainingView(c, face) +

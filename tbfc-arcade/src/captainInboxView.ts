@@ -27,7 +27,7 @@ export function captainInboxView(
     .map((item) => {
       if (item.kind === 'training') {
         const opportunity=currentTraining(c)?.opportunities.find(o=>o.id===item.trainingOpportunityId);
-        return `<article class="cc-private-message"><small>Practice request</small><p>${esc(item.text)}</p>${item.reply?`<p><strong>${esc(c.player)}</strong> · ${esc(item.reply)}</p>`:''}${opportunity?trainingCard(c,opportunity,face,true):'<p>This request belongs to a previous training week.</p>'}</article>`;
+        return `<article class="cc-private-message"><small>Practice request</small>${opportunity?"":`<p>${esc(item.text)}</p>`}${item.reply?`<p><strong>${esc(c.player)}</strong> · ${esc(item.reply)}</p>`:''}${opportunity?trainingCard(c,opportunity,face,true):'<p>This request belongs to a previous training week.</p>'}</article>`;
       }
       const index = items.indexOf(item);
       const available = ["Yes", "Late"].includes(

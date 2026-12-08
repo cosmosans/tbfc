@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assignBurnerField,burnerPositionPreferences,burnerFormationRoles,careerKeeperOrder,positionPreferenceCost,pendingBurnerPositions} from '../src/burnerPositions.ts';
+import {assignBurnerField,burnerPositionPreferences,burnerFormationRoles,careerKeeperOrder,positionPreferenceCost} from '../src/burnerPositions.ts';
 import {createCareer} from '../src/careerSeason.ts';
 const roster=Object.keys(burnerPositionPreferences);
 const women=new Set(['Meghan','Pam','Jan','Mandy','Nadia']);
@@ -12,8 +12,11 @@ test('annotated preferences and aliases preserve sides and ranked backups',()=>{
  assert.equal(positionPreferenceCost('Chris','LCB'),0);
  assert.equal(positionPreferenceCost('Jan','RCB'),0);
  assert.equal(positionPreferenceCost('Jeremy','LB'),positionPreferenceCost('Jeremy','RB'));
- assert.deepEqual(pendingBurnerPositions.Felipe.preferences,[['CAM'],['ST'],['RW']]);
- assert.ok(!roster.includes('Felipe'));
+ assert.deepEqual(burnerPositionPreferences.Felipe,[['CAM'],['ST'],['RW']]);
+ assert.ok(roster.includes('Felipe'));
+ assert.equal(positionPreferenceCost('Felipe','CAM'),0);
+ assert.equal(positionPreferenceCost('Felipe','ST'),10);
+ assert.equal(positionPreferenceCost('Felipe','RW'),20);
 });
 test('lineup fills primary positions and uses an explicit RB backup when Jan is absent',()=>{
  const names=['Chris','Jeremy','Jan','Meghan','Steven','José','Mandy','Pam'];

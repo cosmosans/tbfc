@@ -9,9 +9,8 @@ export const burnerPositionPreferences: Record<string, readonly (readonly string
   Daniel: [['CAM'], ['ST'], ['LW']], Nadia: [['LW'], ['LB'], ['RW']],
   Spencer: [['ST'], ['CAM'], ['GK']], José: [['CAM'], ['ST'], ['GK']],
   Mandy: [['RB'], ['LW'], ['GK']],
+  Felipe: [['CAM'], ['ST'], ['RW']],
 };
-// Reserved data only: no roster entry, attendance, ratings or artwork yet.
-export const pendingBurnerPositions = {Felipe: {number:18, preferences:[['CAM'],['ST'],['RW']]}} as const;
 export const careerKeeperOrder = ['Sean','José','Spencer','Mandy'] as const;
 
 // Same pitch areas as the management app, in the arcade's front-to-back slot order.

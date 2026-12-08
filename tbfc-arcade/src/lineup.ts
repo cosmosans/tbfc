@@ -34,19 +34,16 @@ import {
   autoStreet,
   assignStreet,
   category,
-  squadRatings,
   suitability,
   naturalCategory,
 } from "./streetSquad";
 import { rivalWomen } from "./rivalRoster";
-import { careerRating } from "./careerDevelopment";
 import type { Career } from "./careerSeason";
 import { profiles, rememberDivision } from "./difficulty";
 import { lineupChemistry } from "./lineupChemistry";
 import type { MenuMusic } from "./menuMusic";
 import { audio } from "./matchAudio";
 import { menuBumper, hint, padBadge, reveal } from "./screenUI";
-import { playerRatings, ratingLabels } from "./playerRatings";
 import { clubAccent, burners, type Fixture } from "./opponentSquads";
 import { menuDirection, menuPad } from "./menuPad";
 import {
@@ -814,21 +811,7 @@ export function selectLineup(
           ? bios[name]
           : [null, playerRole(home.name, name)];
 
-      const ratings =
-        typeof number === "number"
-          ? playerRatings[number]?.map((base, i) =>
-              careerRating(progress, name, ratingLabels[i], base),
-            )
-          : squadRatings(home.name, name);
-      const stats = ratings
-        ? `<dl class="lu-ratings" aria-label="Player ratings out of 99">${ratingLabels
-            .map(
-              (label, i) =>
-                `<div><dt>${label}</dt><dd>${ratings[i]}</dd><i aria-hidden="true" style="--rating:${ratings[i]}%"></i></div>`,
-            )
-            .join("")}</dl>`
-        : "";
-      panel.innerHTML = `<div class="lu-portrait" data-player="${name}"><span class="lu-portrait-field" aria-hidden="true"></span><canvas class="lu-fire" width="96" height="20" aria-hidden="true"></canvas>${avatar(name)}</div><small>${number ? "#" + number + " · " : ""}${role}</small><h3>${name === "Stubbs" ? "STUBBS" : name}</h3>${stats}`;
+      panel.innerHTML = `<div class="lu-portrait" data-player="${name}"><span class="lu-portrait-field" aria-hidden="true"></span><canvas class="lu-fire" width="96" height="20" aria-hidden="true"></canvas>${avatar(name)}</div><small>${number ? "#" + number + " · " : ""}${role}</small><h3>${name === "Stubbs" ? "STUBBS" : name}</h3>`;
       fire = panel.querySelector("canvas")!.getContext("2d");
       paintFire(0);
     }
