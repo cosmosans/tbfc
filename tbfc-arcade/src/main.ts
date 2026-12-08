@@ -1273,6 +1273,7 @@ async function start() {
         captainPractice = history.state?.captainPractice;
         const practicePlan = captainPractice ? readPractice(captainPractice) : null;
         if (captainPractice && (!practicePlan || !practicePlan.pending.length)) {
+          if(captainPractice.sandbox){location.replace("./training-test.html");return;}
           history.replaceState({...history.state, captainPractice:undefined, practiceMenu:false, arcadeCareer:captainPractice.slot}, "");
           location.reload(); return;
         }
@@ -1780,7 +1781,7 @@ async function start() {
                 ? "school"
                 : "standard";
   const achievementHumanTeams = () => seats === null ? (simulation || broadcast ? [] : [0]) : [...new Set(seats.map(s => s.side === -1 ? 0 : 1))];
-  const achievementDebug = proCameraMatch || curveLab || gulchDebug || stadiumTest || introTest || weatherTest || keeperTest || penaltyLab || burnLab || celebrationLab;
+  const achievementDebug = !!captainPractice?.sandbox || proCameraMatch || curveLab || gulchDebug || stadiumTest || introTest || weatherTest || keeperTest || penaltyLab || burnLab || celebrationLab;
   const achievementRulesSnapshot = JSON.stringify(rules);
   const achievementSettingsSnapshot = JSON.stringify([settings.difficulty, settings.speed, settings.weather, settings.time]);
   const achievementContext = () => contextForRules(rules, {
@@ -9208,6 +9209,7 @@ async function start() {
   function exitPractice() {
     if (captainPractice) {
       abandonPractice(captainPractice);
+      if(captainPractice.sandbox){location.replace("./training-test.html");return;}
       tutorialMusic?.finish();
       history.replaceState({...history.state,captainPractice:undefined,practiceMenu:false,tutorialDrills:false,arcadeCareer:captainPractice.slot,arcadeMenu:true}, "");
       music?.carryOver(); location.reload(); return;
@@ -10855,7 +10857,7 @@ async function start() {
       const pad = menuPad(),
         down = !!pad?.buttons[0]?.pressed;
       if (pad && Math.abs(pad.axes[3] ?? 0) > 0.2)
-        dialog.scrollTop += pad.axes[3] * 9;
+        dialog.scrollTop += pad.axes[3] * 18;
       if (down && !held) {
         go();
         return;
@@ -11313,7 +11315,7 @@ async function start() {
         down = !!pad?.buttons[0]?.pressed,
         start = !!pad?.buttons[9]?.pressed;
       if (pad && Math.abs(pad.axes[3] ?? 0) > 0.2)
-        panel.scrollTop += pad.axes[3] * 9;
+        panel.scrollTop += pad.axes[3] * 18;
       const direction = pad ? menuDirection(pad) : "";
       if (
         (street ||

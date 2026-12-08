@@ -540,8 +540,7 @@
   border: 2px solid #70513c;
   color: var(--warm-white, #fff);
 }
-.cc-growth-player:hover,
-.cc-growth-player:focus-visible {
+#career .cc-team-development .cc-growth-player:is(:hover, :focus-visible, .house-cursor-hover) {
   border-color: var(--burner-orange);
 }
 .cc-growth-player .cr-dev-table-player {

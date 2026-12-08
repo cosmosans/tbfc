@@ -1,4 +1,5 @@
 import { prepareRecognition } from "./captainRecognition.ts";
+import { snapshotCaptainAttendance } from './burnerProfileData.ts';
 import {careerStadium, type CareerStadium} from "./careerStadiums.ts";
 import { trainingMatchFollowups } from './captainTraining.ts';
 import { simulateSquadEvidence } from './captainSimulation.ts';
@@ -43,6 +44,7 @@ export type PlayerPerformance = {
   xpAfter: number;
 };
 export type Report = {
+  captainAttendance?: Record<string, 'available' | 'unavailable' | 'vibe-break' | 'unknown'>;
   stadium?: CareerStadium;
   squadSize?: number;
   squadEvidence?: Record<string, MatchEvidence>;
@@ -748,6 +750,7 @@ export function finishRound(c: Career, report: Report, ratings: number[]) {
   report.context={matchday:c.round+1,opponent:careerClubNames[c.leagueClubs?.[opponent(c)]??opponent(c)],date:calendarDate(c,5)};
   finalizeIndividual(c,report);
   finalizeSquadDevelopment(c, report);
+  snapshotCaptainAttendance(c, report);
   awardCaptainMatch(c, report);
   settleCaptainInbox(c, report);
   trainingMatchFollowups(c,report);

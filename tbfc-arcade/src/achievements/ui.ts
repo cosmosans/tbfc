@@ -318,3 +318,9 @@ export function showChallengeAlerts(ids: string[], error?: string) {
   if (!ids.length && !error) return;
   (matchAlerts ??= createChallengeAlerts()).show(ids, error);
 }
+
+// Career persistence stays independent of the DOM and asset-heavy alert renderer.
+if (typeof window !== "undefined") window.addEventListener("tbfc:career-challenges", event => {
+  const result = (event as CustomEvent<{unlocked:string[]; error?:string}>).detail;
+  showChallengeAlerts(result.unlocked, result.error);
+});

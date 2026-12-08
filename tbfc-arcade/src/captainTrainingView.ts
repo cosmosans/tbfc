@@ -224,7 +224,7 @@ export function trainingView(
     reserved = allocated - completed;
   return `<section class="cr-panel cc-training"><h2>Weekly Practice Opportunities</h2><p>You've got time for 3 practice sessions this week. Lead any drill yourself or delegate. Practice sessions return you to the same career day.</p><div class="cc-training-allocation" aria-label="${completed} completed, ${reserved} reserved, ${3 - allocated} available">${Array.from({ length: 3 }, (_, i) => `<span class="${i < completed ? "completed" : i < allocated ? "reserved" : "available"}">${i < completed ? "Completed" : i < allocated ? "Reserved" : "Available"}</span>`).join("")}</div><p>${3 - allocated} / 3 sessions available · ${completed} completed</p><div class="cc-training-options">${w.opportunities.map((o) => trainingCard(c, o, face)).join("")}</div><button data-action="training-start" ${allocated !== 3 || !dueTraining(c).length || c.day >= 5 ? "disabled" : ""}>${completed === 3 ? "Practice Complete" : w.started ? "Continue Practice" : "Begin Selected Sessions"}</button></section>`;
 }
-export function trainingHistoryView(c: Career, id: string) {
+export function trainingHistoryView(c: Career, id: string, showHeading = true) {
   const entries =
     c.captain?.training?.weeks.flatMap((w) =>
       w.sessions
@@ -234,7 +234,7 @@ export function trainingHistoryView(c: Career, id: string) {
           o: w.opportunities.find((o) => o.id === s.opportunityId)!,
         })),
     ) ?? [];
-  return `<section><h3>Recent Training</h3>${
+  return `<section>${showHeading ? '<h3>Recent Training</h3>' : ''}${
     entries
       .reverse()
       .map(({ s, o }) => `<h4>${o.drill}</h4>${trainingResultView(c, o, s)}`)

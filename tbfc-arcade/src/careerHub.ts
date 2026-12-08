@@ -1,6 +1,6 @@
 import { showRecognition } from "./captainRecognitionView.ts";
-import { pendingRecognition, recognitionHistory } from "./captainRecognition.ts";
-import { vibeMarkup, vibeHistoryMarkup } from "./captainVibe.ts";
+import { pendingRecognition } from "./captainRecognition.ts";
+import { openBurnerProfile } from "./burnerProfile.ts";
 import {
   syncTraining,
   queueTraining,
@@ -13,7 +13,6 @@ import {
 } from "./captainTraining.ts";
 import {
   trainingView,
-  trainingHistoryView,
   trainingSummary,
 } from "./captainTrainingView.ts";
 import {
@@ -29,7 +28,6 @@ import {
 } from "./captainInboxView.ts";
 import {
   rosterDevelopment,
-  playerGrowthHistory,
   captainXpBreakdown,
 } from "./teamDevelopmentView.ts";
 import { captainLineup, saveCaptainLineup } from "./captainLineup.ts";
@@ -42,6 +40,7 @@ import {
   captainTitle,
 } from "./captainCareer.ts";
 import captainCss from "./captainCareer.css?inline";
+import burnerProfileCss from "./burnerProfile.css?inline";
 import careerField from "./art/stadium-previews/grant-park-career.jpg?url";
 import { escapeMarkup } from "./snapkickGraphic.ts";
 import { ensureCaptainBrief } from "./captainBrief.ts";
@@ -550,7 +549,7 @@ export async function careerHub(
   root.id = "career";
   const style = document.createElement("style");
   style.textContent =
-    css + "\n" + reportCss + "\n" + snapkickCss + "\n" + captainCss;
+    css + "\n" + reportCss + "\n" + snapkickCss + "\n" + captainCss + "\n" + burnerProfileCss;
   root.append(style);
   const shell = document.createElement("div");
   shell.className = "cr-shell";
@@ -1768,21 +1767,12 @@ export async function careerHub(
       if (a.startsWith("growth-player-") && c?.captain) {
         const player = c.captain.development?.[`tbfc:${a.split("-").at(-1)}`];
         if (!player) return;
-        const dialog = document.createElement("dialog");
-        dialog.className = "cc-growth-dialog";
-        dialog.setAttribute(
-          "aria-label",
-          `${player.name} attribute growth history`,
-        );
-        dialog.innerHTML = `<article><h2>${escapeMarkup(player.name)} · Attribute Growth</h2>${commitmentSummary(c, `tbfc:${a.split("-").at(-1)}`)}${`<div class="cr-attribute-tiles">${ratingLabels.map((label) => `<div class="cr-attribute-tile"><span>${label}</span><b>${player.attributes[label]}</b>${nextDevelopmentBar({ ...c!, attributes: player.attributes, development: player.development }, label, undefined, false)}</div>`).join("")}</div>`}${player.development.rosterId !== c.captain.playerId ? vibeMarkup(c.captain.vibes?.[player.development.rosterId], {expanded:true}) : ""}${vibeHistoryMarkup(c.captain.vibes?.[player.development.rosterId])}${recognitionHistory(c, player.development.rosterId)}${trainingHistoryView(c, player.development.rosterId)}${playerGrowthHistory(player, growthStat)}</article><div class="menu-legend controller-legend"><button data-action="close-growth">${hint("Esc", "B")} Back</button><span>${padBadge("RS")} Scroll</span></div>`;
-        dialog.onclose = () => {
-          dialog.remove();
-          shell.querySelector<HTMLElement>(`[data-action="${a}"]`)?.focus();
-        };
-        shell.append(dialog);
-        dialog.showModal();
-        dialog.querySelector("button")?.focus();
-        void animateNotches(dialog);
+        openBurnerProfile({
+          career: c, player, shell, portrait: portraits[player.name],
+          notches: label => nextDevelopmentBar({ ...c!, attributes: player.attributes, development: player.development }, label, undefined, false),
+          onClose: () => shell.querySelector<HTMLElement>(`[data-action="${a}"]`)?.focus({ preventScroll: true }),
+          onNavigate: (destination, id) => { tab = destination; if (destination === "Messages") inboxPlayer = id; draw(); },
+        });
         return;
       }
       if (a === "replay-standings") {
@@ -2345,7 +2335,9 @@ export async function careerHub(
     };
     function back() {
       const dialog = shell.querySelector("dialog");
-      if (screen === "mode") {
+      if (dialog?.matches('.bp-dialog')) {
+        dialog.dispatchEvent(new Event('profile-back'));
+      } else if (screen === "mode") {
         dialog?.close();
         screen = "hub";
         draw("choose-mode");
@@ -2581,6 +2573,12 @@ export async function careerHub(
           const step = Number(pressed[7] && !previous[7]) - Number(pressed[6] && !previous[6]);
           if (step) void action(`growth-stat-${(growthStat + step + ratingLabels.length) % ratingLabels.length}`).catch(error);
         }
+        if (openDialog?.matches('.bp-dialog')) {
+          const tabStep = Number(pressed[3] && !previous[3]) - Number(pressed[2] && !previous[2]);
+          const attributeStep = Number(pressed[7] && !previous[7]) - Number(pressed[6] && !previous[6]);
+          if (tabStep) openDialog.dispatchEvent(new CustomEvent('profile-tab', { detail: tabStep }));
+          if (attributeStep) openDialog.dispatchEvent(new CustomEvent('profile-subtab', { detail: attributeStep }));
+        }
         if (pressed[2] && !previous[2]) changeTab(-1);
         if (pressed[3] && !previous[3]) changeTab(1);
         if (pressed[8] && !previous[8] && !openDialog) {
@@ -2608,7 +2606,7 @@ export async function careerHub(
               : screen === "hub" && tab === "Development"
                 ? shell.querySelector<HTMLElement>(".cr-full-report")
                 : null;
-          (scrollTarget ?? scrollArea()).scrollBy(0, scroll * 12);
+          (scrollTarget ?? scrollArea()).scrollBy(0, scroll * 24);
         }
       }
       dir = d;

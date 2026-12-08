@@ -5,15 +5,15 @@ import { currentTraining, beginTrainingSession, finishTrainingSession, emptyTrai
 import type { PracticeOpportunity, PracticeSession, TrainingMetrics, TrainingResult } from './captainTraining.ts';
 export type PracticeProgress={metrics:TrainingMetrics;open:boolean;delivered:boolean;shot:boolean};
 export type PracticeStep=PracticeOpportunity & {mode:PracticeSession['mode'];order:number;captainName:string;names:string[];pace:number;progress:PracticeProgress;result?:TrainingResult};
-export type PracticeLaunch={slot:number;careerId:string;week:string};
+export type PracticeLaunch={slot:number;careerId:string;week:string;sandbox?:boolean};
 export function abandonPractice(launch:PracticeLaunch) {
   const state=readPractice(launch);
   if(!state||!abandonTraining(state.c))return false;
-  saveSlot(launch.slot,state.c);
+  savePractice(launch,state.c);
   return true;
 }
 export function readPractice(launch:PracticeLaunch) {
-  const c=loadSlot(launch.slot),w=c&&currentTraining(c);
+  const c=launch.sandbox ? JSON.parse(sessionStorage.getItem('tbfc.training-test') ?? 'null') as import('./careerSeason').Career | null : loadSlot(launch.slot),w=c&&currentTraining(c);
   if(!c||c.id!==launch.careerId||!w?.started||w.key!==launch.week||c.day>=5||c.reports.length!==c.round)return null;
   const steps=w.sessions.filter(s=>s.mode==='lead'&&['scheduled','inProgress','completed'].includes(s.status)).map((s,i)=>({...w.opportunities.find(o=>o.id===s.opportunityId)!,mode:s.mode,order:i+1,captainName:c.player,pace:c.captain!.development![w.opportunities.find(o=>o.id===s.opportunityId)!.playerId].attributes.Pace,names:w.opportunities.find(o=>o.id===s.opportunityId)!.participants.map(id=>c.captain!.development![id].name),progress:{metrics:s.metrics??emptyTrainingMetrics(),open:!!s.attemptOpen,delivered:!!s.attemptDelivered,shot:!!s.attemptShot},result:s.result}));
   return {c,steps,pending:steps.filter(s=>!s.result)};
@@ -44,12 +44,17 @@ export function practiceEvent(launch:PracticeLaunch,id:string,event:PracticeEven
     if(event==='goal'){m.goals++;m.onTarget++;}else if(event==='save')m.onTarget++;
     s.attemptOpen=false;
   } else if(event==='timeout')s.attemptOpen=false;
-  saveSlot(launch.slot,state.c);
+  savePractice(launch,state.c);
   return {metrics:{...m},open:!!s.attemptOpen,delivered:!!s.attemptDelivered,shot:!!s.attemptShot};
 }
 export function completePracticeStep(launch:PracticeLaunch,id:string):TrainingResult|null {
   const state=readPractice(launch);
   if(!state||state.pending[0]?.id!==id||!finishTrainingSession(state.c,id))return null;
   const result=currentTraining(state.c)!.sessions.find(s=>s.opportunityId===id)!.result!;
-  saveSlot(launch.slot,state.c);return result;
+  savePractice(launch,state.c);return result;
+}
+
+function savePractice(launch:PracticeLaunch,c:import("./careerSeason").Career) {
+  if(launch.sandbox)sessionStorage.setItem("tbfc.training-test",JSON.stringify(c));
+  else saveSlot(launch.slot,c);
 }

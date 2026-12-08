@@ -42,7 +42,7 @@ export function pauseSettings(music:MenuMusic):Promise<void>{
   });
   function poll(now:number){
    const p=menuPad(),pressed=state();
-   if(detail){cursor.update(p,now,detail);if(p)detail.scrollTop+=(p.axes[3]??0)*14}
+   if(detail){cursor.update(p,now,detail);if(p)detail.scrollTop+=(p.axes[3]??0)*28}
    else if(!settings.controller(p,now))cursor.update(p,now,settings.surface());
    if(pressed[1]&&!previous[1])back();
    else if(pressed[0]&&!previous[0]){if(detail||!settings.finishVolume())cursor.click()}

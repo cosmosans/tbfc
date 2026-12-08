@@ -37,7 +37,7 @@
   font-family: Upheaval, monospace;
   font-weight: 400;
   margin: 0;
-  color: #ffc18e;
+  color: var(--burner-orange);
 }
 #career h1 {
   font-size: clamp(30px, 5vw, 52px);
@@ -1937,13 +1937,18 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   display: block;
   text-align: center;
 }
-#career .cr-player-info h3 {
+#career .cr-player-info h3,
+#career .bp-player-name {
   font-size: 2vw;
   color: var(--burner-orange);
+}
+#career .cr-player-info h3 {
   margin-bottom: -20px;
   margin-top: -35px;
 }
-#career .cr-player-identity small {
+#career .cr-player-identity small,
+#career .bp-player-position {
+  display: block;
   color: white;
 }
 #career .cr-player-info .cr-bars {

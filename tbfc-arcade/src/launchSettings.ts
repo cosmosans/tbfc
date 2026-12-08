@@ -611,7 +611,7 @@ export function mountLaunchSettings(
       const amount = Math.max(0, (Math.abs(y) - 0.18) / 0.82);
       if (amount > 0)
         body.scrollTop +=
-          Math.sign(y) * amount ** 1.5 * body.clientHeight * 1.5 * scrollDt;
+          Math.sign(y) * amount ** 1.5 * body.clientHeight * 3 * scrollDt;
     }
     if (!volumeEdit) return false;
     const dt = Math.min(0.05, Math.max(0, (now - volumeTime) / 1000));

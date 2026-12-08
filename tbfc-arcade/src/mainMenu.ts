@@ -251,7 +251,7 @@ export function mainMenu(
             : "");
       if (next === "debug")
         shell.innerHTML =
-          '<h1 id="menu-title">Debug</h1><nav aria-label="Debug"><button data-action="challengePreview">Challenge Unlock Preview</button><button data-action="loadingWorkshop">Loading Screens</button><button data-action="menuPhotoWorkshop">Main Menu Photos</button><button data-action="spriteViewer">Sprite Viewer</button><button data-action="celebrations">Goal Celebrations</button><button data-action="introWorkshop">Match Intros</button><button data-action="weatherLab">Weather Playground</button><button data-action="curveLab">Shooting Playground</button><button data-action="proCameraMatch">Pro Camera Match</button></nav>';
+          '<h1 id="menu-title">Debug</h1><nav aria-label="Debug"><button data-action="trainingTest">Training Drills</button><button data-action="challengePreview">Challenge Unlock Preview</button><button data-action="loadingWorkshop">Loading Screens</button><button data-action="menuPhotoWorkshop">Main Menu Photos</button><button data-action="spriteViewer">Sprite Viewer</button><button data-action="celebrations">Goal Celebrations</button><button data-action="introWorkshop">Match Intros</button><button data-action="weatherLab">Weather Playground</button><button data-action="curveLab">Shooting Playground</button><button data-action="proCameraMatch">Pro Camera Match</button></nav>';
       if (next === "introWorkshop")
         shell.innerHTML = `<h1 id="menu-title">Match Intros</h1><nav aria-label="Choose field">${grounds.map((g) => `<button data-action="${g.id}">${g.name}</button>`).join("")}</nav>`;
       if (next === "introTime")
@@ -395,6 +395,9 @@ export function mainMenu(
           break;
         case "loadingWorkshop":
           if (debugMenuEnabled) draw("loadingWorkshop");
+          break;
+        case "trainingTest":
+          if (debugMenuEnabled) location.href = "./training-test.html";
           break;
         case "debug":
           draw("debug");
@@ -777,7 +780,7 @@ export function mainMenu(
         const axis = pad?.axes[3] ?? 0;
         const amount = Math.max(0, (Math.abs(axis) - 0.18) / 0.82);
         const target =
-          Math.sign(axis) * amount ** 1.5 * scroller.clientHeight * 1.2;
+          Math.sign(axis) * amount ** 1.5 * scroller.clientHeight * 2.4;
         scrollVelocity += (target - scrollVelocity) * (1 - Math.exp(-18 * dt));
         if (Math.abs(scrollVelocity) > 0.5)
           scroller.scrollTop += scrollVelocity * dt;

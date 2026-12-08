@@ -1,3 +1,4 @@
+import {syncCareerChallenges} from './achievements/career.ts'
 import { initializeSquadDevelopment } from './squadDevelopment.ts'
 import { protectCaptainAvailability } from './captainCareer.ts'
 import { divisionSaveReviver } from "./difficulty.ts"
@@ -5,7 +6,13 @@ import {varyMessages} from './careerPhrases.ts'
 import {scheduleKickoffs,matchConditions,careerConditions,restoreOtherLeagues,trimWeeklyChat,type Career} from './careerSeason.ts'
 import {startingClubDivisions} from './careerLeague.ts'
 const prefix='tbfc.arcade.career.v1.'
-export function loadSlot(slot:number):Career|null{
+function syncChallenges(c:Career){
+ if(typeof localStorage.setItem!=='function')return
+ const result=syncCareerChallenges(localStorage,c)
+ if(typeof window!=='undefined'&&(result.unlocked.length||result.error))
+  window.dispatchEvent(new CustomEvent('tbfc:career-challenges',{detail:result}))
+}
+export function loadSlot(slot:number, sync=true):Career|null{
  const raw=localStorage.getItem(prefix+slot)
  if(!raw)return null
  const value=JSON.parse(raw.replaceAll('Peachy Puffs','Trash Pandas FC'),divisionSaveReviver) as Career
@@ -47,18 +54,20 @@ export function loadSlot(slot:number):Career|null{
   const compact=JSON.stringify(stored)
   if(compact.length<raw.length)localStorage.setItem(prefix+slot,compact)
  }
+ if(sync)syncChallenges(value)
  return value
 }
 export function saveSlot(slot:number,c:Career){
- const current=loadSlot(slot)
+ const current=loadSlot(slot,false)
  if((!current&&c.revision!==0)||(current&&(current.id!==c.id||current.revision!==c.revision)))throw Error('This save changed in another tab. Reopen Career Mode.')
  trimWeeklyChat(c)
  localStorage.setItem(prefix+slot,JSON.stringify({...c,revision:c.revision+1}))
  c.revision++
+ syncChallenges(c)
 }
 
 export function deleteSlot(slot:number,c:Career){
- const current=loadSlot(slot)
+ const current=loadSlot(slot,false)
  if(current?.id!==c.id||current.revision!==c.revision)throw Error('This save changed. Reopen Career Mode.')
  localStorage.removeItem(prefix+slot)
 }

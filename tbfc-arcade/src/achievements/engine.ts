@@ -10,7 +10,7 @@ export const storageKey = 'tbfc.achievements.v1';
 const liveIds = [1,2,4,5,6,8,12,13,15,23,24,30,31,37,40,41,46,47,48,50,57,58,59,61,62,64,67,69,73,74,76,77,78,79,81,94,95,96,97,103,104,107,108,109,110,115];
 export const definitions = [...seed.map(d => ({...d, policy:d.policy as Policy,
   live:d.status === 'Approved' && liveIds.includes(Number(d.sourceId.slice(4)))})), ...expansionDefinitions,
-  ...careerSeed.map(d => ({...d, policy:d.policy as Policy, live:false}))];
+  ...careerSeed.map(d => ({...d, policy:d.policy as Policy, live:d.status === 'Approved' && ['CM-001','CM-002','CM-003','CM-004','CM-008','CM-009','CM-010','CM-011','CM-007','CM-069','CM-072','CM-073','CM-074','CM-075','CM-076','CM-079','CM-013','CM-014','CM-015','CM-016','CM-017','CM-018','CM-019','CM-020','CM-021','CM-022','CM-023','CM-025','CM-026','CM-027','CM-028','CM-029','CM-030','CM-031','CM-032','CM-005','CM-006','CM-034','CM-041','CM-047','CM-053','CM-054','CM-055','CM-056','CM-077','CM-080','CM-087','CM-088','CM-089','CM-090','CM-091'].includes(d.id)}))];
 export type State = {version:1; counters:Record<string,number>; unlocked:Record<string,string>; processedMatches:Record<string,true>; liveCounters?:Record<string,Record<string,number>>};
 export type Storage = Pick<globalThis.Storage,'getItem'|'setItem'>;
 export const emptyState = (): State => ({version:1,counters:{},unlocked:{},processedMatches:{}});

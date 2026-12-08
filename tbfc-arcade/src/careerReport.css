@@ -195,7 +195,7 @@
   align-items: center;
   text-align: center;
 }
-#career .cr-report-stats > .cr-report-stat--nonzero {
+#career .cr-report-stats > :is(.cr-report-stat--nonzero, .cr-report-stat--summary) {
   border-color: var(--burner-orange);
   background: #0c0c0c;
   aspect-ratio: 1 / 1;
@@ -244,6 +244,6 @@
   text-align: center;
   color: var(--burner-orange);
 }
-#career .cr-report-stat:not(.cr-report-stat--nonzero) {
+#career .cr-report-stat:not(.cr-report-stat--nonzero, .cr-report-stat--summary) {
   color: #a69d91;
 }

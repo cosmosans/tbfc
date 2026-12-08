@@ -83,6 +83,11 @@ export function respondToInbox(c: Career, id: string, response: NonNullable<Inbo
   return true;
 }
 
+const progressGreetings = (captain: string) => [
+  `Hey ${captain}`, "Hey Cap", "Hola Cap", "Hey Captain", `Hola ${captain}`,
+  "Great game Cap!", "That was quite a night.", "Glad to be home.",
+  "Late games mean no traffic home!",
+];
 const progressOpenings = [
   "some progress from that match: ",
   "I really found my footing that match: ",
@@ -126,8 +131,13 @@ export function settleCaptainInbox(c: Career, report: Report) {
     const earned = Object.entries(growth.changes).filter(([,change]) => change && change.earned > 0);
     if (!earned.length) continue;
     const details = earned.map(([label,change]) => `+${change!.earned} ${label}`).join(', ');
+    const greeting = randomPhrase(progressGreetings(c.player));
+    const opening = randomPhrase(progressOpenings);
+    const intro = /[.!]$/.test(greeting)
+      ? `${greeting} ${opening.charAt(0).toUpperCase()}${opening.slice(1)}`
+      : `${greeting}, ${opening}`;
     box.items.push({id:`growth:${key}:${idFor(name)}`,playerId:idFor(name),season:c.season,round:c.round,day:5,
-      kind:'growth',read:false,text:`Hey ${c.player}, ${randomPhrase(progressOpenings)}${details}. ${randomPhrase(progressClosings)}`});
+      kind:'growth',read:false,text:`${intro}${details}. ${randomPhrase(progressClosings)}`});
   }
   box.processed.push(key);
 }

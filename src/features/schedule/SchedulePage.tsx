@@ -334,7 +334,6 @@ export default function SchedulePage({
               display: "flex",
               alignItems: "center",
               bgcolor: "background.paper",
-              p: { xs: 2, sm: 3 },
               ...panelBorder,
               minHeight: { md: canEditClub ? 84 : 80 },
               gap: 1,
@@ -437,7 +436,10 @@ export default function SchedulePage({
               </Badge>
             </IconButton>
           ) : (
-            <>{filterControls}{clearButton}</>
+            <>
+              {filterControls}
+              {clearButton}
+            </>
           )}
         </Stack>
         {mobile && (
@@ -456,7 +458,15 @@ export default function SchedulePage({
                 {filterControls}
               </Stack>
             </DialogContent>
-            <DialogActions disableSpacing sx={{ px: 3, pb: 2, gap: 1, "& > button": { flex: 1, textTransform: "uppercase" } }}>
+            <DialogActions
+              disableSpacing
+              sx={{
+                px: 3,
+                pb: 2,
+                gap: 1,
+                "& > button": { flex: 1, textTransform: "uppercase" },
+              }}
+            >
               {clearButton}
               <Button variant="contained" onClick={() => setFiltersOpen(false)}>
                 Show {history.length}{" "}

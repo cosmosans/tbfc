@@ -83,7 +83,8 @@ export function skipRecognition(c:Career,matchId:string){
   if(!entry||entry.status!=='pending')return false;
   entry.status='skipped';return true;
 }
-export function recognitionHistory(c:Career,id:string){
+export function recognitionHistory(c:Career,id:string,showHeading=true){
   const awards=c.captain?.recognition?.filter(x=>x.award?.recipientId===id)??[];
-  return `<section class="cc-recognition-history"><h3>Captain's Player of the Match Awards · ${awards.length}</h3>${awards.slice(-5).reverse().map(x=>`<p>${x.date} · ${x.award!.category} · Vibe +${x.award!.adjustment}</p>`).join('')}</section>`;
+  if(!showHeading&&!awards.length)return '';
+  return `<section class="cc-recognition-history">${showHeading?`<h3>Captain's Player of the Match Awards · ${awards.length}</h3>`:''}${awards.slice(-5).reverse().map(x=>`<p>${x.date} · ${x.award!.category} · Vibe +${x.award!.adjustment}</p>`).join('')}</section>`;
 }
