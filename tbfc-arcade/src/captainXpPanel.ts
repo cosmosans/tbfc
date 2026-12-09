@@ -8,11 +8,11 @@ export function captainXpSummary(report?: Report) {
   const xp = report.captainExperience;
   const total = report.captainXpEarned ?? (xp ? xp.after - xp.before : 0);
   if (!xp)
-    return `<small class="cc-xp-caption">LAST MATCH</small><strong class="cc-xp-total">+${total} XP</strong><p>Source breakdown unavailable for this older match.</p>`;
+    return `<small>LAST MATCH</small><strong class="cc-xp-total">+${total} XP</strong><p>Source breakdown unavailable for this older match.</p>`;
   const sources = [
-    { label: "Match Result", value: xp.result, color: "#DF7438" },
-    { label: "Team Goals", value: xp.teamGoals, color: "#C6A05D" },
-    { label: "Attribute Notches", value: xp.notches, color: "#3D9D65" },
+    { label: "Match Result", value: xp.result, color: "var(--burner-orange)" },
+    { label: "Team Goals", value: xp.teamGoals, color: "#e5a638" },
+    { label: "Attribute Notches", value: xp.notches, color: "#229452" },
     {
       label: "Attribute Upgrades",
       value: xp.attributePoints,
@@ -20,7 +20,7 @@ export function captainXpSummary(report?: Report) {
     },
     { label: "Players Improved", value: xp.playersImproved, color: "#80BA8C" },
   ];
-  return `<div class="cc-xp-reward" data-total="${total}"><small class="cc-xp-caption">LAST MATCH</small><strong class="cc-xp-total">+${total} XP</strong>${xpComposition(sources, total)}<div class="cc-xp-sources">${sources.map((s) => `<div class="cc-xp-source${s.value === 0 ? " is-zero" : ""}"><i style="background:${s.color}"></i><span>${s.label}</span><b>+${s.value} XP</b></div>`).join("")}</div></div>`;
+  return `<div class="cc-xp-reward" data-total="${total}"><strong class="cc-xp-total">+${total} XP</strong>${xpComposition(sources, total)}<div class="cc-xp-sources">${sources.map((s) => `<div class="cc-xp-source${s.value === 0 ? " is-zero" : ""}"><i style="background:${s.color}"></i><span>${s.label}</span><b>+${s.value} XP</b></div>`).join("")}</div></div>`;
 }
 export function animateCaptainXp(panel: HTMLElement) {
   if (

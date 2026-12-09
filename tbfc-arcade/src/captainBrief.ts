@@ -475,7 +475,7 @@ profile(
   19,
   (c) =>
     (c.personal?.stats.Assists ?? 0) >= 2 ||
-    (c.personal?.stats["Chances created"] ?? 0) >= 3,
+    (c.personal?.stats["Chances Created"] ?? 0) >= 3,
   (c) =>
     `${c.player}, keep those chances coming. We'll try to finish them for you.`,
   (c) =>

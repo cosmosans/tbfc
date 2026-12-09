@@ -1,0 +1,9 @@
+#potm-tools { height:100%; overflow:auto; box-sizing:border-box; color:#fff1db; }
+#potm-tools .recap-test-sessions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+#potm-tools fieldset { min-width:0; border:2px solid #774b32; padding:16px; }
+#potm-tools fieldset label { display:flex; justify-content:space-between; margin:8px 0; gap:8px; font-size:14px; }
+#potm-tools fieldset select { min-width:0; max-width:60%; padding:6px; font-size:14px; }
+#potm-tools fieldset input[type=number] { width:64px; background:#201710; color:white; padding:6px; border:1px solid #774b32; }
+#potm-tools .recap-test-actions { display:flex; flex-wrap:wrap; }
+#potm-tools #recap-test-status { color:#ffc58b; }
+@media(max-width:760px){#potm-tools .recap-test-sessions{grid-template-columns:1fr;}}

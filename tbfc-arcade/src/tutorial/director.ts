@@ -1,7 +1,5 @@
 import { drillCatalog, drillId, DrillAttempt, type DrillFrame, type DrillLayout } from '../captainDrills';
 import type { Attribute } from '../careerDevelopment';
-import { animateNotches } from '../notchAnimation';
-import { trainingNotches } from '../captainTrainingView';
 import type { PracticeEvent, PracticeProgress } from "../captainPractice";
 import type { TrainingResult } from "../captainTraining";
 import {menuCursor} from '../menuCursor'
@@ -217,11 +215,11 @@ export class TutorialDirector {
   if(this.practiceStep){
    const step=this.practiceStep,m=step.progress.metrics,def=drillCatalog[drillId(step)];
    element(card,'[data-next]').hidden=!this.practiceResult;
-   prompt.innerHTML=this.practiceError?'Could not save practice. Exit and reopen your career to continue safely.':this.practiceResult?`<strong>${this.practiceResult.valid===false?'No credit · no qualifying activity':this.practiceResult.tier} · ${def.name}</strong><br>${m.attempts} rounds · ${drillId(step)==='finishing'?`${m.deliveries} services · ${m.shots} shots · ${m.goals} goals`:`${m.successes??0} successful rounds`}<br>${Object.entries(this.practiceResult.changes).map(([id,ch])=>`<strong>${escape(step.names[step.participants.indexOf(id)]??'Player')}</strong>${Object.entries(ch).filter(([,x])=>x.earned>0).map(([attr,x])=>`<div>${attr} ${x.before}${x.after>x.before?` → ${x.after}`:''} · +${Number(x.earned.toFixed(2))} notches ${trainingNotches(x)}</div>`).join('')}`).join('')}<br>+${this.practiceResult.xp} Captain XP`:`<strong>${def.name} · ${this.practiceElapsed<1&&step.progress.open?'READY…':'GO'}</strong><br>Round ${Math.min(def.attempts,m.attempts||1)} / ${def.attempts} · ${drillId(step)==='finishing'?`Service ${m.deliveries} · Goals ${m.goals}`:`Completed ${m.successes??0} · Gate ${(this.drillAttempt?.gate??0)+1}`}<br>${escape(def.instruction)}<br><span data-practice-clock>${Math.max(0,Math.ceil(def.seconds-this.practiceElapsed))}s</span>`;
+   prompt.innerHTML=this.practiceError?'Could not save practice. Exit and reopen your career to continue safely.':this.practiceResult?`<strong>${this.practiceResult.valid===false?'No credit · no qualifying activity':this.practiceResult.tier} · ${def.name}</strong><br>${m.attempts} rounds · ${drillId(step)==='finishing'?`${m.deliveries} services · ${m.shots} shots · ${m.goals} goals`:`${m.successes??0} successful rounds`}<br>`:`<strong>${def.name} · ${this.practiceElapsed<1&&step.progress.open?'READY…':'GO'}</strong><br>Round ${Math.min(def.attempts,m.attempts||1)} / ${def.attempts} · ${drillId(step)==='finishing'?`Service ${m.deliveries} · Goals ${m.goals}`:`Completed ${m.successes??0} · Gate ${(this.drillAttempt?.gate??0)+1}`}<br>${escape(def.instruction)}<br><span data-practice-clock>${Math.max(0,Math.ceil(def.seconds-this.practiceElapsed))}s</span>`;
 
   }
   bind(card, '[data-next]', () => this.next()); this.root.append(card)
-  if(this.practiceResult)void animateNotches(this.root)
+
   if (this.speaking) {
    const line = this.lines[0], panel = template('dialogue'), portrait = element(panel, '[data-portrait]')
    portrait.setAttribute('aria-label', line.speaker)
@@ -319,7 +317,7 @@ export class TutorialDirector {
     this.practiceTransition+=dt;if(this.practiceTransition<.8)return;
     if(step.progress.metrics.attempts>=def.attempts){
      try {this.practiceResult=this.hooks.practiceComplete?.(step.id)??null;this.practiceError=!this.practiceResult;}catch{this.practiceError=true;}
-     if(this.practiceResult)this.hooks.pause(true);
+     if(this.practiceResult){this.next();return;}
      this.draw();return;
     }
     if(this.updatePractice('begin')){this.practiceElapsed=0;this.actionSecond=0;const layout=this.hooks.practiceReset?.(step,step.progress.metrics.attempts);this.drillAttempt=layout?new DrillAttempt(drillId(step),layout,layout.active,step.pace):undefined;this.draw();}

@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Static Peach — Ident Playground</title><!-- bundled:style.css -->
+<style>
+:root{color-scheme:dark;--paper:#f4e3bc;--muted:#a29d90;--orange:#df7439;--line:#393b35}*{box-sizing:border-box}body{margin:0;background:#20221f;color:var(--paper);font:14px/1.5 Helvetica,Arial,sans-serif}header{padding:24px 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.brand{font-size:24px;font-weight:900;letter-spacing:-1px}.dot{display:inline-block;width:15px;height:15px;background:var(--orange);border-radius:50%;margin-right:8px}.studio{font-size:9px;letter-spacing:3px;margin-left:12px}.edition,.eyebrow{font:10px/1.5 monospace;letter-spacing:2px;color:var(--muted)}main{max-width:1280px;padding:0 40px;margin:auto}.intro{display:flex;align-items:end;justify-content:space-between;padding:32px 0 28px}.intro h1{font-size:36px;line-height:1.05;letter-spacing:-1.5px;margin:12px 0 0}.intro>p{text-align:right;color:var(--paper);font-size:12px}.intro span{color:var(--muted)}.preview-shell{background:#000;border:1px solid #44463d;padding:0}#viewport{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}canvas{display:block;width:100%;height:100%;image-rendering:pixelated}#crt{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0002 0px,#0002 1px,transparent 1px,transparent 3px);box-shadow:inset 0 0 100px #0006;opacity:.65}#viewport:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;background:#000}#viewport:fullscreen canvas{width:min(100vw,177.7778vh);height:min(100vh,56.25vw)}#viewport:fullscreen #crt{inset:auto;width:min(100vw,177.7778vh);height:min(100vh,56.25vw)}button,select,input,textarea{font:inherit}button,select{background:#30332d;border:1px solid #505247;color:var(--paper);border-radius:3px;padding:9px 13px;cursor:pointer}button:hover{border-color:var(--paper)}button.primary{background:var(--orange);color:#181919;border-color:var(--orange);font-weight:bold;min-width:110px}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--orange);outline-offset:3px}.transport{padding:20px 0 12px}.buttons{display:flex;gap:8px;align-items:center}.buttons output{margin-left:auto;font:12px monospace}input[type=range]{accent-color:var(--orange);width:100%;cursor:pointer}#scrub{margin:22px 0 5px}.ruler{display:flex;justify-content:space-between;font:9px monospace;letter-spacing:1px;color:var(--muted)}.toggles{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px;font-size:12px}input[type=checkbox]{accent-color:var(--orange)}#status{font-size:12px;color:var(--muted);min-height:18px}.workbench{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:15px}.panel{border:1px solid var(--line);padding:24px;background:#252822}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px}h2{font-size:16px;margin:0;letter-spacing:-.3px}h3{font-size:13px;margin:24px 0 8px}.panel p{font-size:12px;color:var(--muted)}.panel-title button{font-size:11px;padding:6px 8px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}.field input{width:80px;min-width:0;background:#181b17;border:1px solid #45483e;color:var(--paper);padding:7px}.field input[type=color]{height:34px;padding:3px}.select-label{display:flex;align-items:center;justify-content:space-between;font-size:12px}.slot{border-top:1px solid var(--line);padding:14px 0 4px;margin-top:14px}.slot strong{font-size:12px}.slot input[type=file],#assets input{display:block;width:100%;font-size:11px;margin:10px 0;color:var(--muted)}.slot .fields{gap:18px}details{margin-top:20px}summary{cursor:pointer;font-size:12px}textarea{width:100%;height:260px;background:#191c18;border:1px solid var(--line);color:#c4c7ab;font:11px/1.5 monospace;padding:12px;resize:vertical;margin-bottom:10px}footer{display:flex;justify-content:space-between;font:9px monospace;letter-spacing:1px;color:var(--muted);padding:32px 0 40px}@media(max-width:720px){main{padding:0 16px}.workbench{grid-template-columns:1fr}.intro h1{font-size:28px}.intro>p{display:none}.buttons{flex-wrap:wrap}.buttons output{width:100%;margin:8px 0 0}.toggles{gap:12px}.studio{display:none}.fields{gap:8px}.panel{padding:18px}footer span{display:none}}
+/* Display-resolution typography stays sharp; retro pixel size is set in the renderer. */
+#screen{image-rendering:auto}.render-desk{border-block:1px solid var(--line);padding:18px 0;margin:20px 0}.render-desk select{width:100%;margin-top:12px}.render-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12px}.render-actions button{font-size:11px}.render-actions button[aria-pressed=true]{border-color:var(--orange);color:var(--orange)}#render-sliders{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin:24px 0}.render-slider{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:11px}.render-slider output{font:11px monospace;color:var(--orange)}.render-slider input{grid-column:1/-1;margin:0}.render-slider:focus-within{color:var(--orange)}#render-status{font:10px/1.5 monospace}@media(max-width:440px){#render-sliders{grid-template-columns:1fr}}
+/* Wide-screen tuning desk: preview stays in view, settings scroll separately. */
+main{max-width:none;padding:0 clamp(16px,3vw,64px)}
+header{padding:18px clamp(16px,3vw,64px)}
+.intro{padding:20px 0;align-items:center}
+.intro h1{font-size:26px;margin:5px 0 0;letter-spacing:-1px}
+.intro h1 br{display:none}.intro h1 br::after{content:' '}
+.intro .eyebrow{margin:0}
+.studio-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(420px,1fr);gap:clamp(20px,2.5vw,48px);align-items:start}
+.preview-column{position:sticky;top:20px;min-width:0;width:100%;max-width:calc((100dvh - 340px)*16/9);justify-self:center}
+.settings-column{position:sticky;top:20px;min-width:0;max-height:calc(100dvh - 180px);display:flex;flex-direction:column;border:1px solid var(--line);background:#252822}
+.settings-tabs{display:flex;flex-shrink:0;gap:4px;padding:8px;background:#20221f;border-bottom:1px solid var(--line)}
+.settings-tabs button{flex:1;min-width:0;background:transparent;border-color:transparent;font-size:12px;padding:10px 6px}
+.settings-tabs button[aria-selected=true]{background:#35392e;border-color:#7c775c;color:var(--paper);box-shadow:inset 0 -2px var(--orange)}
+.workbench{display:block;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;margin:0}
+.workbench .panel{border:0;min-width:0;padding:24px}
+.workbench .panel[hidden]{display:none}
+.transport .buttons{flex-wrap:wrap}.transport .toggles{gap:10px 18px}
+footer{padding:24px 0}
+@media(min-width:1000px){.intro h1{display:flex;gap:.25em}.intro>p{margin:0}.transport{padding-top:16px}}
+@media(max-width:999px){
+ .studio-layout{grid-template-columns:minmax(0,1fr)}
+ .preview-column{position:relative;top:auto;max-width:none}
+ .settings-column{position:relative;top:auto;max-height:none}
+ .workbench{max-height:70dvh}
+ .intro h1 br{display:block}
+}
+@media(min-width:1000px) and (max-height:720px){
+ .intro{padding:10px 0}.intro .eyebrow{display:none}
+ .preview-column{max-width:calc((100dvh - 290px)*16/9)}
+ .settings-column{max-height:calc(100dvh - 140px)}
+ .transport #scrub{margin-top:12px}.transport .toggles{margin-top:12px}
+}
+.disturbance-desk{border-block:1px solid var(--line);padding:16px 0}.disturbance-desk summary{font-weight:bold}.disturbance-card{padding:4px 0 16px}.disturbance-card>label{display:block;font-size:12px}.disturbance-card>label input{display:block;width:100%;margin:7px 0 12px;padding:9px;background:#181b17;border:1px solid #45483e;color:var(--paper)}.disturbance-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.disturbance-actions button{font-size:11px;padding:7px 9px}button:disabled{opacity:.4;cursor:default}
+
+</style>
+<!-- /bundled:style.css --></head>
+<body>
+<header><div class="brand"><span class="dot"></span> static peach <span class="studio">STUDIOS</span></div><div class="edition">IDENT LAB / 001</div></header>
+<main>
+<div class="intro"><div><p class="eyebrow">OLD-SCHOOL SOUL. NEW FREQUENCIES.</p><h1>A little signal.<br>A warm beginning.</h1></div><p>Studio ident playground<br><span>120 BPM · 4/4 · two bars</span></p></div>
+<div class="studio-layout"><div class="preview-column">
+<section class="preview-shell" aria-label="Ident preview"><div id="viewport"><canvas id="screen" width="640" height="360" aria-label="Animated Static Peach Studios logo"></canvas><div id="crt" aria-hidden="true"></div></div></section>
+<section class="transport" aria-label="Playback controls"><div class="buttons"><button id="play" class="primary">Play ident</button><button id="replay">↺ Replay</button><button id="fullscreen">Fullscreen ↗</button><output id="time">0.000 / 4.000 s</output></div><input id="scrub" type="range" min="0" max="4000" step="1" value="0" aria-label="Playback position"><div class="ruler"><span>POWER ON</span><span>PEACH</span><span>WAVEFORM</span><span>WORDMARK</span><span>HOLD</span></div><div class="toggles"><label><input id="sound" type="checkbox" checked> Sound</label><label><input id="effects" type="checkbox" checked> Render effects</label><label><input id="motion" type="checkbox"> Reduced motion</label><label><input id="noise" type="checkbox"> Reduced display noise</label></div><p id="status" role="status">Ready. Load your recordings in the Sound tab; audio slots are silent until assigned.</p></section>
+</div><div class="settings-column">
+<nav class="settings-tabs" role="tablist" aria-label="Ident settings">
+<button id="tab-timing" role="tab" aria-controls="panel-timing" aria-selected="false" tabindex="-1">Timing</button>
+<button id="tab-audio" role="tab" aria-controls="panel-audio" aria-selected="false" tabindex="-1">Sound</button>
+<button id="tab-picture" role="tab" aria-controls="panel-picture" aria-selected="true">Picture</button>
+<button id="tab-config" role="tab" aria-controls="panel-config" aria-selected="false" tabindex="-1">JSON</button>
+</nav><div class="workbench"><section class="panel" id="panel-timing" role="tabpanel" aria-labelledby="tab-timing" tabindex="0" hidden><div class="panel-title"><h2>01 / Timing</h2><button id="reset">Restore timings</button></div><p>Seconds on screen. Milliseconds under the hood.</p><div id="timings" class="fields"></div><h3>Waveform note markers</h3><p>Offsets from the drawing start. Each marker reaches a point along the actual path; timings scale with the drawing duration.</p><div id="markers" class="fields"></div></section>
+<section class="panel" id="panel-audio" role="tabpanel" aria-labelledby="tab-audio" tabindex="0" hidden><h2>02 / Sound desk</h2><p>Load individual cues or one mastered track. Files stay in this browser session. No placeholder music.</p><label class="select-label">Playback source<select id="audio-mode"><option value="cues">Individual cues</option><option value="mixed">Mastered soundtrack</option></select></label><div id="audio-slots"></div></section>
+<section class="panel" id="panel-picture" role="tabpanel" aria-labelledby="tab-picture" tabindex="0"><h2>03 / Picture & artwork</h2><p>Stepped artwork with independently crisp lettering. Fine-tune the display without changing animation or audio timing.</p><div class="render-desk">
+<div class="panel-title"><label for="render-mode">Render mode</label><button id="reset-render">Reset mode</button></div>
+<select id="render-mode" aria-label="Render mode"></select><p id="render-description"></p>
+<div class="render-actions"><label><input id="crisp-text" type="checkbox" checked> Crisp text</label><button id="compare-render" aria-pressed="false">Compare clean</button></div>
+<p>Draw lettering at display resolution, with scanlines and effects on top. Turn down softness and color bleed for the sharpest result.</p>
+<details class="disturbance-desk" open><summary>Timed VHS / channel interference</summary><p>Schedule a big TV smack or a little signal hiccup. Enter times in seconds, or add a hit at the playhead. No hits are scheduled until you add them. Tails extend the ident if needed. Reduced motion/noise and Compare clean suppress these effects. Visual only; your soundtrack is unchanged.</p><div id="disturbance-controls"></div></details><div id="render-sliders"></div><p id="render-status" role="status"></p>
+</div><h3>Studio palette</h3><div id="palette" class="fields"></div><details><summary>Replace artwork layers</summary><p>Use transparent images on a 320 × 180 canvas, keeping their full composition position. The peach image’s alpha masks the waveform. Waveform geometry is editable in the JSON below.</p><div id="assets"></div></details></section>
+<section class="panel" id="panel-config" role="tabpanel" aria-labelledby="tab-config" tabindex="0" hidden><div class="panel-title"><h2>04 / Configuration</h2><button id="copy">Copy JSON</button></div><p>Copy approved settings, or edit and apply a complete configuration. Local file names are included; audio/image bytes are not.</p><p id="save-status" role="status">Settings save automatically in this browser.</p><textarea id="config" spellcheck="false" aria-label="Ident configuration JSON"></textarea><button id="apply">Apply JSON</button></section></div>
+</div></div>
+<footer>STATIC PEACH STUDIOS <span>INDEPENDENT IDENT STUDY / NO GAME DEPENDENCIES</span></footer>
+</main><!-- bundled:render-settings.js -->
+<script>
+(() => {
+const base={resolution:360,precision:5,dithering:0,trackingLine:0,trackingPeriod:6,scanlines:0,scanSpacing:3,scanWidth:.4,glow:0,curvature:0,vignette:0,mask:0,grain:0,bleed:0,softness:0,distortion:0,grid:0,palette:0,warmth:0};
+const modes=[
+ {id:'clean',name:'Clean',description:'Sharp lettering and unfiltered studio colors.',defaults:{...base}},
+ {id:'arcade-crt',name:'Arcade CRT',description:'Warm phosphor, subtle curved glass, and fine RGB texture.',defaults:{...base,scanlines:.22,glow:.2,curvature:.055,vignette:.16,mask:.3,warmth:.35}},
+ {id:'scanlines',name:'Scanlines',description:'Crisp typography beneath fine horizontal scanlines. The starting point.',defaults:{...base,scanlines:.22}},
+ {id:'console-16bit',name:'16-bit Console',description:'Reduced color depth and ordered dithering, with adjustable pixel resolution.',defaults:{...base,resolution:180,precision:5,dithering:1}},
+ {id:'vhs',name:'VHS',description:'Tape grain, color bleed, softness, and gentle signal drift.',defaults:{...base,grain:.035,bleed:.5,softness:.3,distortion:.15,vignette:.1,warmth:.2}},
+ {id:'pocket-retro',name:'Pocket Retro',description:'Four-tone handheld palettes and a fine LCD grid.',defaults:{...base,resolution:180,dithering:1,grid:.12}}
+];
+// Label, lower bound, upper bound, step, display unit.
+const controls={
+ resolution:['Pixel resolution',180,720,90,'p'],precision:['Color depth',2,8,1,' bits / RGB'],
+ dithering:['Ordered dithering',0,1,.01,'percent'],scanlines:['Scanline strength',0,.6,.01,'percent'],
+ scanSpacing:['Scanline spacing',2,8,.25,' px'],scanWidth:['Scanline thickness',.1,.8,.01,'percent'],
+ glow:['Phosphor glow',0,.6,.01,'percent'],curvature:['Curved glass',0,.12,.001,'percent'],
+ vignette:['Edge shading',0,.5,.01,'percent'],mask:['RGB phosphor mask',0,1,.01,'percent'],
+ warmth:['Display warmth',0,1,.01,'percent'],softness:['Image softness',0,1,.01,'percent'],
+ bleed:['Color bleed',0,1,.01,'percent'],grain:['Tape grain',0,.1,.001,'percent'],
+ distortion:['Signal drift',0,1,.01,'percent'],trackingLine:['Tracking line strength',0,1,.01,'percent'],
+ trackingPeriod:['Tracking cycle',1,30,.5,' s'],grid:['LCD pixel grid',0,.4,.01,'percent'],palette:['Pocket palette',0,2,1,'palette']
+};
+function defaults(){return {mode:'scanlines',intensity:.7,crispText:true,overrides:{}};}
+function normalize(value){
+ const result=defaults();if(!value||typeof value!=='object')return result;
+ if(modes.some(m=>m.id===value.mode))result.mode=value.mode;
+ if(Number.isFinite(value.intensity))result.intensity=Math.min(1,Math.max(0,value.intensity));
+ if(typeof value.crispText==='boolean')result.crispText=value.crispText;
+ for(const mode of modes){const input=value.overrides?.[mode.id];if(!input||typeof input!=='object')continue;const saved={};for(const [key,[,min,max,step]]of Object.entries(controls)){const v=input[key];if(Number.isFinite(v))saved[key]=Number((min+Math.round((Math.max(min,Math.min(max,v))-min)/step)*step).toFixed(4));}result.overrides[mode.id]=saved;}
+ return result;
+}
+function effective(value,{enabled=true,noise=false,motion=false}={}){
+ const p=normalize(value),mode=modes.find(m=>m.id===p.mode),e={...mode.defaults,...p.overrides[p.mode]};
+ e.mode=modes.indexOf(mode);e.crispText=p.crispText;e.strength=p.intensity/.7;
+ for(const key of ['trackingLine','scanlines','glow','curvature','vignette','mask','grain','bleed','softness','distortion','grid','warmth'])e[key]*=e.strength;
+ if(motion)e.distortion=e.trackingLine=0;
+ if(noise){e.grain=e.trackingLine=e.mask=e.scanlines=e.grid=0;}
+ if(!enabled||p.mode==='clean'){Object.assign(e,base,{mode:0,crispText:p.crispText,strength:0});}
+ return e;
+}
+globalThis.StaticPeachRender={modes,controls,defaults,normalize,effective};
+})();
+
+</script>
+<!-- /bundled:render-settings.js --><!-- bundled:renderer.js -->
+<script>
+(() => {
+// Adapted from TBFC's display shader, with no Three.js or game dependency.
+const fragment=`precision highp float;
+uniform sampler2D sceneTexture;
+uniform vec2 outputSize, sourceSize;
+uniform float mode, strength, trackingLine, trackingPeriod, scanlines, scanSpacing, scanWidth, glow, curvature, vignette, mask, grain, bleed, softness, distortion, grid, colorBits, dithering, palette, warmth, time, pixelRatio;
+varying vec2 vUv;
+vec3 sampleScene(vec2 uv){return texture2D(sceneTexture,clamp(uv,0.,1.)).rgb;}
+float noise(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float bayer(vec2 p){vec2 a=mod(floor(p),2.),b=mod(floor(p/2.),2.);return (4.*(2.*a.x+3.*a.y-4.*a.x*a.y)+(2.*b.x+3.*b.y-4.*b.x*b.y)+.5)/16.-.5;}
+void main(){
+ vec2 centered=vUv*2.-1.;
+ vec2 uv=(centered*(1.+curvature*dot(centered,centered))/(1.+2.*curvature)+1.)*.5;
+ uv.x+=sin(uv.y*130.+time*.7)*distortion*.0008;
+ vec2 pixel=1./outputSize;
+ vec3 c=sampleScene(uv);
+ vec2 offset=vec2(pixel.x*(1.+bleed*6.)*pixelRatio,0.);
+ vec3 left=sampleScene(uv-offset),right=sampleScene(uv+offset);
+ c=mix(c,(left+2.*c+right)*.25,softness);
+ vec3 chroma=vec3(left.r,c.g,right.b);float l=dot(c,vec3(.299,.587,.114));
+ chroma+=l-dot(chroma,vec3(.299,.587,.114));c=mix(c,chroma,bleed*.35);
+ vec2 radius=pixel*3.*pixelRatio;
+ vec3 halo=(sampleScene(uv+vec2(radius.x,0.))+sampleScene(uv-vec2(radius.x,0.))+sampleScene(uv+vec2(0.,radius.y))+sampleScene(uv-vec2(0.,radius.y)))*.25;
+ c+=max(halo-.4,0.)*glow;
+ c*=vec3(1.+.06*warmth,1.,1.-.10*warmth);
+ c+=(noise(floor(uv*outputSize)+floor(time*12.))-.5)*grain;
+ if(mode==3.){float levels=exp2(colorBits)-1.;c=floor(clamp(c+bayer(uv*sourceSize)*dithering/levels,0.,1.)*levels+.5)/levels;}
+ if(mode==5.){
+  float tone=floor(clamp(dot(c,vec3(.2126,.7152,.0722))+bayer(uv*sourceSize)*dithering*.12,0.,.999)*4.);
+  vec3 a=vec3(.0941,.1725,.1255),b=vec3(.2588,.3569,.2118),d=vec3(.5412,.6510,.3608),e=vec3(.8314,.8745,.6118);
+  if(palette==1.){a=vec3(.12,.09,.06);b=vec3(.40,.26,.12);d=vec3(.73,.55,.27);e=vec3(1.,.89,.62);}
+  if(palette==2.){a=vec3(.09,.12,.17);b=vec3(.29,.35,.43);d=vec3(.60,.68,.75);e=vec3(.89,.94,.96);}
+  c=tone<1.?a:tone<2.?b:tone<3.?d:e;
+ }
+ vec2 cell=fract(uv*sourceSize);
+ c*=1.-grid*(1.-smoothstep(.03,.15,min(cell.x,cell.y)));
+ float stripe=step(1.-scanWidth,fract(gl_FragCoord.y/(scanSpacing*pixelRatio)));
+ c*=1.-scanlines*stripe;
+ float channel=mod(floor(gl_FragCoord.x/pixelRatio),3.);
+ vec3 phosphor=channel<1.?vec3(1.,.86,.86):channel<2.?vec3(.86,1.,.86):vec3(.86,.86,1.);
+ c*=mix(vec3(1.),phosphor,mask);
+ float phase=mod(time,max(1.,trackingPeriod))/max(1.,trackingPeriod);
+ float center=mix(-.04,1.04,phase);
+ float band=1.-smoothstep(.008,.025,abs(vUv.y-center));c+=c*band*trackingLine*.35;
+ c*=1.-vignette*smoothstep(.25,1.4,dot(centered,centered));
+ gl_FragColor=vec4(clamp(c,0.,1.),1.);
+}`;
+function create(){
+ const canvas=document.createElement('canvas');let gl,program,texture,locations;
+ let failed=false;
+ function initialize(){
+  gl=canvas.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});
+  if(!gl)throw Error('WebGL unavailable');
+  const compile=(type,source)=>{const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));return shader;};
+  program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,'attribute vec2 position; varying vec2 vUv; void main(){vUv=(position+1.)*.5;gl_Position=vec4(position,0.,1.);}'));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);const position=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
+  texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.LINEAR);for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);locations={};for(const key of [...Object.keys(StaticPeachRender.controls),'mode','strength','time','pixelRatio','outputSize','sourceSize'])locations[key]=gl.getUniformLocation(program,key==='precision'?'colorBits':key);
+ }
+ canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();failed=true;});
+ canvas.addEventListener('webglcontextrestored',()=>{failed=false;program=null;});
+ return {draw(source,target,e,time,ratio){
+  const w=source.width,h=source.height;
+  if(e.mode===0){target.drawImage(source,0,0);return true;}
+  try{
+   if(failed)throw Error('WebGL context unavailable');if(!program)initialize();
+   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+   gl.viewport(0,0,w,h);gl.useProgram(program);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
+   gl.uniform2f(locations.outputSize,w,h);gl.uniform2f(locations.sourceSize,e.resolution*16/9,e.resolution);
+   for(const key of Object.keys(StaticPeachRender.controls))gl.uniform1f(locations[key],e[key]);
+   gl.uniform1f(locations.mode,e.mode);gl.uniform1f(locations.strength,e.strength);gl.uniform1f(locations.time,time/1000);gl.uniform1f(locations.pixelRatio,ratio);
+   gl.drawArrays(gl.TRIANGLES,0,6);target.drawImage(canvas,0,0);return true;
+  }catch(error){failed=true;target.drawImage(source,0,0);
+   // Keep crisp text and scanlines available even without a GPU.
+   target.save();target.fillStyle=`rgba(0,0,0,${Math.min(.8,e.scanlines)})`;for(let y=0;y<h;y+=e.scanSpacing*ratio)target.fillRect(0,y,w,e.scanSpacing*ratio*e.scanWidth);target.restore();return false;
+  }
+ }};
+}
+globalThis.StaticPeachRenderer={create};
+})();
+
+</script>
+<!-- /bundled:renderer.js -->
+<!-- bundled:timeline.js -->
+<script>
+const DEFAULTS = {
+  render:globalThis.StaticPeachRender.defaults(),
+  disturbances:{big:{times:[],duration:400,strength:1},little:{times:[],duration:160,strength:.4}},
+  duration:4000, powerDuration:350, peachStart:500, peachDuration:500,
+  waveStart:1000, waveDuration:1000, wordStart:2000, wordDuration:500,
+  studiosStart:2500, studiosDuration:500, holdDuration:1000, speed:1,
+  palette:{background:'#181919',peach:'#DF7439',leaf:'#A2A047',cream:'#F4E3BC'},
+  // Full composition coordinates at a native 320 × 180 resolution.
+  artwork:{peach:'',leaf:'',wordmark:'',studios:'',wave:[[116,70],[133,70],[133,65],[139,65],[139,80],[145,80],[145,52],[151,52],[151,87],[157,87],[157,63],[163,63],[163,75],[169,75],[169,59],[175,59],[175,70],[204,70]]},
+  waveMarkers:[{at:0,progress:0},{at:250,progress:.25},{at:500,progress:.5},{at:750,progress:.75},{at:1000,progress:1}],
+  audioMode:'cues', cues:{click:{start:0,volume:1,file:''},static:{start:40,volume:.35,file:''},moog:{start:500,volume:.8,file:''},rhodes:{start:2000,volume:.8,file:''},accent:{start:2500,volume:.65,file:''},mixed:{start:0,volume:1,file:''}}
+};
+const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
+function progress(t,start,duration){return t<start?0:duration===0?1:clamp((t-start)/duration)}
+function waveProgress(t,c){if(c.waveDuration===0)return t>=c.waveStart?1:0;const elapsed=clamp((t-c.waveStart)/Math.max(1,c.waveDuration))*1000;const markers=c.waveMarkers;for(let i=1;i<markers.length;i++){if(elapsed<=markers[i].at){const a=markers[i-1],b=markers[i];return a.progress+(b.progress-a.progress)*clamp((elapsed-a.at)/(b.at-a.at));}}return 1;}
+function stateAt(t,c,reduced=false){return {power:progress(t,0,c.powerDuration),peach:progress(t,c.peachStart,reduced?0:c.peachDuration),wave:reduced?(t>=c.waveStart?1:0):waveProgress(t,c),word:progress(t,c.wordStart,reduced?0:c.wordDuration),studios:progress(t,c.studiosStart,reduced?0:c.studiosDuration)}}
+function disturbanceAt(t,c,disabled=false){
+ if(disabled||t<=0)return {amount:0,phase:0,seed:0,big:false};
+ let hit={amount:0,phase:0,seed:0,big:false};
+ for(const kind of ['big','little']){const cue=c.disturbances[kind];for(const start of cue.times){
+  const phase=(t-start)/cue.duration;if(phase<0||phase>=1)continue;
+  const amount=cue.strength*Math.pow(1-phase,1.6);
+  if(amount>hit.amount)hit={amount,phase,seed:Math.floor((t-start)/24)+Math.round(start)*31+(kind==='big'?701:103),big:kind==='big'};
+ }}return hit;
+}
+function parseDisturbanceTimes(value){
+ if(!value.trim())return [];
+ const tokens=value.split(',').map(v=>v.trim());
+ if(tokens.some(v=>!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(v)))throw Error('Enter seconds separated by commas, for example 1.20, 2.75.');
+ const times=[...new Set(tokens.map(v=>Math.round(Number(v)*1000)))].sort((a,b)=>a-b);
+ if(times.length>64||times.some(v=>!Number.isFinite(v)||v<0||v>120000))throw Error('Use up to 64 times between 0 and 120 seconds.');
+ return times;
+}
+function validate(c){
+ c.disturbances??=structuredClone(DEFAULTS.disturbances);
+ for(const kind of ['big','little']){const cue=c.disturbances[kind];
+  if(!cue||!Array.isArray(cue.times)||cue.times.length>64||!Number.isFinite(cue.duration)||cue.duration<30||cue.duration>1500||!Number.isFinite(cue.strength)||cue.strength<0||cue.strength>1||cue.times.some(t=>!Number.isFinite(t)||t<0||t+cue.duration>c.duration))throw Error(`Invalid ${kind} disturbance: times and durations must fit inside the ident.`);
+ }
+
+ c.render=globalThis.StaticPeachRender.normalize(c.render);
+ const keys=['duration','powerDuration','peachStart','peachDuration','waveStart','waveDuration','wordStart','wordDuration','studiosStart','studiosDuration','holdDuration'];
+ for(const k of keys)if(!Number.isFinite(c[k])||c[k]<0)throw Error(`Invalid ${k}`);
+ if(c.duration<100||c.duration>120000||!Number.isFinite(c.speed)||c.speed<.1||c.speed>4)throw Error('Duration must be 0.1–120 seconds; speed must be 0.1–4×.');
+ const end=Math.max(c.powerDuration,c.peachStart+c.peachDuration,c.waveStart+c.waveDuration,c.wordStart+c.wordDuration,c.studiosStart+c.studiosDuration);
+ if(end+c.holdDuration>c.duration)throw Error('Total duration must include every reveal plus the final hold.');
+ for(const k of Object.keys(DEFAULTS.palette))if(!/^#[0-9a-f]{6}$/i.test(c.palette[k]))throw Error('Use six-digit hex colors.');
+ const m=c.waveMarkers;if(!Array.isArray(m)||m.length<2||m[0].at!==0||m[0].progress!==0||m.at(-1).at!==1000||m.at(-1).progress!==1)throw Error('Wave markers must run from 0/0 to 1000/1.');
+ m.forEach((v,i)=>{if(!Number.isFinite(v.at)||!Number.isFinite(v.progress)||v.progress<0||v.progress>1||(i&&(v.at<=m[i-1].at||v.progress<m[i-1].progress)))throw Error('Wave markers must increase in time and progress.');});
+ if(!['cues','mixed'].includes(c.audioMode))throw Error('Unknown audio mode.');
+ for(const k of Object.keys(DEFAULTS.cues)){const v=c.cues[k];if(!v||!Number.isFinite(v.start)||v.start<0||!Number.isFinite(v.volume)||v.volume<0||v.volume>1||typeof v.file!=='string')throw Error(`Invalid audio cue: ${k}`);}
+ if(c.cues.mixed.start!==0)throw Error('Mastered soundtrack must start at zero.');
+ if(!Array.isArray(c.artwork.wave)||c.artwork.wave.length<2||c.artwork.wave.some(p=>!Array.isArray(p)||p.length!==2||p.some(n=>!Number.isFinite(n)||Math.abs(n)>1000)))throw Error('Invalid waveform points.');
+ c.artwork.wave.slice(1).forEach((p,i)=>{const a=c.artwork.wave[i];if(p[0]!==a[0]&&p[1]!==a[1])throw Error('Waveform segments must be horizontal or vertical.');});
+ for(const k of ['peach','leaf','wordmark','studios'])if(typeof c.artwork[k]!=='string')throw Error('Invalid asset name.');
+ return c;
+}
+
+globalThis.StaticPeachTimeline = { DEFAULTS, clamp, progress, waveProgress, stateAt, validate, disturbanceAt, parseDisturbanceTimes };
+
+</script>
+<!-- /bundled:timeline.js --><!-- bundled:playground.js -->
+<script>
+(() => {
+const {DEFAULTS,clamp,stateAt,validate,disturbanceAt,parseDisturbanceTimes} = globalThis.StaticPeachTimeline;
+const $=id=>document.getElementById(id);
+let config=structuredClone(DEFAULTS),time=0,playing=false,epoch=0,origin=0,context,revision=0;
+const storageKey='static-peach-ident-settings-v1';
+let activeSettingsTab='picture',storageReady=false;
+function saveSettings(){
+ if(!storageReady)return;
+ try{
+  const ui={tab:activeSettingsTab};for(const id of ['sound','effects','motion','noise'])ui[id]=$(id).checked;
+  localStorage.setItem(storageKey,JSON.stringify({version:1,config,ui}));
+  $('save-status').textContent='Settings saved automatically in this browser.';
+ }catch{
+  $('save-status').textContent='Browser storage unavailable — copy JSON to keep your settings.';
+ }
+}
+function restoreSettings(){
+ try{
+  const raw=localStorage.getItem(storageKey);if(!raw)return;
+  const saved=JSON.parse(raw);
+  if(saved?.version!==1||!saved.config)throw Error('Unsupported saved settings');
+  const restored=validate(saved.config);
+  config=restored;
+  for(const id of ['sound','effects','motion','noise'])if(typeof saved.ui?.[id]==='boolean')$(id).checked=saved.ui[id];
+  if(['timing','audio','picture','config'].includes(saved.ui?.tab))activeSettingsTab=saved.ui.tab;
+  announce('Restored your most recent settings. Reattach any audio or artwork files to use them.');
+ }catch{
+  announce('Could not restore saved settings. Defaults loaded; the playground is ready to use.');
+ }
+}
+const buffers={},images={},sources=[];
+const screen=$('screen'),out=screen.getContext('2d');
+const composition=document.createElement('canvas'),picture=composition.getContext('2d');
+const display=StaticPeachRenderer.create();
+const damaged=document.createElement('canvas'),damage=damaged.getContext('2d');
+const {modes:renderModes,controls:renderControls,effective:renderEffects}=StaticPeachRender;
+let compareClean=false;
+const native=document.createElement('canvas');native.width=320;native.height=180;const ctx=native.getContext('2d');
+const waveCanvas=document.createElement('canvas');waveCanvas.width=320;waveCanvas.height=180;const waveCtx=waveCanvas.getContext('2d');
+const peach=new Path2D('M 153 40 L 145 36 L 133 36 L 133 40 L 125 40 L 125 45 L 119 45 L 119 53 L 115 53 L 115 75 L 119 75 L 119 86 L 125 86 L 125 94 L 135 94 L 135 100 L 146 100 L 146 105 L 160 105 L 160 108 L 169 108 L 169 104 L 180 104 L 180 99 L 189 99 L 189 92 L 197 92 L 197 82 L 202 82 L 202 56 L 198 56 L 198 47 L 190 47 L 190 41 L 180 41 L 180 37 L 168 37 L 168 40 Z');
+const leaf=new Path2D('M 158 35 L 158 29 L 164 29 L 164 24 L 173 24 L 173 21 L 187 21 L 187 28 L 181 28 L 181 33 L 171 33 L 171 37 L 163 37 L 163 40 L 158 40 Z');
+const announce=message=>$('status').textContent=message;
+const now=()=>context?context.currentTime*1000:performance.now();
+function currentTime(){return playing?Math.min(config.duration,origin+(now()-epoch)*config.speed):time;}
+function stopAudio(){for(const s of sources){try{s.stop();}catch{}s.disconnect();}sources.length=0;}
+function scheduleAudio(){stopAudio();if(!$('sound').checked||!context)return;
+ const names=config.audioMode==='mixed'?['mixed']:['click','static','moog','rhodes','accent'];
+ for(const name of names){const buffer=buffers[name],cue=config.cues[name];if(!buffer)continue;
+ const offset=Math.max(0,(time-cue.start)/1000);if(offset>=buffer.duration)continue;
+ const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffer;source.playbackRate.value=config.speed;gain.gain.value=cue.volume;source.connect(gain);gain.connect(context.destination);
+ source.onended=()=>gain.disconnect();source.start(Math.max(context.currentTime,epoch/1000+(cue.start-origin)/1000/config.speed),offset);sources.push(source);}
+}
+async function play(){const token=++revision;try{context??=new AudioContext();await context.resume();if(token!==revision)return;if(time>=config.duration)time=0;origin=time;epoch=now();playing=true;scheduleAudio();$('play').textContent='Pause';announce(!$('sound').checked?'Playing with sound muted — enable Sound to hear the recording.':config.audioMode==='mixed'?(buffers.mixed?`Playing mastered soundtrack: ${config.cues.mixed.file}`:'Playing silently — load a mastered soundtrack below.'):'Playing individual audio cues.');}catch(e){announce(`Playback unavailable: ${e.message}`);}}
+function pause(){++revision;time=currentTime();playing=false;stopAudio();$('play').textContent='Play ident';render();}
+function seek(value){pause();time=clamp(value,0,config.duration);render();}
+function layer(name,alpha,draw){if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;if(images[name])ctx.drawImage(images[name],0,0,320,180);else draw();ctx.restore();}
+function trace(path,fraction){waveCtx.beginPath();waveCtx.moveTo(...path[0]);const distances=path.slice(1).map((p,i)=>Math.hypot(p[0]-path[i][0],p[1]-path[i][1]));let remaining=distances.reduce((a,b)=>a+b,0)*fraction;for(let i=0;i<distances.length&&remaining>0;i++){const a=path[i],b=path[i+1],f=Math.min(1,remaining/(distances[i]||1));waveCtx.lineTo(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f);remaining-=distances[i];}waveCtx.stroke();}
+function drawText(target,s,p){
+ function textLayer(name,alpha,draw){if(alpha<=0)return;target.save();target.globalAlpha=alpha;if(images[name])target.drawImage(images[name],0,0,320,180);else draw();target.restore();}
+ textLayer('wordmark',s.word,()=>{target.fillStyle=p.cream;target.font='900 32px "Helvetica Neue", Helvetica, Arial, sans-serif';target.textAlign='center';target.letterSpacing='-1.4px';target.fillText('static peach',160,143);target.letterSpacing='0px';});
+ textLayer('studios',s.studios,()=>{target.fillStyle=p.cream;target.font='bold 8px Helvetica, Arial, sans-serif';target.textAlign='center';const text='STUDIOS';for(let i=0;i<text.length;i++)target.fillText(text[i],124+i*12,162);});
+}
+// Pure timestamp-driven interference; no accumulated state or random frame history.
+function disturb(source,hit){
+ if(!hit.amount)return source;
+ const w=source.width,h=source.height;
+ if(damaged.width!==w||damaged.height!==h){damaged.width=w;damaged.height=h;}
+ let seed=hit.seed>>>0;
+ const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ const a=hit.amount,scale=w/640;
+ damage.setTransform(1,0,0,1,0,0);damage.clearRect(0,0,w,h);
+ const roll=hit.big?Math.round(Math.sin(hit.phase*28)*h*.018*a):0;
+ const shake=Math.round((random()-.5)*w*.012*a);
+ damage.drawImage(source,shake,roll); // A brief dark edge as the picture loses lock.
+ const count=hit.big?9:3;
+ for(let i=0;i<count;i++){
+  const y=Math.floor(random()*h),height=Math.min(h-y,Math.max(1,Math.floor((3+random()*(hit.big?30:10))*scale)));
+  const shift=Math.round((random()-.5)*w*(hit.big?.14:.045)*a);
+  damage.drawImage(source,0,y,w,height,shift,y,w,height);
+  if(shift>0)damage.drawImage(source,w-shift,y,shift,height,0,y,shift,height);
+  if(shift<0)damage.drawImage(source,0,y,-shift,height,w+shift,y,-shift,height);
+ }
+ // Offset ghost signal and narrow tape dropouts, with no full-screen flash.
+ damage.save();damage.globalAlpha=.18*a;damage.drawImage(source,Math.round(12*scale*a),0);damage.restore();
+ const bandY=Math.floor(random()*h),bandHeight=Math.max(2,Math.round(h*(hit.big?.18:.06)));
+ for(let i=0;i<(hit.big?850:220);i++){
+  const x=Math.floor(random()*w),y=(bandY+Math.floor(random()*bandHeight))%h;
+  const light=random()>.45;damage.fillStyle=light?`rgba(244,227,188,${random()*.6*a})`:`rgba(0,0,0,${random()*.8*a})`;
+  damage.fillRect(x,y,Math.max(1,Math.round((1+random()*10)*scale)),Math.max(1,Math.round(scale)));
+ }
+ for(let i=0;i<3;i++){damage.fillStyle=`rgba(0,0,0,${.35*a})`;damage.fillRect(0,Math.floor(random()*h),w,Math.max(1,Math.round(scale)));}
+ return damaged;
+}
+function render(){
+ const s=stateAt(time,config,$('motion').checked),p=config.palette;
+ const reducedMotion=$('motion').checked;
+ const e=renderEffects(config.render,{enabled:$('effects').checked&&!compareClean,noise:$('noise').checked,motion:reducedMotion});
+ const rect=screen.getBoundingClientRect();
+ const width=Math.max(320,Math.min(2560,Math.round((rect.width||640)*(globalThis.devicePixelRatio||1))));
+ const height=Math.round(width*9/16),ratio=width/(rect.width||640);
+ if(screen.width!==width||screen.height!==height){screen.width=composition.width=width;screen.height=composition.height=height;}
+ if(composition.width!==width||composition.height!==height){composition.width=width;composition.height=height;}
+ const nativeHeight=e.resolution,nativeWidth=Math.round(nativeHeight*16/9);
+ if(native.height!==nativeHeight||native.width!==nativeWidth){native.width=nativeWidth;native.height=nativeHeight;}
+ ctx.setTransform(nativeWidth/320,0,0,nativeHeight/180,0,0);ctx.imageSmoothingEnabled=false;
+ ctx.clearRect(0,0,320,180);ctx.fillStyle='#000';ctx.fillRect(0,0,320,180);
+ if(time>0){ctx.save();if(s.power<1&&!$('motion').checked){const height=Math.max(1,Math.floor(180*s.power*s.power));ctx.beginPath();ctx.rect(0,90-height/2,320,height);ctx.clip();}ctx.fillStyle=p.background;ctx.fillRect(0,0,320,180);
+ if(s.power<1&&!$('motion').checked){ctx.fillStyle=p.cream;ctx.globalAlpha=(1-s.power)*.7;ctx.fillRect(25,89,270,1);ctx.globalAlpha=1;}
+ layer('peach',s.peach,()=>{ctx.fillStyle=p.peach;ctx.fill(peach)});layer('leaf',s.peach,()=>{ctx.fillStyle=p.leaf;ctx.fill(leaf)});
+ if(s.wave>0){waveCtx.clearRect(0,0,320,180);waveCtx.save();waveCtx.strokeStyle=p.cream;waveCtx.lineWidth=3;waveCtx.lineJoin='miter';waveCtx.lineCap='butt';trace(config.artwork.wave,s.wave);waveCtx.globalCompositeOperation='destination-in';if(images.peach)waveCtx.drawImage(images.peach,0,0,320,180);else{waveCtx.fillStyle='#fff';waveCtx.fill(peach);}waveCtx.restore();ctx.save();ctx.globalAlpha=s.peach;ctx.drawImage(waveCanvas,0,0);ctx.restore();}
+ if(!config.render.crispText)drawText(ctx,s,p);
+ if(s.power<1&&e.mode!==0&&!$('noise').checked&&!reducedMotion){let seed=Math.floor(time/32)+7;for(let i=0;i<130;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;ctx.fillStyle=`rgba(244,227,188,${(1-s.power)*.18})`;ctx.fillRect(seed%320,(seed>>>12)%180,1+(seed%5),1);}}
+ ctx.restore();}
+ picture.setTransform(1,0,0,1,0,0);picture.clearRect(0,0,width,height);picture.imageSmoothingEnabled=false;picture.drawImage(native,0,0,width,height);
+ if(config.render.crispText&&time>0){
+  picture.save();picture.setTransform(width/320,0,0,height/180,0,0);picture.imageSmoothingEnabled=true;
+  if(s.power<1&&!reducedMotion){const opening=Math.max(1,Math.floor(180*s.power*s.power));picture.beginPath();picture.rect(0,90-opening/2,320,opening);picture.clip();}
+  drawText(picture,s,p);picture.restore();
+ }
+ out.clearRect(0,0,width,height);
+ const hit=disturbanceAt(time,config,!$('effects').checked||compareClean||reducedMotion||$('noise').checked);
+ const gpu=display.draw(disturb(composition,hit),out,time===0?{...e,mode:0}:e,reducedMotion||$('noise').checked?0:time,ratio);
+ $('render-status').textContent=hit.amount>0?'Channel interference · timed disturbance active':e.mode===0?'Clean preview · display effects bypassed':gpu?'Live adjustments · saved in configuration JSON':'GPU effects unavailable — showing crisp artwork with scanlines only.';
+ $('crt').hidden=true;
+ $('scrub').value=String(time);$('time').value=`${(time/1000).toFixed(3)} / ${(config.duration/1000).toFixed(3)} s`;
+}
+function frame(){if(playing){time=currentTime();if(time>=config.duration){pause();announce('Final frame held. Replay to begin again.');}else render();}requestAnimationFrame(frame);}
+function updateJson(){$('config').value=JSON.stringify(config,null,2);$('scrub').max=String(config.duration);saveSettings();}
+function commit(next,extend=false){pause();if(extend){const end=Math.max(next.powerDuration,next.peachStart+next.peachDuration,next.waveStart+next.waveDuration,next.wordStart+next.wordDuration,next.studiosStart+next.studiosDuration);next.duration=Math.max(next.duration,end+next.holdDuration);}validate(next);config=next;time=Math.min(time,config.duration);updateJson();render();}
+function field(parent,label,value,options,onchange){const wrap=document.createElement('label');wrap.className='field';const name=document.createElement('span');name.textContent=label;const input=document.createElement('input');Object.assign(input,{type:'number',min:'0',step:'.01',value:String(value),...options});wrap.append(name,input);parent.append(wrap);input.addEventListener('change',()=>{try{onchange(input.type==='color'?input.value:Number(input.value));}catch(e){announce(e.message);buildControls();}});return input;}
+const timingLabels={duration:'Total duration',powerDuration:'CRT power-on',peachStart:'Peach start',peachDuration:'Peach duration',waveStart:'Waveform start',waveDuration:'Waveform duration',wordStart:'Wordmark start',wordDuration:'Wordmark duration',studiosStart:'STUDIOS start',studiosDuration:'STUDIOS duration',holdDuration:'Minimum final hold',speed:'Playback speed ×'};
+function buildControls(){
+ buildRenderControls();
+ buildDisturbanceControls();
+ $('timings').replaceChildren();for(const [key,label]of Object.entries(timingLabels))field($('timings'),label,key==='speed'?config[key]:config[key]/1000,{min:key==='speed'?'.1':'0',max:key==='speed'?'4':'120'},v=>{const next=structuredClone(config);next[key]=key==='speed'?v:Math.round(v*1000);commit(next,key!=='duration');buildControls();});
+ $('markers').replaceChildren();config.waveMarkers.forEach((m,i)=>{if(i===0||i===config.waveMarkers.length-1)return;field($('markers'),`Path ${Math.round(m.progress*100)}%`,m.at/1000*config.waveDuration/1000,{},v=>{const next=structuredClone(config);next.waveMarkers[i].at=v*1000000/Math.max(1,config.waveDuration);commit(next);});});
+ $('palette').replaceChildren();for(const [key,value] of Object.entries(config.palette))field($('palette'),key,value,{type:'color'},v=>{const next=structuredClone(config);next.palette[key]=v;commit(next);});
+ $('audio-mode').value=config.audioMode;$('audio-slots').replaceChildren();
+ const names={click:'Mechanical power switch',static:'CRT static / electrical noise',moog:'Moog melodic phrase',rhodes:'Rhodes resolution',accent:'Final musical accent',mixed:'Mastered soundtrack'};
+ for(const [key,label]of Object.entries(names)){const slot=document.createElement('div');slot.className='slot';const title=document.createElement('strong');title.textContent=label;const file=document.createElement('input');file.type='file';file.accept='audio/*';file.setAttribute('aria-label',`Load ${label}`);const info=document.createElement('p');info.textContent=buffers[key]?`${config.cues[key].file} · ${buffers[key].duration.toFixed(2)} s`:(config.cues[key].file?`Reattach: ${config.cues[key].file}`:'No recording loaded');slot.append(title,file,info);const fields=document.createElement('div');fields.className='fields';slot.append(fields);
+ if(key!=='mixed')field(fields,'Start (s)',config.cues[key].start/1000,{},v=>{const next=structuredClone(config);next.cues[key].start=Math.round(v*1000);commit(next);});field(fields,'Volume',config.cues[key].volume,{max:'1',step:'.05'},v=>{const next=structuredClone(config);next.cues[key].volume=v;commit(next);});
+ file.addEventListener('change',async()=>{
+  const selected=file.files[0];if(!selected)return;
+  pause();announce(`Loading ${selected.name}…`);
+  try {
+   context??=new AudioContext();
+   // Resume during the file-picker gesture, before asynchronous decoding.
+   await context.resume();
+   const decoded=await context.decodeAudioData(await selected.arrayBuffer());
+   pause();
+   buffers[key]=decoded;loadedFiles[key]=selected.name;config.cues[key].file=selected.name;
+   if(key==='mixed'){config.audioMode='mixed';time=0;}
+   updateJson();buildControls();render();
+   const source=key==='mixed'?'Mastered soundtrack selected. ':'';
+   const muted=$('sound').checked?'':'Sound is muted; enable Sound to hear it. ';
+   announce(`${source}Loaded ${selected.name}. ${muted}Press Play or Replay to listen.`);
+  }catch(e){announce(`Could not decode audio: ${e.message}`);}
+ });
+ if(buffers[key]){const clear=document.createElement('button');clear.textContent='Remove recording';clear.onclick=()=>{pause();delete buffers[key];config.cues[key].file='';updateJson();buildControls();};slot.append(clear);}$('audio-slots').append(slot);}
+ $('assets').replaceChildren();for(const key of ['peach','leaf','wordmark','studios']){const label=document.createElement('label');label.textContent=key;const input=document.createElement('input');input.type='file';input.accept='image/png,image/webp,image/svg+xml';label.append(input);$('assets').append(label);input.onchange=async()=>{const file=input.files[0];if(!file)return;pause();const url=URL.createObjectURL(file),img=new Image();try{img.src=url;await img.decode();images[key]=img;config.artwork[key]=file.name;updateJson();render();announce(`Replaced ${key} with ${file.name}.`);}catch(e){announce(`Could not load image: ${e.message}`);}finally{URL.revokeObjectURL(url);}};if(images[key]){const clear=document.createElement('button');clear.textContent=`Reset ${key}`;clear.onclick=()=>{delete images[key];config.artwork[key]='';updateJson();buildControls();render();};$('assets').append(clear);}}
+}
+function buildDisturbanceControls(){
+ const container=$('disturbance-controls');container.replaceChildren();
+ function save(next){
+  for(const cue of Object.values(next.disturbances))for(const t of cue.times)next.duration=Math.max(next.duration,t+cue.duration);
+  commit(next);buildControls();
+ }
+ for(const kind of ['big','little']){
+  const cue=config.disturbances[kind],card=document.createElement('div');card.className='disturbance-card';
+  const title=document.createElement('h3');title.textContent=kind==='big'?'Big hit — smack the TV':'Little hit — signal hiccup';
+  const label=document.createElement('label');label.textContent='Times (seconds, separated by commas)';
+  const input=document.createElement('input');input.type='text';input.value=cue.times.map(t=>(t/1000).toFixed(3)).join(', ');input.placeholder='e.g. 1.20, 2.75';input.setAttribute('aria-label',`${kind} disturbance times`);label.append(input);
+  input.addEventListener('change',()=>{try{const next=structuredClone(config);next.disturbances[kind].times=parseDisturbanceTimes(input.value);save(next);announce(`${kind==='big'?'Big':'Little'} hit times saved.`);}catch(error){announce(error.message);input.value=config.disturbances[kind].times.map(t=>(t/1000).toFixed(3)).join(', ');}});
+  const fields=document.createElement('div');fields.className='fields';
+  field(fields,'Duration (s)',cue.duration/1000,{min:'.03',max:'1.5',step:'.01'},v=>{const next=structuredClone(config);next.disturbances[kind].duration=Math.round(v*1000);save(next);});
+  field(fields,'Strength',cue.strength,{min:'0',max:'1',step:'.05'},v=>{const next=structuredClone(config);next.disturbances[kind].strength=v;save(next);});
+  const actions=document.createElement('div');actions.className='disturbance-actions';
+  const add=document.createElement('button');add.textContent='Add at playhead';add.onclick=()=>{try{const next=structuredClone(config);next.disturbances[kind].times=[...new Set([...cue.times,Math.round(currentTime())])].sort((a,b)=>a-b);save(next);}catch(error){announce(error.message);}};
+  const preview=document.createElement('button');preview.textContent='Preview first hit';preview.disabled=!cue.times.length;preview.onclick=()=>{seek(Math.max(0,cue.times[0]-150));play();};
+  const clear=document.createElement('button');clear.textContent='Clear';clear.onclick=()=>{const next=structuredClone(config);next.disturbances[kind].times=[];save(next);};
+  actions.append(add,preview,clear);card.append(title,label,fields,actions);container.append(card);
+ }
+}
+function buildRenderControls(){
+ const select=$('render-mode');select.replaceChildren();
+ for(const mode of renderModes){const option=document.createElement('option');option.value=mode.id;option.textContent=mode.name;select.append(option);}
+ select.value=config.render.mode;$('crisp-text').checked=config.render.crispText;
+ const mode=renderModes.find(m=>m.id===config.render.mode);
+ $('render-description').textContent=mode.description;
+ const settings={...mode.defaults,...config.render.overrides[mode.id]};
+ const container=$('render-sliders');container.replaceChildren();
+ function slider(key,label,value,min,max,step,unit,change){
+  const row=document.createElement('label');row.className='render-slider';
+  const title=document.createElement('span');title.textContent=label;
+  const output=document.createElement('output');
+  const format=v=>unit==='percent'?`${Math.round(v*1000)/10}%`:unit==='palette'?['Green','Amber','Silver'][v]:`${v}${unit}`;
+  output.value=format(value);
+  const input=document.createElement('input');Object.assign(input,{type:'range',min:String(min),max:String(max),step:String(step),value:String(value)});input.setAttribute('aria-label',label);
+  row.append(title,output,input);container.append(row);
+  input.addEventListener('input',()=>{const v=Number(input.value);output.value=format(v);change(v);updateJson();render();});
+ }
+ if(mode.id!=='clean')slider('intensity','Overall effect intensity',config.render.intensity,0,1,.01,'percent',v=>config.render.intensity=v);
+ for(const [key,[label,min,max,step,unit]]of Object.entries(renderControls)){
+  if(['precision','dithering'].includes(key)&&!['console-16bit','pocket-retro'].includes(mode.id))continue;
+  if(key==='precision'&&mode.id==='pocket-retro')continue;
+  if(key==='palette'&&mode.id!=='pocket-retro')continue;
+  if(mode.id==='clean')continue;
+  slider(key,label,settings[key],min,max,step,unit,v=>{config.render.overrides[mode.id]??={};config.render.overrides[mode.id][key]=v;});
+ }
+}
+$('render-mode').onchange=()=>{compareClean=false;$('compare-render').textContent='Compare clean';$('compare-render').setAttribute('aria-pressed','false');config.render.mode=$('render-mode').value;$('effects').checked=true;updateJson();buildRenderControls();render();};
+$('crisp-text').onchange=()=>{config.render.crispText=$('crisp-text').checked;updateJson();render();};
+$('reset-render').onclick=()=>{delete config.render.overrides[config.render.mode];config.render.intensity=.7;buildRenderControls();updateJson();render();};
+$('compare-render').onclick=()=>{compareClean=!compareClean;$('compare-render').textContent=compareClean?'Return to effects':'Compare clean';$('compare-render').setAttribute('aria-pressed',String(compareClean));render();};
+globalThis.addEventListener('resize',render);
+$('play').onclick=()=>playing?pause():play();$('replay').onclick=()=>{seek(0);play();};$('scrub').oninput=()=>seek(Number($('scrub').value));
+for(const key of ['effects','motion','noise'])$(key).onchange=()=>{saveSettings();render();};
+$('motion').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;$('noise').checked=$('motion').checked;
+$('sound').onchange=()=>{saveSettings();if(playing){time=currentTime();scheduleAudio();}};
+$('audio-mode').onchange=()=>{const next=structuredClone(config);next.audioMode=$('audio-mode').value;commit(next);};
+$('reset').onclick=()=>{const next=structuredClone(config);for(const key of Object.keys(timingLabels))next[key]=DEFAULTS[key];next.waveMarkers=structuredClone(DEFAULTS.waveMarkers);for(const key of Object.keys(next.cues)){next.cues[key].start=DEFAULTS.cues[key].start;next.cues[key].volume=DEFAULTS.cues[key].volume;}commit(next);buildControls();announce('Default timings and cue levels restored.');};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('config').value);announce('Configuration copied.');}catch{$('config').select();announce('Select and copy the JSON with your keyboard.');}};
+$('apply').onclick=()=>{try{const next=validate(JSON.parse($('config').value));for(const k of Object.keys(images))if(next.artwork[k]!==config.artwork[k])delete images[k];commit(next);for(const k of Object.keys(buffers))if(next.cues[k].file!==loadedFiles[k])delete buffers[k];buildControls();announce('Configuration applied. Reattach any referenced files that are not loaded.');}catch(e){announce(`Configuration not applied: ${e.message}`);}};
+const loadedFiles={}; // Track loaded media identity independently of imported configuration.
+
+$('fullscreen').onclick=async()=>{try{await $('viewport').requestFullscreen();}catch{announce('Fullscreen unavailable in this browser.');}};
+document.addEventListener('keydown',event=>{if(event.code==='Space'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(event.target.tagName)){event.preventDefault();playing?pause():play();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause();});
+// Tabs only change panel visibility, preserving loaded media and playback.
+const settingsTabs=['timing','audio','picture','config'];
+function selectSettingsTab(name,focus=false){
+ activeSettingsTab=name;saveSettings();
+ for(const id of settingsTabs){const active=id===name;const tab=$(`tab-${id}`);tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;$(`panel-${id}`).hidden=!active;}
+ if(focus)$(`tab-${name}`).focus();
+}
+for(const [index,name]of settingsTabs.entries()){
+ const tab=$(`tab-${name}`);
+ tab.onclick=()=>selectSettingsTab(name);
+ tab.addEventListener('keydown',event=>{
+  let next=index;
+  if(event.key==='ArrowRight')next=(index+1)%settingsTabs.length;
+  else if(event.key==='ArrowLeft')next=(index+settingsTabs.length-1)%settingsTabs.length;
+  else if(event.key==='Home')next=0;
+  else if(event.key==='End')next=settingsTabs.length-1;
+  else return;
+  event.preventDefault();selectSettingsTab(settingsTabs[next],true);
+ });
+}
+restoreSettings();selectSettingsTab(activeSettingsTab);storageReady=true;
+buildControls();updateJson();render();requestAnimationFrame(frame);
+
+})();
+
+</script>
+<!-- /bundled:playground.js --></body></html>

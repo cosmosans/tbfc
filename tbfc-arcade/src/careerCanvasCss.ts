@@ -38,7 +38,10 @@ export function careerCanvasCss(source: string): string {
         rule.style.getPropertyValue('font').match(/(?:^|\s)([\d.]+(?:px|rem|vw|vh))(?:\s|\/)/)?.[1];
       if (fontSize && /[\d(]/.test(fontSize)) {
         const priority = rule.style.getPropertyPriority('font-size') || rule.style.getPropertyPriority('font');
-        declarations += `font-size:max(calc(28.8 * var(--career-pixel)), ${lengths(fontSize)})${priority ? ' !important' : ''};`;
+        // Keep the laptop readability boost, easing to the original .55vw
+        // supporting-text size on 4K. Larger authored sizes remain untouched.
+        const minimum = 'min(calc(28.8 * var(--career-pixel)), max(16px, calc(21.12 * var(--career-pixel))))';
+        declarations += `font-size:max(${minimum}, ${lengths(fontSize)})${priority ? ' !important' : ''};`;
       }
       return `${selector}{${declarations}}`;
     }

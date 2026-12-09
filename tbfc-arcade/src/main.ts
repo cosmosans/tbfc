@@ -1,34 +1,91 @@
-import {spectatorChallengeTime} from './achievements/careerLive.ts';
-import {CareerTakeOns,CareerTackleEscapes} from "./careerTakeOns";
-import {careerStadium} from "./careerStadiums";
-import { drillId, drillLayout, type DrillLayout } from './captainDrills';
-import { readPractice, completePracticeStep, practiceEvent, abandonPractice, type PracticeLaunch } from "./captainPractice";
-import { SquadMatchEvidence } from './squadMatchEvidence.ts';
+import { spectatorChallengeTime } from "./achievements/careerLive.ts";
+import { CareerTakeOns, CareerTackleEscapes } from "./careerTakeOns";
+import { careerStadium } from "./careerStadiums";
+import { drillId, drillLayout, type DrillLayout } from "./captainDrills";
+import {
+  readPractice,
+  completePracticeStep,
+  practiceEvent,
+  abandonPractice,
+  type PracticeLaunch,
+} from "./captainPractice";
+import { SquadMatchEvidence } from "./squadMatchEvidence.ts";
 import { createAimIndicators, type AimIndicatorTarget } from "./aimIndicator";
-import { setting } from './settingsService';
+import { setting } from "./settingsService";
 import { installRenderModes } from "./renderModeManager";
-import { retainCareerHighlights, clearCareerHighlights } from "./careerHighlightSession";
+import {
+  retainCareerHighlights,
+  clearCareerHighlights,
+} from "./careerHighlightSession";
 import { loadingOverlay } from "./loading";
-import {burnerFormationRoles} from './burnerPositions.ts';
-import {isLocalChallengePreview} from "./achievements/ui";
-import { walkOutsidePitch, spectatorAxis, careerSpectatorAllowed, careerSidelineSupported, spectatorCameraAvailable } from './spectatorCamera';
-import { mountThursdayCameraTuner } from './thursdayCameraTuner';
-import proCameraDemoStyle from './arcadePlayground.css?inline';
-import { defaultThursdayTuning, thursdayNightYaw, cameraRelativeInput, thursdayNightPose } from './thursdayNightCamera';
-import {playerRole} from "./playerRoles.ts";
-import {CareerCombinations, defensiveRecovery} from "./careerCombinations.ts";
-import {emptyEvidence} from "./careerPerformance.ts";
-import { abilityFactor, sprintBonus, perfectPassWindow, tackleProbability } from "./attributeRules.ts";
-import { careerSubstitutionEvents, careerSidesLocked } from "./careerMatchEvents";
-import {beginMatch} from "./achievements/engine";
-import {contextForRules} from "./achievements/eligibility";
-import {showChallengeAlerts} from "./achievements/ui";
-import { penaltyForFoul } from './matchFouls';
-import {outsideKeeperBox, keeperMustRelease, keeperDeliveryLoft} from "./keeperDistribution";
-import {planArcadeDelivery, selectDeliveryRecipient, DeliveryButtonLatch, type DeliveryKind} from "./arcadePassing";
-import { cameraView, cameraButton, readCamera, saveCamera, validCamera, type CameraId } from './matchCamera';
-import { initialControlMode, readPlayerControlMode, controlModeForSeat, matchControlMode, type ShootingMode } from "./shootingMode";
-import { calculateDirectedArcadeShot, arcadeGoalResult, defaultTuning, trajectory, trajectoryPoint, type ArcadeShot } from "./arcadeShooting";
+import { burnerFormationRoles } from "./burnerPositions.ts";
+import { isLocalChallengePreview } from "./achievements/ui";
+import {
+  walkOutsidePitch,
+  spectatorAxis,
+  careerSpectatorAllowed,
+  careerSidelineSupported,
+  spectatorCameraAvailable,
+} from "./spectatorCamera";
+import { mountThursdayCameraTuner } from "./thursdayCameraTuner";
+import proCameraDemoStyle from "./arcadePlayground.css?inline";
+import {
+  defaultThursdayTuning,
+  thursdayNightYaw,
+  cameraRelativeInput,
+  thursdayNightPose,
+} from "./thursdayNightCamera";
+import { playerRole } from "./playerRoles.ts";
+import { CareerCombinations, defensiveRecovery } from "./careerCombinations.ts";
+import { emptyEvidence } from "./careerPerformance.ts";
+import {
+  abilityFactor,
+  sprintBonus,
+  perfectPassWindow,
+  tackleProbability,
+} from "./attributeRules.ts";
+import {
+  careerSubstitutionEvents,
+  careerSidesLocked,
+} from "./careerMatchEvents";
+import { beginMatch } from "./achievements/engine";
+import { contextForRules } from "./achievements/eligibility";
+import { showChallengeAlerts } from "./achievements/ui";
+import { penaltyForFoul } from "./matchFouls";
+import {
+  outsideKeeperBox,
+  keeperMustRelease,
+  keeperDeliveryLoft,
+} from "./keeperDistribution";
+import {
+  planArcadeDelivery,
+  selectDeliveryRecipient,
+  DeliveryButtonLatch,
+  type DeliveryKind,
+} from "./arcadePassing";
+import {
+  cameraView,
+  cameraButton,
+  readCamera,
+  saveCamera,
+  validCamera,
+  type CameraId,
+} from "./matchCamera";
+import {
+  initialControlMode,
+  readPlayerControlMode,
+  controlModeForSeat,
+  matchControlMode,
+  type ShootingMode,
+} from "./shootingMode";
+import {
+  calculateDirectedArcadeShot,
+  arcadeGoalResult,
+  defaultTuning,
+  trajectory,
+  trajectoryPoint,
+  type ArcadeShot,
+} from "./arcadeShooting";
 import {
   houseDefaults,
   resolveHouse,
@@ -104,7 +161,12 @@ import {
 } from "./millBoards";
 import { CurveGesture, type CurveStrike } from "./burnCurve";
 import { arcadePlayground } from "./arcadePlayground";
-import { keeperCover, keeperDivePosition, arcadeKeeperPosition, keeperContact } from "./shootingKeeper";
+import {
+  keeperCover,
+  keeperDivePosition,
+  arcadeKeeperPosition,
+  keeperContact,
+} from "./shootingKeeper";
 import "./menuScale";
 import { playPenalties } from "./penaltyArena";
 import {
@@ -161,7 +223,11 @@ import stubbsHeader from "./art/stubbs-new-header.png?url";
 import stubbsTackle from "./art/stubbs-new-tackle.png?url";
 import stubbsReaction from "./art/stubbs-new-reaction.png?url";
 import stubbsReactionFlash from "./art/stubbs-new-reaction-flash.png?url";
-import { careerRating, developmentConfig, type Attribute } from "./careerDevelopment";
+import {
+  careerRating,
+  developmentConfig,
+  type Attribute,
+} from "./careerDevelopment";
 import { playerRatings, ratingLabels } from "./playerRatings";
 import { barelyRatings } from "./barelyRatings";
 import { scoreRow, statRow } from "./leagueBoard";
@@ -226,6 +292,7 @@ import mandyTackle from "./art/mandy-new-tackle.png?url";
 import mandyReaction from "./art/mandy-new-reaction.png?url";
 import spencerIdle from "./art/spencer-idle.png?url";
 import spencerRun from "./art/spencer-run.png?url";
+import spencerGoalStandUrl from "./art/spencer-goal-stand.png?url";
 import spencerKick from "./art/spencer-kick.png?url";
 import spencerHeader from "./art/spencer-header.png?url";
 import spencerTackle from "./art/spencer-tackle.png?url";
@@ -789,8 +856,11 @@ void hudFont.load();
 
 const el = (id: string) => document.getElementById(id)!;
 async function start() {
-  let finishCareerLoading = history.state?.careerReturnLoading ? loadingOverlay() : undefined;
-  if (finishCareerLoading) history.replaceState({ ...history.state, careerReturnLoading: false }, "");
+  let finishCareerLoading = history.state?.careerReturnLoading
+    ? loadingOverlay()
+    : undefined;
+  if (finishCareerLoading)
+    history.replaceState({ ...history.state, careerReturnLoading: false }, "");
   const kits: Record<string, [string, string, string]> = {
     Meghan: [meghan_idle, meghan_run, meghanKick],
     Pam: [pam_idle, pam_run, pamSideKicks],
@@ -919,7 +989,10 @@ async function start() {
   let tutorialTime = 0;
   let tutorialDefenders: string[] = [...tutorialScene.defendingTeam];
   function isTutorialParticipant(chapter: number, name: string, away: boolean) {
-    if(captainPractice&&practiceLayout)return (away?practiceLayout.away:practiceLayout.home).some(p=>p.name===name);
+    if (captainPractice && practiceLayout)
+      return (away ? practiceLayout.away : practiceLayout.home).some(
+        (p) => p.name === name,
+      );
     return chapterParticipant(chapter, name, away, tutorialDefenders);
   }
   let seats: Seat[] | null = null;
@@ -1114,7 +1187,13 @@ async function start() {
         lineup = squad(fixture.home);
         awayLineup = squad(fixture.away);
         seats = [
-          { number: 1, device: menuPad()?.index ?? -1, side: -1, actor: 0, controlMode: readPlayerControlMode(1) },
+          {
+            number: 1,
+            device: menuPad()?.index ?? -1,
+            side: -1,
+            actor: 0,
+            controlMode: readPlayerControlMode(1),
+          },
         ];
         // Start immediately with the reusable STREET specification.
         kickOffVenue = "gulch";
@@ -1125,10 +1204,24 @@ async function start() {
       if (destination === "proCameraMatch") {
         proCameraMatch = true;
         rules = { ...classicRules(), halfMinutes: 3 };
-        fixture = { home: burners, away: clubs.find(club => club.name === "Goal Dancers FC")! };
-        lineup = { shape: "1-3-3", starters: [...burners.outfield, burners.keeper], bench: [] };
-        seats = [{ number: 1, device: menuPad()?.index ?? -1, side: -1,
-          actor: lineup.starters.indexOf(demoPlayer), controlMode: readPlayerControlMode(1) }];
+        fixture = {
+          home: burners,
+          away: clubs.find((club) => club.name === "Goal Dancers FC")!,
+        };
+        lineup = {
+          shape: "1-3-3",
+          starters: [...burners.outfield, burners.keeper],
+          bench: [],
+        };
+        seats = [
+          {
+            number: 1,
+            device: menuPad()?.index ?? -1,
+            side: -1,
+            actor: lineup.starters.indexOf(demoPlayer),
+            controlMode: readPlayerControlMode(1),
+          },
+        ];
         kickOffVenue = "school";
         settings.time = "Night";
         settings.weather = "Sun";
@@ -1141,18 +1234,41 @@ async function start() {
       }
       if (destination === "career") {
         showCareerBackdrop(true);
-        if (finishCareerLoading) { await finishCareerLoading(); finishCareerLoading = undefined; }
+        if (finishCareerLoading) {
+          await finishCareerLoading();
+          finishCareerLoading = undefined;
+        }
         const launch = history.state?.careerLaunch;
         history.replaceState({ ...history.state, careerLaunch: undefined }, "");
-        const saved = launch && launch.slot === resume ? loadSlot(launch.slot) : null;
-        if (saved && saved.id === launch.id && saved.revision === launch.revision &&
-            (launch.mode === "burner" || launch.mode === "team") && saved.reports.length === saved.round) {
-          ticket = { career: saved, slot: launch.slot, mode: launch.mode,
-            lineup: saved.week.sheet, fixture: {home: burners, away: careerClubs(saved)[opponent(saved)]} };
+        const saved =
+          launch && launch.slot === resume ? loadSlot(launch.slot) : null;
+        if (
+          saved &&
+          saved.id === launch.id &&
+          saved.revision === launch.revision &&
+          (launch.mode === "burner" || launch.mode === "team") &&
+          saved.reports.length === saved.round
+        ) {
+          ticket = {
+            career: saved,
+            slot: launch.slot,
+            mode: launch.mode,
+            lineup: saved.week.sheet,
+            fixture: {
+              home: burners,
+              away: careerClubs(saved)[opponent(saved)],
+            },
+          };
           settings.difficulty = saved.division;
           settings.speed = saved.speed;
           Object.assign(settings, saved.week.conditions);
-        } else ticket = await careerHub(burnerPortraits, fallSheets, settings, resume);
+        } else
+          ticket = await careerHub(
+            burnerPortraits,
+            fallSheets,
+            settings,
+            resume,
+          );
         resume = undefined;
         history.replaceState(
           { ...history.state, arcadeCareer: ticket?.slot },
@@ -1171,9 +1287,18 @@ async function start() {
             burnerPortraits[n],
           ]),
         );
-        seats = ticket.mode === "burner"
-          ? [{ number: 1, device: menuPad()?.index ?? -1, side: -1, actor: lineup.starters.indexOf(ticket.career.player), controlMode: readPlayerControlMode(1) }]
-          : await selectSides(fixture, -1);
+        seats =
+          ticket.mode === "burner"
+            ? [
+                {
+                  number: 1,
+                  device: menuPad()?.index ?? -1,
+                  side: -1,
+                  actor: lineup.starters.indexOf(ticket.career.player),
+                  controlMode: readPlayerControlMode(1),
+                },
+              ]
+            : await selectSides(fixture, -1);
         if (!seats) {
           resume = ticket.slot;
           ticket = null;
@@ -1213,7 +1338,15 @@ async function start() {
           starters: [...burners.outfield, burners.keeper],
           bench: [...burners.bench],
         };
-        seats = [{ number: 1, device: -1, side: -1, actor: 0, controlMode: readPlayerControlMode(1) }];
+        seats = [
+          {
+            number: 1,
+            device: -1,
+            side: -1,
+            actor: 0,
+            controlMode: readPlayerControlMode(1),
+          },
+        ];
         kickOffVenue = destination.venue;
         settings.time = destination.time;
         break;
@@ -1272,37 +1405,83 @@ async function start() {
         }
         history.replaceState({ ...history.state, practiceMenu: false }, "");
         captainPractice = history.state?.captainPractice;
-        const practicePlan = captainPractice ? readPractice(captainPractice) : null;
-        if (captainPractice && (!practicePlan || !practicePlan.pending.length)) {
-          if(captainPractice.sandbox){location.replace("./training-test.html");return;}
-          history.replaceState({...history.state, captainPractice:undefined, practiceMenu:false, arcadeCareer:captainPractice.slot}, "");
-          location.reload(); return;
+        const practicePlan = captainPractice
+          ? readPractice(captainPractice)
+          : null;
+        if (
+          captainPractice &&
+          (!practicePlan || !practicePlan.pending.length)
+        ) {
+          abandonPractice(captainPractice);
+          if (captainPractice.sandbox) {
+            location.replace("./training-test.html");
+            return;
+          }
+          history.replaceState(
+            {
+              ...history.state,
+              captainPractice: undefined,
+              practiceMenu: false,
+              arcadeCareer: captainPractice.slot,
+            },
+            "",
+          );
+          location.reload();
+          return;
         }
         if (practicePlan) {
-          practiceCareer=practicePlan.c;
-          const selected=[practicePlan.c.player,...practicePlan.steps.flatMap(step=>step.names)];
-          const keepers=Object.keys(burnerPortraits).filter(name=>!selected.includes(name));
-          tutorialScene.awayKeeper=keepers.includes('Sean')?'Sean':keepers[0];
-          tutorialScene.homeKeeper=keepers.find(name=>name!==tutorialScene.awayKeeper)!;
-          const pool=Object.keys(burnerPortraits).filter(name=>name!==tutorialScene.homeKeeper && name!==tutorialScene.awayKeeper);
-          tutorialScene.home=[...new Set([...selected,...tutorialScene.home,...pool])].slice(0,6);
-          tutorialScene.away=pool.filter(name=>!tutorialScene.home.includes(name)).slice(0,6);
-          tutorialScene.defendingPartners=tutorialScene.away.slice(0,2);
-          for (const name of tutorialScene.home) (tutorialScene.arrivals as Record<string,number>)[name]=0;
+          practiceCareer = practicePlan.c;
+          const selected = [
+            practicePlan.c.player,
+            ...practicePlan.steps.flatMap((step) => step.names),
+          ];
+          const keepers = Object.keys(burnerPortraits).filter(
+            (name) => !selected.includes(name),
+          );
+          tutorialScene.awayKeeper = keepers.includes("Sean")
+            ? "Sean"
+            : keepers[0];
+          tutorialScene.homeKeeper = keepers.find(
+            (name) => name !== tutorialScene.awayKeeper,
+          )!;
+          const pool = Object.keys(burnerPortraits).filter(
+            (name) =>
+              name !== tutorialScene.homeKeeper &&
+              name !== tutorialScene.awayKeeper,
+          );
+          tutorialScene.home = [
+            ...new Set([...selected, ...tutorialScene.home, ...pool]),
+          ].slice(0, 6);
+          tutorialScene.away = pool
+            .filter((name) => !tutorialScene.home.includes(name))
+            .slice(0, 6);
+          tutorialScene.defendingPartners = tutorialScene.away.slice(0, 2);
+          for (const name of tutorialScene.home)
+            (tutorialScene.arrivals as Record<string, number>)[name] = 0;
         }
-        const choice = practicePlan ? {drill:freeDrill,names: tutorialScene.home,tutorial:{chapter:practicePlan.pending[0].chapter,mode:'skill' as const,practice:practicePlan.pending}} : weatherTest
-          ? { drill: freeDrill, names: ["Chris", "Nadia", "Jeremy", "José"] }
-          : curveLab
-            ? { drill: freeDrill, names: ["José"] }
-            : stadiumTest
-              ? {
-                  drill: freeDrill,
-                  names:
-                    topdeck || westend || southside
-                      ? ["José"]
-                      : ["Pam", "José"],
-                }
-              : await practiceMenu();
+        const choice = practicePlan
+          ? {
+              drill: freeDrill,
+              names: tutorialScene.home,
+              tutorial: {
+                chapter: practicePlan.pending[0].chapter,
+                mode: "skill" as const,
+                practice: practicePlan.pending,
+              },
+            }
+          : weatherTest
+            ? { drill: freeDrill, names: ["Chris", "Nadia", "Jeremy", "José"] }
+            : curveLab
+              ? { drill: freeDrill, names: ["José"] }
+              : stadiumTest
+                ? {
+                    drill: freeDrill,
+                    names:
+                      topdeck || westend || southside
+                        ? ["José"]
+                        : ["Pam", "José"],
+                  }
+                : await practiceMenu();
         if (!choice) {
           destination = await mainMenu(music);
           continue;
@@ -1413,7 +1592,14 @@ async function start() {
                 rules.house?.snow ? "snowpocalypse" : rules.mode,
               );
         if (!selectedVenue) break;
-        seats = await selectSides(fixture, 0, rules.mode === "beatTheClock", undefined, rules.goalkeepers === 0, contextForRules(rules));
+        seats = await selectSides(
+          fixture,
+          0,
+          rules.mode === "beatTheClock",
+          undefined,
+          rules.goalkeepers === 0,
+          contextForRules(rules),
+        );
       } while (!seats && rules.goalkeepers !== 0);
       if (!seats || !selectedVenue) continue;
       if (rules.mode === "beatTheClock" && challengeSide(seats) === null) {
@@ -1602,21 +1788,46 @@ async function start() {
     music.finish();
   }
   let selectedCamera: CameraId = readCamera((seats?.length ?? 1) > 1);
-  function ability(name: string, stat: Attribute, clubName = fixture?.home.name) {
+  function ability(
+    name: string,
+    stat: Attribute,
+    clubName = fixture?.home.name,
+  ) {
     const index = ratingLabels.indexOf(stat);
     const base = (clubName && squadRatings(clubName, name)?.[index]) ?? 75;
-    return careerRating(clubName === fixture?.home.name ? ticket?.career ?? practiceCareer : undefined, name, stat, base);
+    return careerRating(
+      clubName === fixture?.home.name
+        ? (ticket?.career ?? practiceCareer)
+        : undefined,
+      name,
+      stat,
+      base,
+    );
   }
-  function trainingFactor(name: string, stat: Attribute, clubName = fixture?.home.name) {
+  function trainingFactor(
+    name: string,
+    stat: Attribute,
+    clubName = fixture?.home.name,
+  ) {
     return abilityFactor(ability(name, stat, clubName));
   }
   const classicControlsOnly = rules.goalkeepers === 0;
-  const matchControlDefault = matchControlMode(initialControlMode, classicControlsOnly);
-  const soloControlMode = matchControlMode(seats ? matchControlDefault : readPlayerControlMode(1), classicControlsOnly);
+  const matchControlDefault = matchControlMode(
+    initialControlMode,
+    classicControlsOnly,
+  );
+  const soloControlMode = matchControlMode(
+    seats ? matchControlDefault : readPlayerControlMode(1),
+    classicControlsOnly,
+  );
   const playerLocked = proCameraMatch || ticket?.mode === "burner";
   const lockedPlayerName = proCameraMatch ? demoPlayer : ticket?.career.player;
   // Enforce the Street restriction for rematches and direct/debug entry too.
-  if (seats) seats = seats.map(seat => ({ ...seat, controlMode: matchControlMode(seat.controlMode, classicControlsOnly) }));
+  if (seats)
+    seats = seats.map((seat) => ({
+      ...seat,
+      controlMode: matchControlMode(seat.controlMode, classicControlsOnly),
+    }));
   let aiHome =
     broadcast || simulation || (!!seats && !seats.some((s) => s.side === -1));
   const { home, away: matchOpponent } = fixture;
@@ -1703,7 +1914,8 @@ async function start() {
   let spectatorSeats: Seat[] | null = null;
   let spectatorStickHeld: boolean | undefined;
   const spectatorPosition = new T.Vector3();
-  let spectatorYaw = 0, spectatorPitch = 0;
+  let spectatorYaw = 0,
+    spectatorPitch = 0;
   let spectatorStatus: HTMLElement | undefined;
   let thursdayPreview = proCameraMatch;
   let thursdayYaw = thursdayNightYaw();
@@ -1781,25 +1993,60 @@ async function start() {
               : schoolGround
                 ? "school"
                 : "standard";
-  const achievementHumanTeams = () => seats === null ? (simulation || broadcast ? [] : [0]) : [...new Set(seats.map(s => s.side === -1 ? 0 : 1))];
-  const achievementDebug = !!captainPractice?.sandbox || proCameraMatch || curveLab || gulchDebug || stadiumTest || introTest || weatherTest || keeperTest || penaltyLab || burnLab || celebrationLab;
+  const achievementHumanTeams = () =>
+    seats === null
+      ? simulation || broadcast
+        ? []
+        : [0]
+      : [...new Set(seats.map((s) => (s.side === -1 ? 0 : 1)))];
+  const achievementDebug =
+    !!captainPractice?.sandbox ||
+    proCameraMatch ||
+    curveLab ||
+    gulchDebug ||
+    stadiumTest ||
+    introTest ||
+    weatherTest ||
+    keeperTest ||
+    penaltyLab ||
+    burnLab ||
+    celebrationLab;
   const achievementRulesSnapshot = JSON.stringify(rules);
-  const achievementSettingsSnapshot = JSON.stringify([settings.difficulty, settings.speed, settings.weather, settings.time]);
-  const achievementContext = () => contextForRules(rules, {
-    matchId: ticket ? `season:${ticket.career.id}:${ticket.career.season}:${ticket.career.round}` : crypto.randomUUID(),
-    mode: standalonePractice ? 'practice' : rules.mode, stadium:venue === 'standard' ? 'school' : venue,
-    difficulty:settings.difficulty, halfMinutes:rules.winCondition === 'timed' ? (rules.halfMinutes ?? ({5:5,10:3.5,20:2}[settings.speed])) : null,
-    controlStyles:seats?.map(s=>s.controlMode) ?? [soloControlMode], humanTeams:achievementHumanTeams(), aiTeams:[0,1].filter(t=>!achievementHumanTeams().includes(t)),
-    debug:achievementDebug, simulated:simulation, attract:broadcast, seasonSaveId:ticket?.career.id,
-  });
+  const achievementSettingsSnapshot = JSON.stringify([
+    settings.difficulty,
+    settings.speed,
+    settings.weather,
+    settings.time,
+  ]);
+  const achievementContext = () =>
+    contextForRules(rules, {
+      matchId: ticket
+        ? `season:${ticket.career.id}:${ticket.career.season}:${ticket.career.round}`
+        : crypto.randomUUID(),
+      mode: standalonePractice ? "practice" : rules.mode,
+      stadium: venue === "standard" ? "school" : venue,
+      difficulty: settings.difficulty,
+      halfMinutes:
+        rules.winCondition === "timed"
+          ? (rules.halfMinutes ?? { 5: 5, 10: 3.5, 20: 2 }[settings.speed])
+          : null,
+      controlStyles: seats?.map((s) => s.controlMode) ?? [soloControlMode],
+      humanTeams: achievementHumanTeams(),
+      aiTeams: [0, 1].filter((t) => !achievementHumanTeams().includes(t)),
+      debug: achievementDebug,
+      simulated: simulation,
+      attract: broadcast,
+      seasonSaveId: ticket?.career.id,
+    });
   let achievementMatch = beginMatch(achievementContext());
   let achievementEvent = 0;
   const achievementRoofBalls = new WeakSet<object>();
   const humanTackleAttempts = new WeakSet<object>();
   const humanTackleCounts = (actor: object, team: number, index: number) =>
-    humanTackleAttempts.has(actor) && (team === 0
-      ? !!owner(-1,index) || (!seats && !aiHome && active === index)
-      : !!owner(1,index));
+    humanTackleAttempts.has(actor) &&
+    (team === 0
+      ? !!owner(-1, index) || (!seats && !aiHome && active === index)
+      : !!owner(1, index));
   const introVenue =
     venue === "southside"
       ? "oldFourthWard"
@@ -2224,7 +2471,8 @@ async function start() {
       : Math.min(50, (half - 1) * 25 + Math.ceil(matchSeconds / 60));
   }
   function updateScore() {
-    const seconds = (half - 1) * 1500 + Math.min(1500, Math.floor(matchSeconds));
+    const seconds =
+      (half - 1) * 1500 + Math.min(1500, Math.floor(matchSeconds));
     const text = beatTheClock
       ? `${homeLabel} ${homeScore} – ${awayScore} ${matchOpponent.name} · BEAT THE CLOCK · ${beatClockText(beatRemaining)}`
       : rules.winCondition === "target"
@@ -2323,88 +2571,88 @@ async function start() {
       name === "Felipe"
         ? felipeHeader
         : name === "Pam"
-        ? pamHeaderUrl
-        : name === "Stubbs"
-          ? stubbsHeader
-          : individual
-            ? individual[0]
-            : name === "Chris"
-              ? chrisNewHeader
-              : name === "Nadia"
-                ? nadiaHeader
-                : name === "Meghan"
-                  ? meghanHeader
-                  : name === "Jan"
-                    ? janJump
-                    : name === "Daniel"
-                      ? danielJump
-                      : name === "Steven"
-                        ? stevenJump
-                        : name === "Jeremy"
-                          ? jeremyHeader
-                          : name === "Mandy"
-                            ? mandyHeader
-                            : name === "Spencer"
-                              ? spencerHeader
-                              : undefined,
+          ? pamHeaderUrl
+          : name === "Stubbs"
+            ? stubbsHeader
+            : individual
+              ? individual[0]
+              : name === "Chris"
+                ? chrisNewHeader
+                : name === "Nadia"
+                  ? nadiaHeader
+                  : name === "Meghan"
+                    ? meghanHeader
+                    : name === "Jan"
+                      ? janJump
+                      : name === "Daniel"
+                        ? danielJump
+                        : name === "Steven"
+                          ? stevenJump
+                          : name === "Jeremy"
+                            ? jeremyHeader
+                            : name === "Mandy"
+                              ? mandyHeader
+                              : name === "Spencer"
+                                ? spencerHeader
+                                : undefined,
       name === "Felipe"
         ? felipeTackle
         : name === "Pam"
-        ? pamTackleUrl
-        : name === "Stubbs"
-          ? stubbsTackle
-          : name === "José"
-            ? joseTackleUrl
-            : individual
-              ? individual[1]
-              : name === "Chris"
-                ? chrisNewTackle
-                : name === "Nadia"
-                  ? nadiaTackle
-                  : name === "Meghan"
-                    ? meghanTackle
-                    : name === "Jan"
-                      ? janTackle
-                      : name === "Daniel"
-                        ? danielTackle
-                        : name === "Steven"
-                          ? stevenTackle
-                          : name === "Jeremy"
-                            ? jeremyTackle
-                            : name === "Mandy"
-                              ? mandyTackle
-                              : name === "Spencer"
-                                ? spencerTackle
-                                : undefined,
+          ? pamTackleUrl
+          : name === "Stubbs"
+            ? stubbsTackle
+            : name === "José"
+              ? joseTackleUrl
+              : individual
+                ? individual[1]
+                : name === "Chris"
+                  ? chrisNewTackle
+                  : name === "Nadia"
+                    ? nadiaTackle
+                    : name === "Meghan"
+                      ? meghanTackle
+                      : name === "Jan"
+                        ? janTackle
+                        : name === "Daniel"
+                          ? danielTackle
+                          : name === "Steven"
+                            ? stevenTackle
+                            : name === "Jeremy"
+                              ? jeremyTackle
+                              : name === "Mandy"
+                                ? mandyTackle
+                                : name === "Spencer"
+                                  ? spencerTackle
+                                  : undefined,
       name === "Felipe"
         ? felipeReaction
         : name === "Pam"
-        ? pamReactionUrl
-        : name === "Stubbs"
-          ? stubbsReaction
-          : name === "José"
-            ? joseReactionUrl
-            : individual
-              ? individual[2]
-              : name === "Chris"
-                ? chrisNewReaction
-                : name === "Nadia"
-                  ? nadiaReaction
-                  : name === "Meghan"
-                    ? meghanReaction
-                    : name === "Jan"
-                      ? janReaction
-                      : name === "Daniel"
-                        ? danielReaction
-                        : name === "Steven"
-                          ? stevenReaction
-                          : name === "Jeremy"
-                            ? jeremyReaction
-                            : name === "Mandy"
-                              ? mandyReaction
-                              : name === "Spencer"
-                                ? spencerReaction
-                                : undefined,
+          ? pamReactionUrl
+          : name === "Stubbs"
+            ? stubbsReaction
+            : name === "José"
+              ? joseReactionUrl
+              : individual
+                ? individual[2]
+                : name === "Chris"
+                  ? chrisNewReaction
+                  : name === "Nadia"
+                    ? nadiaReaction
+                    : name === "Meghan"
+                      ? meghanReaction
+                      : name === "Jan"
+                        ? janReaction
+                        : name === "Daniel"
+                          ? danielReaction
+                          : name === "Steven"
+                            ? stevenReaction
+                            : name === "Jeremy"
+                              ? jeremyReaction
+                              : name === "Mandy"
+                                ? mandyReaction
+                                : name === "Spencer"
+                                  ? spencerReaction
+                                  : undefined,
       name === "Pam"
         ? pamReactionFlashUrl
         : name === "Stubbs"
@@ -2853,7 +3101,12 @@ async function start() {
       ...reserves,
     ].map((m) => [m.displayName, identity(m)]),
   );
-  const achievementStarters: [string[],string[]] = [homeSlots,awaySlots].map(slots=>slots.slice(0,rules.teamSize-rules.goalkeepers).map(p=>p.displayName)) as [string[],string[]];
+  const achievementStarters: [string[], string[]] = [homeSlots, awaySlots].map(
+    (slots) =>
+      slots
+        .slice(0, rules.teamSize - rules.goalkeepers)
+        .map((p) => p.displayName),
+  ) as [string[], string[]];
   const careerBookings = new Set<string>();
   let careerFouledPlayer: string | undefined;
   const careerGoals: Report["goals"] = [];
@@ -2880,54 +3133,124 @@ async function start() {
     assists: 0,
   });
   let facts = newFacts();
-  let careerEvidence = {...emptyEvidence(),auditEnabled:isLocalChallengePreview(),halfMinutes:rules.halfMinutes??halfMinutesForSpeed[settings.speed]};
-  let squadEvidence = ticket?.career.captain ? new SquadMatchEvidence(careerEvidence.halfMinutes, careerEvidence.auditEnabled) : undefined;
-  let careerPass: {requested?:boolean;sender:string;receiver:string;human:boolean;distance:number;perfect?:boolean;kind?:string} | null = null;
+  let careerEvidence = {
+    ...emptyEvidence(),
+    auditEnabled: isLocalChallengePreview(),
+    halfMinutes: rules.halfMinutes ?? halfMinutesForSpeed[settings.speed],
+  };
+  let squadEvidence = ticket?.career.captain
+    ? new SquadMatchEvidence(
+        careerEvidence.halfMinutes,
+        careerEvidence.auditEnabled,
+      )
+    : undefined;
+  let careerPass: {
+    requested?: boolean;
+    sender: string;
+    receiver: string;
+    human: boolean;
+    distance: number;
+    perfect?: boolean;
+    kind?: string;
+  } | null = null;
   let requestedShotActor: typeof sean | undefined;
   let requestedShotUntil = 0;
   let careerEncouragedShot = false;
   let careerSpectatorSeconds = 0;
-  const careerChallenge = () => careerEvidence.careerChallenges ??= {};
-  const playerCareerLive = () => ticket?.mode === 'burner' && ticket.career.careerType === 'player';
+  const careerChallenge = () => (careerEvidence.careerChallenges ??= {});
+  const playerCareerLive = () =>
+    ticket?.mode === "burner" && ticket.career.careerType === "player";
   let careerShotHuman = false;
   let careerShotPlayer = false;
-  const careerStrikeOwners = new WeakMap<object,{name:string;human:boolean}>();
-  const careerTackleOwners = new WeakMap<object,string>();
-  let careerChance: {receiver:string;at:number;human:boolean} | null = null;
+  const careerStrikeOwners = new WeakMap<
+    object,
+    { name: string; human: boolean }
+  >();
+  const careerTackleOwners = new WeakMap<object, string>();
+  let careerChance: { receiver: string; at: number; human: boolean } | null =
+    null;
   let careerShotChance = false;
   let careerShotHumanChance = false;
   let careerCombinations = new CareerCombinations();
-  const careerClock = () => (half-1)*1500+matchSeconds;
-  const careerDurationScale = () => 3.5/Math.max(2,careerEvidence.halfMinutes);
-  function careerCombinationBonus(stat: "Passing" | "Tackling" | "Pace", amount: number) {
+  const careerClock = () => (half - 1) * 1500 + matchSeconds;
+  const careerDurationScale = () =>
+    3.5 / Math.max(2, careerEvidence.halfMinutes);
+  function careerCombinationBonus(
+    stat: "Passing" | "Tackling" | "Pace",
+    amount: number,
+  ) {
     if (!amount) return;
-    const bonus = careerEvidence.combinationBonus ??= {};
+    const bonus = (careerEvidence.combinationBonus ??= {});
     bonus[stat] = (bonus[stat] ?? 0) + amount;
-    auditCareer("combination-bonus", {stat, amount, multiplier: developmentConfig.combinations.multiplier});
+    auditCareer("combination-bonus", {
+      stat,
+      amount,
+      multiplier: developmentConfig.combinations.multiplier,
+    });
   }
-  function careerRegain(actor: typeof sean, reason: string, humanTackle = false) {
-    const interception = ["LOOSE BALL", "INTERCEPTED", "BLOCKED"].includes(reason);
-    if (players.includes(actor)) squadEvidence?.regain(actor.displayName, reason === "TACKLE WON", careerClock(), interception);
+  function careerRegain(
+    actor: typeof sean,
+    reason: string,
+    humanTackle = false,
+  ) {
+    const interception = ["LOOSE BALL", "INTERCEPTED", "BLOCKED"].includes(
+      reason,
+    );
+    if (players.includes(actor))
+      squadEvidence?.regain(
+        actor.displayName,
+        reason === "TACKLE WON",
+        careerClock(),
+        interception,
+      );
     if (interception && actor.displayName === ticket?.career.player) {
       careerEvidence.interceptions = (careerEvidence.interceptions ?? 0) + 1;
-      if (careerHuman(actor)) careerEvidence.humanInterceptions = (careerEvidence.humanInterceptions ?? 0) + 1;
-      auditCareer("interception", {reason, player: actor.displayName, human: careerHuman(actor)});
+      if (careerHuman(actor))
+        careerEvidence.humanInterceptions =
+          (careerEvidence.humanInterceptions ?? 0) + 1;
+      auditCareer("interception", {
+        reason,
+        player: actor.displayName,
+        human: careerHuman(actor),
+      });
     }
     if (!careerHuman(actor)) return;
-    const bonus = careerCombinations.regain(careerClock(), (humanTackle ? developmentConfig.sources.tackleWon : interception ? developmentConfig.sources.interception : 0)*careerDurationScale());
-    if (bonus) auditCareer("recovery-regain", {reason, player: actor.displayName});
+    const bonus = careerCombinations.regain(
+      careerClock(),
+      (humanTackle
+        ? developmentConfig.sources.tackleWon
+        : interception
+          ? developmentConfig.sources.interception
+          : 0) * careerDurationScale(),
+    );
+    if (bonus)
+      auditCareer("recovery-regain", { reason, player: actor.displayName });
     careerCombinationBonus("Pace", bonus);
   }
-  const careerPassPairs = new Map<string,number>();
+  const careerPassPairs = new Map<string, number>();
   const careerTakeOns = new CareerTakeOns();
   const careerEscapes = new CareerTackleEscapes();
   let careerLastResistance = -Infinity;
-  const careerHuman = (actor: typeof sean) => !!ticket && actor.displayName === ticket.career.player &&
-    (!!owner(-1,players.indexOf(actor)) || (!seats && !aiHome && players[active]===actor));
-  function auditCareer(kind:string,details:Record<string,string|number|boolean|null>) {
-    if(!ticket||!careerEvidence.auditEnabled)return;
-    if(careerEvidence.audit.length>=1000){careerEvidence.auditDropped++;return;}
-    careerEvidence.audit.push({sequence:careerEvidence.audit.length+1,minute:Math.round(((half-1)*1500+matchSeconds)/60*100)/100,kind,details});
+  const careerHuman = (actor: typeof sean) =>
+    !!ticket &&
+    actor.displayName === ticket.career.player &&
+    (!!owner(-1, players.indexOf(actor)) ||
+      (!seats && !aiHome && players[active] === actor));
+  function auditCareer(
+    kind: string,
+    details: Record<string, string | number | boolean | null>,
+  ) {
+    if (!ticket || !careerEvidence.auditEnabled) return;
+    if (careerEvidence.audit.length >= 1000) {
+      careerEvidence.auditDropped++;
+      return;
+    }
+    careerEvidence.audit.push({
+      sequence: careerEvidence.audit.length + 1,
+      minute: Math.round((((half - 1) * 1500 + matchSeconds) / 60) * 100) / 100,
+      kind,
+      details,
+    });
   }
   let lastDelivery: { sender: string; receiver: string } | null = null,
     homePasser = "";
@@ -2959,17 +3282,28 @@ async function start() {
   let pendingCareerLineup: string[] | undefined;
   function commitCareerSubstitutions() {
     if (!ticket || !pendingCareerLineup) return;
-    const after = managedSlots.map(actor => actor.displayName);
-    if(playerCareerLive() && !managingAway && pendingCareerLineup.includes(ticket!.career.player) && !after.includes(ticket!.career.player) && homeScore===awayScore)
-      careerChallenge().subbedOffWhileUndecided=true;
-    careerEvents.push(...careerSubstitutionEvents(
-      pendingCareerLineup, after, matchMinute(), managingAway ? opponent(ticket.career) : 0,
-    ));
+    const after = managedSlots.map((actor) => actor.displayName);
+    if (
+      playerCareerLive() &&
+      !managingAway &&
+      pendingCareerLineup.includes(ticket!.career.player) &&
+      !after.includes(ticket!.career.player) &&
+      homeScore === awayScore
+    )
+      careerChallenge().subbedOffWhileUndecided = true;
+    careerEvents.push(
+      ...careerSubstitutionEvents(
+        pendingCareerLineup,
+        after,
+        matchMinute(),
+        managingAway ? opponent(ticket.career) : 0,
+      ),
+    );
     pendingCareerLineup = undefined;
   }
   function applyTeam(starters: string[], bench: string[]) {
     if (ticket && (phase === "play" || phase === "halftime"))
-      pendingCareerLineup ??= managedSlots.map(actor => actor.displayName);
+      pendingCareerLineup ??= managedSlots.map((actor) => actor.displayName);
     if (ticket) for (const name of starters) appearances.add(name);
     // Preserve each player's field artwork when they move into or out of goal.
     for (const actor of managedSlots) {
@@ -3004,14 +3338,21 @@ async function start() {
     matchBench.splice(0, matchBench.length, ...bench);
     if (ticket?.mode === "burner") {
       const seat = seats?.find((s) => s.side === -1);
-      if (seat) seat.actor = players.findIndex((p) => p.displayName === ticket.career.player && !p.penalty);
+      if (seat)
+        seat.actor = players.findIndex(
+          (p) => p.displayName === ticket.career.player && !p.penalty,
+        );
     }
   }
   let squadOpen = false;
   const pitchActors = [...outfield, referee, ...(street ? [] : [sean, awayGK])];
   for (const actor of players) renderModeManager.identify(actor.sprite, "home");
-  for (const actor of opponents) renderModeManager.identify(actor.sprite, "away");
-  if (!street) { renderModeManager.identify(sean.sprite, "home", true); renderModeManager.identify(awayGK.sprite, "away", true); }
+  for (const actor of opponents)
+    renderModeManager.identify(actor.sprite, "away");
+  if (!street) {
+    renderModeManager.identify(sean.sprite, "home", true);
+    renderModeManager.identify(awayGK.sprite, "away", true);
+  }
   renderModeManager.identify(referee.sprite, "official");
   const exhaustionMarkers = [
     ...outfield,
@@ -3301,11 +3642,23 @@ async function start() {
     const fitCost =
       Number(
         !street &&
-          outOfPosition(home.name, from, burnerFormationRoles[lineup.shape]?.[lastSender] ?? homeShape[lastSender]?.role ?? "GK"),
+          outOfPosition(
+            home.name,
+            from,
+            burnerFormationRoles[lineup.shape]?.[lastSender] ??
+              homeShape[lastSender]?.role ??
+              "GK",
+          ),
       ) +
       Number(
         !street &&
-          outOfPosition(home.name, to, burnerFormationRoles[lineup.shape]?.[receiver] ?? homeShape[receiver]?.role ?? "GK"),
+          outOfPosition(
+            home.name,
+            to,
+            burnerFormationRoles[lineup.shape]?.[receiver] ??
+              homeShape[receiver]?.role ??
+              "GK",
+          ),
       );
     passBurn(
       0,
@@ -3461,12 +3814,17 @@ async function start() {
   scene.add(ball);
   renderModeManager.identify(ball, "ball");
   const gesture = new CurveGesture();
-  let curveRate = 0, curveStyle = "";
+  let curveRate = 0,
+    curveStyle = "";
   let playground: ReturnType<typeof arcadePlayground> | undefined;
   let pendingCurve: { actor: typeof sean; strike: CurveStrike } | null = null;
   let flightCurve: CurveStrike | null = null;
-  let awayCharge: { seat: Seat; actor: number; gesture: CurveGesture; start: number } | null =
-    null;
+  let awayCharge: {
+    seat: Seat;
+    actor: number;
+    gesture: CurveGesture;
+    start: number;
+  } | null = null;
   let peachShotWindup: { index: number; human: boolean } | null = null;
   const burningBall = createBurningBall(scene);
   const flames = Array.from({ length: 12 }, (_, i) => {
@@ -3722,7 +4080,9 @@ async function start() {
   mandyGoal.userData.cell = 68;
   mandyGoal.userData.directionalCelebration = true;
   const [felipeGoal, felipeGoalRun, felipeGoalSupport] = await Promise.all(
-    [felipeGoalUrl, felipeGoalRunUrl, felipeGoalSupportUrl].map(celebrationSheet),
+    [felipeGoalUrl, felipeGoalRunUrl, felipeGoalSupportUrl].map(
+      celebrationSheet,
+    ),
   );
   for (const map of [felipeGoal, felipeGoalRun, felipeGoalSupport]) {
     map.userData.cell = 72;
@@ -3730,7 +4090,12 @@ async function start() {
     map.repeat.set(72 / map.image.width, 1 / 8);
   }
   felipeGoalRun.userData.useNativeRunScale = true;
+  const spencerGoalStand = await celebrationSheet(spencerGoalStandUrl);
+  spencerGoalStand.repeat.set(68 / spencerGoalStand.image.width, 1 / 8);
+  spencerGoalStand.userData.cell = 68;
+  spencerGoalStand.userData.directionalCelebration = true;
   const celebrations: Partial<Record<string, T.Texture>> = {
+    Spencer: spencerGoalStand,
     Sean: seanGroup,
     Pam: pamGoal,
     Mandy: mandyGoal,
@@ -3748,6 +4113,7 @@ async function start() {
     Stubbs: stubbsGoalStand,
   };
   const groupCelebrations: Partial<Record<string, T.Texture>> = {
+    Spencer: spencerGoalStand.clone(),
     Sean: seanGroup,
     Pam: pamSupport,
     Mandy: mandyGoal,
@@ -3995,30 +4361,54 @@ async function start() {
     controlMode?: ShootingMode;
     playerNumber?: number;
   } | null = null;
-  let charge: { action: Action; source: string; start: number; controlMode?: ShootingMode; playerNumber?: number } | null = null;
+  let charge: {
+    action: Action;
+    source: string;
+    start: number;
+    controlMode?: ShootingMode;
+    playerNumber?: number;
+  } | null = null;
   let rushSource: string | null = null;
   let puntHold: { source: string; start: number } | null = null;
   let puntPower: number | null = null;
   let keeperGather = 0;
   let keeperHoldSeconds = 0;
-  let keeperReleaseProtection: {direction:number; remaining:number} | null = null;
+  let keeperReleaseProtection: { direction: number; remaining: number } | null =
+    null;
   function protectKeeperDistribution() {
-    if(street)return;
-    const direction=keeperGather>0?keeperDirection():keeperRestart?.blueBuild?-attackSign:
-      keeperRestart&&keeperRestart.age<.45?(keeperRestart.start.x>0?-1:1):keeperReleaseProtection?.direction;
-    if(direction===undefined)return;
-    const rivals=direction===attackSign?opponents:players;
-    for(const actor of rivals){
-      if(actor.penalty)continue;
-      const outside=outsideKeeperBox(actor.sprite.position,direction,fieldX);
-      if(!outside)continue;
-      actor.sprite.position.x=outside.x;actor.sprite.position.z=outside.z;
-      actor.velocity.set(0,0,0);snowVelocities.delete(actor);
-      if(actor.tackling){actor.tackling=false;actor.age=-1;}
+    if (street) return;
+    const direction =
+      keeperGather > 0
+        ? keeperDirection()
+        : keeperRestart?.blueBuild
+          ? -attackSign
+          : keeperRestart && keeperRestart.age < 0.45
+            ? keeperRestart.start.x > 0
+              ? -1
+              : 1
+            : keeperReleaseProtection?.direction;
+    if (direction === undefined) return;
+    const rivals = direction === attackSign ? opponents : players;
+    for (const actor of rivals) {
+      if (actor.penalty) continue;
+      const outside = outsideKeeperBox(
+        actor.sprite.position,
+        direction,
+        fieldX,
+      );
+      if (!outside) continue;
+      actor.sprite.position.x = outside.x;
+      actor.sprite.position.z = outside.z;
+      actor.velocity.set(0, 0, 0);
+      snowVelocities.delete(actor);
+      if (actor.tackling) {
+        actor.tackling = false;
+        actor.age = -1;
+      }
     }
   }
-  function protectKeeperRelease(direction:number){
-    keeperReleaseProtection={direction,remaining:1.2};
+  function protectKeeperRelease(direction: number) {
+    keeperReleaseProtection = { direction, remaining: 1.2 };
     protectKeeperDistribution();
   }
 
@@ -4147,7 +4537,10 @@ async function start() {
   let nameplateActor = players[active];
   function showPower(fraction: number) {
     fill.style.transform = "scaleX(" + fraction + ")";
-    meter.hidden = (charge === null && queued === null) || ((charge?.controlMode ?? queued?.controlMode ?? actorControlMode()) === "arcade");
+    meter.hidden =
+      (charge === null && queued === null) ||
+      (charge?.controlMode ?? queued?.controlMode ?? actorControlMode()) ===
+        "arcade";
     meter.setAttribute("aria-valuenow", String(Math.round(fraction * 100)));
   }
   const chargeTimeMs = 650;
@@ -4222,8 +4615,11 @@ async function start() {
       // Let an unplayed aerial ball come down to the receiver's feet.
       // A buffered or held shot still meets it in the air.
       const finishing = players.includes(actor)
-        ? ((actor === players[active] && (charge?.action === "shot" || queued?.action === "shot" || playground?.hasQueuedShot)) ||
-            !!bufferedShotFor(-1, players.indexOf(actor)))
+        ? (actor === players[active] &&
+            (charge?.action === "shot" ||
+              queued?.action === "shot" ||
+              playground?.hasQueuedShot)) ||
+          !!bufferedShotFor(-1, players.indexOf(actor))
         : !!bufferedShotFor(1, opponents.indexOf(actor));
       const contactHeight = finishing
         ? 1.35 * (airBalls ? airBallsProfile.contact : 1)
@@ -4243,7 +4639,12 @@ async function start() {
         return true;
       }
       if ((charge ?? queued)?.action !== "shot") {
-        finishRep(5, useArcadeShooting() ? "Claimed · tap B before contact" : "Claimed · charge B before contact");
+        finishRep(
+          5,
+          useArcadeShooting()
+            ? "Claimed · tap B before contact"
+            : "Claimed · charge B before contact",
+        );
         return true;
       }
       firstTimeCross = true;
@@ -4259,7 +4660,8 @@ async function start() {
           const strike = buffer[1].gesture.finish(meters[1].value === 100);
           pendingCurve = strike ? { actor: winner, strike } : null;
           strikeControlModes.set(winner, buffer[1].controlMode);
-          if (buffer[1].controlMode === "arcade") arcadeCurled.set(winner, !!buffer[1].curled);
+          if (buffer[1].controlMode === "arcade")
+            arcadeCurled.set(winner, !!buffer[1].curled);
           airShotPower.set(
             winner,
             buffer[1].expires === Infinity
@@ -4288,12 +4690,23 @@ async function start() {
   }
   const arcadeCurled = new WeakMap<typeof sean, boolean>();
   const strikeControlModes = new WeakMap<typeof sean, ShootingMode>();
-  function actorControlMode(actor: typeof sean = players[active]): ShootingMode {
+  function actorControlMode(
+    actor: typeof sean = players[active],
+  ): ShootingMode {
     const homeIndex = players.indexOf(actor);
-    const seat = homeIndex >= 0 ? owner(-1, homeIndex) : owner(1, opponents.indexOf(actor));
-    return controlModeForSeat(seat, !seats && homeIndex >= 0 && !aiHome ? soloControlMode : matchControlDefault);
+    const seat =
+      homeIndex >= 0
+        ? owner(-1, homeIndex)
+        : owner(1, opponents.indexOf(actor));
+    return controlModeForSeat(
+      seat,
+      !seats && homeIndex >= 0 && !aiHome
+        ? soloControlMode
+        : matchControlDefault,
+    );
   }
-  const useArcadeShooting = (actor: typeof sean = players[active]) => actorControlMode(actor) === "arcade";
+  const useArcadeShooting = (actor: typeof sean = players[active]) =>
+    actorControlMode(actor) === "arcade";
   function takeStrikeControlMode(actor: typeof sean) {
     const mode = strikeControlModes.get(actor) ?? actorControlMode(actor);
     strikeControlModes.delete(actor);
@@ -4304,28 +4717,70 @@ async function start() {
     if (!seat) return undefined;
     const buffer = airSeatShots.get(seat.number);
     return buffer && buffer.side === side && performance.now() <= buffer.expires
-      ? [seat.number, buffer] as const : undefined;
+      ? ([seat.number, buffer] as const)
+      : undefined;
   }
   function curlPressed(seat = owner(-1, active)) {
-    return seat ? (seat.device < 0 ? couchKeys.has("KeyC") : !!seatPad(seat)?.buttons[5]?.pressed)
+    return seat
+      ? seat.device < 0
+        ? couchKeys.has("KeyC")
+        : !!seatPad(seat)?.buttons[5]?.pressed
       : keys.has("KeyC") || !!menuPad()?.buttons[5]?.pressed;
   }
   function tryQueuedArcadeShot() {
-    if (playground || queued?.action !== "shot" || (queued.controlMode ?? actorControlMode()) !== "arcade") return;
-    if (queued.expires && performance.now() > queued.expires) { queued = null; showPower(0); return; }
-    if (paused || squadOpen || phase !== "play" || celebrating || replay.cut >= 0 || blastShooter ||
-        !held || inFlight || ballPlayer !== active || players[active].age >= 0) return;
-    if (queued.playerNumber !== undefined && owner(-1, active)?.number !== queued.playerNumber) return;
+    if (
+      playground ||
+      queued?.action !== "shot" ||
+      (queued.controlMode ?? actorControlMode()) !== "arcade"
+    )
+      return;
+    if (queued.expires && performance.now() > queued.expires) {
+      queued = null;
+      showPower(0);
+      return;
+    }
+    if (
+      paused ||
+      squadOpen ||
+      phase !== "play" ||
+      celebrating ||
+      replay.cut >= 0 ||
+      blastShooter ||
+      !held ||
+      inFlight ||
+      ballPlayer !== active ||
+      players[active].age >= 0
+    )
+      return;
+    if (
+      queued.playerNumber !== undefined &&
+      owner(-1, active)?.number !== queued.playerNumber
+    )
+      return;
     const curled = !!queued.curled;
-    strikeControlModes.set(players[active], queued.controlMode ?? actorControlMode());
+    strikeControlModes.set(
+      players[active],
+      queued.controlMode ?? actorControlMode(),
+    );
     cancelCharge();
     arcadeCurled.set(players[active], curled);
     prepareSetPiece();
     kick();
   }
   function tryPlaygroundShot() {
-    if (!playground || paused || squadOpen || phase !== "play" || playground.waiting || blastShooter ||
-        !held || inFlight || ballPlayer !== active || players[active].age >= 0) return;
+    if (
+      !playground ||
+      paused ||
+      squadOpen ||
+      phase !== "play" ||
+      playground.waiting ||
+      blastShooter ||
+      !held ||
+      inFlight ||
+      ballPlayer !== active ||
+      players[active].age >= 0
+    )
+      return;
     const request = playground.takeQueuedShot();
     if (!request) return;
     cancelCharge();
@@ -4380,8 +4835,17 @@ async function start() {
     if (playground && action === "shot") {
       // A tap records one intention, whether the ball is held, incoming, or
       // being replenished. Release never changes power or fires another shot.
-      if (paused || squadOpen || phase !== "play" || celebrating || replay.cut >= 0) return;
-      playground.queueShot(keys.has("KeyC") || !!menuPad()?.buttons[5]?.pressed);
+      if (
+        paused ||
+        squadOpen ||
+        phase !== "play" ||
+        celebrating ||
+        replay.cut >= 0
+      )
+        return;
+      playground.queueShot(
+        keys.has("KeyC") || !!menuPad()?.buttons[5]?.pressed,
+      );
       tryPlaygroundShot();
       return;
     }
@@ -4408,7 +4872,13 @@ async function start() {
       (phase === "kickoff" && (kickoffBlue || action === "shot"))
     )
       return;
-    if (!paused && action === "through" && !held && !inFlight && !playerLocked) {
+    if (
+      !paused &&
+      action === "through" &&
+      !held &&
+      !inFlight &&
+      !playerLocked
+    ) {
       keeperSeat = owner(-1, active);
       rushSource = source;
       return;
@@ -4436,7 +4906,11 @@ async function start() {
               );
         defender.age = 0;
         defender.tackling = true;
-        if (owner(-1,active) || (!seats && !aiHome)) {humanTackleAttempts.add(defender);if(careerHuman(defender))careerTackleOwners.set(defender,defender.displayName);}
+        if (owner(-1, active) || (!seats && !aiHome)) {
+          humanTackleAttempts.add(defender);
+          if (careerHuman(defender))
+            careerTackleOwners.set(defender, defender.displayName);
+        }
         tutorialTackler = defender;
         tutorial?.record("tackle");
         defender.shooting = false;
@@ -4445,11 +4919,25 @@ async function start() {
     }
     if (action === "shot" && useArcadeShooting()) {
       if (paused || squadOpen || shot || outBall || keeperRestart) return;
-      if (!held && !inFlight && !canChargeLooseShot() && windupReceiver < 0) return;
-      queued = { action: "shot", power: .65, controlMode: actorControlMode(), playerNumber: owner(-1, active)?.number, curled: curlPressed(), expires: performance.now() + 2500 };
-      if (phase !== "play" || outBall || keeperRestart || celebrating) careerCombinations.reset();
-    else if (blueCarrier >= 0 || bluePass || (shot && shotDirection !== attackSign)) careerCombinations.lostPossession();
-    tryQueuedArcadeShot();
+      if (!held && !inFlight && !canChargeLooseShot() && windupReceiver < 0)
+        return;
+      queued = {
+        action: "shot",
+        power: 0.65,
+        controlMode: actorControlMode(),
+        playerNumber: owner(-1, active)?.number,
+        curled: curlPressed(),
+        expires: performance.now() + 2500,
+      };
+      if (phase !== "play" || outBall || keeperRestart || celebrating)
+        careerCombinations.reset();
+      else if (
+        blueCarrier >= 0 ||
+        bluePass ||
+        (shot && shotDirection !== attackSign)
+      )
+        careerCombinations.lostPossession();
+      tryQueuedArcadeShot();
       return;
     }
     const looseShot = action === "shot" && canChargeLooseShot();
@@ -4464,17 +4952,37 @@ async function start() {
     )
       return;
     if (action !== "shot" && arcadeDeliveryEnabled(players[active])) {
-      if (crossingDrill && training.drill===3) {
-        if(action!=="cross"){finishRep(0,"Use X / Cross");return;}
-        const actor=players[active];
-        const delivery=automaticDelivery(actor,actor,"cross",false,bins.targetPosition);
-        bins.launchDelivery(ball.position,delivery.target,delivery.duration);
-        audio.kick(delivery.power);actor.moving=false;actor.shooting=true;actor.age=.12;held=false;
+      if (crossingDrill && training.drill === 3) {
+        if (action !== "cross") {
+          finishRep(0, "Use X / Cross");
+          return;
+        }
+        const actor = players[active];
+        const delivery = automaticDelivery(
+          actor,
+          actor,
+          "cross",
+          false,
+          bins.targetPosition,
+        );
+        bins.launchDelivery(ball.position, delivery.target, delivery.duration);
+        audio.kick(delivery.power);
+        actor.moving = false;
+        actor.shooting = true;
+        actor.age = 0.12;
+        held = false;
         return;
       }
       const target = arcadeRecipient(players[active], false, action);
       if (incoming) {
-        queued = {action, power: .5, deliveryTarget: target, controlMode: "arcade", playerNumber: owner(-1, active)?.number, expires: performance.now()+2500};
+        queued = {
+          action,
+          power: 0.5,
+          deliveryTarget: target,
+          controlMode: "arcade",
+          playerNumber: owner(-1, active)?.number,
+          expires: performance.now() + 2500,
+        };
       } else {
         prepareSetPiece();
         pass(1.5, action, false, target);
@@ -4486,7 +4994,13 @@ async function start() {
       held &&
       !incoming &&
       performance.now() - afterChallenge < 350;
-    charge = { action, source, start: performance.now(), controlMode: actorControlMode(), playerNumber: owner(-1, active)?.number };
+    charge = {
+      action,
+      source,
+      start: performance.now(),
+      controlMode: actorControlMode(),
+      playerNumber: owner(-1, active)?.number,
+    };
     if (action === "shot" && !curveLab) {
       pendingCurve = null;
       const [dx, dz] = dirs[players[active].face];
@@ -4531,7 +5045,8 @@ async function start() {
           : undefined,
         action,
         power: fraction,
-        controlMode: charge.controlMode, playerNumber: charge.playerNumber,
+        controlMode: charge.controlMode,
+        playerNumber: charge.playerNumber,
         curve:
           action === "shot" ? gesture.finish(canBlast(players[active])) : null,
       };
@@ -4541,7 +5056,10 @@ async function start() {
     }
     if (action === "shot" && !curveLab) {
       const actor = players[active];
-      strikeControlModes.set(actor, charge.controlMode ?? actorControlMode(actor));
+      strikeControlModes.set(
+        actor,
+        charge.controlMode ?? actorControlMode(actor),
+      );
       const strike = gesture.finish(canBlast(actor));
       pendingCurve = strike ? { actor, strike } : null;
     }
@@ -4955,8 +5473,12 @@ async function start() {
     const tag = document.createElement("span");
     tag.className = "kickoff-prompt";
     tag.textContent = (blue ? matchOpponent.name : homeLabel) + " Kick Off";
-    if (!blue && !aiHome && !crossingDrill &&
-        (!playerLocked || !!owner(-1, active)))
+    if (
+      !blue &&
+      !aiHome &&
+      !crossingDrill &&
+      (!playerLocked || !!owner(-1, active))
+    )
       tag.textContent += " · " + (menuPad() ? "A" : "J") + " to pass";
     el("message").replaceChildren(tag);
   }
@@ -4990,7 +5512,7 @@ async function start() {
     showFullTime();
   }
   function reset(blue = false, afterGoal = false) {
-    keeperReleaseProtection=null;
+    keeperReleaseProtection = null;
     airSeatShots.clear();
     if (airBalls) {
       airLooseAttempt = null;
@@ -5360,15 +5882,30 @@ async function start() {
     return true;
   }
   function awardFreeKick(offender: typeof sean, victim: typeof sean) {
-    if(offender.displayName===ticket?.career.player && homeSlots.includes(offender)){careerEvidence.fouls++;auditCareer('foul',{human:careerHuman(offender)});}
-    if (victim.displayName === ticket?.career.player && homeSlots.includes(victim))
+    if (
+      offender.displayName === ticket?.career.player &&
+      homeSlots.includes(offender)
+    ) {
+      careerEvidence.fouls++;
+      auditCareer("foul", { human: careerHuman(offender) });
+    }
+    if (
+      victim.displayName === ticket?.career.player &&
+      homeSlots.includes(victim)
+    )
       careerEvidence.foulsDrawn++;
     const blue = players.includes(offender),
       team = blue ? opponents : players;
     const spot = victim.sprite.position.clone();
     spot.y = restingHeight;
     const taker = team.indexOf(victim);
-    const penaltyKick = penaltyForFoul(spot.x, spot.z, blue ? -attackSign : attackSign, rules.goalkeepers, standalonePractice);
+    const penaltyKick = penaltyForFoul(
+      spot.x,
+      spot.z,
+      blue ? -attackSign : attackSign,
+      rules.goalkeepers,
+      standalonePractice,
+    );
     lastDelivery = null;
     careerPass = null;
     careerChance = null;
@@ -5376,7 +5913,12 @@ async function start() {
     if (ticket && players.includes(victim))
       careerFouledPlayer = victim.displayName;
     facts.fouls[blue ? 0 : 1]++;
-    achievementMatch.action(`foul:${++achievementEvent}`,blue ? 0 : 1,offender.displayName,"fouls");
+    achievementMatch.action(
+      `foul:${++achievementEvent}`,
+      blue ? 0 : 1,
+      offender.displayName,
+      "fouls",
+    );
     lateChallenge(offender);
     if (offender.lateChallenges === 3) facts.yellow[blue ? 0 : 1]++;
     audio.play("foul", 0.72);
@@ -5390,7 +5932,9 @@ async function start() {
       blue,
       taker,
       victimName: victim.displayName,
-      penaltyKick, aim: 0, readyAge: 0,
+      penaltyKick,
+      aim: 0,
+      readyAge: 0,
       fallAge: 0,
       wait: offender.penalty ? 2.1 : 1,
     };
@@ -5419,9 +5963,11 @@ async function start() {
     ball.position.copy(spot);
     feedbackActor = null;
     callout.hidden = true;
-    el("shotResult").textContent = penaltyKick ? "PENALTY · FOUL IN THE BOX" : offender.penalty
-      ? `${callout.dataset.grade} · ${offender.name} · ${blue ? matchOpponent.name : homeLabel} FREE KICK`
-      : "LATE TACKLE";
+    el("shotResult").textContent = penaltyKick
+      ? "PENALTY · FOUL IN THE BOX"
+      : offender.penalty
+        ? `${callout.dataset.grade} · ${offender.name} · ${blue ? matchOpponent.name : homeLabel} FREE KICK`
+        : "LATE TACKLE";
   }
   function prepareFreeKick() {
     const restart = freeKick!;
@@ -5436,19 +5982,24 @@ async function start() {
       for (const [side, actors] of [players, opponents].entries()) {
         actors.forEach((actor, index) => {
           if (actor === team[taker] || actor.penalty) return;
-          actor.sprite.position.set(sign * (12 - Math.floor(index / 5)), 0, (index % 5 - 2) * 2 + (side ? .5 : -.5));
+          actor.sprite.position.set(
+            sign * (12 - Math.floor(index / 5)),
+            0,
+            ((index % 5) - 2) * 2 + (side ? 0.5 : -0.5),
+          );
           actor.goal.copy(actor.sprite.position);
         });
       }
       const goalie = blue ? homeKeeper : keeper;
-      goalie.position.set(sign * (fieldX - .6), 0, 0);
+      goalie.position.set(sign * (fieldX - 0.6), 0, 0);
       if (blue) blueCarrier = taker;
       else active = ballPlayer = taker;
       claim(blue ? 1 : -1, taker);
       held = !blue;
-      team[taker].sprite.position.set(spot.x - sign * .48, 0, 0);
+      team[taker].sprite.position.set(spot.x - sign * 0.48, 0, 0);
       team[taker].face = sign === 1 ? 2 : 6;
-      el("shotResult").textContent = "PENALTY · AIM WITH STICK · TAP B TO SHOOT";
+      el("shotResult").textContent =
+        "PENALTY · AIM WITH STICK · TAP B TO SHOOT";
       return;
     }
     const foot = team[taker].sprite.position;
@@ -5517,18 +6068,26 @@ async function start() {
   }
   function takeMatchPenalty() {
     const restart = freeKick;
-    if (!restart?.penaltyKick || restart.wait > 0 || paused || squadOpen) return;
+    if (!restart?.penaltyKick || restart.wait > 0 || paused || squadOpen)
+      return;
     const actor = (restart.blue ? opponents : players)[restart.taker];
     const direction = restart.blue ? -attackSign : attackSign;
-    const angle = Math.atan2(restart.aim - restart.spot.z, direction * fieldX - restart.spot.x);
+    const angle = Math.atan2(
+      restart.aim - restart.spot.z,
+      direction * fieldX - restart.spot.x,
+    );
     ball.position.copy(restart.spot);
     freeKick = null;
     kickSpot = null;
     phase = "play";
-    turnoverGrace = .65;
-    actor.age = .12;
+    turnoverGrace = 0.65;
+    actor.age = 0.12;
     actor.shooting = true;
-    if (airBalls) airIntents.set(actor, {finish: "PENALTY", until: performance.now() + 1500});
+    if (airBalls)
+      airIntents.set(actor, {
+        finish: "PENALTY",
+        until: performance.now() + 1500,
+      });
     arcadeCurled.delete(actor);
     launchArcadeMatchShot(actor, direction, false, angle);
     if (shot) shot.achievementPenalty = true;
@@ -5557,10 +6116,13 @@ async function start() {
         : "LATE TACKLE · " + (((actor.lateChallenges - 1) % 3) + 1) + "/3";
     if (yellow) audio.play("yellowCard", 0.72);
     if (street || (!red && !yellow)) return;
-    if (ticket && yellow) careerEvents.push({
-      kind: "yellow", minute: matchMinute(),
-      club: players.includes(actor) ? 0 : opponent(ticket.career), player: actor.displayName,
-    });
+    if (ticket && yellow)
+      careerEvents.push({
+        kind: "yellow",
+        minute: matchMinute(),
+        club: players.includes(actor) ? 0 : opponent(ticket.career),
+        player: actor.displayName,
+      });
     actor.penalty = red ? Infinity : 120;
     if (survival) renderSurvivalStrip();
     actor.sprite.visible = false;
@@ -5684,8 +6246,10 @@ async function start() {
     el("shotResult").textContent = goalKick ? "GOAL KICK" : "";
   }
   function releaseBlueBuild(start: T.Vector3) {
-    const goalKick=!!keeperRestart?.goalKick;
-    const pressured=players.some(p=>!p.penalty&&p.sprite.position.distanceTo(start)<8);
+    const goalKick = !!keeperRestart?.goalKick;
+    const pressured = players.some(
+      (p) => !p.penalty && p.sprite.position.distanceTo(start) < 8,
+    );
     protectKeeperRelease(-attackSign);
     let best = -Infinity,
       receiver = -1;
@@ -5731,9 +6295,10 @@ async function start() {
     }
     const end = opponents[receiver].sprite.position.clone();
     end.y = restingHeight;
-    const loft=keeperDeliveryLoft(start.distanceTo(end),goalKick,pressured);
-    const long=loft>2;
-    start=start.clone();start.y=.82;
+    const loft = keeperDeliveryLoft(start.distanceTo(end), goalKick, pressured);
+    const long = loft > 2;
+    start = start.clone();
+    start.y = 0.82;
     audio.kick(0.45);
     bluePass = {
       sender: awayGK.displayName,
@@ -5836,7 +6401,8 @@ async function start() {
     clampKeeper();
   }
   function keeperAction(action: Action) {
-    if (autonomousCareerKeeper() || (action !== "pass" && action !== "shot")) return;
+    if (autonomousCareerKeeper() || (action !== "pass" && action !== "shot"))
+      return;
     const [x, z] = keeperSeat ? seatAim(keeperSeat) : readAim(menuPad());
     aimOutlet(x, z);
     if (outlet < 0) return;
@@ -5851,8 +6417,13 @@ async function start() {
   }
   function distributeKeeperBall(receiver: number, punt: boolean) {
     protectKeeperRelease(keeperDirection());
-    const rivals=keeperDirection()===attackSign?opponents:players;
-    if(rivals.some(p=>!p.penalty&&p.sprite.position.distanceTo(ball.position)<8))punt=true;
+    const rivals = keeperDirection() === attackSign ? opponents : players;
+    if (
+      rivals.some(
+        (p) => !p.penalty && p.sprite.position.distanceTo(ball.position) < 8,
+      )
+    )
+      punt = true;
     audio.kick(0.32);
     const goalie = keeperActor(),
       target = keeperTeam()[receiver].sprite.position;
@@ -5881,7 +6452,12 @@ async function start() {
       };
       return;
     }
-    careerPass = {sender: sean.displayName, receiver: players[receiver].displayName, human: careerHuman(sean), distance: ball.position.distanceTo(target)};
+    careerPass = {
+      sender: sean.displayName,
+      receiver: players[receiver].displayName,
+      human: careerHuman(sean),
+      distance: ball.position.distanceTo(target),
+    };
     squadEvidence?.passAttempt(sean.displayName, careerClock());
     homePasser = sean.displayName;
     lastDelivery = null;
@@ -6079,8 +6655,12 @@ async function start() {
             buffer[1].expires === Infinity
               ? heldPower(buffer[1].start)
               : buffer[1].power,
-          curve: buffer[1].controlMode === "arcade" ? null : buffer[1].gesture.finish(canBlast(players[collector])),
-          controlMode: buffer[1].controlMode, playerNumber: buffer[0],
+          curve:
+            buffer[1].controlMode === "arcade"
+              ? null
+              : buffer[1].gesture.finish(canBlast(players[collector])),
+          controlMode: buffer[1].controlMode,
+          playerNumber: buffer[0],
           curled: buffer[1].curled,
           expires: performance.now() + 600,
         };
@@ -6123,7 +6703,14 @@ async function start() {
     tutorialReturnKicker = -1;
     const receiver = players[collector].displayName;
     if (homePasser && homePasser !== receiver && (inFlight || rollingPass)) {
-      if(playerCareerLive() && careerPass?.requested && careerPass.sender===homePasser && careerPass.receiver===receiver && receiver===ticket?.career.player)careerChallenge().calledPassReceived=true;
+      if (
+        playerCareerLive() &&
+        careerPass?.requested &&
+        careerPass.sender === homePasser &&
+        careerPass.receiver === receiver &&
+        receiver === ticket?.career.player
+      )
+        careerChallenge().calledPassReceived = true;
       facts.passes[0]++;
       tutorial?.record("receive");
       tutorial?.record(
@@ -6131,58 +6718,126 @@ async function start() {
           ? "throughReceived"
           : passKind === "cross"
             ? "crossReceived"
-            : "passCompleted", homePasser, receiver,
+            : "passCompleted",
+        homePasser,
+        receiver,
       );
       if (ticket && homePasser === ticket.career.player) facts.personalPasses++;
-      if(careerPass && careerPass.sender===homePasser && careerPass.receiver===receiver)
-        squadEvidence?.passComplete(homePasser, receiver, careerPass.distance, !!careerPass.perfect, careerPass.kind ?? 'pass', careerClock());
-      if(careerPass && careerPass.sender===ticket?.career.player && careerPass.sender===homePasser && careerPass.receiver===receiver){
+      if (
+        careerPass &&
+        careerPass.sender === homePasser &&
+        careerPass.receiver === receiver
+      )
+        squadEvidence?.passComplete(
+          homePasser,
+          receiver,
+          careerPass.distance,
+          !!careerPass.perfect,
+          careerPass.kind ?? "pass",
+          careerClock(),
+        );
+      if (
+        careerPass &&
+        careerPass.sender === ticket?.career.player &&
+        careerPass.sender === homePasser &&
+        careerPass.receiver === receiver
+      ) {
         careerEvidence.passesCompleted++;
-        auditCareer('pass-completed',{human:careerPass.human,receiver,distance:Math.round(careerPass.distance*100)/100,perfect:!!careerPass.perfect,kind:careerPass.kind??'pass'});
-        if(careerPass.perfect)careerEvidence.perfectPasses++;
-        careerChance={receiver,at:(half-1)*1500+matchSeconds,human:careerPass.human};
-        if(careerPass.human)careerEvidence.humanPassCompletions++;
-        const pair=[homePasser,receiver].sort().join(':');
-        const count=careerPassPairs.get(pair)??0;
-        auditCareer('pass-development-filter',{human:careerPass.human,pair,previousPairCompletions:count,minimumDistance:developmentConfig.filtering.minimumPassDistance,qualified:careerPass.human&&careerPass.distance>=developmentConfig.filtering.minimumPassDistance&&count<developmentConfig.filtering.maximumPairPasses});
-        if(careerPass.human && careerPass.distance>=developmentConfig.filtering.minimumPassDistance && count<developmentConfig.filtering.maximumPairPasses){
-          const quality=1/(1+count);
-          careerEvidence.meaningfulPasses+=quality;
-          if(careerPass.perfect)careerEvidence.humanPerfectPasses+=quality;
-          if(careerPass.kind==='through')careerEvidence.humanThroughBalls+=quality;
+        auditCareer("pass-completed", {
+          human: careerPass.human,
+          receiver,
+          distance: Math.round(careerPass.distance * 100) / 100,
+          perfect: !!careerPass.perfect,
+          kind: careerPass.kind ?? "pass",
+        });
+        if (careerPass.perfect) careerEvidence.perfectPasses++;
+        careerChance = {
+          receiver,
+          at: (half - 1) * 1500 + matchSeconds,
+          human: careerPass.human,
+        };
+        if (careerPass.human) careerEvidence.humanPassCompletions++;
+        const pair = [homePasser, receiver].sort().join(":");
+        const count = careerPassPairs.get(pair) ?? 0;
+        auditCareer("pass-development-filter", {
+          human: careerPass.human,
+          pair,
+          previousPairCompletions: count,
+          minimumDistance: developmentConfig.filtering.minimumPassDistance,
+          qualified:
+            careerPass.human &&
+            careerPass.distance >=
+              developmentConfig.filtering.minimumPassDistance &&
+            count < developmentConfig.filtering.maximumPairPasses,
+        });
+        if (
+          careerPass.human &&
+          careerPass.distance >=
+            developmentConfig.filtering.minimumPassDistance &&
+          count < developmentConfig.filtering.maximumPairPasses
+        ) {
+          const quality = 1 / (1 + count);
+          careerEvidence.meaningfulPasses += quality;
+          if (careerPass.perfect) careerEvidence.humanPerfectPasses += quality;
+          if (careerPass.kind === "through")
+            careerEvidence.humanThroughBalls += quality;
           const weights = developmentConfig.sources;
-          const contribution = quality * (weights.meaningfulPass + (careerPass.perfect ? weights.perfectPass : 0) + (careerPass.kind === 'through' ? weights.throughBall : 0)) * careerDurationScale();
+          const contribution =
+            quality *
+            (weights.meaningfulPass +
+              (careerPass.perfect ? weights.perfectPass : 0) +
+              (careerPass.kind === "through" ? weights.throughBall : 0)) *
+            careerDurationScale();
           const bonus = careerCombinations.pass(careerClock(), contribution);
           careerCombinationBonus("Passing", bonus.Passing);
           careerCombinationBonus("Tackling", bonus.Tackling);
-          careerPassPairs.set(pair,count+1);
+          careerPassPairs.set(pair, count + 1);
         }
       }
-      careerPass=null;
+      careerPass = null;
       lastDelivery = { sender: homePasser, receiver };
     }
     homePasser = "";
-    if (queued?.expires && performance.now() > queued.expires)
-      queued = null;
+    if (queued?.expires && performance.now() > queued.expires) queued = null;
     const playgroundIntent = playground?.takeQueuedShot();
     const receiverNumber = owner(-1, collector)?.number;
-    const receiverCharge = charge && (charge.playerNumber === undefined || charge.playerNumber === receiverNumber) ? charge : null;
-    let intent = playgroundIntent ? { action: "shot" as const, power: 0.5, curve: null } : receiverCharge
-      ? {
-          action: receiverCharge.action,
-          power: heldPower(receiverCharge.start),
-          controlMode: receiverCharge.controlMode, playerNumber: receiverCharge.playerNumber,
-          curve:
-            receiverCharge.action === "shot"
-              ? gesture.finish(canBlast(players[collector]))
-              : null,
-        }
-      : queued;
-    if (intent && "playerNumber" in intent && intent.playerNumber !== undefined &&
-        owner(-1, collector)?.number !== intent.playerNumber) intent = null;
+    const receiverCharge =
+      charge &&
+      (charge.playerNumber === undefined ||
+        charge.playerNumber === receiverNumber)
+        ? charge
+        : null;
+    let intent = playgroundIntent
+      ? { action: "shot" as const, power: 0.5, curve: null }
+      : receiverCharge
+        ? {
+            action: receiverCharge.action,
+            power: heldPower(receiverCharge.start),
+            controlMode: receiverCharge.controlMode,
+            playerNumber: receiverCharge.playerNumber,
+            curve:
+              receiverCharge.action === "shot"
+                ? gesture.finish(canBlast(players[collector]))
+                : null,
+          }
+        : queued;
+    if (
+      intent &&
+      "playerNumber" in intent &&
+      intent.playerNumber !== undefined &&
+      owner(-1, collector)?.number !== intent.playerNumber
+    )
+      intent = null;
     if (intent?.action === "shot") {
-      strikeControlModes.set(players[collector], "controlMode" in intent && intent.controlMode || actorControlMode(players[collector]));
-      arcadeCurled.set(players[collector], "curled" in intent && !!intent.curled);
+      strikeControlModes.set(
+        players[collector],
+        ("controlMode" in intent && intent.controlMode) ||
+          actorControlMode(players[collector]),
+      );
+      arcadeCurled.set(
+        players[collector],
+        "curled" in intent && !!intent.curled,
+      );
     }
     const intended = collector === ballPlayer;
     if (
@@ -6284,7 +6939,12 @@ async function start() {
       carry();
       if (intent && intended) {
         players[collector].age = -1;
-        pass(1 + intent.power, intent.action, true, "deliveryTarget" in intent ? intent.deliveryTarget : undefined);
+        pass(
+          1 + intent.power,
+          intent.action,
+          true,
+          "deliveryTarget" in intent ? intent.deliveryTarget : undefined,
+        );
       }
     }
   }
@@ -6293,7 +6953,10 @@ async function start() {
     style: string | null,
     burn: boolean,
   ) {
-    careerStrikeOwners.set(actor,{name:actor.displayName,human:careerHuman(actor)});
+    careerStrikeOwners.set(actor, {
+      name: actor.displayName,
+      human: careerHuman(actor),
+    });
     held = false;
     inFlight = false;
     blastShooter = actor;
@@ -6329,107 +6992,255 @@ async function start() {
     actor.shooting = true;
   }
   function beginCareerShot(actor: typeof sean, away: boolean) {
-    careerEncouragedShot=!away && actor===requestedShotActor && performance.now()<=requestedShotUntil;
-    requestedShotActor=undefined;
-    if(captainPractice&&away)tutorial?.record("shot",actor.displayName);
-    const initiator=careerStrikeOwners.get(actor)??{name:actor.displayName,human:careerHuman(actor)};
-    squadEvidence?.beginShot(away ? null : initiator.name, careerClock(), lastDelivery);
+    careerEncouragedShot =
+      !away &&
+      actor === requestedShotActor &&
+      performance.now() <= requestedShotUntil;
+    requestedShotActor = undefined;
+    if (captainPractice && away) tutorial?.record("shot", actor.displayName);
+    const initiator = careerStrikeOwners.get(actor) ?? {
+      name: actor.displayName,
+      human: careerHuman(actor),
+    };
+    squadEvidence?.beginShot(
+      away ? null : initiator.name,
+      careerClock(),
+      lastDelivery,
+    );
     careerStrikeOwners.delete(actor);
-    careerShotPlayer=!away && initiator.name===ticket?.career.player;
-    careerShotHuman=careerShotPlayer && initiator.human;
-    careerShotChance=!away && !!careerChance && careerChance.receiver===actor.displayName &&
-      lastDelivery?.receiver===actor.displayName && lastDelivery.sender===ticket?.career.player &&
-      (half-1)*1500+matchSeconds-careerChance.at<=developmentConfig.filtering.chanceWindowSeconds;
-    careerShotHumanChance=careerShotChance && !!careerChance?.human;
-    careerChance=null;
-    if(careerShotPlayer||careerShotChance)auditCareer('shot-attempt',{shooter:initiator.name,human:careerShotHuman,protagonistShot:careerShotPlayer,chanceCandidate:careerShotChance,humanChanceCandidate:careerShotHumanChance});
-    if(careerShotPlayer)careerEvidence.shots++;
-    if(careerShotHuman)careerEvidence.humanShots++;
+    careerShotPlayer = !away && initiator.name === ticket?.career.player;
+    careerShotHuman = careerShotPlayer && initiator.human;
+    careerShotChance =
+      !away &&
+      !!careerChance &&
+      careerChance.receiver === actor.displayName &&
+      lastDelivery?.receiver === actor.displayName &&
+      lastDelivery.sender === ticket?.career.player &&
+      (half - 1) * 1500 + matchSeconds - careerChance.at <=
+        developmentConfig.filtering.chanceWindowSeconds;
+    careerShotHumanChance = careerShotChance && !!careerChance?.human;
+    careerChance = null;
+    if (careerShotPlayer || careerShotChance)
+      auditCareer("shot-attempt", {
+        shooter: initiator.name,
+        human: careerShotHuman,
+        protagonistShot: careerShotPlayer,
+        chanceCandidate: careerShotChance,
+        humanChanceCandidate: careerShotHumanChance,
+      });
+    if (careerShotPlayer) careerEvidence.shots++;
+    if (careerShotHuman) careerEvidence.humanShots++;
   }
   function finishCareerShot(result: string) {
     squadEvidence?.finishShot(result, careerClock());
-    if(careerEncouragedShot && result==='Goal' && playerCareerLive())careerChallenge().encouragedGoal=true;
-    careerEncouragedShot=false;
-    const onTarget=result==='Goal'||result==='Save';
-    if(careerShotPlayer||careerShotChance)auditCareer('shot-outcome',{result,onTarget,human:careerShotHuman,protagonistShot:careerShotPlayer,chance:careerShotChance&&onTarget,humanChance:careerShotHumanChance&&onTarget});
-    if(careerShotChance && onTarget)careerEvidence.chances++;
-    if(careerShotHumanChance && onTarget)careerEvidence.humanChances++;
-    if(careerShotPlayer && onTarget)careerEvidence.onTarget++;
-    if(careerShotHuman && onTarget)careerEvidence.humanOnTarget++;
-    if(careerShotHuman && result==='Goal')careerEvidence.humanGoals++;
-    careerShotPlayer=careerShotHuman=careerShotChance=careerShotHumanChance=false;
+    if (careerEncouragedShot && result === "Goal" && playerCareerLive())
+      careerChallenge().encouragedGoal = true;
+    careerEncouragedShot = false;
+    const onTarget = result === "Goal" || result === "Save";
+    if (careerShotPlayer || careerShotChance)
+      auditCareer("shot-outcome", {
+        result,
+        onTarget,
+        human: careerShotHuman,
+        protagonistShot: careerShotPlayer,
+        chance: careerShotChance && onTarget,
+        humanChance: careerShotHumanChance && onTarget,
+      });
+    if (careerShotChance && onTarget) careerEvidence.chances++;
+    if (careerShotHumanChance && onTarget) careerEvidence.humanChances++;
+    if (careerShotPlayer && onTarget) careerEvidence.onTarget++;
+    if (careerShotHuman && onTarget) careerEvidence.humanOnTarget++;
+    if (careerShotHuman && result === "Goal") careerEvidence.humanGoals++;
+    careerShotPlayer =
+      careerShotHuman =
+      careerShotChance =
+      careerShotHumanChance =
+        false;
   }
   function shootingRating(actor: typeof sean, keeping = false, away = false) {
     const club = away ? matchOpponent.name : home.name;
     return ability(actor.displayName, keeping ? "Tackling" : "Finishing", club);
   }
-  function launchArcadeMatchShot(actor: typeof sean, direction: number, blast: boolean, aimAngle?: number) {
-    const away = direction !== attackSign, goalie = away ? homeKeeper : keeper;
-    const defenders = (away ? players : opponents).filter(p => !p.penalty && p.sprite.visible);
+  function launchArcadeMatchShot(
+    actor: typeof sean,
+    direction: number,
+    blast: boolean,
+    aimAngle?: number,
+  ) {
+    const away = direction !== attackSign,
+      goalie = away ? homeKeeper : keeper;
+    const defenders = (away ? players : opponents).filter(
+      (p) => !p.penalty && p.sprite.visible,
+    );
     const rating = shootingRating(actor, false, away);
-    const ability = T.MathUtils.clamp(shootingRating(away ? sean : awayGK, true, !away) /
-      (house?.keeperFactor ?? (mysteryOn("theWall") ? .72 : 1)), 0, 100);
+    const ability = T.MathUtils.clamp(
+      shootingRating(away ? sean : awayGK, true, !away) /
+        (house?.keeperFactor ?? (mysteryOn("theWall") ? 0.72 : 1)),
+      0,
+      100,
+    );
     const [dx, dz] = dirs[actor.face];
-    const range = Math.hypot(direction * fieldX - ball.position.x, ball.position.z);
-    const longShot = longRange && longRangeEligible(ball.position.x, ball.position.z, direction);
+    const range = Math.hypot(
+      direction * fieldX - ball.position.x,
+      ball.position.z,
+    );
+    const longShot =
+      longRange &&
+      longRangeEligible(ball.position.x, ball.position.z, direction);
     const finish = airBalls ? airIntent(actor) : undefined;
     if (finish) airLooseAttempt = { finish, scorer: actor, direction };
     const profile = house ? shotProfile(actor, direction) : null;
-    const tune = { ...defaultTuning,
-      distanceWeight: defaultTuning.distanceWeight * ((longShot || mysteryOn("shootOnSight")) ? longRangeBalance.distancePenalty : 1),
-      accuracyScale: (profile?.error ?? ((mysteryOn("shootOnSight") ? .82 : 1) /
-        (airBalls ? airAccuracy(finish ?? "GROUNDED") : 1))) * (away ? difficulty().shootingError : 1),
-      curveMultiplier: defaultTuning.curveMultiplier * (mysteryOn("superCurve") ? 2 : 1) * (longShot ? longRangeBalance.curve : 1),
+    const tune = {
+      ...defaultTuning,
+      distanceWeight:
+        defaultTuning.distanceWeight *
+        (longShot || mysteryOn("shootOnSight")
+          ? longRangeBalance.distancePenalty
+          : 1),
+      accuracyScale:
+        (profile?.error ??
+          (mysteryOn("shootOnSight") ? 0.82 : 1) /
+            (airBalls ? airAccuracy(finish ?? "GROUNDED") : 1)) *
+        (away ? difficulty().shootingError : 1),
+      curveMultiplier:
+        defaultTuning.curveMultiplier *
+        (mysteryOn("superCurve") ? 2 : 1) *
+        (longShot ? longRangeBalance.curve : 1),
     };
-    const flight = calculateDirectedArcadeShot({
-      origin: { ...ball.position }, goalX: direction * fieldX,
-      halfWidth: rules.goal.halfWidth, goalHeight: rules.goal.height, pitchHalfWidth: fieldZ,
-      shooting: rating, finishing: rating, technique: rating, stamina: actor.staminaCapacity,
-      facing: aimAngle ?? Math.atan2(dz, dx), speed: actor.moving ? (actor.sprintTime > 0 ? 6 : 4) : 0,
-      pressure: Math.min(1, defenders.reduce((n, p) => n + Math.max(0, 1 - p.sprite.position.distanceTo(actor.sprite.position) / 3), 0)),
-      chemistry: !!lastDelivery && pairRating(away ? matchOpponent.name : home.name, lastDelivery.sender, actor.displayName, away ? undefined : ticket?.career.bonds) >= 70,
-      burn: blast, keeper: goalie.visible ? { x: goalie.position.x, z: goalie.position.z, ability } : null,
-      obstacles: defenders.map(p => ({ x: p.sprite.position.x, z: p.sprite.position.z, radius: .38, height: 1.5 })),
-      curled: arcadeCurled.get(actor) ?? false, seed: Math.random() * 0xffffffff >>> 0,
-    }, direction as 1 | -1, tune);
+    const flight = calculateDirectedArcadeShot(
+      {
+        origin: { ...ball.position },
+        goalX: direction * fieldX,
+        halfWidth: rules.goal.halfWidth,
+        goalHeight: rules.goal.height,
+        pitchHalfWidth: fieldZ,
+        shooting: rating,
+        finishing: rating,
+        technique: rating,
+        stamina: actor.staminaCapacity,
+        facing: aimAngle ?? Math.atan2(dz, dx),
+        speed: actor.moving ? (actor.sprintTime > 0 ? 6 : 4) : 0,
+        pressure: Math.min(
+          1,
+          defenders.reduce(
+            (n, p) =>
+              n +
+              Math.max(
+                0,
+                1 - p.sprite.position.distanceTo(actor.sprite.position) / 3,
+              ),
+            0,
+          ),
+        ),
+        chemistry:
+          !!lastDelivery &&
+          pairRating(
+            away ? matchOpponent.name : home.name,
+            lastDelivery.sender,
+            actor.displayName,
+            away ? undefined : ticket?.career.bonds,
+          ) >= 70,
+        burn: blast,
+        keeper: goalie.visible
+          ? { x: goalie.position.x, z: goalie.position.z, ability }
+          : null,
+        obstacles: defenders.map((p) => ({
+          x: p.sprite.position.x,
+          z: p.sprite.position.z,
+          radius: 0.38,
+          height: 1.5,
+        })),
+        curled: arcadeCurled.get(actor) ?? false,
+        seed: (Math.random() * 0xffffffff) >>> 0,
+      },
+      direction as 1 | -1,
+      tune,
+    );
     arcadeCurled.delete(actor);
     airShotPower.delete(actor);
     if (airBalls) airIntents.delete(actor);
     if (flight.requestedType === "Curled" && !away) tutorial?.record("curve");
-    let speed = (house || slippery || mysteryOn("heavyBall")) ? physics.ballSpeed : 1;
-    if (house) speed *= houseShotProfile(house.config, longShot, airBalls ? airAccuracy(finish ?? "GROUNDED") : 1).speed;
+    let speed =
+      house || slippery || mysteryOn("heavyBall") ? physics.ballSpeed : 1;
+    if (house)
+      speed *= houseShotProfile(
+        house.config,
+        longShot,
+        airBalls ? airAccuracy(finish ?? "GROUNDED") : 1,
+      ).speed;
     else {
       if (longShot) speed *= longRangeBalance.velocity;
       if (mysteryOn("shootOnSight")) speed *= 1.15;
-      if (airBalls && airAccuracy(finish ?? "GROUNDED") > 1) speed *= airBallsProfile.shotSpeed;
+      if (airBalls && airAccuracy(finish ?? "GROUNDED") > 1)
+        speed *= airBallsProfile.shotSpeed;
     }
-    flight.duration = Math.max(.08, flight.duration / speed, range / 45);
-    Object.assign(flight, trajectory(flight.origin, flight.actualTarget, flight.duration, flight.curvature * flight.curveDirection));
-    flight.acceleration.y *= house?.gravity ?? (mysteryOn("moonBall") ? .4 : 1);
-    flight.velocity.y = (flight.actualTarget.y - flight.origin.y) / flight.duration - flight.acceleration.y * flight.duration / 2;
-    beginCareerShot(actor,away);
-    shot = { result: arcadeGoalResult(flight.actualTarget, rules.goal.halfWidth, rules.goal.height),
-      targetX: flight.actualTarget.x, targetZ: flight.actualTarget.z, duration: flight.duration,
-      arcade: flight, keeperAbility: ability, airFinish: finish, achievementBurn:blast,
-      points: mysteryOn("doublePoints") ? 2 : goalValue(longRange ? "longRange" : rules.mode, ball.position.x, ball.position.z, direction),
-      origin: { x: ball.position.x, z: ball.position.z } };
+    flight.duration = Math.max(0.08, flight.duration / speed, range / 45);
+    Object.assign(
+      flight,
+      trajectory(
+        flight.origin,
+        flight.actualTarget,
+        flight.duration,
+        flight.curvature * flight.curveDirection,
+      ),
+    );
+    flight.acceleration.y *=
+      house?.gravity ?? (mysteryOn("moonBall") ? 0.4 : 1);
+    flight.velocity.y =
+      (flight.actualTarget.y - flight.origin.y) / flight.duration -
+      (flight.acceleration.y * flight.duration) / 2;
+    beginCareerShot(actor, away);
+    shot = {
+      result: arcadeGoalResult(
+        flight.actualTarget,
+        rules.goal.halfWidth,
+        rules.goal.height,
+      ),
+      targetX: flight.actualTarget.x,
+      targetZ: flight.actualTarget.z,
+      duration: flight.duration,
+      arcade: flight,
+      keeperAbility: ability,
+      airFinish: finish,
+      achievementBurn: blast,
+      points: mysteryOn("doublePoints")
+        ? 2
+        : goalValue(
+            longRange ? "longRange" : rules.mode,
+            ball.position.x,
+            ball.position.z,
+            direction,
+          ),
+      origin: { x: ball.position.x, z: ball.position.z },
+    };
     shotDirection = direction;
     shotStart.copy(ball.position);
     shotTime = 0;
-    keeperStartX = goalie.position.x; keeperStart = goalie.position.z;
+    keeperStartX = goalie.position.x;
+    keeperStart = goalie.position.z;
     shotMultiplier = 1 + flight.power;
     shotZone = range < 7 ? 0 : range < 14 ? 1 : 2;
     scorer = actor;
     replay.markStrike(actor.sprite, ball.position);
-    pendingCurve = flightCurve = null; curveRate = 0;
+    pendingCurve = flightCurve = null;
+    curveRate = 0;
     held = inFlight = struckLoose = clearanceLoose = false;
     lastBlue = away;
-    if (blast) { blastFlying = true; impactTime = .08; }
+    if (blast) {
+      blastFlying = true;
+      impactTime = 0.08;
+    }
     audio.kick(flight.power);
     if (away) {
-      actor.face = facing(shot.targetX - actor.sprite.position.x, shot.targetZ - actor.sprite.position.z);
-      actor.age = .12; actor.shooting = true;
-      recentKicker = blueCarrier; lateTime = lateTackleWindow; blueCarrier = -1;
+      actor.face = facing(
+        shot.targetX - actor.sprite.position.x,
+        shot.targetZ - actor.sprite.position.z,
+      );
+      actor.age = 0.12;
+      actor.shooting = true;
+      recentKicker = blueCarrier;
+      lateTime = lateTackleWindow;
+      blueCarrier = -1;
     } else if (!celebrationLab && !freePractice) startFollowUpRuns(active);
   }
   function launchShot(shooter: (typeof players)[number], blast = false) {
@@ -6480,8 +7291,11 @@ async function start() {
     inFlight = false;
     lastBlue = false;
     shotStart.copy(ball.position);
-    if (takeStrikeControlMode(shooter) === "arcade") { launchArcadeMatchShot(shooter, attackSign, blast); return; }
-    beginCareerShot(shooter,false);
+    if (takeStrikeControlMode(shooter) === "arcade") {
+      launchArcadeMatchShot(shooter, attackSign, blast);
+      return;
+    }
+    beginCareerShot(shooter, false);
     const power = shotMultiplier - 1;
     const curve = pendingCurve?.actor === shooter ? pendingCurve.strike : null;
     if (curve) tutorial?.record("curve");
@@ -6489,10 +7303,10 @@ async function start() {
     flightCurve = null;
     curveRate = 0;
     if (
-      (curve &&
-        (freePractice ||
-          ownBox(shooter.sprite.position) ||
-          Math.cos(curve.aim) * attackSign < 0.3))
+      curve &&
+      (freePractice ||
+        ownBox(shooter.sprite.position) ||
+        Math.cos(curve.aim) * attackSign < 0.3)
     ) {
       const aim = curve?.aim ?? gesture.aim;
       releaseLooseStrike(
@@ -6586,7 +7400,8 @@ async function start() {
           )
         : undefined,
       longShot || mysteryOn("shootOnSight"),
-      (house?.keeperFactor ?? (mysteryOn("theWall") ? 0.72 : 1)) / trainingFactor(awayGK.displayName,"Tackling",matchOpponent.name),
+      (house?.keeperFactor ?? (mysteryOn("theWall") ? 0.72 : 1)) /
+        trainingFactor(awayGK.displayName, "Tackling", matchOpponent.name),
     );
     shot.achievementBurn = blast;
     shot.points = goalValue(
@@ -6744,13 +7559,51 @@ async function start() {
     if (active !== nearest) tutorial?.record("switch");
     active = nearest;
   }
-  function resolveCareerChallenge(actor: typeof sean, carrier: typeof sean | null, away: boolean) {
-    if(!carrier)return true;
-    const won=Math.random()<tackleProbability(ability(actor.displayName,"Tackling",away?matchOpponent.name:home.name),ability(carrier.displayName,"Dribbling",away?home.name:matchOpponent.name));
-    const now=(half-1)*1500+matchSeconds;
-    if(actor.displayName===ticket?.career.player||carrier.displayName===ticket?.career.player)auditCareer('tackle-resolution',{tackler:actor.displayName,carrier:carrier.displayName,won,humanCarrier:careerHuman(carrier),resistanceCooldownReady:now-careerLastResistance>=developmentConfig.filtering.resistanceCooldownSeconds});
-    if(!won && away && homeSlots.includes(carrier)) squadEvidence?.resisted(carrier.displayName, now);
-    if(!won&&careerHuman(carrier)&&now-careerLastResistance>=developmentConfig.filtering.resistanceCooldownSeconds){careerEvidence.resisted++;careerLastResistance=now;}
+  function resolveCareerChallenge(
+    actor: typeof sean,
+    carrier: typeof sean | null,
+    away: boolean,
+  ) {
+    if (!carrier) return true;
+    const won =
+      Math.random() <
+      tackleProbability(
+        ability(
+          actor.displayName,
+          "Tackling",
+          away ? matchOpponent.name : home.name,
+        ),
+        ability(
+          carrier.displayName,
+          "Dribbling",
+          away ? home.name : matchOpponent.name,
+        ),
+      );
+    const now = (half - 1) * 1500 + matchSeconds;
+    if (
+      actor.displayName === ticket?.career.player ||
+      carrier.displayName === ticket?.career.player
+    )
+      auditCareer("tackle-resolution", {
+        tackler: actor.displayName,
+        carrier: carrier.displayName,
+        won,
+        humanCarrier: careerHuman(carrier),
+        resistanceCooldownReady:
+          now - careerLastResistance >=
+          developmentConfig.filtering.resistanceCooldownSeconds,
+      });
+    if (!won && away && homeSlots.includes(carrier))
+      squadEvidence?.resisted(carrier.displayName, now);
+    if (
+      !won &&
+      careerHuman(carrier) &&
+      now - careerLastResistance >=
+        developmentConfig.filtering.resistanceCooldownSeconds
+    ) {
+      careerEvidence.resisted++;
+      careerLastResistance = now;
+    }
     return won;
   }
   function tackleReaction(actor: typeof sean | undefined) {
@@ -6765,7 +7618,8 @@ async function start() {
   function blueWins(index: number, reason: string) {
     careerEscapes.reset();
     careerTakeOns.reset();
-    if(captainPractice)tutorial?.record("regain",opponents[index].displayName);
+    if (captainPractice)
+      tutorial?.record("regain", opponents[index].displayName);
     if (airBalls) airLooseAttempt = null;
     if ((reason.includes("TACKLE WON") || reason === "SPRINT STRIP") && held)
       tackleReaction(players[ballPlayer]);
@@ -6868,7 +7722,7 @@ async function start() {
     );
   }
   function moveBlue(dt: number) {
-    if(captainPractice&&tutorial?.capturesInput)return;
+    if (captainPractice && tutorial?.capturesInput) return;
     const ballPos = ball.position;
     const streetPlan = street
       ? streetTargets(
@@ -6993,19 +7847,22 @@ async function start() {
       }
       if (streetPlan && bluePass?.receiver !== i && o !== bankReceiver)
         o.goal.set(streetPlan.targets[i].x, 0, streetPlan.targets[i].z);
-      const coaching = captainPractice ? practiceLayout?.away.some(p=>p.name===o.displayName) ? undefined : tutorialTouchlineSpot(i,true) :
-        tutorial &&
-        tutorialCoaching.target(
-          tutorial.chapter,
-          o.displayName,
-          i,
-          ballPos,
-          tutorial.speaking,
-          true,
-          tutorialTime,
-          tutorialDefenders,
-          keepAwayLooseBall(),
-        );
+      const coaching = captainPractice
+        ? practiceLayout?.away.some((p) => p.name === o.displayName)
+          ? undefined
+          : tutorialTouchlineSpot(i, true)
+        : tutorial &&
+          tutorialCoaching.target(
+            tutorial.chapter,
+            o.displayName,
+            i,
+            ballPos,
+            tutorial.speaking,
+            true,
+            tutorialTime,
+            tutorialDefenders,
+            keepAwayLooseBall(),
+          );
       if (coaching && blueCarrier !== i && bluePass?.receiver !== i)
         o.goal.set(coaching.x, 0, coaching.z);
       if (
@@ -7015,7 +7872,8 @@ async function start() {
       )
         o.goal.copy(pos);
       if (
-        !captainPractice && tutorial?.chapter === 5 &&
+        !captainPractice &&
+        tutorial?.chapter === 5 &&
         blueCarrier === i &&
         isTutorialParticipant(5, o.displayName, true)
       ) {
@@ -7027,7 +7885,13 @@ async function start() {
         );
         if (Math.abs(pos.z) > 7.5) dribbleSide = -Math.sign(pos.z);
       }
-      if(captainPractice&&tutorial?.practiceStep&&drillId(tutorial.practiceStep)==='defending'&&blueCarrier===i)o.goal.set(-attackSign*4,0,0);
+      if (
+        captainPractice &&
+        tutorial?.practiceStep &&
+        drillId(tutorial.practiceStep) === "defending" &&
+        blueCarrier === i
+      )
+        o.goal.set(-attackSign * 4, 0, 0);
       o.goal.x = T.MathUtils.clamp(
         o.goal.x,
         enclosed ? -runX : -20.4,
@@ -7050,7 +7914,9 @@ async function start() {
         const desired = approachVelocity(
           pos,
           o.goal,
-          pace + (speed-pace) * trainingFactor(o.displayName, "Pace", matchOpponent.name),
+          pace +
+            (speed - pace) *
+              trainingFactor(o.displayName, "Pace", matchOpponent.name),
         );
         if (Math.hypot(desired.x, desired.z) > 0.1)
           o.face = facing(desired.x, desired.z, o.face);
@@ -7073,8 +7939,10 @@ async function start() {
           o.velocity,
           Math.min(
             1,
-            (pace * dt + (6 - pace) * o.sprintTime *
-              trainingFactor(o.displayName, "Pace", matchOpponent.name)) /
+            (pace * dt +
+              (6 - pace) *
+                o.sprintTime *
+                trainingFactor(o.displayName, "Pace", matchOpponent.name)) /
               distance,
           ),
         );
@@ -7389,7 +8257,10 @@ async function start() {
       peachShotWindup = { index: blueCarrier, human };
       return true;
     }
-    if (takeStrikeControlMode(carrier) === "arcade") { launchArcadeMatchShot(carrier, -attackSign, blast); return true; }
+    if (takeStrikeControlMode(carrier) === "arcade") {
+      launchArcadeMatchShot(carrier, -attackSign, blast);
+      return true;
+    }
     const curve = pendingCurve?.actor === carrier ? pendingCurve.strike : null;
     if (airBalls)
       airLooseAttempt = {
@@ -7459,13 +8330,18 @@ async function start() {
             : (mysteryOn("shootOnSight") ? 0.82 : 1) /
               (airBalls ? airAccuracy(airIntent(carrier)) : 1)) *
             difficulty().shootingError) /
-            trainingFactor(carrier.displayName, "Finishing", matchOpponent.name),
+            trainingFactor(
+              carrier.displayName,
+              "Finishing",
+              matchOpponent.name,
+            ),
       rules.goal.halfWidth,
       undefined,
       (longRange &&
         longRangeEligible(ball.position.x, ball.position.z, -attackSign)) ||
         mysteryOn("shootOnSight"),
-      (house?.keeperFactor ?? (mysteryOn("theWall") ? 0.72 : 1)) / trainingFactor(sean.displayName,"Tackling",home.name),
+      (house?.keeperFactor ?? (mysteryOn("theWall") ? 0.72 : 1)) /
+        trainingFactor(sean.displayName, "Tackling", home.name),
     );
     shot.achievementBurn = blast;
     shot.points = goalValue(
@@ -7491,7 +8367,7 @@ async function start() {
       impactTime = 0.08;
     }
     shot.targetX *= -attackSign;
-    beginCareerShot(carrier,true);
+    beginCareerShot(carrier, true);
     scorer = carrier;
     replay.markStrike(carrier.sprite, ball.position);
     shotDirection = -attackSign;
@@ -7541,7 +8417,12 @@ async function start() {
     return true;
   }
   function decideBlueAttack(dt: number, human?: Seat, action?: Action) {
-    if(captainPractice&&tutorial?.practiceStep&&drillId(tutorial.practiceStep)==='defending')return;
+    if (
+      captainPractice &&
+      tutorial?.practiceStep &&
+      drillId(tutorial.practiceStep) === "defending"
+    )
+      return;
     if (peachShotWindup) return;
     if (opponents[blueCarrier]?.reactionTime > 0) return;
     if (!human && owner(1, blueCarrier)) return;
@@ -7624,7 +8505,12 @@ async function start() {
     )
       return;
     if (!human && tryCpuBank(true)) return;
-    if (enclosed && human && human.controlMode !== "arcade" && action === "pass") {
+    if (
+      enclosed &&
+      human &&
+      human.controlMode !== "arcade" &&
+      action === "pass"
+    ) {
       const [x, z] = seatAim(human);
       if (
         millBankAim(
@@ -7705,15 +8591,40 @@ async function start() {
     if (human?.controlMode === "arcade" && action && action !== "shot") {
       receiver = arcadeRecipient(carrier, true, action, human);
       if (receiver < 0) return;
-      const delivery = automaticDelivery(carrier, opponents[receiver], action, true);
-      const end = new T.Vector3(delivery.target.x, restingHeight, delivery.target.z);
-      carrier.age=.12; carrier.shooting=true;
-      carrier.face=facing(end.x-from.x,end.z-from.z);
-      recentKicker=blueCarrier; lateTime=lateTackleWindow;
+      const delivery = automaticDelivery(
+        carrier,
+        opponents[receiver],
+        action,
+        true,
+      );
+      const end = new T.Vector3(
+        delivery.target.x,
+        restingHeight,
+        delivery.target.z,
+      );
+      carrier.age = 0.12;
+      carrier.shooting = true;
+      carrier.face = facing(end.x - from.x, end.z - from.z);
+      recentKicker = blueCarrier;
+      lateTime = lateTackleWindow;
       audio.kick(delivery.power);
-      bluePass={sender:carrier.displayName,receiver,start:ball.position.clone(),end,age:0,duration:delivery.duration,loft:delivery.lift,arcadeDelivery:true,
-        ...(action === "through" ? {launchSpeed:delivery.launchSpeed,deceleration:delivery.deceleration} : {})};
-      blueCarrier=-1;
+      bluePass = {
+        sender: carrier.displayName,
+        receiver,
+        start: ball.position.clone(),
+        end,
+        age: 0,
+        duration: delivery.duration,
+        loft: delivery.lift,
+        arcadeDelivery: true,
+        ...(action === "through"
+          ? {
+              launchSpeed: delivery.launchSpeed,
+              deceleration: delivery.deceleration,
+            }
+          : {}),
+      };
+      blueCarrier = -1;
       return;
     }
     const end = opponents[receiver].sprite.position.clone();
@@ -7746,10 +8657,24 @@ async function start() {
     blueCarrier = -1;
   }
   function winBack(index: number, reason: string) {
-    if (reason === "TACKLE WON" && blueCarrier >= 0 && careerHuman(players[index]) &&
-      careerTackleOwners.get(players[index]) === ticket?.career.player && !ticket?.career.captain) {
-      const p=players[index].sprite.position,d=opponents[blueCarrier];
-      careerEscapes.begin({x:p.x*attackSign,z:p.z},{id:d.displayName,x:d.sprite.position.x*attackSign,z:d.sprite.position.z},careerClock());
+    if (
+      reason === "TACKLE WON" &&
+      blueCarrier >= 0 &&
+      careerHuman(players[index]) &&
+      careerTackleOwners.get(players[index]) === ticket?.career.player &&
+      !ticket?.career.captain
+    ) {
+      const p = players[index].sprite.position,
+        d = opponents[blueCarrier];
+      careerEscapes.begin(
+        { x: p.x * attackSign, z: p.z },
+        {
+          id: d.displayName,
+          x: d.sprite.position.x * attackSign,
+          z: d.sprite.position.z,
+        },
+        careerClock(),
+      );
       careerTakeOns.reset();
     }
     if (airBalls) airLooseAttempt = null;
@@ -7765,18 +8690,41 @@ async function start() {
     if (lastBlue) changeBurn(-15, 1);
     meters[1].chain.clear();
     meters[1].pair = "";
-    if (["TACKLE WON", "SPRINT STRIP", "INTERCEPTED", "BLOCKED"].includes(reason))
-      careerRegain(players[index], reason, reason === "TACKLE WON" && careerTackleOwners.get(players[index]) === ticket?.career.player);
+    if (
+      ["TACKLE WON", "SPRINT STRIP", "INTERCEPTED", "BLOCKED"].includes(reason)
+    )
+      careerRegain(
+        players[index],
+        reason,
+        reason === "TACKLE WON" &&
+          careerTackleOwners.get(players[index]) === ticket?.career.player,
+      );
     if (reason === "TACKLE WON") {
       facts.tackles[0]++;
-      if(players[index].displayName===ticket?.career.player){careerEvidence.tackles++;auditCareer('possession-won',{reason,human:careerTackleOwners.get(players[index])===ticket?.career.player});}
-      if(careerTackleOwners.get(players[index])===ticket?.career.player){careerEvidence.humanTackles++;careerTackleOwners.delete(players[index]);}
-      achievementMatch.action(`tackle:${++achievementEvent}`,0,players[index].displayName,"tackles",humanTackleCounts(players[index],0,index));
+      if (players[index].displayName === ticket?.career.player) {
+        careerEvidence.tackles++;
+        auditCareer("possession-won", {
+          reason,
+          human:
+            careerTackleOwners.get(players[index]) === ticket?.career.player,
+        });
+      }
+      if (careerTackleOwners.get(players[index]) === ticket?.career.player) {
+        careerEvidence.humanTackles++;
+        careerTackleOwners.delete(players[index]);
+      }
+      achievementMatch.action(
+        `tackle:${++achievementEvent}`,
+        0,
+        players[index].displayName,
+        "tackles",
+        humanTackleCounts(players[index], 0, index),
+      );
       tutorial?.record("tackleWon");
       if (tutorialTackler === players[index])
         tutorial?.record("playerTackleWon");
     }
-    if(captainPractice)tutorial?.record("regain",players[index].displayName);
+    if (captainPractice) tutorial?.record("regain", players[index].displayName);
     tutorialTackler = null;
     if (["WON BACK", "TACKLE WON", "INTERCEPTED"].includes(reason))
       changeBurn(6);
@@ -7976,7 +8924,9 @@ async function start() {
     if (!team[current] || team[current].reactionTime > 0) return;
     const next = directionalMate(
       team,
-      setting('rightStickSwitching') === 'ball' ? ball.position : team[current].sprite.position,
+      setting("rightStickSwitching") === "ball"
+        ? ball.position
+        : team[current].sprite.position,
       view.end ? -z * attackSign : x,
       view.end ? x * attackSign : z,
       (i) =>
@@ -8004,7 +8954,11 @@ async function start() {
       (pad?.axes[1] ?? 0) +
       Number(!!pad?.buttons[13]?.pressed || key("ArrowDown") || key("KeyS")) -
       Number(!!pad?.buttons[12]?.pressed || key("ArrowUp") || key("KeyW"));
-    return playerFollowCameraActive() ? cameraRelativeInput(x, z, thursdayYaw) : view.end ? [-z * attackSign, x * attackSign] : [x, z];
+    return playerFollowCameraActive()
+      ? cameraRelativeInput(x, z, thursdayYaw)
+      : view.end
+        ? [-z * attackSign, x * attackSign]
+        : [x, z];
   }
   const snowVelocities = new Map<object, Motion>();
   function moveOnSnow(actor: typeof sean, desired: Motion, dt: number) {
@@ -8014,7 +8968,8 @@ async function start() {
     snowVelocities.set(actor, velocity);
     const step = snowMotion(velocity, desired, dt, physics),
       pos = actor.sprite.position;
-    const previousX=pos.x, previousZ=pos.z;
+    const previousX = pos.x,
+      previousZ = pos.z;
     const x = pos.x + step.x,
       z = pos.z + step.z;
     pos.x = T.MathUtils.clamp(x, -runX, runX);
@@ -8022,39 +8977,102 @@ async function start() {
     if (pos.x !== x) velocity.x = 0;
     if (pos.z !== z) velocity.z = 0;
     actor.travel += Math.hypot(step.x, step.z);
-    if (rules.mode === "snowpocalypse" && phase === "play" && !paused && !squadOpen && !celebrating && !outBall && !keeperRestart && replay.cut < 0 && desired.x===0 && desired.z===0) {
-      const driver=seats?.find(seat=>teamActors(seat)[seat.actor]===actor);
-      const solo=!seats && !aiHome && actor===players[active];
-      const input=driver ? seatAim(driver) : solo ? readAim(menuPad()) : null;
-      if(input && Math.hypot(input[0],input[1])<=.24)
-        achievementMatch.slide(driver?.side===1 ? 1 : 0,Math.hypot(pos.x-previousX,pos.z-previousZ),actor.displayName);
+    if (
+      rules.mode === "snowpocalypse" &&
+      phase === "play" &&
+      !paused &&
+      !squadOpen &&
+      !celebrating &&
+      !outBall &&
+      !keeperRestart &&
+      replay.cut < 0 &&
+      desired.x === 0 &&
+      desired.z === 0
+    ) {
+      const driver = seats?.find(
+        (seat) => teamActors(seat)[seat.actor] === actor,
+      );
+      const solo = !seats && !aiHome && actor === players[active];
+      const input = driver ? seatAim(driver) : solo ? readAim(menuPad()) : null;
+      if (input && Math.hypot(input[0], input[1]) <= 0.24)
+        achievementMatch.slide(
+          driver?.side === 1 ? 1 : 0,
+          Math.hypot(pos.x - previousX, pos.z - previousZ),
+          actor.displayName,
+        );
     }
     actor.moving = Math.hypot(velocity.x, velocity.z) > 0.15;
   }
-  function recordCareerMovement(actor:typeof sean,x:number,z:number,dt:number,burst:number,squadOnly=false){
-    if((!careerHuman(actor) && !(squadEvidence && players.includes(actor)))||!actor.moving)return;
-    const pos=actor.sprite.position;
-    const towardGoal=x*attackSign>.4;
-    const towardBall=x*(ball.position.x-pos.x)+z*(ball.position.z-pos.z)>0;
-    const threat = opponents.reduce<typeof sean | undefined>((nearest, opponent) =>
-      opponent.sprite.visible && (!nearest || opponent.sprite.position.distanceToSquared(pos) < nearest.sprite.position.distanceToSquared(pos)) ? opponent : nearest, undefined);
-    const recovery = defensiveRecovery(pos.x*attackSign, ball.position.x*attackSign, x*attackSign,
+  function recordCareerMovement(
+    actor: typeof sean,
+    x: number,
+    z: number,
+    dt: number,
+    burst: number,
+    squadOnly = false,
+  ) {
+    if (
+      (!careerHuman(actor) && !(squadEvidence && players.includes(actor))) ||
+      !actor.moving
+    )
+      return;
+    const pos = actor.sprite.position;
+    const towardGoal = x * attackSign > 0.4;
+    const towardBall =
+      x * (ball.position.x - pos.x) + z * (ball.position.z - pos.z) > 0;
+    const threat = opponents.reduce<typeof sean | undefined>(
+      (nearest, opponent) =>
+        opponent.sprite.visible &&
+        (!nearest ||
+          opponent.sprite.position.distanceToSquared(pos) <
+            nearest.sprite.position.distanceToSquared(pos))
+          ? opponent
+          : nearest,
+      undefined,
+    );
+    const recovery = defensiveRecovery(
+      pos.x * attackSign,
+      ball.position.x * attackSign,
+      x * attackSign,
       threat ? threat.sprite.position.distanceTo(pos) : Infinity,
-      !!threat && x*(threat.sprite.position.x-pos.x)+z*(threat.sprite.position.z-pos.z)>0,
-      lastBlue && !held);
-    const involved=recovery||(held&&players[ballPlayer]===actor&&towardGoal)||
-      (!held&&towardBall&&pos.distanceTo(ball.position)<12)||
-      (held&&players[ballPlayer]!==actor&&towardGoal&&pos.distanceTo(ball.position)<10);
-    if (squadOnly) { if (involved) squadEvidence?.movement(actor.displayName,dt,burst,recovery,!held,careerClock()); return; }
-    if(involved){
-      const halfMinutes=rules.halfMinutes??halfMinutesForSpeed[settings.speed];
+      !!threat &&
+        x * (threat.sprite.position.x - pos.x) +
+          z * (threat.sprite.position.z - pos.z) >
+          0,
+      lastBlue && !held,
+    );
+    const involved =
+      recovery ||
+      (held && players[ballPlayer] === actor && towardGoal) ||
+      (!held && towardBall && pos.distanceTo(ball.position) < 12) ||
+      (held &&
+        players[ballPlayer] !== actor &&
+        towardGoal &&
+        pos.distanceTo(ball.position) < 10);
+    if (squadOnly) {
+      if (involved)
+        squadEvidence?.movement(
+          actor.displayName,
+          dt,
+          burst,
+          recovery,
+          !held,
+          careerClock(),
+        );
+      return;
+    }
+    if (involved) {
+      const halfMinutes =
+        rules.halfMinutes ?? halfMinutesForSpeed[settings.speed];
       // Captain movement is collected once from final displacement for every actor.
       if (!careerHuman(actor)) return;
-      careerEvidence.activeMinutes+=dt*25/(60*halfMinutes);
-      if(burst>0) {
-        const seconds = burst*3.5/halfMinutes;
-        careerEvidence.sprintSeconds+=seconds;
-        if (recovery) careerEvidence.recoverySprintSeconds=(careerEvidence.recoverySprintSeconds??0)+seconds;
+      careerEvidence.activeMinutes += (dt * 25) / (60 * halfMinutes);
+      if (burst > 0) {
+        const seconds = (burst * 3.5) / halfMinutes;
+        careerEvidence.sprintSeconds += seconds;
+        if (recovery)
+          careerEvidence.recoverySprintSeconds =
+            (careerEvidence.recoverySprintSeconds ?? 0) + seconds;
         if (!held) careerCombinations.sprint(careerClock(), seconds);
       }
     }
@@ -8088,8 +9106,17 @@ async function start() {
       (s.device < 0 && couchKeys.has("ShiftLeft")) ||
       seatPad(s)?.buttons[7]?.pressed;
     actor.sprintTime = sprint ? spendSprint(actor, dt) : 0;
-    const step = 4 * dt + sprintBonus(ability(actor.displayName,"Pace",s.side===1?matchOpponent.name:home.name)) * actor.sprintTime;
-    recordCareerMovement(actor,x,z,dt,actor.sprintTime);
+    const step =
+      4 * dt +
+      sprintBonus(
+        ability(
+          actor.displayName,
+          "Pace",
+          s.side === 1 ? matchOpponent.name : home.name,
+        ),
+      ) *
+        actor.sprintTime;
+    recordCareerMovement(actor, x, z, dt, actor.sprintTime);
     if (slippery)
       moveOnSnow(actor, { x: (dx * step) / dt, z: (dz * step) / dt }, dt);
     else {
@@ -8101,22 +9128,23 @@ async function start() {
   function couchInput(s: Seat, index: number, down: boolean) {
     const source = "seat" + s.number + "-" + index;
     if (freeKick?.penaltyKick) {
-      if (down && index === 1 && s.side === (freeKick.blue ? 1 : -1) && s.actor === freeKick.taker) takeMatchPenalty();
+      if (
+        down &&
+        index === 1 &&
+        s.side === (freeKick.blue ? 1 : -1) &&
+        s.actor === freeKick.taker
+      )
+        takeMatchPenalty();
       return;
     }
-    if (down && [0, 2, 3].includes(index))
-      airSeatShots.delete(s.number);
-    if (
-      index === 1 &&
-      !paused &&
-      !celebrating &&
-      phase === "play"
-    ) {
+    if (down && [0, 2, 3].includes(index)) airSeatShots.delete(s.number);
+    if (index === 1 && !paused && !celebrating && phase === "play") {
       const buffered = airSeatShots.get(s.number);
       if (!down && buffered) {
         if (s.controlMode === "arcade") return;
         buffered.power = heldPower(buffered.start);
-        buffered.expires = performance.now() + (airBalls ? airBallsProfile.inputBufferMs : 2500);
+        buffered.expires =
+          performance.now() + (airBalls ? airBallsProfile.inputBufferMs : 2500);
         return;
       }
       if (
@@ -8133,9 +9161,11 @@ async function start() {
           g.reset(Math.atan2(dz, dx));
           g.sample(x, z, performance.now());
           airSeatShots.set(s.number, {
-            side: s.side, controlMode: s.controlMode,
+            side: s.side,
+            controlMode: s.controlMode,
             start: performance.now(),
-            expires: s.controlMode === "arcade" ? performance.now() + 2500 : Infinity,
+            expires:
+              s.controlMode === "arcade" ? performance.now() + 2500 : Infinity,
             curled: curlPressed(s),
             power: 0.65,
             gesture: g,
@@ -8155,7 +9185,10 @@ async function start() {
           s.actor === blueCarrier &&
           !blastShooter
         ) {
-          strikeControlModes.set(opponents[blueCarrier], intent.seat.controlMode);
+          strikeControlModes.set(
+            opponents[blueCarrier],
+            intent.seat.controlMode,
+          );
           airShotPower.set(opponents[blueCarrier], heldPower(intent.start));
           const strike = intent.gesture.finish(meters[1].value === 100);
           pendingCurve = strike
@@ -8200,15 +9233,29 @@ async function start() {
       teamActors(s)[s.actor].reactionTime > 0
     )
       return;
-    if (playerLocked && s.side === -1 && s.actor !== active &&
-        held && ballPlayer === active && !players[s.actor].penalty &&
-        index < 4 && performance.now() >= careerRequestCooldown) {
+    if (
+      playerLocked &&
+      s.side === -1 &&
+      s.actor !== active &&
+      held &&
+      ballPlayer === active &&
+      !players[s.actor].penalty &&
+      index < 4 &&
+      performance.now() >= careerRequestCooldown
+    ) {
       const target = players[s.actor].sprite.position;
       const carrier = players[active].sprite.position;
       const distance = target.distanceTo(carrier);
       const space = passingSpace(target.x, target.z, carrier);
-      if (distance >= 3 && distance <= 20 && space.open > 1.2 && space.lane > .5) {
-        careerRequestKind = (["pass", "shot", "through", "cross"] as const)[index];
+      if (
+        distance >= 3 &&
+        distance <= 20 &&
+        space.open > 1.2 &&
+        space.lane > 0.5
+      ) {
+        careerRequestKind = (["pass", "shot", "through", "cross"] as const)[
+          index
+        ];
         passCallIndex = s.actor;
         passCallAt = performance.now();
         careerRequestCooldown = passCallAt + 1800;
@@ -8263,13 +9310,18 @@ async function start() {
           [x, z] = seatAim(s);
         input.reset(Math.atan2(dz, dx));
         input.sample(x, z, performance.now());
-        awayCharge = { seat: s, actor: s.actor, gesture: input, start: performance.now() };
+        awayCharge = {
+          seat: s,
+          actor: s.actor,
+          gesture: input,
+          start: performance.now(),
+        };
       } else decideBlueAttack(0, s, faceActions[index]);
     } else if (index === 1 && (s.side === 1 ? held : canTackle())) {
       actor.age = 0;
       actor.tackling = true;
       humanTackleAttempts.add(actor);
-      if(careerHuman(actor))careerTackleOwners.set(actor,actor.displayName);
+      if (careerHuman(actor)) careerTackleOwners.set(actor, actor.displayName);
       actor.shooting = false;
     }
   }
@@ -8284,7 +9336,10 @@ async function start() {
       Number(keys.has("ArrowLeft") || keys.has("KeyA")) +
       axisX +
       (pad?.axes[0] ?? 0) +
-      (curveLab ? Number(!!pad?.buttons[15]?.pressed) - Number(!!pad?.buttons[14]?.pressed) : 0);
+      (curveLab
+        ? Number(!!pad?.buttons[15]?.pressed) -
+          Number(!!pad?.buttons[14]?.pressed)
+        : 0);
     const z =
       Number(keys.has("ArrowDown") || keys.has("KeyS")) -
       Number(keys.has("ArrowUp") || keys.has("KeyW")) +
@@ -8292,28 +9347,88 @@ async function start() {
       (pad?.axes[1] ?? 0) +
       Number(!!pad?.buttons[13]?.pressed) -
       Number(!!pad?.buttons[12]?.pressed);
-    return playerFollowCameraActive() ? cameraRelativeInput(x, z, thursdayYaw) : view.end ? [-z * attackSign, x * attackSign] : [x, z];
+    return playerFollowCameraActive()
+      ? cameraRelativeInput(x, z, thursdayYaw)
+      : view.end
+        ? [-z * attackSign, x * attackSign]
+        : [x, z];
   }
   function arcadeDeliveryEnabled(actor: typeof sean) {
-    const homeIndex=players.indexOf(actor);
-    const human=homeIndex>=0 ? owner(-1,homeIndex) || (!seats && !aiHome) : owner(1,opponents.indexOf(actor));
-    return !!human && actorControlMode(actor)==="arcade";
+    const homeIndex = players.indexOf(actor);
+    const human =
+      homeIndex >= 0
+        ? owner(-1, homeIndex) || (!seats && !aiHome)
+        : owner(1, opponents.indexOf(actor));
+    return !!human && actorControlMode(actor) === "arcade";
   }
-  function arcadeRecipient(sender: typeof sean, away: boolean, kind: DeliveryKind, seat?: Seat) {
-    const team=away?opponents:players;
-    const [x,z]=seat?seatAim(seat):away?[0,0]:readAim(menuPad());
-    return selectDeliveryRecipient(sender.sprite.position, team.flatMap((mate,index)=>mate===sender||mate.penalty?[]:[{index,x:mate.sprite.position.x,z:mate.sprite.position.z}]), {x,z},kind,away?-attackSign:attackSign,away?-1:lastSender,away?-1:passCallIndex);
+  function arcadeRecipient(
+    sender: typeof sean,
+    away: boolean,
+    kind: DeliveryKind,
+    seat?: Seat,
+  ) {
+    const team = away ? opponents : players;
+    const [x, z] = seat ? seatAim(seat) : away ? [0, 0] : readAim(menuPad());
+    return selectDeliveryRecipient(
+      sender.sprite.position,
+      team.flatMap((mate, index) =>
+        mate === sender || mate.penalty
+          ? []
+          : [{ index, x: mate.sprite.position.x, z: mate.sprite.position.z }],
+      ),
+      { x, z },
+      kind,
+      away ? -attackSign : attackSign,
+      away ? -1 : lastSender,
+      away ? -1 : passCallIndex,
+    );
   }
-  const deliveryMotion=new WeakMap<typeof sean,{position:T.Vector3;velocity:T.Vector3}>();
-  function automaticDelivery(sender: typeof sean, receiver: typeof sean, kind: DeliveryKind, away: boolean, targetLocation?: {x:number;z:number}) {
-    const club=away?matchOpponent.name:home.name;
-    const passing=ability(sender.displayName,"Passing",club);
-    const nearest=Math.min(5,...(away?players:opponents).filter(p=>!p.penalty).map(p=>p.sprite.position.distanceTo(sender.sprite.position)));
-    return planArcadeDelivery({kind,from:ball.position,target:targetLocation??receiver.sprite.position,velocity:targetLocation?{x:0,z:0}:deliveryMotion.get(receiver)?.velocity??{x:0,z:0},direction:away?-attackSign:attackSign,
-      passing,stamina:Math.min(sender.sprintCharge,sender.staminaCapacity),pressure:Math.max(0,1-nearest/4),ballSpeed:physics.ballSpeed,
-      resistance:house||slippery?physics.rollingResistance:matchSurface?.friction()??1,hangTime:airBalls?airBallsProfile.hangTime:1,halfLength:fieldX,halfWidth:fieldZ});
+  const deliveryMotion = new WeakMap<
+    typeof sean,
+    { position: T.Vector3; velocity: T.Vector3 }
+  >();
+  function automaticDelivery(
+    sender: typeof sean,
+    receiver: typeof sean,
+    kind: DeliveryKind,
+    away: boolean,
+    targetLocation?: { x: number; z: number },
+  ) {
+    const club = away ? matchOpponent.name : home.name;
+    const passing = ability(sender.displayName, "Passing", club);
+    const nearest = Math.min(
+      5,
+      ...(away ? players : opponents)
+        .filter((p) => !p.penalty)
+        .map((p) => p.sprite.position.distanceTo(sender.sprite.position)),
+    );
+    return planArcadeDelivery({
+      kind,
+      from: ball.position,
+      target: targetLocation ?? receiver.sprite.position,
+      velocity: targetLocation
+        ? { x: 0, z: 0 }
+        : (deliveryMotion.get(receiver)?.velocity ?? { x: 0, z: 0 }),
+      direction: away ? -attackSign : attackSign,
+      passing,
+      stamina: Math.min(sender.sprintCharge, sender.staminaCapacity),
+      pressure: Math.max(0, 1 - nearest / 4),
+      ballSpeed: physics.ballSpeed,
+      resistance:
+        house || slippery
+          ? physics.rollingResistance
+          : (matchSurface?.friction() ?? 1),
+      hangTime: airBalls ? airBallsProfile.hangTime : 1,
+      halfLength: fieldX,
+      halfWidth: fieldZ,
+    });
   }
-  function pass(multiplier: number, kind: PassKind, firstTime = false, lockedTarget?: number) {
+  function pass(
+    multiplier: number,
+    kind: PassKind,
+    firstTime = false,
+    lockedTarget?: number,
+  ) {
     if (paused || !held || players[active].age >= 0) return;
     if (phase === "kickoff") {
       centerPass = true;
@@ -8422,7 +9537,8 @@ async function start() {
       !players[passCallIndex].penalty
     )
       target = passCallIndex;
-    if (arcadeDeliveryEnabled(sender)) target = lockedTarget ?? arcadeRecipient(sender, false, kind);
+    if (arcadeDeliveryEnabled(sender))
+      target = lockedTarget ?? arcadeRecipient(sender, false, kind);
     if (target < 0 && freePractice) {
       const [x, z] = dirs[sender.face];
       releaseLooseStrike(aimed ? aimX : x, aimed ? aimZ : z, multiplier - 1);
@@ -8435,9 +9551,19 @@ async function start() {
     if (target < 0) return;
     const to = players[target].sprite.position;
     careerChance = null;
-    careerPass = {requested:playerCareerLive() && careerRequestKind===kind && players[target].displayName===ticket?.career.player,sender:sender.displayName,receiver:players[target].displayName,human:careerHuman(sender),distance:from.distanceTo(to)};
+    careerPass = {
+      requested:
+        playerCareerLive() &&
+        careerRequestKind === kind &&
+        players[target].displayName === ticket?.career.player,
+      sender: sender.displayName,
+      receiver: players[target].displayName,
+      human: careerHuman(sender),
+      distance: from.distanceTo(to),
+    };
     squadEvidence?.passAttempt(sender.displayName);
-    if(sender.displayName===ticket?.career.player)careerEvidence.passesAttempted++;
+    if (sender.displayName === ticket?.career.player)
+      careerEvidence.passesAttempted++;
     if (careerPass.human) careerEvidence.humanPassAttempts++;
     const perfectDuration = Math.max(0.16, ball.position.distanceTo(to) / 16);
     const windupDuration = sender.maps[2] ? 0.12 : 0;
@@ -8448,8 +9574,17 @@ async function start() {
         (perfectDuration + windupDuration) * 1000 -
         passCallAt <=
         perfectPassWindow(ability(sender.displayName, "Passing"));
-    if(careerPass){careerPass.perfect=perfectPass;careerPass.kind=kind;}
-    if(sender.displayName===ticket?.career.player)auditCareer('pass-attempt',{human:careerPass?.human??false,receiver:players[target].displayName,kind,perfect:perfectPass});
+    if (careerPass) {
+      careerPass.perfect = perfectPass;
+      careerPass.kind = kind;
+    }
+    if (sender.displayName === ticket?.career.player)
+      auditCareer("pass-attempt", {
+        human: careerPass?.human ?? false,
+        receiver: players[target].displayName,
+        kind,
+        perfect: perfectPass,
+      });
     clearPassCall();
     careerRequestKind = null;
     passWasFirstTime = firstTime;
@@ -8590,28 +9725,52 @@ async function start() {
     location.reload();
   }
   function careerSpectatorAvailable() {
-    return careerSpectatorAllowed(careerWatchingFromBench, ticket?.mode, ticket?.career.careerType,
+    return careerSpectatorAllowed(
+      careerWatchingFromBench,
+      ticket?.mode,
+      ticket?.career.careerType,
       !!ticket && matchBench.includes(ticket.career.player),
-      !!ticket && managedSlots.some(actor => actor.displayName === ticket.career.player));
+      !!ticket &&
+        managedSlots.some(
+          (actor) => actor.displayName === ticket.career.player,
+        ),
+    );
   }
   function careerBurnerCanEnter() {
-    if (!ticket || !careerSidelineSupported(ticket.mode, ticket.career.careerType)) return false;
+    if (
+      !ticket ||
+      !careerSidelineSupported(ticket.mode, ticket.career.careerType)
+    )
+      return false;
     const name = ticket.career.player;
-    return matchBench.includes(name) && squad.has(name) && !squad.get(name)!.penalty &&
-      !managedSlots.some(actor => actor.displayName === name) &&
-      managedSlots.some((actor, index) => index !== 6 && !actor.penalty);
+    return (
+      matchBench.includes(name) &&
+      squad.has(name) &&
+      !squad.get(name)!.penalty &&
+      !managedSlots.some((actor) => actor.displayName === name) &&
+      managedSlots.some((actor, index) => index !== 6 && !actor.penalty)
+    );
   }
   function canUseSpectatorCamera() {
-    return spectatorCameraAvailable(seats?.length ?? (simulation || broadcast ? 0 : 1), careerSpectatorAvailable());
+    return spectatorCameraAvailable(
+      seats?.length ?? (simulation || broadcast ? 0 : 1),
+      careerSpectatorAvailable(),
+    );
   }
   function watchCareerFromSideline() {
     if (careerWatchingFromBench) return;
     careerReturnCamera = selectedCamera;
     careerReturnSeats = seats;
     careerReturnAiHome = aiHome;
-    cancelCharge(); cancelRush(); airSeatShots.clear();
-    for (const seat of seats ?? []) for (const index of [0,1,2,3]) deliveryButtons.up("seat" + seat.number + "-" + index);
-    keys.clear(); couchKeys.clear(); axisX = axisZ = 0;
+    cancelCharge();
+    cancelRush();
+    airSeatShots.clear();
+    for (const seat of seats ?? [])
+      for (const index of [0, 1, 2, 3])
+        deliveryButtons.up("seat" + seat.number + "-" + index);
+    keys.clear();
+    couchKeys.clear();
+    axisX = axisZ = 0;
     seats = [];
     aiHome = true;
     careerWatchingFromBench = true;
@@ -8644,7 +9803,8 @@ async function start() {
         [homeScore, awayScore],
         half,
         matchSeconds,
-        !proCameraMatch && !survival &&
+        !proCameraMatch &&
+          !survival &&
           !standalonePractice &&
           !simulation &&
           (!ticket || ticket.career.careerType === "team") &&
@@ -8669,12 +9829,25 @@ async function start() {
                     : undefined,
         beatTheClock ? beatClockText(beatRemaining) : undefined,
         house ? houseSummary(house.config) : undefined,
-        (!playerLocked || ticket?.mode === "burner") && !careerWatchingFromBench && !standalonePractice && !beatTheClock,
-        rules.mode === "penaltyShootout" || proCameraMatch ? undefined : cameraControl,
-        !!ticket && careerSidelineSupported(ticket.mode, ticket.career.careerType) && !careerWatchingFromBench &&
-          ((managedSlots.some(actor => actor.displayName === ticket.career.player && !actor.penalty) &&
-            matchBench.some(name => bios[name]?.[1] !== "Goalkeeper" && !squad.get(name)?.penalty)) ||
-           careerBurnerCanEnter()),
+        (!playerLocked || ticket?.mode === "burner") &&
+          !careerWatchingFromBench &&
+          !standalonePractice &&
+          !beatTheClock,
+        rules.mode === "penaltyShootout" || proCameraMatch
+          ? undefined
+          : cameraControl,
+        !!ticket &&
+          careerSidelineSupported(ticket.mode, ticket.career.careerType) &&
+          !careerWatchingFromBench &&
+          ((managedSlots.some(
+            (actor) =>
+              actor.displayName === ticket.career.player && !actor.penalty,
+          ) &&
+            matchBench.some(
+              (name) =>
+                bios[name]?.[1] !== "Goalkeeper" && !squad.get(name)?.penalty,
+            )) ||
+            careerBurnerCanEnter()),
         careerBurnerCanEnter(),
         music,
         careerWatchingFromBench,
@@ -8688,21 +9861,35 @@ async function start() {
         exitSimulation();
         return;
       }
-      if (choice === "sub-on" && ticket && careerSidelineSupported(ticket.mode, ticket.career.careerType)) {
+      if (
+        choice === "sub-on" &&
+        ticket &&
+        careerSidelineSupported(ticket.mode, ticket.career.careerType)
+      ) {
         const incoming = ticket.career.player;
-        const options = managedSlots.map((actor, index) => ({ actor, index }))
+        const options = managedSlots
+          .map((actor, index) => ({ actor, index }))
           .filter(({ actor, index }) => index !== 6 && !actor.penalty);
-        options.sort((a, b) =>
-          Number(bios[b.actor.displayName]?.[1] === bios[incoming]?.[1]) -
-          Number(bios[a.actor.displayName]?.[1] === bios[incoming]?.[1]) ||
-          a.actor.staminaCapacity - b.actor.staminaCapacity);
+        options.sort(
+          (a, b) =>
+            Number(bios[b.actor.displayName]?.[1] === bios[incoming]?.[1]) -
+              Number(bios[a.actor.displayName]?.[1] === bios[incoming]?.[1]) ||
+            a.actor.staminaCapacity - b.actor.staminaCapacity,
+        );
         const replacement = options[0];
         if (replacement && careerBurnerCanEnter()) {
-          const starters = managedSlots.map(actor => actor.displayName);
+          const starters = managedSlots.map((actor) => actor.displayName);
           const outgoing = starters[replacement.index];
           starters[replacement.index] = incoming;
-          if (careerWatchingFromBench) { seats = careerReturnSeats; aiHome = careerReturnAiHome; careerReturnSeats = null; }
-          applyTeam(starters, [...matchBench.filter(name => name !== incoming), outgoing]);
+          if (careerWatchingFromBench) {
+            seats = careerReturnSeats;
+            aiHome = careerReturnAiHome;
+            careerReturnSeats = null;
+          }
+          applyTeam(starters, [
+            ...matchBench.filter((name) => name !== incoming),
+            outgoing,
+          ]);
           if (careerWatchingFromBench) {
             careerWatchingFromBench = false;
             setMatchCamera(careerReturnCamera);
@@ -8713,31 +9900,61 @@ async function start() {
         pause(false);
         return;
       }
-      if ((choice === "watch" || (choice === "simulate" && matchBench.some(name => bios[name]?.[1] !== "Goalkeeper" && !squad.get(name)?.penalty))) && ticket && careerSidelineSupported(ticket.mode, ticket.career.careerType) &&
-          managedSlots.some(actor => actor.displayName === ticket.career.player && !actor.penalty)) {
+      if (
+        (choice === "watch" ||
+          (choice === "simulate" &&
+            matchBench.some(
+              (name) =>
+                bios[name]?.[1] !== "Goalkeeper" && !squad.get(name)?.penalty,
+            ))) &&
+        ticket &&
+        careerSidelineSupported(ticket.mode, ticket.career.careerType) &&
+        managedSlots.some(
+          (actor) =>
+            actor.displayName === ticket.career.player && !actor.penalty,
+        )
+      ) {
         const outgoing = ticket.career.player;
-        const index = managedSlots.findIndex((actor) => actor.displayName === outgoing);
-        const eligible = matchBench.filter((name) => bios[name]?.[1] !== "Goalkeeper" && !squad.get(name)?.penalty);
+        const index = managedSlots.findIndex(
+          (actor) => actor.displayName === outgoing,
+        );
+        const eligible = matchBench.filter(
+          (name) =>
+            bios[name]?.[1] !== "Goalkeeper" && !squad.get(name)?.penalty,
+        );
         const role = bios[outgoing]?.[1];
-        eligible.sort((a, b) =>
-          Number(bios[b]?.[1] === role) - Number(bios[a]?.[1] === role) ||
-          (squad.get(b)?.staminaCapacity ?? 0) - (squad.get(a)?.staminaCapacity ?? 0),
+        eligible.sort(
+          (a, b) =>
+            Number(bios[b]?.[1] === role) - Number(bios[a]?.[1] === role) ||
+            (squad.get(b)?.staminaCapacity ?? 0) -
+              (squad.get(a)?.staminaCapacity ?? 0),
         );
         const incoming = eligible[0];
         if (index < 0 || !incoming) {
-          el("message").textContent = "No substitute is available for your Burner.";
+          el("message").textContent =
+            "No substitute is available for your Burner.";
           pause(false);
           return;
         }
         const starters = managedSlots.map((actor) => actor.displayName);
-        const moverIndex = bios[incoming]?.[1] === role ? -1 : starters.findIndex((name, i) =>
-          i !== index && i !== 6 && bios[name]?.[1] === role && !managedSlots[i].penalty,
-        );
+        const moverIndex =
+          bios[incoming]?.[1] === role
+            ? -1
+            : starters.findIndex(
+                (name, i) =>
+                  i !== index &&
+                  i !== 6 &&
+                  bios[name]?.[1] === role &&
+                  !managedSlots[i].penalty,
+              );
         if (moverIndex >= 0) {
           starters[index] = starters[moverIndex];
           starters[moverIndex] = incoming;
         } else starters[index] = incoming;
-        applyTeam(starters, [...matchBench.filter((name) => name !== incoming), outgoing]);
+        applyTeam(starters, [
+          ...matchBench.filter((name) => name !== incoming),
+          outgoing,
+        ]);
         el("message").textContent = `${outgoing} is off; ${incoming} is on.`;
         if (choice === "watch") {
           watchCareerFromSideline();
@@ -8746,8 +9963,15 @@ async function start() {
           return;
         }
       }
-      if (choice === "watch" && ticket && matchBench.includes(ticket.career.player)) {
-        watchCareerFromSideline(); audio.menu("close"); pause(false); return;
+      if (
+        choice === "watch" &&
+        ticket &&
+        matchBench.includes(ticket.career.player)
+      ) {
+        watchCareerFromSideline();
+        audio.menu("close");
+        pause(false);
+        return;
       }
       if (choice === "simulate" && ticket) {
         commitCareerSubstitutions();
@@ -8765,7 +9989,9 @@ async function start() {
           played: [...appearances],
           simulated: false,
           evidence: structuredClone(careerEvidence),
-          squadEvidence: squadEvidence ? structuredClone(squadEvidence.evidence) : undefined,
+          squadEvidence: squadEvidence
+            ? structuredClone(squadEvidence.evidence)
+            : undefined,
         };
         simulateRemainder(
           c,
@@ -8802,8 +10028,12 @@ async function start() {
           pause(false);
           return;
         }
-        const lockCareerSides = careerSidesLocked(ticket?.mode, ticket?.career.player,
-          managedSlots.map(actor => actor.displayName), careerEvents);
+        const lockCareerSides = careerSidesLocked(
+          ticket?.mode,
+          ticket?.career.player,
+          managedSlots.map((actor) => actor.displayName),
+          careerEvents,
+        );
         const selected = await selectSides(
           fixture!,
           seats?.find((s) => s.device === -1)?.side ?? 0,
@@ -8895,19 +10125,28 @@ async function start() {
         pause(false);
         return;
       }
-      if (ticket?.mode === "burner" &&
-          current.starters.includes(ticket.career.player) &&
-          !result.starters.includes(ticket.career.player) &&
-          !window.confirm(`Substitute ${ticket.career.player}? You will watch the rest of the match unless they can return.`)) {
+      if (
+        ticket?.mode === "burner" &&
+        current.starters.includes(ticket.career.player) &&
+        !result.starters.includes(ticket.career.player) &&
+        !window.confirm(
+          `Substitute ${ticket.career.player}? You will watch the rest of the match unless they can return.`,
+        )
+      ) {
         pause(false);
         return;
       }
-      if (ticket?.mode === "burner" && result.starters[6] === ticket.career.player) {
-        el("message").textContent = `${ticket.career.player} cannot play goalkeeper in Player Career.`;
+      if (
+        ticket?.mode === "burner" &&
+        result.starters[6] === ticket.career.player
+      ) {
+        el("message").textContent =
+          `${ticket.career.player} cannot play goalkeeper in Player Career.`;
         pause(false);
         return;
       }
-      if (result.shape !== current.shape) achievementMatch.formationChanged(managingAway ? 1 : 0);
+      if (result.shape !== current.shape)
+        achievementMatch.formationChanged(managingAway ? 1 : 0);
       applyTeam(result.starters, result.bench);
       nameText.textContent = players[active].displayName;
       audio.menu("close");
@@ -8929,12 +10168,21 @@ async function start() {
     }
   }
   function pause(on: boolean) {
-    if(on)careerSpectatorSeconds=0;
+    if (on) careerSpectatorSeconds = 0;
     if (phase === "fulltime") return;
     if (!on) commitCareerSubstitutions();
     if (proCameraMatch || spectatorActive) {
-      const seat = (proCameraMatch && spectatorActive ? spectatorSeats : careerWatchingFromBench ? careerReturnSeats : seats)?.[0];
-      const pad = seat && seat.device >= 0 ? navigator.getGamepads()[seat.device] : menuPad();
+      const seat = (
+        proCameraMatch && spectatorActive
+          ? spectatorSeats
+          : careerWatchingFromBench
+            ? careerReturnSeats
+            : seats
+      )?.[0];
+      const pad =
+        seat && seat.device >= 0
+          ? navigator.getGamepads()[seat.device]
+          : menuPad();
       spectatorStickHeld = !!pad?.buttons[11]?.pressed;
     }
     cancelRush();
@@ -8954,7 +10202,13 @@ async function start() {
   }
   function screenRotation() {
     if (spectatorActive) return -Math.round(spectatorYaw / (Math.PI / 4));
-    return playerFollowCameraActive() ? -Math.round(thursdayYaw / (Math.PI / 4)) : broadcast ? broadcastRotation : view.end ? 2 * attackSign : 0;
+    return playerFollowCameraActive()
+      ? -Math.round(thursdayYaw / (Math.PI / 4))
+      : broadcast
+        ? broadcastRotation
+        : view.end
+          ? 2 * attackSign
+          : 0;
   }
   function viewportAspect() {
     const bounds = renderer.domElement.parentElement!;
@@ -8990,11 +10244,24 @@ async function start() {
     camera.updateProjectionMatrix();
   }
   function toggleSpectator() {
-    if (!proCameraMatch || paused || squadOpen || intro || fullTimeScreen || replay.cut >= 0) return;
-    cancelCharge(); cancelRush(); airSeatShots.clear();
+    if (
+      !proCameraMatch ||
+      paused ||
+      squadOpen ||
+      intro ||
+      fullTimeScreen ||
+      replay.cut >= 0
+    )
+      return;
+    cancelCharge();
+    cancelRush();
+    airSeatShots.clear();
     for (const seat of (spectatorActive ? spectatorSeats : seats) ?? [])
-      for (const index of [0, 1, 2, 3]) deliveryButtons.up("seat" + seat.number + "-" + index);
-    keys.clear(); couchKeys.clear(); axisX = axisZ = 0;
+      for (const index of [0, 1, 2, 3])
+        deliveryButtons.up("seat" + seat.number + "-" + index);
+    keys.clear();
+    couchKeys.clear();
+    axisX = axisZ = 0;
     if (!spectatorActive) {
       spectatorSeats = seats;
       seats = []; // With no human owner, the existing match AI takes over Chris.
@@ -9006,46 +10273,114 @@ async function start() {
       spectatorSeats = null;
       spectatorActive = false;
       for (const seat of seats ?? []) {
-        const pad = seat.device < 0 ? menuPad() : navigator.getGamepads()[seat.device];
-        buttons.set(seat, Array.from(pad?.buttons ?? [], b => b.pressed));
+        const pad =
+          seat.device < 0 ? menuPad() : navigator.getGamepads()[seat.device];
+        buttons.set(
+          seat,
+          Array.from(pad?.buttons ?? [], (b) => b.pressed),
+        );
       }
     }
-    if (spectatorStatus) spectatorStatus.textContent = spectatorActive
-      ? "SPECTATOR · LS walk · RS look · Click RS to return to Chris"
-      : "Locked to Chris · Click RS for Spectator";
+    if (spectatorStatus)
+      spectatorStatus.textContent = spectatorActive
+        ? "SPECTATOR · LS walk · RS look · Click RS to return to Chris"
+        : "Locked to Chris · Click RS for Spectator";
   }
   function updateSpectator(pad: Gamepad | null | undefined, elapsed: number) {
     const down = !!pad?.buttons[11]?.pressed;
-    if (spectatorStickHeld !== undefined && down && !spectatorStickHeld) toggleSpectator();
+    if (spectatorStickHeld !== undefined && down && !spectatorStickHeld)
+      toggleSpectator();
     spectatorStickHeld = down;
-    const eligibleSpectator=!!playerCareerLive() && spectatorActive && !paused && !squadOpen && !document.hidden && !intro && !fullTimeScreen && phase!=="fulltime" && !managedSlots.some(a=>a.displayName===ticket?.career.player) && careerEvents.some(e=>e.kind==='substitution'&&e.club===0&&e.player===ticket?.career.player);
-    careerSpectatorSeconds=spectatorChallengeTime(careerSpectatorSeconds,elapsed,eligibleSpectator);
-    if(careerSpectatorSeconds>=15)careerChallenge().spectatedAfterSub=true;
-    if (!spectatorActive || paused || squadOpen || document.hidden || intro || fullTimeScreen) return;
-    const dt = Math.min(.05, elapsed);
+    const eligibleSpectator =
+      !!playerCareerLive() &&
+      spectatorActive &&
+      !paused &&
+      !squadOpen &&
+      !document.hidden &&
+      !intro &&
+      !fullTimeScreen &&
+      phase !== "fulltime" &&
+      !managedSlots.some((a) => a.displayName === ticket?.career.player) &&
+      careerEvents.some(
+        (e) =>
+          e.kind === "substitution" &&
+          e.club === 0 &&
+          e.player === ticket?.career.player,
+      );
+    careerSpectatorSeconds = spectatorChallengeTime(
+      careerSpectatorSeconds,
+      elapsed,
+      eligibleSpectator,
+    );
+    if (careerSpectatorSeconds >= 15)
+      careerChallenge().spectatedAfterSub = true;
+    if (
+      !spectatorActive ||
+      paused ||
+      squadOpen ||
+      document.hidden ||
+      intro ||
+      fullTimeScreen
+    )
+      return;
+    const dt = Math.min(0.05, elapsed);
     spectatorYaw -= spectatorAxis(pad?.axes[2] ?? 0) * dt * 1.8;
     spectatorYaw = Math.atan2(Math.sin(spectatorYaw), Math.cos(spectatorYaw));
-    spectatorPitch = T.MathUtils.clamp(spectatorPitch - spectatorAxis(pad?.axes[3] ?? 0) * dt * 1.4, -1.2, 1.2);
-    const x = spectatorAxis(pad?.axes[0] ?? 0) + Number(couchKeys.has("KeyD")) - Number(couchKeys.has("KeyA"));
-    const z = spectatorAxis(pad?.axes[1] ?? 0) + Number(couchKeys.has("KeyS")) - Number(couchKeys.has("KeyW"));
+    spectatorPitch = T.MathUtils.clamp(
+      spectatorPitch - spectatorAxis(pad?.axes[3] ?? 0) * dt * 1.4,
+      -1.2,
+      1.2,
+    );
+    const x =
+      spectatorAxis(pad?.axes[0] ?? 0) +
+      Number(couchKeys.has("KeyD")) -
+      Number(couchKeys.has("KeyA"));
+    const z =
+      spectatorAxis(pad?.axes[1] ?? 0) +
+      Number(couchKeys.has("KeyS")) -
+      Number(couchKeys.has("KeyW"));
     const magnitude = Math.max(1, Math.hypot(x, z));
-    const [dx, dz] = cameraRelativeInput(x / magnitude, z / magnitude, spectatorYaw);
-    const next = walkOutsidePitch(spectatorPosition.x, spectatorPosition.z, dx * dt * 3, dz * dt * 3, fieldX, fieldZ);
-    spectatorPosition.x = next.x; spectatorPosition.z = next.z;
+    const [dx, dz] = cameraRelativeInput(
+      x / magnitude,
+      z / magnitude,
+      spectatorYaw,
+    );
+    const next = walkOutsidePitch(
+      spectatorPosition.x,
+      spectatorPosition.z,
+      dx * dt * 3,
+      dz * dt * 3,
+      fieldX,
+      fieldZ,
+    );
+    spectatorPosition.x = next.x;
+    spectatorPosition.z = next.z;
   }
   function playerFollowCameraActive() {
-    return ((curveLab || proCameraMatch) && thursdayPreview) ||
-      (selectedCamera === "pro" && ticket?.mode === "burner" && !careerWatchingFromBench);
+    return (
+      ((curveLab || proCameraMatch) && thursdayPreview) ||
+      (selectedCamera === "pro" &&
+        ticket?.mode === "burner" &&
+        !careerWatchingFromBench)
+    );
   }
   function frameThursdayPreview() {
     const actor = playerLocked
-      ? players.find(actor => actor.displayName === lockedPlayerName)
+      ? players.find((actor) => actor.displayName === lockedPlayerName)
       : players[0];
     if (!actor) return;
     const player = actor.sprite.position;
-    thursdayYaw = thursdayNightYaw(thursdayTuning.yawOffset +
-      (ticket?.mode === "burner" && attackSign === -1 ? 180 : 0));
-    const pose = thursdayNightPose(player.x, player.z, thursdayYaw, viewportAspect(), thursdayTuning);
+    thursdayYaw = thursdayNightYaw(
+      thursdayTuning.yawOffset +
+        (ticket?.mode === "burner" && attackSign === -1 ? 180 : 0),
+    );
+    const pose = thursdayNightPose(
+      player.x,
+      player.z,
+      thursdayYaw,
+      viewportAspect(),
+      thursdayTuning,
+    );
     camera.position.set(...pose.eye);
     camera.fov = pose.fov;
     camera.aspect = viewportAspect();
@@ -9054,8 +10389,12 @@ async function start() {
     refreshProCameraReadout?.();
   }
   function setMatchCamera(id: CameraId) {
-    careerSpectatorSeconds=0;
-    selectedCamera = validCamera(id, (seats?.length ?? 1) > 1, canUseSpectatorCamera());
+    careerSpectatorSeconds = 0;
+    selectedCamera = validCamera(
+      id,
+      (seats?.length ?? 1) > 1,
+      canUseSpectatorCamera(),
+    );
     if (!proCameraMatch) {
       const entering = selectedCamera === "spectator" && !spectatorActive;
       spectatorActive = selectedCamera === "spectator";
@@ -9074,13 +10413,34 @@ async function start() {
     // Match menus stop the simulation loop; redraw the frozen scene immediately.
     if (spectatorActive) frameSpectator();
     else if (playerFollowCameraActive()) frameThursdayPreview();
-    else frameAction(camera, view, camTarget, viewportAspect(), view.end ? attackSign : 1, view.end ? 0.8 : 0);
-    if (!held || !players[ballPlayer] || !careerHuman(players[ballPlayer]) ||
-      phase !== "play" || outBall || keeperRestart || celebrating || replay.cut >= 0)
+    else
+      frameAction(
+        camera,
+        view,
+        camTarget,
+        viewportAspect(),
+        view.end ? attackSign : 1,
+        view.end ? 0.8 : 0,
+      );
+    if (
+      !held ||
+      !players[ballPlayer] ||
+      !careerHuman(players[ballPlayer]) ||
+      phase !== "play" ||
+      outBall ||
+      keeperRestart ||
+      celebrating ||
+      replay.cut >= 0
+    )
       careerTakeOns.reset();
     renderer.render(scene, camera);
   }
-  const cameraControl = {current: () => selectedCamera, multiplayer: () => (seats?.length ?? 1) > 1, canSpectate: canUseSpectatorCamera, change: setMatchCamera};
+  const cameraControl = {
+    current: () => selectedCamera,
+    multiplayer: () => (seats?.length ?? 1) > 1,
+    canSpectate: canUseSpectatorCamera,
+    change: setMatchCamera,
+  };
   let labIndex = 0;
   let labControls: ReturnType<typeof celebrationControls> | undefined;
   el("skipReplay").onclick = skipGoalPresentation;
@@ -9142,14 +10502,23 @@ async function start() {
   function replenishPlaygroundBall() {
     cancelCharge();
     active = ballPlayer = 0;
-    held = true; inFlight = false; lastBlue = false;
+    held = true;
+    inFlight = false;
+    lastBlue = false;
     struckLoose = clearanceLoose = rollingPass = false;
-    outBall = null; shot = null; bluePass = null; blueCarrier = -1;
-    keeperRestart = null; keeperGather = 0; windupReceiver = -1;
+    outBall = null;
+    shot = null;
+    bluePass = null;
+    blueCarrier = -1;
+    keeperRestart = null;
+    keeperGather = 0;
+    windupReceiver = -1;
     vx = vz = reboundVY = curveRate = 0;
     carry();
   }
-  function nextCurveBall() { playground?.reset(); }
+  function nextCurveBall() {
+    playground?.reset();
+  }
   function chooseDrill(index: number) {
     if (curveLab) {
       nextCurveBall();
@@ -9228,10 +10597,25 @@ async function start() {
   function exitPractice() {
     if (captainPractice) {
       abandonPractice(captainPractice);
-      if(captainPractice.sandbox){location.replace("./training-test.html");return;}
+      if (captainPractice.sandbox) {
+        location.replace("./training-test.html");
+        return;
+      }
       tutorialMusic?.finish();
-      history.replaceState({...history.state,captainPractice:undefined,practiceMenu:false,tutorialDrills:false,arcadeCareer:captainPractice.slot,arcadeMenu:true}, "");
-      music?.carryOver(); location.reload(); return;
+      history.replaceState(
+        {
+          ...history.state,
+          captainPractice: undefined,
+          practiceMenu: false,
+          tutorialDrills: false,
+          arcadeCareer: captainPractice.slot,
+          arcadeMenu: true,
+        },
+        "",
+      );
+      music?.carryOver();
+      location.reload();
+      return;
     }
     tutorialMusic?.finish();
     history.replaceState(
@@ -9251,16 +10635,42 @@ async function start() {
   resize();
   reset();
   if (proCameraMatch) {
-    const style = document.createElement("style"); style.textContent = proCameraDemoStyle; document.head.append(style);
-    const panel = document.createElement("aside"); panel.className = "arcade-playground";
-    panel.innerHTML = '<header><strong>PRO CAMERA MATCH</strong></header><p>TBFC vs Goal Dancers FC · Locked to Chris<br>Two 3-minute halves · Pause to quit</p><p data-spectator-status>Locked to Chris · Click RS for Spectator</p><details><summary>Camera tuning & coordinates</summary></details>';
+    const style = document.createElement("style");
+    style.textContent = proCameraDemoStyle;
+    document.head.append(style);
+    const panel = document.createElement("aside");
+    panel.className = "arcade-playground";
+    panel.innerHTML =
+      "<header><strong>PRO CAMERA MATCH</strong></header><p>TBFC vs Goal Dancers FC · Locked to Chris<br>Two 3-minute halves · Pause to quit</p><p data-spectator-status>Locked to Chris · Click RS for Spectator</p><details><summary>Camera tuning & coordinates</summary></details>";
     matchView.append(panel);
-    spectatorStatus = panel.querySelector<HTMLElement>("[data-spectator-status]")!;
-    refreshProCameraReadout = mountThursdayCameraTuner(panel.querySelector("details")!, thursdayTuning, () => {
-      const player = players.find(actor => actor.displayName === demoPlayer)!.sprite.position;
-      const pose = thursdayNightPose(player.x, player.z, thursdayYaw, viewportAspect(), thursdayTuning);
-      return { enabled: true, player: player.toArray(), eye: camera.position.toArray(), target: [...pose.aim], yawDegrees: thursdayYaw * 180 / Math.PI, aspect: viewportAspect() };
-    }, () => {});
+    spectatorStatus = panel.querySelector<HTMLElement>(
+      "[data-spectator-status]",
+    )!;
+    refreshProCameraReadout = mountThursdayCameraTuner(
+      panel.querySelector("details")!,
+      thursdayTuning,
+      () => {
+        const player = players.find(
+          (actor) => actor.displayName === demoPlayer,
+        )!.sprite.position;
+        const pose = thursdayNightPose(
+          player.x,
+          player.z,
+          thursdayYaw,
+          viewportAspect(),
+          thursdayTuning,
+        );
+        return {
+          enabled: true,
+          player: player.toArray(),
+          eye: camera.position.toArray(),
+          target: [...pose.aim],
+          yawDegrees: (thursdayYaw * 180) / Math.PI,
+          aspect: viewportAspect(),
+        };
+      },
+      () => {},
+    );
   }
   function enterPenalties(
     finish: (kicks: Kick[]) => void,
@@ -9292,14 +10702,24 @@ async function start() {
       teams,
       keepers: custom?.keepers ?? [teams[0].at(-1)!, teams[1].at(-1)!],
       attempts: custom ? penaltyLength : undefined,
-      controllers: custom?.controllers ?? (seats && !penaltyLab ? [
-        seats.find(s => s.side === -1)?.device ?? null,
-        seats.find(s => s.side === 1)?.device ?? null,
-      ] : undefined),
-      controlModes: [-1, 1].map(side => {
+      controllers:
+        custom?.controllers ??
+        (seats && !penaltyLab
+          ? [
+              seats.find((s) => s.side === -1)?.device ?? null,
+              seats.find((s) => s.side === 1)?.device ?? null,
+            ]
+          : undefined),
+      controlModes: [-1, 1].map((side) => {
         const device = custom?.controllers[side === -1 ? 0 : 1];
-        const seat = seats?.find(s => s.side === side && (device === undefined || s.device === device));
-        return controlModeForSeat(seat, !seats && side === -1 ? soloControlMode : matchControlDefault);
+        const seat = seats?.find(
+          (s) =>
+            s.side === side && (device === undefined || s.device === device),
+        );
+        return controlModeForSeat(
+          seat,
+          !seats && side === -1 ? soloControlMode : matchControlDefault,
+        );
       }) as [ShootingMode, ShootingMode],
       pause: custom?.pause,
       onKick: custom ? (kicks) => checkLiveChallenges(kicks) : undefined,
@@ -9308,8 +10728,15 @@ async function start() {
       crests: [home.crest, matchOpponent.crest],
       test: penaltyLab,
       finish,
-      level: ["beginnerLeague", "liga404", "terminusPremier"].indexOf(settings.difficulty),
-      rating: (actor, keeping) => ability(actor.displayName,keeping?"Tackling":"Finishing",homeSlots.some(p=>p===actor)?home.name:matchOpponent.name),
+      level: ["beginnerLeague", "liga404", "terminusPremier"].indexOf(
+        settings.difficulty,
+      ),
+      rating: (actor, keeping) =>
+        ability(
+          actor.displayName,
+          keeping ? "Tackling" : "Finishing",
+          homeSlots.some((p) => p === actor) ? home.name : matchOpponent.name,
+        ),
       fire: (seconds, side) => eastCannons(seconds, goalColors[side]),
       dissolve: () => {
         if (reducedReplayMotion.matches) return;
@@ -9411,7 +10838,12 @@ async function start() {
             undefined,
             `${penaltyLength} KICKS`,
             "PENALTIES",
-            undefined, false, undefined, false, false, music,
+            undefined,
+            false,
+            undefined,
+            false,
+            false,
+            music,
           );
           if (choice === "quit") {
             leaveShootout(true);
@@ -9440,10 +10872,26 @@ async function start() {
       summary.textContent = `${home.name} ${final.score[0]} – ${final.score[1]} ${matchOpponent.name} · ${penaltyLength} KICKS${kicks.length > 2 * penaltyLength ? " · SUDDEN DEATH" : ""}`;
       panel.append(summary);
       const achievementResult = achievementMatch.finish(localStorage, {
-        score:final.score,clubs:[home.name,matchOpponent.name],stars:[home.stars,matchOpponent.stars],starters:achievementStarters,
-        weather:settings.weather,time:settings.time,teamSize:rules.teamSize,targetScore:0,yellow:[0,0],fouls:[0,0],woodwork:[0,0],possession:[0,0],eliminations:[0,0],shootout:{kicks,first:(kicks[0]?.side ?? 0) as 0|1,limit:penaltyLength},
+        score: final.score,
+        clubs: [home.name, matchOpponent.name],
+        stars: [home.stars, matchOpponent.stars],
+        starters: achievementStarters,
+        weather: settings.weather,
+        time: settings.time,
+        teamSize: rules.teamSize,
+        targetScore: 0,
+        yellow: [0, 0],
+        fouls: [0, 0],
+        woodwork: [0, 0],
+        possession: [0, 0],
+        eliminations: [0, 0],
+        shootout: {
+          kicks,
+          first: (kicks[0]?.side ?? 0) as 0 | 1,
+          limit: penaltyLength,
+        },
       });
-      showChallengeAlerts(achievementResult.unlocked,achievementResult.error);
+      showChallengeAlerts(achievementResult.unlocked, achievementResult.error);
       const stats = document.createElement("p");
       const sideStats = (side: 0 | 1) => {
         const attempts = kicks.filter((k) => k.side === side);
@@ -9524,64 +10972,122 @@ async function start() {
       controls.replaceWith(weatherButton);
     }
     if (curveLab) {
-      renderer.domElement.setAttribute("aria-label", "Arcade Shooting Playground pitch");
+      renderer.domElement.setAttribute(
+        "aria-label",
+        "Arcade Shooting Playground pitch",
+      );
       training.panel.hidden = true;
       const ratings = (name: string) => playerRatings[bios[name]?.[0]];
       playground = arcadePlayground({
-        scene, parent: matchView, ball, keeper,
+        scene,
+        parent: matchView,
+        ball,
+        keeper,
         cameraTuning: thursdayTuning,
         cameraCoordinates: () => {
           const player = players[0].sprite.position;
-          const pose = thursdayNightPose(player.x, player.z, thursdayYaw, viewportAspect(), thursdayTuning);
-          return { enabled: thursdayPreview, player: [player.x, player.y, player.z], eye: [...camera.position.toArray()], target: [...pose.aim], yawDegrees: thursdayYaw * 180 / Math.PI, aspect: viewportAspect() };
+          const pose = thursdayNightPose(
+            player.x,
+            player.z,
+            thursdayYaw,
+            viewportAspect(),
+            thursdayTuning,
+          );
+          return {
+            enabled: thursdayPreview,
+            player: [player.x, player.y, player.z],
+            eye: [...camera.position.toArray()],
+            target: [...pose.aim],
+            yawDegrees: (thursdayYaw * 180) / Math.PI,
+            aspect: viewportAspect(),
+          };
         },
         cameraPreview: (enabled) => {
-          if (enabled && !thursdayPreview) thursdayYaw = thursdayNightYaw(thursdayTuning.yawOffset);
+          if (enabled && !thursdayPreview)
+            thursdayYaw = thursdayNightYaw(thursdayTuning.yawOffset);
           thursdayPreview = enabled;
           if (!enabled) resize();
         },
-        names: Object.keys(kits), shooter: () => players[0].displayName,
-        keeperName: () => awayGK.displayName, playerPosition: () => players[0].sprite.position,
+        names: Object.keys(kits),
+        shooter: () => players[0].displayName,
+        keeperName: () => awayGK.displayName,
+        playerPosition: () => players[0].sprite.position,
         context: () => {
-          const actor = players[0], rating = ratings(actor.displayName)?.[3] ?? 75;
+          const actor = players[0],
+            rating = ratings(actor.displayName)?.[3] ?? 75;
           const [dx, dz] = dirs[actor.face];
           return {
-            origin: { x: ball.position.x, y: ball.position.y, z: ball.position.z },
-            goalX: fieldX, halfWidth: rules.goal.halfWidth, goalHeight: rules.goal.height, pitchHalfWidth: fieldZ,
-            shooting: rating, finishing: rating, technique: rating,
-            stamina: actor.staminaCapacity, facing: Math.atan2(dz, dx), speed: actor.moving ? 4 : 0,
-            pressure: 0, chemistry: false, burn: false,
-            keeper: { x: keeper.position.x, z: keeper.position.z, ability: ratings(awayGK.displayName)?.[2] ?? 80 },
-            obstacles: [], curled: false, seed: 42,
+            origin: {
+              x: ball.position.x,
+              y: ball.position.y,
+              z: ball.position.z,
+            },
+            goalX: fieldX,
+            halfWidth: rules.goal.halfWidth,
+            goalHeight: rules.goal.height,
+            pitchHalfWidth: fieldZ,
+            shooting: rating,
+            finishing: rating,
+            technique: rating,
+            stamina: actor.staminaCapacity,
+            facing: Math.atan2(dz, dx),
+            speed: actor.moving ? 4 : 0,
+            pressure: 0,
+            chemistry: false,
+            burn: false,
+            keeper: {
+              x: keeper.position.x,
+              z: keeper.position.z,
+              ability: ratings(awayGK.displayName)?.[2] ?? 80,
+            },
+            obstacles: [],
+            curled: false,
+            seed: 42,
           };
         },
         selectPlayer: async (name, keeping) => {
-          const replacement = keeping ? (burnerKeepers.get(name) ?? await makeKeeper(name)) : await makeHomePlayer(name);
+          const replacement = keeping
+            ? (burnerKeepers.get(name) ?? (await makeKeeper(name)))
+            : await makeHomePlayer(name);
           scene.remove(replacement.sprite);
           Object.assign(keeping ? awayGK : players[0], identity(replacement));
         },
         feedAerial: () => {
           replenishPlaygroundBall();
-          const actor = players[0]; actor.age = -1;
-          held = false; clearanceLoose = true;
-          ball.position.set(actor.sprite.position.x + .3, 3.5, actor.sprite.position.z);
+          const actor = players[0];
+          actor.age = -1;
+          held = false;
+          clearanceLoose = true;
+          ball.position.set(
+            actor.sprite.position.x + 0.3,
+            3.5,
+            actor.sprite.position.z,
+          );
           renderer.domElement.tabIndex = 0;
           renderer.domElement.focus({ preventScroll: true });
         },
         replenish: replenishPlaygroundBall,
         ready: () => players[0].age < 0 && !blastShooter,
         resetPlayer: (x, z) => {
-          const actor = players[0]; actor.sprite.position.set(x, 0, z); actor.face = 2; actor.age = -1;
-          actor.goal.copy(actor.sprite.position); phase = "play"; cancelCharge();
+          const actor = players[0];
+          actor.sprite.position.set(x, 0, z);
+          actor.face = 2;
+          actor.age = -1;
+          actor.goal.copy(actor.sprite.position);
+          phase = "play";
+          cancelCharge();
           camTarget.copy(actor.sprite.position);
         },
-        exit: exitPractice, tracking: () => difficulty().keeperTracking,
+        exit: exitPractice,
+        tracking: () => difficulty().keeperTracking,
         feedback: (outcome, position) => {
           el("shotResult").textContent = outcome.toUpperCase();
-          if (outcome === "Goal") { attackingGoal.strike(position.x, position.y, position.z, .6); audio.play("net", .48); }
-          else if (outcome === "Save") audio.play("keeperSave", .5);
-          else if (outcome === "Woodwork") audio.play("post", .5);
-          else if (outcome === "Block") audio.play("bounce", .4);
+          if (outcome === "Goal") {
+            attackingGoal.strike(position.x, position.y, position.z, 0.6);
+            audio.play("net", 0.48);
+          } else if (outcome === "Save") audio.play("keeperSave", 0.5);
+          else if (outcome === "Woodwork") audio.play("post", 0.5);
+          else if (outcome === "Block") audio.play("bounce", 0.4);
         },
       });
       homeKeeper.visible = false;
@@ -9662,11 +11168,16 @@ async function start() {
     training.choose(selectedDrill);
     setupRep();
   }
-  const practiceMarkers=new T.Group();scene.add(practiceMarkers);
-  const practiceIdentities=new Map<string,ReturnType<typeof identity>>();
-  if(captainPractice&&tutorialLaunch?.practice){
-    for(const name of new Set(tutorialLaunch.practice.flatMap(s=>[s.captainName,...s.names]))){
-      const actor=await makeBurner(name);practiceIdentities.set(name,identity(actor));scene.remove(actor.sprite);
+  const practiceMarkers = new T.Group();
+  scene.add(practiceMarkers);
+  const practiceIdentities = new Map<string, ReturnType<typeof identity>>();
+  if (captainPractice && tutorialLaunch?.practice) {
+    for (const name of new Set(
+      tutorialLaunch.practice.flatMap((s) => [s.captainName, ...s.names]),
+    )) {
+      const actor = await makeBurner(name);
+      practiceIdentities.set(name, identity(actor));
+      scene.remove(actor.sprite);
     }
   }
   if (tutorialLaunch) {
@@ -9726,7 +11237,9 @@ async function start() {
     tutorialMusic = firstTouchSoundtrack(() => music?.musicEnabled ?? false);
     renderer.domElement.setAttribute(
       "aria-label",
-      captainPractice ? "Candler Park · Team Practice" : "Candler Park · First Touch playable pitch",
+      captainPractice
+        ? "Candler Park · Team Practice"
+        : "Candler Park · First Touch playable pitch",
     );
     matchView.classList.add("tutorial-session");
     meters[1].node.setAttribute("aria-label", "Park teammates Burn");
@@ -9765,46 +11278,136 @@ async function start() {
         el("message").textContent = "";
       },
       exit: exitPractice,
-      practiceEvent: (id,event,actor,attribute,partner) => captainPractice ? practiceEvent(captainPractice,id,event,actor,attribute,partner) : null,
-      practiceFrame: () => ({actors:[...players,...opponents].filter(p=>!p.penalty).map(p=>({name:p.displayName,x:p.sprite.position.x*attackSign,z:p.sprite.position.z,sprinting:p.sprintTime>0,moving:p.moving})),owner:held?players[ballPlayer]?.displayName:blueCarrier>=0?opponents[blueCarrier]?.displayName:undefined,active:players[active].displayName,ball:{x:ball.position.x*attackSign,z:ball.position.z}}),
-      practiceMarker: index => {practiceMarkers.children.forEach((mesh,i)=>{(mesh as T.Mesh<T.ConeGeometry,T.MeshBasicMaterial>).material.color.setHex(Math.floor(i/2)===index?0xffed7b:0xe6612e);});},
-      practiceReset: (step,attempt) => {
-        reset();phase="play";el("message").textContent="";
-        practiceLayout=drillLayout(drillId(step),step.captainName,step.names,attempt,fieldX);
-        for(const [side,slots] of [[practiceLayout.home,players],[practiceLayout.away,opponents]] as const){
-          slots.forEach((p,i)=>{
-            const selected=side[i];p.penalty=selected?0:9999;p.sprite.visible=!!selected;
-            if(!selected){p.sprite.position.set(0,0,runSouth+5);return;}
-            Object.assign(p,practiceIdentities.get(selected.name)!);p.penalty=0;p.sprite.material.map=p.maps[0];
-            p.sprite.position.set(attackSign*selected.point.x,0,selected.point.z);p.goal.copy(p.sprite.position);p.velocity.set(0,0,0);
+      practiceEvent: (id, event, actor, attribute, partner) =>
+        captainPractice
+          ? practiceEvent(captainPractice, id, event, actor, attribute, partner)
+          : null,
+      practiceFrame: () => ({
+        actors: [...players, ...opponents]
+          .filter((p) => !p.penalty)
+          .map((p) => ({
+            name: p.displayName,
+            x: p.sprite.position.x * attackSign,
+            z: p.sprite.position.z,
+            sprinting: p.sprintTime > 0,
+            moving: p.moving,
+          })),
+        owner: held
+          ? players[ballPlayer]?.displayName
+          : blueCarrier >= 0
+            ? opponents[blueCarrier]?.displayName
+            : undefined,
+        active: players[active].displayName,
+        ball: { x: ball.position.x * attackSign, z: ball.position.z },
+      }),
+      practiceMarker: (index) => {
+        practiceMarkers.children.forEach((mesh, i) => {
+          (
+            mesh as T.Mesh<T.ConeGeometry, T.MeshBasicMaterial>
+          ).material.color.setHex(
+            Math.floor(i / 2) === index ? 0xffed7b : 0xe6612e,
+          );
+        });
+      },
+      practiceReset: (step, attempt) => {
+        reset();
+        phase = "play";
+        el("message").textContent = "";
+        practiceLayout = drillLayout(
+          drillId(step),
+          step.captainName,
+          step.names,
+          attempt,
+          fieldX,
+        );
+        for (const [side, slots] of [
+          [practiceLayout.home, players],
+          [practiceLayout.away, opponents],
+        ] as const) {
+          slots.forEach((p, i) => {
+            const selected = side[i];
+            p.penalty = selected ? 0 : 9999;
+            p.sprite.visible = !!selected;
+            if (!selected) {
+              p.sprite.position.set(0, 0, runSouth + 5);
+              return;
+            }
+            Object.assign(p, practiceIdentities.get(selected.name)!);
+            p.penalty = 0;
+            p.sprite.material.map = p.maps[0];
+            p.sprite.position.set(
+              attackSign * selected.point.x,
+              0,
+              selected.point.z,
+            );
+            p.goal.copy(p.sprite.position);
+            p.velocity.set(0, 0, 0);
           });
         }
-        active=Math.max(0,players.findIndex(p=>p.displayName===practiceLayout!.active&&!p.penalty));
-        ballPlayer=Math.max(0,players.findIndex(p=>p.displayName===practiceLayout!.owner&&!p.penalty));
-        blueCarrier=opponents.findIndex(p=>p.displayName===practiceLayout!.owner&&!p.penalty);held=blueCarrier<0;lastBlue=!held;
-        tutorialDefenders=practiceLayout.home.map(p=>p.name);
-        homeKeeper.visible=awayGK.sprite.visible=drillId(step)==='finishing'||drillId(step)==='scrimmage';
-        if(held)carry();else ball.position.copy(opponents[blueCarrier].sprite.position).add(new T.Vector3(0,.22,0));
-        for(const child of practiceMarkers.children){const mesh=child as T.Mesh<T.ConeGeometry,T.MeshBasicMaterial>;mesh.geometry.dispose();mesh.material.dispose();}
-        practiceMarkers.clear();
-        for(const g of practiceLayout.gates)for(const z of [-2.4,2.4]){
-          const cone=new T.Mesh(new T.ConeGeometry(.25,.7,5),new T.MeshBasicMaterial({color:0xe6612e}));
-          cone.position.set(attackSign*g.x,.35,g.z+z);practiceMarkers.add(cone);
+        active = Math.max(
+          0,
+          players.findIndex(
+            (p) => p.displayName === practiceLayout!.active && !p.penalty,
+          ),
+        );
+        ballPlayer = Math.max(
+          0,
+          players.findIndex(
+            (p) => p.displayName === practiceLayout!.owner && !p.penalty,
+          ),
+        );
+        blueCarrier = opponents.findIndex(
+          (p) => p.displayName === practiceLayout!.owner && !p.penalty,
+        );
+        held = blueCarrier < 0;
+        lastBlue = !held;
+        tutorialDefenders = practiceLayout.home.map((p) => p.name);
+        homeKeeper.visible = awayGK.sprite.visible =
+          drillId(step) === "finishing" || drillId(step) === "scrimmage";
+        if (held) carry();
+        else
+          ball.position
+            .copy(opponents[blueCarrier].sprite.position)
+            .add(new T.Vector3(0, 0.22, 0));
+        for (const child of practiceMarkers.children) {
+          const mesh = child as T.Mesh<T.ConeGeometry, T.MeshBasicMaterial>;
+          mesh.geometry.dispose();
+          mesh.material.dispose();
         }
+        practiceMarkers.clear();
+        for (const g of practiceLayout.gates)
+          for (const z of [-2.4, 2.4]) {
+            const cone = new T.Mesh(
+              new T.ConeGeometry(0.25, 0.7, 5),
+              new T.MeshBasicMaterial({ color: 0xe6612e }),
+            );
+            cone.position.set(attackSign * g.x, 0.35, g.z + z);
+            practiceMarkers.add(cone);
+          }
         return practiceLayout;
       },
       practiceComplete: (id) => {
         if (!captainPractice) return null;
-        try { return completePracticeStep(captainPractice,id); }
-        catch (error) { el("message").textContent=String(error); return null; }
+        try {
+          return completePracticeStep(captainPractice, id);
+        } catch (error) {
+          el("message").textContent = String(error);
+          return null;
+        }
       },
       chapter: (index) => {
         if (captainPractice) {
-          const step=readPractice(captainPractice)?.pending[0];
-          const target=players.findIndex(p=>p.displayName===step?.captainName);
-          if(target>=0) {
-            cancelCharge(); active=ballPlayer=target; held=true; blueCarrier=-1;
-            players[target].sprite.position.set(0,0,0); carry();
+          const step = readPractice(captainPractice)?.pending[0];
+          const target = players.findIndex(
+            (p) => p.displayName === step?.captainName,
+          );
+          if (target >= 0) {
+            cancelCharge();
+            active = ballPlayer = target;
+            held = true;
+            blueCarrier = -1;
+            players[target].sprite.position.set(0, 0, 0);
+            carry();
           }
         }
         scoreboard.style.visibility = index === 11 ? "visible" : "hidden";
@@ -9844,11 +11447,20 @@ async function start() {
     goalEvent = null;
     audio.restartMatch();
     facts = newFacts();
-    careerEvidence = {...emptyEvidence(),auditEnabled:isLocalChallengePreview(),halfMinutes:rules.halfMinutes??halfMinutesForSpeed[settings.speed]};
-    squadEvidence = ticket?.career.captain ? new SquadMatchEvidence(careerEvidence.halfMinutes, careerEvidence.auditEnabled) : undefined;
+    careerEvidence = {
+      ...emptyEvidence(),
+      auditEnabled: isLocalChallengePreview(),
+      halfMinutes: rules.halfMinutes ?? halfMinutesForSpeed[settings.speed],
+    };
+    squadEvidence = ticket?.career.captain
+      ? new SquadMatchEvidence(
+          careerEvidence.halfMinutes,
+          careerEvidence.auditEnabled,
+        )
+      : undefined;
     careerPassPairs.clear();
     careerCombinations = new CareerCombinations();
-    careerLastResistance=-Infinity;
+    careerLastResistance = -Infinity;
     careerTakeOns.clear();
     careerEscapes.clear();
     careerPass = null;
@@ -9968,13 +11580,25 @@ async function start() {
   }
   addEventListener("keydown", (e) => {
     // Developer screenshot toggle: presentation only, never pause the simulation.
-    if (e.code === "KeyQ" && isLocalChallengePreview() &&
-        !(e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable="true"]'))) {
+    if (
+      e.code === "KeyQ" &&
+      isLocalChallengePreview() &&
+      !(
+        e.target instanceof HTMLElement &&
+        e.target.closest('input, textarea, select, [contenteditable="true"]')
+      )
+    ) {
       e.preventDefault();
-      if (!e.repeat) document.documentElement.toggleAttribute("data-clean-capture");
+      if (!e.repeat)
+        document.documentElement.toggleAttribute("data-clean-capture");
       return;
     }
-    if ((curveLab || proCameraMatch) && e.target instanceof HTMLElement && e.target.closest(".arcade-playground")) return;
+    if (
+      (curveLab || proCameraMatch) &&
+      e.target instanceof HTMLElement &&
+      e.target.closest(".arcade-playground")
+    )
+      return;
     if (keeperPanel && !paused && !squadOpen && !e.repeat) {
       if (e.code === "KeyR") {
         resetKeeperTest();
@@ -10123,7 +11747,13 @@ async function start() {
     let number = 1;
     while (used.has(number)) number++;
     seats ??= [];
-    seats.push({ device: available.index, side: beatTeam!, number, actor: -1, controlMode: readPlayerControlMode(number) });
+    seats.push({
+      device: available.index,
+      side: beatTeam!,
+      number,
+      actor: -1,
+      controlMode: readPlayerControlMode(number),
+    });
     aiHome = beatTeam === 1;
     beatReconnect.hidden = true;
     buttons.set(
@@ -10313,28 +11943,28 @@ async function start() {
         ? scorer?.displayName === "Felipe"
           ? felipeGoalRun
           : scorer?.displayName === "Stubbs"
-          ? stubbsSlide
-          : scorer?.displayName === "Meghan"
-            ? meghanSkate
-            : scorer?.displayName === "José"
-              ? spiderRun
-              : scorer?.displayName === "Steven"
-                ? stevenGoalRun
-                : scorer?.displayName === "Pam"
-                  ? pamSkateGoal
-                  : scorer?.displayName === "Bjorn"
-                    ? bjornGoalRun
-                    : scorer?.displayName === "Nelson"
-                      ? nelsonGoalRun
-                      : scorer?.displayName === "Chris"
-                        ? chrisGoalRun
-                        : scorer?.displayName === "Nadia"
-                          ? nadiaGoalRun
-                          : scorer?.displayName === "Jan"
-                            ? janGoalRun
-                            : scorer?.displayName === "Daniel"
-                              ? danielGoalRun
-                              : undefined
+            ? stubbsSlide
+            : scorer?.displayName === "Meghan"
+              ? meghanSkate
+              : scorer?.displayName === "José"
+                ? spiderRun
+                : scorer?.displayName === "Steven"
+                  ? stevenGoalRun
+                  : scorer?.displayName === "Pam"
+                    ? pamSkateGoal
+                    : scorer?.displayName === "Bjorn"
+                      ? bjornGoalRun
+                      : scorer?.displayName === "Nelson"
+                        ? nelsonGoalRun
+                        : scorer?.displayName === "Chris"
+                          ? chrisGoalRun
+                          : scorer?.displayName === "Nadia"
+                            ? nadiaGoalRun
+                            : scorer?.displayName === "Jan"
+                              ? janGoalRun
+                              : scorer?.displayName === "Daniel"
+                                ? danielGoalRun
+                                : undefined
         : undefined);
     if (ownGoalCelebration) {
       goalMap = undefined;
@@ -10587,8 +12217,9 @@ async function start() {
     if (
       groupStarted &&
       goalAge < celebrationRunSeconds + 8 &&
-      walks.some(({ actor, gather, delay }) =>
-        gather && (actor.moving || goalAge < delay),
+      walks.some(
+        ({ actor, gather, delay }) =>
+          gather && (actor.moving || goalAge < delay),
       )
     )
       resultTime = Math.max(resultTime, 1.2);
@@ -10689,7 +12320,10 @@ async function start() {
         careerRequestKind = null;
         if (request === "shot") {
           if (Math.hypot(fieldX - pos.x * attackSign, pos.z) < 17) {
-            if(playerCareerLive()){requestedShotActor=players[active];requestedShotUntil=performance.now()+3000;}
+            if (playerCareerLive()) {
+              requestedShotActor = players[active];
+              requestedShotUntil = performance.now() + 3000;
+            }
             kick();
           }
         } else {
@@ -10704,7 +12338,7 @@ async function start() {
             pass(1.65, request);
           }
         }
-        decisionIn = .85;
+        decisionIn = 0.85;
         return;
       }
       decisionIn = 0.85 + Math.random() * 0.9;
@@ -10793,7 +12427,10 @@ async function start() {
       .join("");
     const score = ticket
       ? scoreRow(0, rival, [homeScore, awayScore], status)
-      : scoreRow(0, 1, [homeScore, awayScore], status, "", "vs", [home, matchOpponent]);
+      : scoreRow(0, 1, [homeScore, awayScore], status, "", "vs", [
+          home,
+          matchOpponent,
+        ]);
     return (
       `<div style="--stat-home:${clubAccent(home)};--stat-away:${clubAccent(matchOpponent)}">` +
       score +
@@ -10823,8 +12460,8 @@ async function start() {
             ),
           ])) +
       statRow("Woodwork", woodwork) +
-      statRow("Passes completed", facts.passes) +
-      statRow("Tackles won", facts.tackles) +
+      statRow("Passes Completed", facts.passes) +
+      statRow("Tackles Won", facts.tackles) +
       statRow("Fouls", facts.fouls) +
       (street ? "" : statRow("Corner kicks", facts.corners)) +
       statRow("Yellow cards", facts.yellow) +
@@ -10894,7 +12531,8 @@ async function start() {
     pens?: Report["pens"],
   ) {
     const summary = document.createElement("dialog");
-    summary.className = "career-whistle full-time" + (ticket ? " ft-career" : "");
+    summary.className =
+      "career-whistle full-time" + (ticket ? " ft-career" : "");
     summary.innerHTML = renderMarkup(fullTimeTemplate, {
       watchHint: hint("Enter", "Menu"),
       nextHint: hint("Enter", "A"),
@@ -10969,12 +12607,23 @@ async function start() {
         `SURVIVAL · ${home.name}: ${players.filter((p) => !p.penalty).length + 1} left, ${survivalHistory.filter((e) => e.side === 0).length} eliminated · ${matchOpponent.name}: ${opponents.filter((p) => !p.penalty).length + 1} left, ${survivalHistory.filter((e) => e.side === 1).length} eliminated. ${survivalHistory.map((e) => `${e.minute}′ ${e.name} eliminated (${e.team})`).join(" · ")}`;
     else summary.querySelector("p")!.remove();
     const achievementResult = achievementMatch.finish(localStorage, {
-      score:[homeScore,awayScore],clubs:[home.name,matchOpponent.name],stars:[home.stars,matchOpponent.stars],
-      starters:achievementStarters,weather:settings.weather,time:settings.time,teamSize:rules.teamSize,targetScore:rules.targetScore,
-      yellow:facts.yellow,fouls:facts.fouls,woodwork,possession:facts.control,
-      eliminations:[0,1].map(side=>survivalHistory.filter(e=>e.side===side).length),
+      score: [homeScore, awayScore],
+      clubs: [home.name, matchOpponent.name],
+      stars: [home.stars, matchOpponent.stars],
+      starters: achievementStarters,
+      weather: settings.weather,
+      time: settings.time,
+      teamSize: rules.teamSize,
+      targetScore: rules.targetScore,
+      yellow: facts.yellow,
+      fouls: facts.fouls,
+      woodwork,
+      possession: facts.control,
+      eliminations: [0, 1].map(
+        (side) => survivalHistory.filter((e) => e.side === side).length,
+      ),
     });
-    showChallengeAlerts(achievementResult.unlocked,achievementResult.error);
+    showChallengeAlerts(achievementResult.unlocked, achievementResult.error);
     document.body.append(summary);
     summary.showModal();
     let cycle = 0,
@@ -11054,7 +12703,8 @@ async function start() {
       }
     }
     if (ticket) proceed.innerHTML = hint("Esc", "B") + " Back to Career";
-    if (proCameraMatch) proceed.innerHTML = hint("Esc", "B") + " Return to Debug";
+    if (proCameraMatch)
+      proceed.innerHTML = hint("Esc", "B") + " Return to Debug";
     let finishing = false;
     let hubPlaybackDone: (() => void) | undefined;
     async function returnToRetainedCareer() {
@@ -11068,37 +12718,61 @@ async function start() {
       const backdrop = mountMenuBackdrop("career");
       await music?.finish();
       music?.start(false);
-      if (highlights.length) retainCareerHighlights({
-        careerId: careerTicket.career.id,
-        season: careerTicket.career.season,
-        reportNumber: careerTicket.career.round + 1,
-        dispose: () => { highlights.length = 0; },
-        play: () => new Promise<void>((resolve) => {
-          const background = document.querySelector<HTMLElement>('.career-backdrop');
-          if (background) background.style.visibility = 'hidden';
-          hubPlaybackDone = () => {
-            if (background) background.style.visibility = '';
-            resolve();
-          };
-          skip.innerHTML = hint("Esc", "B") + " Back to Report";
-          summary.showModal();
-          held = !!menuPad()?.buttons[0]?.pressed;
-          backHeld = !!menuPad()?.buttons[1]?.pressed;
-          startHeld = !!menuPad()?.buttons[9]?.pressed;
-          watch.click();
-          cycle = requestAnimationFrame(show);
-          requestAnimationFrame(poll);
-        }),
-      });
+      if (highlights.length)
+        retainCareerHighlights({
+          careerId: careerTicket.career.id,
+          season: careerTicket.career.season,
+          reportNumber: careerTicket.career.round + 1,
+          dispose: () => {
+            highlights.length = 0;
+          },
+          play: () =>
+            new Promise<void>((resolve) => {
+              const background =
+                document.querySelector<HTMLElement>(".career-backdrop");
+              if (background) background.style.visibility = "hidden";
+              hubPlaybackDone = () => {
+                if (background) background.style.visibility = "";
+                resolve();
+              };
+              skip.innerHTML = hint("Esc", "B") + " Back to Report";
+              summary.showModal();
+              held = !!menuPad()?.buttons[0]?.pressed;
+              backHeld = !!menuPad()?.buttons[1]?.pressed;
+              startHeld = !!menuPad()?.buttons[9]?.pressed;
+              watch.click();
+              cycle = requestAnimationFrame(show);
+              requestAnimationFrame(poll);
+            }),
+        });
       await completeLoading();
-      const next = await careerHub(burnerPortraits, fallSheets, settings, careerTicket.slot);
+      const next = await careerHub(
+        burnerPortraits,
+        fallSheets,
+        settings,
+        careerTicket.slot,
+      );
       clearCareerHighlights();
       backdrop();
       summary.remove();
       caption.remove();
-      history.replaceState({ ...history.state, arcadeMenu: true, arcadeCareer: next?.slot,
-        careerLaunch: next ? {slot: next.slot, id: next.career.id, revision: next.career.revision, mode: next.mode} : undefined,
-        careerReturnLoading: false }, "");
+      history.replaceState(
+        {
+          ...history.state,
+          arcadeMenu: true,
+          arcadeCareer: next?.slot,
+          careerLaunch: next
+            ? {
+                slot: next.slot,
+                id: next.career.id,
+                revision: next.career.revision,
+                mode: next.mode,
+              }
+            : undefined,
+          careerReturnLoading: false,
+        },
+        "",
+      );
       music?.carryOver();
       await music?.finish();
       location.reload();
@@ -11110,7 +12784,11 @@ async function start() {
         await returnToRetainedCareer();
         return;
       }
-      if (proCameraMatch) history.replaceState({ ...history.state, arcadeMenu: true, keeperDebug: true }, "");
+      if (proCameraMatch)
+        history.replaceState(
+          { ...history.state, arcadeMenu: true, keeperDebug: true },
+          "",
+        );
       if (
         street ||
         snowpocalypse ||
@@ -11545,23 +13223,61 @@ async function start() {
     });
   }
   function checkLiveChallenges(kicks?: Kick[]) {
-    const outcome = achievementMatch.checkLive(localStorage, {
-      score:[homeScore,awayScore],clubs:[home.name,matchOpponent.name],stars:[home.stars,matchOpponent.stars],
-      starters:achievementStarters,weather:settings.weather,time:settings.time,teamSize:rules.teamSize,targetScore:rules.targetScore,
-      yellow:facts.yellow,fouls:facts.fouls,woodwork,possession:facts.control,
-      eliminations:[0,1].map(side=>survivalHistory.filter(e=>e.side===side).length),
-      shootout:kicks ? {kicks,first:(kicks[0]?.side ?? 0) as 0|1,limit:penaltyLength} : undefined,
-    }, !!kicks);
-    showChallengeAlerts(outcome.unlocked,outcome.error);
+    const outcome = achievementMatch.checkLive(
+      localStorage,
+      {
+        score: [homeScore, awayScore],
+        clubs: [home.name, matchOpponent.name],
+        stars: [home.stars, matchOpponent.stars],
+        starters: achievementStarters,
+        weather: settings.weather,
+        time: settings.time,
+        teamSize: rules.teamSize,
+        targetScore: rules.targetScore,
+        yellow: facts.yellow,
+        fouls: facts.fouls,
+        woodwork,
+        possession: facts.control,
+        eliminations: [0, 1].map(
+          (side) => survivalHistory.filter((e) => e.side === side).length,
+        ),
+        shootout: kicks
+          ? {
+              kicks,
+              first: (kicks[0]?.side ?? 0) as 0 | 1,
+              limit: penaltyLength,
+            }
+          : undefined,
+      },
+      !!kicks,
+    );
+    showChallengeAlerts(outcome.unlocked, outcome.error);
   }
   function tick(now: number) {
-    if (!held || !players[ballPlayer] || !careerHuman(players[ballPlayer]) ||
-      phase !== "play" || outBall || keeperRestart || celebrating || replay.cut >= 0) {
-      careerTakeOns.reset();careerEscapes.reset();
+    if (
+      !held ||
+      !players[ballPlayer] ||
+      !careerHuman(players[ballPlayer]) ||
+      phase !== "play" ||
+      outBall ||
+      keeperRestart ||
+      celebrating ||
+      replay.cut >= 0
+    ) {
+      careerTakeOns.reset();
+      careerEscapes.reset();
     }
-    achievementMatch.invalidate({humanTeams:achievementHumanTeams()});
-    if (JSON.stringify(rules) !== achievementRulesSnapshot || JSON.stringify([settings.difficulty,settings.speed,settings.weather,settings.time]) !== achievementSettingsSnapshot)
-      achievementMatch.invalidate({gameplayModifier:'changed-rules'});
+    achievementMatch.invalidate({ humanTeams: achievementHumanTeams() });
+    if (
+      JSON.stringify(rules) !== achievementRulesSnapshot ||
+      JSON.stringify([
+        settings.difficulty,
+        settings.speed,
+        settings.weather,
+        settings.time,
+      ]) !== achievementSettingsSnapshot
+    )
+      achievementMatch.invalidate({ gameplayModifier: "changed-rules" });
     checkLiveChallenges();
     if (playIntro && !introStarted && !crossingDrill) {
       introStarted = true;
@@ -11667,13 +13383,23 @@ async function start() {
       updateScore();
       if (beatRemaining === 0 && !shot && !inFlight) finishBeatChallenge();
     }
-    if ((airBalls || airSeatShots.size || queued?.expires) && !paused && phase === "play" && !celebrating) {
+    if (
+      (airBalls || airSeatShots.size || queued?.expires) &&
+      !paused &&
+      phase === "play" &&
+      !celebrating
+    ) {
       if (airInvalidUntil && now >= airInvalidUntil) {
         goalBanner.hidden = true;
         airInvalidUntil = 0;
       }
       for (const [number, buffer] of airSeatShots) {
-        if (now > buffer.expires || outBall || shot || (buffer.side === 1 ? held : blueCarrier >= 0))
+        if (
+          now > buffer.expires ||
+          outBall ||
+          shot ||
+          (buffer.side === 1 ? held : blueCarrier >= 0)
+        )
           airSeatShots.delete(number);
         else {
           const seat = seats?.find((s) => s.number === number);
@@ -11687,13 +13413,20 @@ async function start() {
         claim(1, blueCarrier);
         const buffer = bufferedShotFor(1, blueCarrier);
         if (buffer && opponents[blueCarrier].age < 0) {
-          const actor = opponents[blueCarrier], intent = buffer[1];
+          const actor = opponents[blueCarrier],
+            intent = buffer[1];
           strikeControlModes.set(actor, intent.controlMode);
-          if (intent.controlMode === "arcade") arcadeCurled.set(actor, !!intent.curled);
+          if (intent.controlMode === "arcade")
+            arcadeCurled.set(actor, !!intent.curled);
           else {
             const strike = intent.gesture.finish(meters[1].value === 100);
             pendingCurve = strike ? { actor, strike } : null;
-            airShotPower.set(actor, intent.expires === Infinity ? heldPower(intent.start) : intent.power);
+            airShotPower.set(
+              actor,
+              intent.expires === Infinity
+                ? heldPower(intent.start)
+                : intent.power,
+            );
           }
           airSeatShots.delete(buffer[0]);
           tryBlueShot(false, true);
@@ -11850,8 +13583,17 @@ async function start() {
       );
     }
     if (proCameraMatch || spectatorActive) {
-      const seat = (proCameraMatch && spectatorActive ? spectatorSeats : careerWatchingFromBench ? careerReturnSeats : seats)?.[0];
-      const spectatorPad = seat && seat.device >= 0 ? navigator.getGamepads()[seat.device] : connectedPad;
+      const seat = (
+        proCameraMatch && spectatorActive
+          ? spectatorSeats
+          : careerWatchingFromBench
+            ? careerReturnSeats
+            : seats
+      )?.[0];
+      const spectatorPad =
+        seat && seat.device >= 0
+          ? navigator.getGamepads()[seat.device]
+          : connectedPad;
       updateSpectator(spectatorPad, elapsed);
     }
     soloPad =
@@ -11941,23 +13683,39 @@ async function start() {
         for (const [i, mate] of players.entries()) {
           if (mate.penalty || mate === sean) continue;
           const target = mate.sprite.position;
-          const dx = target.x - start.x, dz = target.z - start.z;
+          const dx = target.x - start.x,
+            dz = target.z - start.z;
           const length = dx * dx + dz * dz;
           if (length < 9 || attackSign * dx <= 0) continue;
-          let space = 6, lane = 5;
+          let space = 6,
+            lane = 5;
           for (const rival of opponents) {
             if (rival.penalty) continue;
             const pos = rival.sprite.position;
-            space = Math.min(space, Math.hypot(pos.x - target.x, pos.z - target.z));
-            const t = ((pos.x - start.x) * dx + (pos.z - start.z) * dz) / length;
+            space = Math.min(
+              space,
+              Math.hypot(pos.x - target.x, pos.z - target.z),
+            );
+            const t =
+              ((pos.x - start.x) * dx + (pos.z - start.z) * dz) / length;
             if (t > 0 && t < 1)
-              lane = Math.min(lane, Math.hypot(pos.x - start.x - t * dx, pos.z - start.z - t * dz));
+              lane = Math.min(
+                lane,
+                Math.hypot(pos.x - start.x - t * dx, pos.z - start.z - t * dz),
+              );
           }
-          const score = space * 1.8 + lane * (length <= 256 ? .9 : .35);
-          if (score > best) { best = score; outlet = i; }
+          const score = space * 1.8 + lane * (length <= 256 ? 0.9 : 0.35);
+          if (score > best) {
+            best = score;
+            outlet = i;
+          }
         }
       }
-      if (autonomous ? keeperMustRelease(keeperHoldSeconds, outlet >= 0) : keeperHoldSeconds >= 4) {
+      if (
+        autonomous
+          ? keeperMustRelease(keeperHoldSeconds, outlet >= 0)
+          : keeperHoldSeconds >= 4
+      ) {
         const team = keeperTeam();
         const receiver =
           outlet >= 0 && team[outlet] && !team[outlet].penalty
@@ -11965,18 +13723,27 @@ async function start() {
             : nearestEligible(team, keeperActor().sprite.position);
         keeperGather = 0;
         if (receiver >= 0) {
-          const pressured = opponents.some(p => !p.penalty && p.sprite.position.distanceTo(ball.position) < 8);
-          const punt = !autonomous || keeperDeliveryLoft(ball.position.distanceTo(team[receiver].sprite.position), false, pressured) > 2;
+          const pressured = opponents.some(
+            (p) =>
+              !p.penalty && p.sprite.position.distanceTo(ball.position) < 8,
+          );
+          const punt =
+            !autonomous ||
+            keeperDeliveryLoft(
+              ball.position.distanceTo(team[receiver].sprite.position),
+              false,
+              pressured,
+            ) > 2;
           distributeKeeperBall(receiver, punt);
-        }
-        else {
+        } else {
           protectKeeperRelease(keeperDirection());
           releaseLooseStrike(keeperDirection(), 0, 0.85);
         }
       }
     }
     audio.state(paused || document.hidden, celebrating || replay.cut >= 0);
-    if (spectatorActive && replay.cut >= 0 && !paused) reset(shotDirection === attackSign, true);
+    if (spectatorActive && replay.cut >= 0 && !paused)
+      reset(shotDirection === attackSign, true);
     if (replay.cut >= 0) {
       landingRing.visible = false;
       for (const { icon } of exhaustionMarkers) icon.hidden = true;
@@ -12079,10 +13846,16 @@ async function start() {
         const human = !!seat || (!seats && side === -1 && !aiHome);
         if (human) {
           const [, lateral] = seat ? seatAim(seat) : readAim(inputPad);
-          freeKick.aim = T.MathUtils.clamp(freeKick.aim + lateral * dt * 2.4, -1.8, 1.8);
-          el("shotResult").textContent = `PENALTY · ${freeKick.aim < -.3 ? "LEFT" : freeKick.aim > .3 ? "RIGHT" : "CENTRE"} · TAP B TO SHOOT`;
+          freeKick.aim = T.MathUtils.clamp(
+            freeKick.aim + lateral * dt * 2.4,
+            -1.8,
+            1.8,
+          );
+          el("shotResult").textContent =
+            `PENALTY · ${freeKick.aim < -0.3 ? "LEFT" : freeKick.aim > 0.3 ? "RIGHT" : "CENTRE"} · TAP B TO SHOOT`;
         } else if ((freeKick.readyAge += dt) > 1.4) {
-          freeKick.aim = (Math.random() < .5 ? -1 : 1) * (1 + Math.random() * .65);
+          freeKick.aim =
+            (Math.random() < 0.5 ? -1 : 1) * (1 + Math.random() * 0.65);
           takeMatchPenalty();
         }
       } else if (charge) {
@@ -12154,7 +13927,8 @@ async function start() {
       !celebrating &&
       phase === "play"
     ) {
-      if (!document.hidden && !squadOpen && replay.cut < 0) achievementMatch.advanceActiveTime(elapsed);
+      if (!document.hidden && !squadOpen && replay.cut < 0)
+        achievementMatch.advanceActiveTime(elapsed);
       if (!document.hidden && !outBall && !keeperRestart)
         for (const [side, m] of meters.entries()) {
           if (m.seconds <= 0) continue;
@@ -12190,15 +13964,40 @@ async function start() {
                         halfMinutesForSpeed[settings.speed])),
               );
         surfaceMinutes = (matchSeconds - before) / 60;
-        if (squadEvidence) for (const actor of players) if (!actor.penalty && actor.sprite.visible) squadEvidence.minutes(actor.displayName, surfaceMinutes);
-        const protagonist=ticket && players.find(actor=>actor.displayName===ticket.career.player && !actor.penalty);
-        if(protagonist){
-          const beforeMinute=Math.floor(careerEvidence.minutes);
-          careerEvidence.minutes+=surfaceMinutes;
-          if(Math.floor(careerEvidence.minutes)>beforeMinute)auditCareer('participation-minute',{minutes:Math.round(careerEvidence.minutes*100)/100,humanMinutes:Math.round(careerEvidence.humanMinutes*100)/100,activeMinutes:Math.round(careerEvidence.activeMinutes*100)/100,distanceMetres:Math.round(careerEvidence.distance*100)/100,purposefulSprintSeconds:Math.round(careerEvidence.sprintSeconds*100)/100,recoverySprintSeconds:Math.round((careerEvidence.recoverySprintSeconds??0)*100)/100});
-          const category=playerRole('Turf Burners FC', protagonist.displayName);
-          careerEvidence.positionMinutes[category]=(careerEvidence.positionMinutes[category]??0)+surfaceMinutes;
-          if(careerHuman(protagonist))careerEvidence.humanMinutes+=surfaceMinutes;
+        if (squadEvidence)
+          for (const actor of players)
+            if (!actor.penalty && actor.sprite.visible)
+              squadEvidence.minutes(actor.displayName, surfaceMinutes);
+        const protagonist =
+          ticket &&
+          players.find(
+            (actor) =>
+              actor.displayName === ticket.career.player && !actor.penalty,
+          );
+        if (protagonist) {
+          const beforeMinute = Math.floor(careerEvidence.minutes);
+          careerEvidence.minutes += surfaceMinutes;
+          if (Math.floor(careerEvidence.minutes) > beforeMinute)
+            auditCareer("participation-minute", {
+              minutes: Math.round(careerEvidence.minutes * 100) / 100,
+              humanMinutes: Math.round(careerEvidence.humanMinutes * 100) / 100,
+              activeMinutes:
+                Math.round(careerEvidence.activeMinutes * 100) / 100,
+              distanceMetres: Math.round(careerEvidence.distance * 100) / 100,
+              purposefulSprintSeconds:
+                Math.round(careerEvidence.sprintSeconds * 100) / 100,
+              recoverySprintSeconds:
+                Math.round((careerEvidence.recoverySprintSeconds ?? 0) * 100) /
+                100,
+            });
+          const category = playerRole(
+            "Turf Burners FC",
+            protagonist.displayName,
+          );
+          careerEvidence.positionMinutes[category] =
+            (careerEvidence.positionMinutes[category] ?? 0) + surfaceMinutes;
+          if (careerHuman(protagonist))
+            careerEvidence.humanMinutes += surfaceMinutes;
         }
       }
       if (
@@ -12244,13 +14043,15 @@ async function start() {
                   woodwork: [...woodwork],
                   fouledPlayer: careerFouledPlayer,
                   bookedPlayers: [...careerBookings],
-          events: [...careerEvents],
+                  events: [...careerEvents],
                   goals: careerGoals,
                   shots: careerShots,
                   played: [...appearances],
                   simulated: false,
-          evidence: structuredClone(careerEvidence),
-          squadEvidence: squadEvidence ? structuredClone(squadEvidence.evidence) : undefined,
+                  evidence: structuredClone(careerEvidence),
+                  squadEvidence: squadEvidence
+                    ? structuredClone(squadEvidence.evidence)
+                    : undefined,
                 },
                 careerRatings(complete),
               );
@@ -12432,7 +14233,7 @@ async function start() {
           );
         }
       }
-      if(captainPractice&&tutorial?.capturesInput)x=z=0;
+      if (captainPractice && tutorial?.capturesInput) x = z = 0;
       const p = players[active],
         pos = p.sprite.position;
       if (
@@ -12473,7 +14274,7 @@ async function start() {
           !!pad?.buttons[7]?.pressed);
       for (const mate of players) mate.sprintTime = 0;
       const burst = (p.sprintTime = wantsSprint ? spendSprint(p, dt) : 0);
-      recordCareerMovement(p,x,z,dt,burst);
+      recordCareerMovement(p, x, z, dt, burst);
       const strideTime = dt + burst * (sprintCadence - 1);
       const driven = p.moving;
       if (p.moving) {
@@ -12551,21 +14352,34 @@ async function start() {
           snowVelocities.delete(partner);
           continue;
         }
-        const coaching = captainPractice && tutorial?.practiceStep ?
-          drillId(tutorial.practiceStep)==='scrimmage'?undefined:
-          practiceLayout?.home.find(p=>p.name===partner.displayName)? {x:attackSign*practiceLayout.home.find(p=>p.name===partner.displayName)!.point.x,z:practiceLayout.home.find(p=>p.name===partner.displayName)!.point.z} : tutorialTouchlineSpot(i,false) :
-          tutorial &&
-          tutorialCoaching.target(
-            tutorial.chapter,
-            partner.displayName,
-            i,
-            ball.position,
-            tutorial.speaking,
-            false,
-            tutorialTime,
-            tutorialDefenders,
-            keepAwayLooseBall(),
-          );
+        const coaching =
+          captainPractice && tutorial?.practiceStep
+            ? drillId(tutorial.practiceStep) === "scrimmage"
+              ? undefined
+              : practiceLayout?.home.find((p) => p.name === partner.displayName)
+                ? {
+                    x:
+                      attackSign *
+                      practiceLayout.home.find(
+                        (p) => p.name === partner.displayName,
+                      )!.point.x,
+                    z: practiceLayout.home.find(
+                      (p) => p.name === partner.displayName,
+                    )!.point.z,
+                  }
+                : tutorialTouchlineSpot(i, false)
+            : tutorial &&
+              tutorialCoaching.target(
+                tutorial.chapter,
+                partner.displayName,
+                i,
+                ball.position,
+                tutorial.speaking,
+                false,
+                tutorialTime,
+                tutorialDefenders,
+                keepAwayLooseBall(),
+              );
         if (coaching && !(inFlight && i === ballPlayer) && i !== reboundRunner)
           partner.goal.set(
             T.MathUtils.clamp(coaching.x, -runX, runX),
@@ -12581,7 +14395,9 @@ async function start() {
           const desired = approachVelocity(
             other,
             partner.goal,
-            pace===6 ? 4+sprintBonus(ability(partner.displayName,"Pace")) : pace,
+            pace === 6
+              ? 4 + sprintBonus(ability(partner.displayName, "Pace"))
+              : pace,
           );
           if (Math.hypot(desired.x, desired.z) > 0.1)
             partner.face = facing(desired.x, desired.z, partner.face);
@@ -12596,13 +14412,13 @@ async function start() {
             .subVectors(partner.goal, other)
             .multiplyScalar(
               Math.min(
-                (tutorial?.chapter === 5
+                tutorial?.chapter === 5
                   ? 4
                   : i === reboundRunner ||
                       (nearCover >= 0 &&
                         (other.x - partner.goal.x) * attackSign > 2)
-                    ? 4+sprintBonus(ability(partner.displayName,"Pace"))
-                    : 4.6),
+                    ? 4 + sprintBonus(ability(partner.displayName, "Pace"))
+                    : 4.6,
                 distance / dt,
               ) / distance,
             );
@@ -12648,9 +14464,18 @@ async function start() {
         foot.y = 0;
         keeperActor().sprite.material.rotation = 0;
       }
-      if (!curveLab && !celebrationLab && !shot && !keeperRestart && resultTime <= 0) {
+      if (
+        !curveLab &&
+        !celebrationLab &&
+        !shot &&
+        !keeperRestart &&
+        resultTime <= 0
+      ) {
         for (const goalie of keepers) {
-          const cover = keeperCover(ball.position.z, goalie === keeper ? difficulty().keeperTracking : 0.45);
+          const cover = keeperCover(
+            ball.position.z,
+            goalie === keeper ? difficulty().keeperTracking : 0.45,
+          );
           if (goalie === keeperActor().sprite && (rushing || keeperGather > 0))
             continue;
           const homeX =
@@ -12674,7 +14499,11 @@ async function start() {
           const lateral =
             3 *
             dt *
-            trainingFactor(goalie === homeKeeper ? sean.displayName : awayGK.displayName,"Tackling",goalie === homeKeeper ? home.name : matchOpponent.name);
+            trainingFactor(
+              goalie === homeKeeper ? sean.displayName : awayGK.displayName,
+              "Tackling",
+              goalie === homeKeeper ? home.name : matchOpponent.name,
+            );
           goalie.position.z += T.MathUtils.clamp(
             cover - goalie.position.z,
             -lateral,
@@ -12687,7 +14516,8 @@ async function start() {
         carry();
         if (
           !kickSpot &&
-          !curveLab && drillKeeper.visible &&
+          !curveLab &&
+          drillKeeper.visible &&
           p.age < 0 &&
           attackSign * ball.position.x >= fieldX - 1.35 &&
           Math.abs(ball.position.z) <= 2
@@ -12732,7 +14562,13 @@ async function start() {
         }
         if (actor.tackling) {
           const homeTackler = players.indexOf(actor);
-          if (!humanTackleCounts(actor,homeTackler >= 0 ? 0 : 1,homeTackler >= 0 ? homeTackler : opponents.indexOf(actor))) {
+          if (
+            !humanTackleCounts(
+              actor,
+              homeTackler >= 0 ? 0 : 1,
+              homeTackler >= 0 ? homeTackler : opponents.indexOf(actor),
+            )
+          ) {
             humanTackleAttempts.delete(actor);
             careerTackleOwners.delete(actor);
           }
@@ -12785,8 +14621,24 @@ async function start() {
               : !held && lateTime > 0 && recentKicker !== blueCarrier
                 ? opponents[recentKicker]
                 : null;
-            const carrierVictim = isBlue ? (held ? players[ballPlayer] : null) : (blueCarrier >= 0 ? opponents[blueCarrier] : null);
-            const boxVictim = carrierVictim && penaltyForFoul(carrierVictim.sprite.position.x, carrierVictim.sprite.position.z, isBlue ? attackSign : -attackSign, rules.goalkeepers, standalonePractice) ? carrierVictim : null;
+            const carrierVictim = isBlue
+              ? held
+                ? players[ballPlayer]
+                : null
+              : blueCarrier >= 0
+                ? opponents[blueCarrier]
+                : null;
+            const boxVictim =
+              carrierVictim &&
+              penaltyForFoul(
+                carrierVictim.sprite.position.x,
+                carrierVictim.sprite.position.z,
+                isBlue ? attackSign : -attackSign,
+                rules.goalkeepers,
+                standalonePractice,
+              )
+                ? carrierVictim
+                : null;
             const foulVictim = latePlayer ?? boxVictim;
             if (
               playable &&
@@ -12799,12 +14651,19 @@ async function start() {
                     "Tackling",
                     players.includes(actor) ? home.name : matchOpponent.name,
                   ),
-              ) && resolveCareerChallenge(actor,carrierVictim,isBlue)
+              ) &&
+              resolveCareerChallenge(actor, carrierVictim, isBlue)
             ) {
               audio.play("tackle", 0.4);
               if (isBlue) {
                 facts.tackles[1]++;
-                achievementMatch.action(`tackle:${++achievementEvent}`,1,actor.displayName,"tackles",humanTackleCounts(actor,1,blueIndex));
+                achievementMatch.action(
+                  `tackle:${++achievementEvent}`,
+                  1,
+                  actor.displayName,
+                  "tackles",
+                  humanTackleCounts(actor, 1, blueIndex),
+                );
                 blueWins(blueIndex, matchOpponent.name + " TACKLE WON");
               } else winBack(players.indexOf(actor), "TACKLE WON");
             } else if (
@@ -12850,10 +14709,21 @@ async function start() {
         }
         if (actor.age >= kickAnimationSeconds) actor.age = -1;
       }
-      if(keeperReleaseProtection){
-        keeperReleaseProtection.remaining-=dt;
-        if(keeperReleaseProtection.remaining<=0 || !outsideKeeperBox(ball.position,keeperReleaseProtection.direction,fieldX) || held || blueCarrier>=0 || shot || outBall)
-          keeperReleaseProtection=null;
+      if (keeperReleaseProtection) {
+        keeperReleaseProtection.remaining -= dt;
+        if (
+          keeperReleaseProtection.remaining <= 0 ||
+          !outsideKeeperBox(
+            ball.position,
+            keeperReleaseProtection.direction,
+            fieldX,
+          ) ||
+          held ||
+          blueCarrier >= 0 ||
+          shot ||
+          outBall
+        )
+          keeperReleaseProtection = null;
       }
       protectKeeperDistribution();
       const canCollect = () =>
@@ -12886,7 +14756,10 @@ async function start() {
           outBall.remaining > -4;
         if (fallingFromRoof && !achievementRoofBalls.has(outBall)) {
           achievementRoofBalls.add(outBall);
-          achievementMatch.roof(`roof:${++achievementEvent}`,outBall.blueRestart ? 0 : 1);
+          achievementMatch.roof(
+            `roof:${++achievementEvent}`,
+            outBall.blueRestart ? 0 : 1,
+          );
         }
         if (outBall.remaining <= 0 && !fallingFromRoof) {
           if (celebrationLab) {
@@ -12969,7 +14842,10 @@ async function start() {
           (o) => attackSign * o.sprite.position.x < -2,
         );
         if (
-          keeperMustRelease(keeperRestart.age, runners.length >= Math.min(2, forwards.length))
+          keeperMustRelease(
+            keeperRestart.age,
+            runners.length >= Math.min(2, forwards.length),
+          )
         )
           releaseBlueBuild(keeperRestart.start);
       } else if (keeperRestart) {
@@ -12984,7 +14860,7 @@ async function start() {
           taker.shooting = true;
         }
         if (restart.age < 0.45 && restart.age + dt >= 0.45) {
-          protectKeeperRelease(restart.start.x>0?-1:1);
+          protectKeeperRelease(restart.start.x > 0 ? -1 : 1);
           audio.kick(0.75);
         }
         restart.age += dt;
@@ -13068,7 +14944,9 @@ async function start() {
             );
         const wantsFinish =
           passKind === "cross" &&
-          (charge?.action === "shot" || queued?.action === "shot" || playground?.hasQueuedShot);
+          (charge?.action === "shot" ||
+            queued?.action === "shot" ||
+            playground?.hasQueuedShot);
         const collector = perfectPass
           ? fraction === 1
             ? ballPlayer
@@ -13138,13 +15016,19 @@ async function start() {
           // Unmet assisted passes roll on. A through ball has already spent its momentum.
           vx =
             passKind === "through"
-              ? arcadePassFlight ? passHeading.x * Math.max(0, launchSpeed-turfDeceleration*passDuration) : 0
+              ? arcadePassFlight
+                ? passHeading.x *
+                  Math.max(0, launchSpeed - turfDeceleration * passDuration)
+                : 0
               : ((passTarget.x - passStart.x) / passDuration) *
                 0.65 *
                 surfaceMomentum;
           vz =
             passKind === "through"
-              ? arcadePassFlight ? passHeading.z * Math.max(0, launchSpeed-turfDeceleration*passDuration) : 0
+              ? arcadePassFlight
+                ? passHeading.z *
+                  Math.max(0, launchSpeed - turfDeceleration * passDuration)
+                : 0
               : ((passTarget.z - passStart.z) / passDuration) *
                 0.65 *
                 surfaceMomentum;
@@ -13156,13 +15040,30 @@ async function start() {
         if (shot.arcade) {
           const flight = shot.arcade;
           const time = Math.min(shotTime, shot.duration);
-          const point = trajectoryPoint(flight.origin, flight.velocity, flight.acceleration, time);
+          const point = trajectoryPoint(
+            flight.origin,
+            flight.velocity,
+            flight.acceleration,
+            time,
+          );
           ball.position.set(point.x, Math.max(restingHeight, point.y), point.z);
           if (!street && !(rushing && shotDirection === -keeperDirection())) {
             const goalie = shotDirection === attackSign ? keeper : homeKeeper;
-            const remaining = Math.max(0, (goalie.position.x - point.x) / flight.velocity.x);
-            const reach = point.z + (flight.velocity.z + flight.acceleration.z * time) * remaining;
-            const pose = arcadeKeeperPosition(keeperStartX, keeperStart, reach, time, point.y, shot.keeperAbility ?? 80);
+            const remaining = Math.max(
+              0,
+              (goalie.position.x - point.x) / flight.velocity.x,
+            );
+            const reach =
+              point.z +
+              (flight.velocity.z + flight.acceleration.z * time) * remaining;
+            const pose = arcadeKeeperPosition(
+              keeperStartX,
+              keeperStart,
+              reach,
+              time,
+              point.y,
+              shot.keeperAbility ?? 80,
+            );
             goalie.position.set(pose.x, pose.y, pose.z);
           }
         } else {
@@ -13188,19 +15089,36 @@ async function start() {
             );
           if (!street && !(rushing && shotDirection === -keeperDirection())) {
             const goalie = shotDirection === attackSign ? keeper : homeKeeper;
-            const pose = keeperDivePosition(keeperStartX, keeperStart, shot.targetX, shot.targetZ,
-              t, ball.position.y, shot.result === "Save", flightCurve ? bendOffset : undefined);
+            const pose = keeperDivePosition(
+              keeperStartX,
+              keeperStart,
+              shot.targetX,
+              shot.targetZ,
+              t,
+              ball.position.y,
+              shot.result === "Save",
+              flightCurve ? bendOffset : undefined,
+            );
             if (shot.result === "Save") goalie.position.x = pose.x;
-            goalie.position.z = pose.z; goalie.position.y = pose.y;
+            goalie.position.z = pose.z;
+            goalie.position.y = pose.y;
           }
         }
         let curveContact = false;
         if (flightCurve || shot.arcade) {
           const goalie = shotDirection === attackSign ? keeper : homeKeeper;
-          const contact = goalie.visible && keeperContact(previousPassPosition, ball.position, goalie.position, shot.arcade ? .75 + (shot.keeperAbility ?? 80) / 200 : 1);
+          const contact =
+            goalie.visible &&
+            keeperContact(
+              previousPassPosition,
+              ball.position,
+              goalie.position,
+              shot.arcade ? 0.75 + (shot.keeperAbility ?? 80) / 200 : 1,
+            );
           if (contact) {
             ball.position.set(contact.x, contact.y, contact.z);
-            shot.result = "Save"; curveContact = true;
+            shot.result = "Save";
+            curveContact = true;
           }
           if (
             !enclosed &&
@@ -13233,7 +15151,9 @@ async function start() {
         let shotBoard: "live" | "out" | "bounce" = "live";
         if (
           enclosed &&
-          (street || shot.result === "Wide" || ((flightCurve || shot.arcade) && !curveContact))
+          (street ||
+            shot.result === "Wide" ||
+            ((flightCurve || shot.arcade) && !curveContact))
         ) {
           outVelocity
             .subVectors(ball.position, previousPassPosition)
@@ -13251,11 +15171,25 @@ async function start() {
         }
         const blocker =
           shotDirection !== attackSign
-            ? interceptPass(previousPassPosition, ball.position, players, -1, .6, shot.arcade ? 1.5 : .84)
+            ? interceptPass(
+                previousPassPosition,
+                ball.position,
+                players,
+                -1,
+                0.6,
+                shot.arcade ? 1.5 : 0.84,
+              )
             : blastFlying
               ? blastBlocker(previousPassPosition, ball.position)
               : flightCurve || shot.arcade || street
-                ? interceptPass(previousPassPosition, ball.position, opponents, -1, .6, shot.arcade ? 1.5 : .84)
+                ? interceptPass(
+                    previousPassPosition,
+                    ball.position,
+                    opponents,
+                    -1,
+                    0.6,
+                    shot.arcade ? 1.5 : 0.84,
+                  )
                 : -1;
         if (canCollect()) keeperTouch();
         else if (blocker >= 0) {
@@ -13308,7 +15242,11 @@ async function start() {
           if (shot.result !== "Goal") audio.nearGoal();
           if (freePractice) {
             const result = shot.result;
-            ballOut((shot.targetX - shotStart.x) / shot.duration * .15, 0, 0);
+            ballOut(
+              ((shot.targetX - shotStart.x) / shot.duration) * 0.15,
+              0,
+              0,
+            );
             el("shotResult").textContent = result.toUpperCase();
             shot = null;
           } else if (crossingDrill) {
@@ -13348,8 +15286,21 @@ async function start() {
               const side = shotDirection === attackSign ? 0 : 1;
               careerShots[side]++;
               finishCareerShot(shot.result);
-              if (captainPractice) tutorial?.record(shot.result === "Goal" ? "practice-goal" : shot.result === "Save" ? "practice-save" : "practice-miss");
-              if (shot.result === "Save") achievementMatch.action(`save:${++achievementEvent}`,1-side,(side===0 ? awayGK : sean).displayName,"saves");
+              if (captainPractice)
+                tutorial?.record(
+                  shot.result === "Goal"
+                    ? "practice-goal"
+                    : shot.result === "Save"
+                      ? "practice-save"
+                      : "practice-miss",
+                );
+              if (shot.result === "Save")
+                achievementMatch.action(
+                  `save:${++achievementEvent}`,
+                  1 - side,
+                  (side === 0 ? awayGK : sean).displayName,
+                  "saves",
+                );
               if (longRange && shot.points === 2) longAttempts[side]++;
               if (
                 side === 0 &&
@@ -13420,7 +15371,9 @@ async function start() {
               )
                 facts.assists++;
               const goalRecord = {
-                ownGoal: !!scorer && (players.includes(scorer) !== (shotDirection === attackSign)),
+                ownGoal:
+                  !!scorer &&
+                  players.includes(scorer) !== (shotDirection === attackSign),
                 assist:
                   (street || !!ticket || shotDirection === attackSign) &&
                   lastDelivery &&
@@ -13438,16 +15391,38 @@ async function start() {
               };
               careerGoals.push(goalRecord);
               const scoringTeam = shotDirection === attackSign ? 0 : 1;
-              const playerTeam = scorer && (players.includes(scorer) || scorer === sean) ? 0 : scorer && (opponents.includes(scorer) || scorer === awayGK) ? 1 : -1;
-              achievementMatch.goal({id:`goal:${++achievementEvent}`,team:scoringTeam,playerTeam,player:goalRecord.player,
-                assist:goalRecord.assist, ownGoal:playerTeam !== scoringTeam,
-                kind:shot.achievementPenalty ? 'penalty' : 'unknown',minute:(half-1)*25+matchSeconds/60,
-                points:longRange || mystery || house ? (shot.points ?? 1) : 1,
-                burn:shot.achievementBurn || flightCurve?.style === 'Fire Spiral',
-                bothBurn:meters[1-scoringTeam].value === 100,
-                curved:shot.arcade?.requestedType === 'Curled' || (!!flightCurve && flightCurve.style !== 'Fire Spiral'),
-                header:shot.airFinish === 'HEADER',finish:shot.airFinish,
-                outsideBox:shot.origin ? longRangeEligible(shot.origin.x,shot.origin.z,shotDirection) : undefined});
+              const playerTeam =
+                scorer && (players.includes(scorer) || scorer === sean)
+                  ? 0
+                  : scorer && (opponents.includes(scorer) || scorer === awayGK)
+                    ? 1
+                    : -1;
+              achievementMatch.goal({
+                id: `goal:${++achievementEvent}`,
+                team: scoringTeam,
+                playerTeam,
+                player: goalRecord.player,
+                assist: goalRecord.assist,
+                ownGoal: playerTeam !== scoringTeam,
+                kind: shot.achievementPenalty ? "penalty" : "unknown",
+                minute: (half - 1) * 25 + matchSeconds / 60,
+                points: longRange || mystery || house ? (shot.points ?? 1) : 1,
+                burn:
+                  shot.achievementBurn || flightCurve?.style === "Fire Spiral",
+                bothBurn: meters[1 - scoringTeam].value === 100,
+                curved:
+                  shot.arcade?.requestedType === "Curled" ||
+                  (!!flightCurve && flightCurve.style !== "Fire Spiral"),
+                header: shot.airFinish === "HEADER",
+                finish: shot.airFinish,
+                outsideBox: shot.origin
+                  ? longRangeEligible(
+                      shot.origin.x,
+                      shot.origin.z,
+                      shotDirection,
+                    )
+                  : undefined,
+              });
               const points =
                 longRange || mystery || house ? (shot.points ?? 1) : 1;
               goalValues.set(goalRecord, points);
@@ -13524,16 +15499,30 @@ async function start() {
                 showGoalCard();
                 startGoalScene();
               }
-            } else if (shot.arcade && shot.result === "Save" &&
-              Math.hypot(shot.arcade.velocity.x, shot.arcade.velocity.z + shot.arcade.acceleration.z * shotTime) < 24 + (shot.keeperAbility ?? 80) * .08) {
-              if (shotDirection === attackSign) startBlueBuild(ball.position.clone());
+            } else if (
+              shot.arcade &&
+              shot.result === "Save" &&
+              Math.hypot(
+                shot.arcade.velocity.x,
+                shot.arcade.velocity.z + shot.arcade.acceleration.z * shotTime,
+              ) <
+                24 + (shot.keeperAbility ?? 80) * 0.08
+            ) {
+              if (shotDirection === attackSign)
+                startBlueBuild(ball.position.clone());
               else {
-                keeperSeat = seats?.find(s => s.side === -1);
-                held = inFlight = false; blueCarrier = -1;
-                lastBlue = false; clearanceLoose = struckLoose = false;
+                keeperSeat = seats?.find((s) => s.side === -1);
+                held = inFlight = false;
+                blueCarrier = -1;
+                lastBlue = false;
+                clearanceLoose = struckLoose = false;
                 vx = vz = reboundVY = 0;
                 homeKeeper.position.y = 0;
-                ball.position.set(homeKeeper.position.x + attackSign * .42, restingHeight, homeKeeper.position.z);
+                ball.position.set(
+                  homeKeeper.position.x + attackSign * 0.42,
+                  restingHeight,
+                  homeKeeper.position.z,
+                );
                 beginKeeperHold();
               }
             } else {
@@ -13571,13 +15560,23 @@ async function start() {
         resultTime -= dt;
       } else if (bluePass) {
         previousPassPosition.copy(ball.position);
-        bluePass.age += groundStep(dt, bluePass.age) * (bluePass.arcadeDelivery ? 1 : physics.ballSpeed);
+        bluePass.age +=
+          groundStep(dt, bluePass.age) *
+          (bluePass.arcadeDelivery ? 1 : physics.ballSpeed);
         const t = Math.min(1, bluePass.age / bluePass.duration);
-        if (bluePass.launchSpeed !== undefined && bluePass.deceleration !== undefined) {
-          const time=Math.min(bluePass.age,bluePass.duration);
-          const length=bluePass.start.distanceTo(bluePass.end);
-          const fraction=length>0?(bluePass.launchSpeed*time-.5*bluePass.deceleration*time*time)/length:1;
-          ball.position.lerpVectors(bluePass.start,bluePass.end,fraction);
+        if (
+          bluePass.launchSpeed !== undefined &&
+          bluePass.deceleration !== undefined
+        ) {
+          const time = Math.min(bluePass.age, bluePass.duration);
+          const length = bluePass.start.distanceTo(bluePass.end);
+          const fraction =
+            length > 0
+              ? (bluePass.launchSpeed * time -
+                  0.5 * bluePass.deceleration * time * time) /
+                length
+              : 1;
+          ball.position.lerpVectors(bluePass.start, bluePass.end, fraction);
         } else ball.position.lerpVectors(bluePass.start, bluePass.end, t);
         ball.position.y += 4 * (bluePass.loft ?? 0) * t * (1 - t);
         const cut = interceptPass(previousPassPosition, ball.position, players);
@@ -13599,7 +15598,10 @@ async function start() {
           reboundVY = outVelocity.y;
           clearanceLoose = struckLoose = true;
           audio.play("board", 0.42);
-        } else if ((street || bluePass.arcadeDelivery) && (blueContact === "out" || outsidePitch()))
+        } else if (
+          (street || bluePass.arcadeDelivery) &&
+          (blueContact === "out" || outsidePitch())
+        )
           ballOut(outVelocity.x, outVelocity.y, outVelocity.z);
         else if (bluePass.loft && claimAirball()) {
           /* Claimed in flight. */
@@ -13636,7 +15638,12 @@ async function start() {
             bluePass.loft ? 8 : 5,
           );
           facts.passes[1]++;
-          if(captainPractice)tutorial?.record("passCompleted",bluePass.sender,opponents[bluePass.receiver].displayName);
+          if (captainPractice)
+            tutorial?.record(
+              "passCompleted",
+              bluePass.sender,
+              opponents[bluePass.receiver].displayName,
+            );
           const aerialDelivery = airBalls && !!bluePass.loft;
           blueCarrier = bluePass.receiver;
           bluePass = null;
@@ -13656,7 +15663,8 @@ async function start() {
               });
               if (buffer) {
                 strikeControlModes.set(actor, buffer[1].controlMode);
-                if (buffer[1].controlMode === "arcade") arcadeCurled.set(actor, !!buffer[1].curled);
+                if (buffer[1].controlMode === "arcade")
+                  arcadeCurled.set(actor, !!buffer[1].curled);
                 airShotPower.set(
                   actor,
                   buffer[1].expires === Infinity
@@ -13887,32 +15895,87 @@ async function start() {
       }
       if (canCollect()) keeperTouch();
       const dribbler = held ? players[ballPlayer] : undefined;
-      const takeOnEligible = !!dribbler && careerHuman(dribbler) && !ticket?.career.captain &&
-        phase === "play" && !paused && !document.hidden && !squadOpen && !outBall &&
-        !keeperRestart && !celebrating && replay.cut < 0 && !dribbler.penalty &&
-        dribbler.sprite.position.distanceTo(dribbler.world) <= 10 * dt + .01;
+      const takeOnEligible =
+        !!dribbler &&
+        careerHuman(dribbler) &&
+        !ticket?.career.captain &&
+        phase === "play" &&
+        !paused &&
+        !document.hidden &&
+        !squadOpen &&
+        !outBall &&
+        !keeperRestart &&
+        !celebrating &&
+        replay.cut < 0 &&
+        !dribbler.penalty &&
+        dribbler.sprite.position.distanceTo(dribbler.world) <= 10 * dt + 0.01;
       const escaped = careerEscapes.update(
-        {x:(dribbler?.sprite.position.x??0)*attackSign,z:dribbler?.sprite.position.z??0},
-        opponents.filter(d=>d.sprite.visible&&!d.penalty).map(d=>({id:d.displayName,x:d.sprite.position.x*attackSign,z:d.sprite.position.z})),
-        !!dribbler && dribbler.sprintTime>0 && dribbler.moving, takeOnEligible, dt, careerClock());
-      if(escaped){
-        careerEvidence.tackleEscapes=(careerEvidence.tackleEscapes??0)+1;
+        {
+          x: (dribbler?.sprite.position.x ?? 0) * attackSign,
+          z: dribbler?.sprite.position.z ?? 0,
+        },
+        opponents
+          .filter((d) => d.sprite.visible && !d.penalty)
+          .map((d) => ({
+            id: d.displayName,
+            x: d.sprite.position.x * attackSign,
+            z: d.sprite.position.z,
+          })),
+        !!dribbler && dribbler.sprintTime > 0 && dribbler.moving,
+        takeOnEligible,
+        dt,
+        careerClock(),
+      );
+      if (escaped) {
+        careerEvidence.tackleEscapes = (careerEvidence.tackleEscapes ?? 0) + 1;
         careerTakeOns.cooldown(careerClock());
-        auditCareer("tackle-escape",{defender:escaped});
+        auditCareer("tackle-escape", { defender: escaped });
       }
       const beaten = careerTakeOns.update(
-        {x:(dribbler?.sprite.position.x??0)*attackSign,z:dribbler?.sprite.position.z??0},
-        opponents.filter(d=>d.sprite.visible&&!d.penalty).map(d=>({id:d.displayName,x:d.sprite.position.x*attackSign,z:d.sprite.position.z})),
-        !!dribbler && dribbler.sprintTime>0 && dribbler.moving, takeOnEligible && !careerEscapes.pending && !escaped, dt, careerClock());
-      if(beaten){
+        {
+          x: (dribbler?.sprite.position.x ?? 0) * attackSign,
+          z: dribbler?.sprite.position.z ?? 0,
+        },
+        opponents
+          .filter((d) => d.sprite.visible && !d.penalty)
+          .map((d) => ({
+            id: d.displayName,
+            x: d.sprite.position.x * attackSign,
+            z: d.sprite.position.z,
+          })),
+        !!dribbler && dribbler.sprintTime > 0 && dribbler.moving,
+        takeOnEligible && !careerEscapes.pending && !escaped,
+        dt,
+        careerClock(),
+      );
+      if (beaten) {
         careerEscapes.cooldown(careerClock());
-        careerEvidence.successfulTakeOns=(careerEvidence.successfulTakeOns??0)+1;
-        careerCombinationBonus("Pace",developmentConfig.sources.takeOnPaceBonus);
-        auditCareer("successful-take-on",{defender:beaten,paceBonus:developmentConfig.sources.takeOnPaceBonus});
+        careerEvidence.successfulTakeOns =
+          (careerEvidence.successfulTakeOns ?? 0) + 1;
+        careerCombinationBonus(
+          "Pace",
+          developmentConfig.sources.takeOnPaceBonus,
+        );
+        auditCareer("successful-take-on", {
+          defender: beaten,
+          paceBonus: developmentConfig.sources.takeOnPaceBonus,
+        });
       }
-      if (phase !== "play" || outBall || keeperRestart || celebrating) squadEvidence?.breakPlay();
-      else if (blueCarrier >= 0 || bluePass || (shot && shotDirection !== attackSign)) squadEvidence?.lostPossession();
-      if (ticket && phase === "play" && !outBall && !keeperRestart && !celebrating) {
+      if (phase !== "play" || outBall || keeperRestart || celebrating)
+        squadEvidence?.breakPlay();
+      else if (
+        blueCarrier >= 0 ||
+        bluePass ||
+        (shot && shotDirection !== attackSign)
+      )
+        squadEvidence?.lostPossession();
+      if (
+        ticket &&
+        phase === "play" &&
+        !outBall &&
+        !keeperRestart &&
+        !celebrating
+      ) {
         for (const actor of pitchActors) {
           if (actor === referee || actor.penalty || !actor.sprite.visible)
             continue;
@@ -13920,10 +15983,26 @@ async function start() {
             distance = Math.hypot(pos.x - actor.world.x, pos.z - actor.world.z);
           // Exclude restart placements. Pitch units approximate metres.
           if (distance <= 10 * dt + 0.01) {
-            if (squadEvidence && players.includes(actor) && dt > 0 && distance > 0) recordCareerMovement(actor, (pos.x-actor.world.x)/distance, (pos.z-actor.world.z)/distance, dt, Math.min(dt, actor.sprintTime), true);
+            if (
+              squadEvidence &&
+              players.includes(actor) &&
+              dt > 0 &&
+              distance > 0
+            )
+              recordCareerMovement(
+                actor,
+                (pos.x - actor.world.x) / distance,
+                (pos.z - actor.world.z) / distance,
+                dt,
+                Math.min(dt, actor.sprintTime),
+                true,
+              );
             facts.metres[homeSlots.includes(actor) ? 0 : 1] += distance;
-            if(homeSlots.includes(actor) && actor.displayName===ticket.career.player)
-              careerEvidence.distance+=distance;
+            if (
+              homeSlots.includes(actor) &&
+              actor.displayName === ticket.career.player
+            )
+              careerEvidence.distance += distance;
           }
         }
       }
@@ -13965,13 +16044,20 @@ async function start() {
       )
         clearPassCall();
       protectKeeperDistribution();
-      const lockedSeat = playerLocked ? seats?.find((s) => s.side === -1) : undefined;
-      const lockedActor = lockedSeat && lockedSeat.actor >= 0 ? players[lockedSeat.actor] : undefined;
+      const lockedSeat = playerLocked
+        ? seats?.find((s) => s.side === -1)
+        : undefined;
+      const lockedActor =
+        lockedSeat && lockedSeat.actor >= 0
+          ? players[lockedSeat.actor]
+          : undefined;
       const watching = playerLocked && !lockedActor;
-      const controlled = lockedActor ?? (keeperGather > 0 ? keeperActor() : players[active]);
+      const controlled =
+        lockedActor ?? (keeperGather > 0 ? keeperActor() : players[active]);
       ring.position.copy(controlled.sprite.position);
       ring.position.y = 0.045;
-      if (playerLocked) ring.visible = !watching && !celebrating && replay.cut < 0;
+      if (playerLocked)
+        ring.visible = !watching && !celebrating && replay.cut < 0;
       homeGoal.update(dt);
       attackingGoal.update(dt);
       updateSpin();
@@ -13982,11 +16068,16 @@ async function start() {
       playground.update(dt);
       tryPlaygroundShot();
     } else if (playground && paused) playground.cancelQueuedShot();
-    if (playground) camTarget.lerp(players[0].sprite.position, 1 - Math.exp(-9 * dt));
+    if (playground)
+      camTarget.lerp(players[0].sprite.position, 1 - Math.exp(-9 * dt));
     if (spectatorActive || playerFollowCameraActive()) {
-      thursdayYaw = thursdayNightYaw(thursdayTuning.yawOffset + (ticket?.mode === "burner" && attackSign === -1 ? 180 : 0));
+      thursdayYaw = thursdayNightYaw(
+        thursdayTuning.yawOffset +
+          (ticket?.mode === "burner" && attackSign === -1 ? 180 : 0),
+      );
       for (const guest of sidelineGuests)
-        guest.map.offset.x = T.MathUtils.euclideanModulo(guest.face + screenRotation(), 8) / 8;
+        guest.map.offset.x =
+          T.MathUtils.euclideanModulo(guest.face + screenRotation(), 8) / 8;
     }
     const carryingKeeper =
       keeperGather > 0
@@ -14053,19 +16144,52 @@ async function start() {
       targetRing.position.copy(keeperTeam()[outlet].sprite.position);
       targetRing.position.y = 0.04;
     }
-    if (!paused && !shot && !inFlight && !bluePass && !crossingDrill && keeperGather<=0) {
-      const away=blueCarrier>=0;
-      const carrier=away?opponents[blueCarrier]:held?players[active]:null;
-      const seat=carrier?owner(away?1:-1,away?blueCarrier:active):undefined;
-      if (carrier && (seat || (!seats && !aiHome && !away)) && actorControlMode(carrier)==="arcade") {
-        const recipient=arcadeRecipient(carrier,away,"pass",seat);
-        if (recipient>=0) {targetRing.visible=true;targetRing.position.copy((away?opponents:players)[recipient].sprite.position);targetRing.position.y=.04;}
+    if (
+      !paused &&
+      !shot &&
+      !inFlight &&
+      !bluePass &&
+      !crossingDrill &&
+      keeperGather <= 0
+    ) {
+      const away = blueCarrier >= 0;
+      const carrier = away
+        ? opponents[blueCarrier]
+        : held
+          ? players[active]
+          : null;
+      const seat = carrier
+        ? owner(away ? 1 : -1, away ? blueCarrier : active)
+        : undefined;
+      if (
+        carrier &&
+        (seat || (!seats && !aiHome && !away)) &&
+        actorControlMode(carrier) === "arcade"
+      ) {
+        const recipient = arcadeRecipient(carrier, away, "pass", seat);
+        if (recipient >= 0) {
+          targetRing.visible = true;
+          targetRing.position.copy(
+            (away ? opponents : players)[recipient].sprite.position,
+          );
+          targetRing.position.y = 0.04;
+        }
       }
     }
-    for (const actor of [...players,...opponents]) {
-      const previous=deliveryMotion.get(actor);
-      if(previous){previous.velocity.copy(actor.sprite.position).sub(previous.position).divideScalar(Math.max(dt,.001)).clampLength(0,12);previous.position.copy(actor.sprite.position);}
-      else deliveryMotion.set(actor,{position:actor.sprite.position.clone(),velocity:new T.Vector3()});
+    for (const actor of [...players, ...opponents]) {
+      const previous = deliveryMotion.get(actor);
+      if (previous) {
+        previous.velocity
+          .copy(actor.sprite.position)
+          .sub(previous.position)
+          .divideScalar(Math.max(dt, 0.001))
+          .clampLength(0, 12);
+        previous.position.copy(actor.sprite.position);
+      } else
+        deliveryMotion.set(actor, {
+          position: actor.sprite.position.clone(),
+          velocity: new T.Vector3(),
+        });
     }
     switchButton.disabled = !canSwitch();
     for (const { mesh, sprite } of contactShadows) {
@@ -14614,13 +16738,18 @@ async function start() {
           shot &&
           (shot.result === "Save" || shot.result === "Goal") &&
           actor === (shotDirection === attackSign ? awayGK : sean);
-        const playgroundThreat = actor === awayGK ? playground?.threat : undefined;
+        const playgroundThreat =
+          actor === awayGK ? playground?.threat : undefined;
         if (playgroundThreat) {
           const lateral = playgroundThreat.position.z - actor.sprite.position.z;
           const sheet = keeperDiveSheet(actor.maps[0], Math.abs(lateral) < 1);
-          showKeeperDive(actor.sprite, sheet,
+          showKeeperDive(
+            actor.sprite,
+            sheet,
             (facing(0, Math.sign(lateral) || 1) + screenRotation() + 8) % 8,
-            Math.min(1, playgroundThreat.age / playgroundThreat.shot.duration), cinematicPlayerSize);
+            Math.min(1, playgroundThreat.age / playgroundThreat.shot.duration),
+            cinematicPlayerSize,
+          );
         }
         if (activeDive) {
           const lateral = shot.targetZ - keeperStart;
@@ -14741,39 +16870,90 @@ async function start() {
       actor.sprite.position.copy(screenPoint.unproject(camera));
     }
     // Refresh identity and meters even while kickoff/restarts wait for input.
-    const lockedSeat = playerLocked ? seats?.find((seat) => seat.side === -1) : undefined;
-    const lockedActor = lockedSeat && lockedSeat.actor >= 0 ? players[lockedSeat.actor] : undefined;
+    const lockedSeat = playerLocked
+      ? seats?.find((seat) => seat.side === -1)
+      : undefined;
+    const lockedActor =
+      lockedSeat && lockedSeat.actor >= 0
+        ? players[lockedSeat.actor]
+        : undefined;
     const watching = playerLocked && !lockedActor;
-    const controlled = lockedActor ?? (keeperGather > 0 ? keeperActor() : players[active]);
+    const controlled =
+      lockedActor ?? (keeperGather > 0 ? keeperActor() : players[active]);
     const aimTargets: AimIndicatorTarget[] = [];
-    if (setting('passShotAimIndicator') && !broadcast && !simulation && !paused && !celebrating && replay.cut < 0 && phase === "play") {
+    if (
+      setting("passShotAimIndicator") &&
+      !broadcast &&
+      !simulation &&
+      !paused &&
+      !celebrating &&
+      replay.cut < 0 &&
+      phase === "play"
+    ) {
       if (seats) {
         for (const seat of seats) {
-          const actor = seat.side === -1 ? players[seat.actor] : seat.side === 1 ? opponents[seat.actor] : undefined;
-          if (!actor || actor.penalty || (playerLocked && watching && seat.side === -1)) continue;
-          const target = seat.side === -1 && seat === keeperSeat && keeperGather > 0 ? keeperActor() : actor;
-          aimTargets.push({position:target.sprite.position,aim:seatAim(seat),facing:dirs[target.face]});
+          const actor =
+            seat.side === -1
+              ? players[seat.actor]
+              : seat.side === 1
+                ? opponents[seat.actor]
+                : undefined;
+          if (
+            !actor ||
+            actor.penalty ||
+            (playerLocked && watching && seat.side === -1)
+          )
+            continue;
+          const target =
+            seat.side === -1 && seat === keeperSeat && keeperGather > 0
+              ? keeperActor()
+              : actor;
+          aimTargets.push({
+            position: target.sprite.position,
+            aim: seatAim(seat),
+            facing: dirs[target.face],
+          });
         }
       } else if (!aiHome && !watching) {
-        aimTargets.push({position:controlled.sprite.position,aim:readAim(menuPad()),facing:dirs[controlled.face]});
+        aimTargets.push({
+          position: controlled.sprite.position,
+          aim: readAim(menuPad()),
+          facing: dirs[controlled.face],
+        });
       }
     }
     aimIndicators.update(aimTargets);
-    const possessor = held ? players[ballPlayer] : blueCarrier >= 0 ? opponents[blueCarrier] : undefined;
-    nameplateActor = watching ? possessor ?? controlled : controlled;
-    const controlledLabel = watching && !possessor ? `${lockedPlayerName} · WATCHING` : nameplateActor.displayName;
+    const possessor = held
+      ? players[ballPlayer]
+      : blueCarrier >= 0
+        ? opponents[blueCarrier]
+        : undefined;
+    nameplateActor = watching ? (possessor ?? controlled) : controlled;
+    const controlledLabel =
+      watching && !possessor
+        ? `${lockedPlayerName} · WATCHING`
+        : nameplateActor.displayName;
     if (nameText.textContent !== controlledLabel)
       nameText.textContent = controlledLabel;
     capacity.style.transform =
-      "scaleX(" + (watching && !possessor ? 0 : nameplateActor.staminaCapacity / 100) + ")";
+      "scaleX(" +
+      (watching && !possessor ? 0 : nameplateActor.staminaCapacity / 100) +
+      ")";
     capacity.setAttribute(
       "aria-valuenow",
-      String(watching && !possessor ? 0 : Math.round(nameplateActor.staminaCapacity)),
+      String(
+        watching && !possessor ? 0 : Math.round(nameplateActor.staminaCapacity),
+      ),
     );
-    energy.style.transform = "scaleX(" + (watching && !possessor ? 0 : nameplateActor.sprintCharge / 100) + ")";
+    energy.style.transform =
+      "scaleX(" +
+      (watching && !possessor ? 0 : nameplateActor.sprintCharge / 100) +
+      ")";
     energy.setAttribute(
       "aria-valuenow",
-      String(watching && !possessor ? 0 : Math.round(nameplateActor.sprintCharge)),
+      String(
+        watching && !possessor ? 0 : Math.round(nameplateActor.sprintCharge),
+      ),
     );
     const selected = nameplateActor.sprite;
     screenUp.setFromMatrixColumn(camera.matrixWorld, 1);
@@ -14846,25 +17026,38 @@ async function start() {
           Math.round(((1 - headScreen.y) * canvas.clientHeight) / 2 - 4) + "px";
       }
     nameplate.hidden = spectatorActive || celebrating || multiplayer;
-    const careerSeat = playerLocked ? seats?.find((seat) => seat.side === -1) : undefined;
-    const careerActor = careerSeat && careerSeat.actor >= 0 ? players[careerSeat.actor] : undefined;
-    careerLocator.hidden = !careerActor?.sprite.visible || celebrating || replay.cut >= 0;
+    const careerSeat = playerLocked
+      ? seats?.find((seat) => seat.side === -1)
+      : undefined;
+    const careerActor =
+      careerSeat && careerSeat.actor >= 0
+        ? players[careerSeat.actor]
+        : undefined;
+    careerLocator.hidden =
+      !careerActor?.sprite.visible || celebrating || replay.cut >= 0;
     if (!careerLocator.hidden && careerActor) {
       locatorPoint.copy(careerActor.sprite.position).project(camera);
-      const behind = screenPoint.copy(careerActor.sprite.position).applyMatrix4(camera.matrixWorldInverse).z >= 0;
+      const behind =
+        screenPoint
+          .copy(careerActor.sprite.position)
+          .applyMatrix4(camera.matrixWorldInverse).z >= 0;
       const x = behind ? -locatorPoint.x : locatorPoint.x;
       let y = behind ? locatorPoint.y : -locatorPoint.y;
       if (behind && Math.hypot(x, y) < 0.05) y = 1;
-      if (!behind && Math.abs(x) < 0.92 && Math.abs(y) < 0.88) careerLocator.hidden = true;
+      if (!behind && Math.abs(x) < 0.92 && Math.abs(y) < 0.88)
+        careerLocator.hidden = true;
       else {
         const halfWidth = canvas.clientWidth / 2;
         const halfHeight = canvas.clientHeight / 2;
         const dx = Number.isFinite(x) ? x * halfWidth : 0;
         const dy = Number.isFinite(y) ? y * halfHeight : halfHeight;
-        const extent = Math.min((halfWidth - 102) / Math.max(Math.abs(dx), 0.001), (halfHeight - 102) / Math.max(Math.abs(dy), 0.001));
+        const extent = Math.min(
+          (halfWidth - 102) / Math.max(Math.abs(dx), 0.001),
+          (halfHeight - 102) / Math.max(Math.abs(dy), 0.001),
+        );
         careerLocator.style.left = Math.round(halfWidth + dx * extent) + "px";
         careerLocator.style.top = Math.round(halfHeight + dy * extent) + "px";
-        locatorArrow.style.transform = `rotate(${Math.atan2(dy, dx) * 180 / Math.PI + 90}deg)`;
+        locatorArrow.style.transform = `rotate(${(Math.atan2(dy, dx) * 180) / Math.PI + 90}deg)`;
       }
     }
     if (celebrating) ring.visible = false;
@@ -14969,10 +17162,15 @@ async function start() {
       );
     renderer.render(scene, camera);
     // Parent watchdog observes completed rendering, not just iframe/network loading.
-    if (broadcast && window.frameElement && !renderer.getContext().isContextLost()) {
+    if (
+      broadcast &&
+      window.frameElement &&
+      !renderer.getContext().isContextLost()
+    ) {
       const frame = window.frameElement as HTMLElement;
       const second = String(Math.floor(Date.now() / 1000));
-      if (frame.dataset.broadcastFrame !== second) frame.dataset.broadcastFrame = second;
+      if (frame.dataset.broadcastFrame !== second)
+        frame.dataset.broadcastFrame = second;
     }
     if (revealFirstFrame || (broadcast && !matchView.dataset.live))
       matchView.removeAttribute("data-loading");
@@ -14990,14 +17188,21 @@ async function start() {
       window.frameElement?.classList.add("feed-live");
     }
     for (const actor of pitchActors) actor.sprite.position.copy(actor.world);
-    if (celebrating && (resultTime <= 0 || skipCelebration || (!celebrationLab && (setting('celebrations') === 'skip' || (setting('celebrations') === 'short' && celebrationSeconds >= 4))))) {
+    if (
+      celebrating &&
+      (resultTime <= 0 ||
+        skipCelebration ||
+        (!celebrationLab &&
+          (setting("celebrations") === "skip" ||
+            (setting("celebrations") === "short" && celebrationSeconds >= 4))))
+    ) {
       finishGoalEvent();
       celebrating = false;
       if (celebrationLab) {
         reset(true, true);
         breakSeconds = 6;
         matchView.classList.add("lab-kickoff");
-      } else if (!broadcast && setting('autoReplay') && replay.begin()) {
+      } else if (!broadcast && setting("autoReplay") && replay.begin()) {
         for (const actor of pitchActors) actor.sprite.renderOrder = 0;
         beginReplayInset();
         goalBanner.hidden = true;

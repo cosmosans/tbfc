@@ -2144,7 +2144,7 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
 #career .cr-play-dialog .cr-help {
   margin: 20px auto 0;
   width: auto;
-  padding: 0;
+  padding: 0.6vw 0 0;
 }
 @media (max-width: 640px) {
   #career .cr-play-dialog .cr-mode {
@@ -3115,6 +3115,7 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
 }
 #career .cr-recap-header h1 {
   margin: 0 0 10px;
+  font-size: 2.5vw;
 }
 #career .cr-recap-status {
   display: flex;
@@ -3299,7 +3300,10 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   overflow-wrap: anywhere;
 }
 #career .cr-recap-player .cr-player-card-details small {
-  font-size: calc(0.8 * var(--card-unit));
+  color: white;
+  opacity: 0.7;
+  font-size: 0.5vw;
+  margin-top: -10px;
 }
 #career .cr-recap-player .cr-player-card-details h3 small {
   margin-top: calc(-0.5 * var(--card-unit));
@@ -3437,11 +3441,11 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
 #career .cr-dashboard-player-identity h3 small {
   color: var(--warm-white, #fff);
   font:
-    400 0.75vw/1.4 Oxanium,
+    400 0.55vw/1.4 Oxanium,
     sans-serif;
   text-transform: uppercase;
   margin-top: -0.5vw;
-  font-size: 0.75vw;
+  font-size: 0.55vw;
 }
 
 /* Match the dashboard's plain XP total and quieter next-level line. */
@@ -3466,9 +3470,15 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   align-items: baseline;
   flex-wrap: wrap;
   gap: calc(1.5 * var(--card-unit));
-  margin-top: calc(1.5 * var(--card-unit));
+  margin-top: -0.5vw;
   font-size: calc(2.2 * var(--card-unit));
 }
+
+#career .cr-recap.cc-captain-recap .lb-row {
+  margin: 0 auto;
+  max-width: 24vw;
+}
+
 #career .cr-recap-player .cr-recap-xp {
   display: block;
   margin: 0;
@@ -3506,4 +3516,24 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   height: 100%;
   background: var(--burner-orange);
   transform-origin: left;
+}
+
+
+#career .cr-development-table .cr-stat-sort {
+  width: 100%;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: bold;
+  text-align: inherit;
+  cursor: pointer;
+}
+#career .cr-development-table .cr-stat-sort:hover,
+#career .cr-development-table .cr-stat-sort:focus-visible,
+#career .cr-development-table .cr-stat-sort.house-cursor-hover {
+  border-color: #f9ad73;
+  background: #e85b2026;
 }

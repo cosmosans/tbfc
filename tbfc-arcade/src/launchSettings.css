@@ -336,9 +336,10 @@ body #main-menu[data-screen="settings"] .menu-shell {
   --legend-parent-scale: var(--settings-ui-scale, 1);
   zoom: var(--settings-ui-scale, 1);
   box-sizing: border-box;
-  width: min(1180px, 96vw);
+  width: 1180px;
+  max-width: none;
   height: auto;
-  max-height: 47vh !important;
+  max-height: var(--settings-stack-height, 90dvh);
   margin: auto;
   display: flex;
   flex-direction: column;
@@ -347,7 +348,7 @@ body #main-menu[data-screen="settings"] .menu-shell {
   color: #fff3d8;
   background: #171413;
   border: 2px solid #c65226;
-  --settings-ui-scale: 1.5 !important;
+
 }
 
 body #main-menu[data-screen="settings"] .settings-tabbar button:focus::after {
@@ -455,7 +456,7 @@ body #main-menu[data-screen="settings"] {
 }
 body #main-menu[data-screen="settings"] .menu-shell {
   height: auto;
-  max-height: 94dvh;
+  max-height: var(--settings-stack-height, 90dvh);
   min-height: 0;
   justify-content: flex-start;
   padding: 0;
@@ -471,7 +472,7 @@ body #main-menu[data-screen="settings"] .settings-panel {
   padding: 20px;
   gap: 12px;
   background: #171413;
-  border: 0.1vw solid var(--burner-orange);
+  border: 2px solid var(--burner-orange);
   box-sizing: border-box;
 }
 body #main-menu[data-screen="settings"] .settings-panel > :not(.settings-body) {
@@ -563,8 +564,8 @@ body #main-menu[data-screen="settings"] .settings-retro .display-layout {
   }
 }
 .settings-player-card img {
-  width: clamp(64px, 8vw, 130px);
-  height: 90px;
+  width: 100px;
+  height: 64px;
   object-fit: contain;
   image-rendering: pixelated;
 }
@@ -596,7 +597,7 @@ body #main-menu[data-screen="settings"] .settings-retro .display-layout {
   border: 2px solid #6b4438;
   padding: 12px;
   font:
-    0.5vw Oxanium,
+    16px/1.2 Oxanium,
     sans-serif;
   cursor: pointer;
   font-weight: bold;
@@ -626,7 +627,7 @@ body #main-menu[data-screen="settings"] .settings-retro .display-layout {
   min-height: 0;
   min-width: 0;
   padding: 0 10px;
-  font-size: clamp(11px, 1.5vw, 18px);
+  font-size: 16px;
 }
 .settings-camera-preview {
   grid-column: 2;
@@ -920,4 +921,23 @@ body #main-menu[data-screen="settings"] .settings-retro .display-layout {
     padding: 8px;
     overflow-wrap: anywhere;
   }
+}
+
+/* The shell scales once; inner dimensions stay in the same design space. */
+body #main-menu[data-screen="settings"] .settings-header h1 {
+  font-size: 36px;
+  margin: 0;
+}
+body #main-menu[data-screen="settings"] .settings-player-card {
+  gap: 8px;
+}
+body #main-menu[data-screen="settings"] .settings-player-badge {
+  font-size: 20px;
+  padding: 5px 10px;
+}
+body #main-menu[data-screen="settings"] .settings-panel {
+  gap: 14px;
+}
+body #main-menu[data-screen="settings"] .menu-shell {
+  gap: 18px;
 }

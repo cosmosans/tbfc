@@ -30,11 +30,12 @@ import tackle from './audio/tackle.wav?url'
 import notchImpact from './audio/notch-ClassicGamePositive.mp3?url'
 import nav from './audio/01_UI_Nav_Standard.wav?url'
 import success from './audio/13_UI_Success_Bloop.wav?url'
+import vibePositive from './audio/vibe-positive.mp3?url'
 import open from './audio/06_UI_Menu_Open.wav?url'
 import close from './audio/07_UI_Menu_Close.wav?url'
 
 type MenuCue='nav'|'success'|'open'|'close'
-const recordings={lineupDrop,lineupPickup,tableImpact,xpBrick,xpLevelUp,xpRollover,notchImpact,nearGoal1,nearGoal2,blast,burnReady,challengeUnlock,keeperSave,post,nav,success,open,close,stadium,goal,cheer,whistle,foul,yellowCard,kick1,kick2,kick3,kick4,tackle}
+const recordings={vibePositive,lineupDrop,lineupPickup,tableImpact,xpBrick,xpLevelUp,xpRollover,notchImpact,nearGoal1,nearGoal2,blast,burnReady,challengeUnlock,keeperSave,post,nav,success,open,close,stadium,goal,cheer,whistle,foul,yellowCard,kick1,kick2,kick3,kick4,tackle}
 type Impact='post'|'bar'|'board'|'bounce'|'net'
 export type IntroVenue='oldFourthWard'|'midtown'|'candlerPark'|'cabbagetown'|'grantPark'|'westend'|'generic'
 type IntroCue='diamondMix'|'midtownMix'|'parkAmbience'|'parkSong'|'millCity'|'millBeat'|'train'|'introBeat'|'introTraffic'|'grantPark'|'kachunk'
@@ -56,6 +57,7 @@ export class MatchAudio {
  private stopped=false
  private finalWhistle=false
  private quiet=false
+ private recordingLoads=new Map<string,Promise<void>>()
  private crowdEnabled=true
  private nearGoalIndex=0
  private kickIndex=0
@@ -78,7 +80,7 @@ export class MatchAudio {
    this.challengeBus=ctx.createGain();this.challengeBus.connect(ctx.destination)
    this.sync()
    for(const [key,url] of Object.entries(recordings)){
-    void fetch(url).then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(buffer=>{
+    const loading=fetch(url).then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(buffer=>{
      this.buffers.set(key as Sound,buffer)
      if(key==='post')this.buffers.set('bar',buffer)
      if(key==='stadium'){
@@ -86,6 +88,7 @@ export class MatchAudio {
       crowd.buffer=buffer;crowd.loop=true;crowd.connect(this.bed!);crowd.start()
      }
     }).catch(()=>{})
+    this.recordingLoads.set(key,loading)
    }
    for(const kind of ['post','bar','board','bounce','net'] as Impact[]){
     const buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.42),ctx.sampleRate)
@@ -251,6 +254,7 @@ export class MatchAudio {
   source.connect(level).connect(this.menuBus!)
   source.onended=()=>{source.disconnect();level.disconnect()}
   source.start()
+  return () => { try { source.stop() } catch {} }
  }
  tableImpact(){
   if(this.muted||document.hidden)return
@@ -273,6 +277,27 @@ export class MatchAudio {
   source.connect(level).connect(this.menuBus!)
   source.onended=()=>{source.disconnect();level.disconnect()}
   source.start()
+  return () => { try { source.stop() } catch {} }
+ }
+ async prepareXpRollover(){
+  this.unlock()
+  await this.recordingLoads.get('xpRollover')
+ }
+ async prepareVibePositive(){
+  this.unlock()
+  await this.recordingLoads.get('vibePositive')
+ }
+ vibePositive(){
+  if(this.muted||document.hidden)return
+  this.unlock()
+  const ctx=this.ctx,buffer=this.buffers.get('vibePositive')
+  if(!ctx||!buffer||ctx.state!=='running')return
+  const source=ctx.createBufferSource(),level=ctx.createGain()
+  source.buffer=buffer;level.gain.value=.65
+  source.connect(level).connect(this.menuBus!)
+  source.onended=()=>{source.disconnect();level.disconnect()}
+  source.start()
+  return () => { try { source.stop() } catch {} }
  }
  notchImpact(){
   if(this.muted||document.hidden)return
@@ -285,6 +310,7 @@ export class MatchAudio {
   source.connect(level).connect(this.menuBus!)
   source.onended=()=>{source.disconnect();level.disconnect()}
   source.start()
+  return () => { try { source.stop() } catch {} }
  }
  lineupPickup(){
   if(this.muted||document.hidden)return

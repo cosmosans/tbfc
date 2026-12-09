@@ -452,14 +452,14 @@
               "note": "No celebration sheet supplied yet"
             },
             "Standing celebration": {
-              "file": null,
-              "status": "Missing",
-              "note": "No celebration sheet supplied yet"
+              "file": "spencer-goal-stand.png",
+              "status": "Individual",
+              "note": "Standing celebration also used for support; north direction reuses northeast celebration frames"
             },
             "Support celebration": {
-              "file": null,
-              "status": "Missing",
-              "note": "No celebration sheet supplied yet"
+              "file": "spencer-goal-stand.png",
+              "status": "Individual",
+              "note": "Standing celebration also used for support; north direction reuses northeast celebration frames"
             },
             "Keeper idle": {
               "file": "spencer-keeper-idle.png",

@@ -1,17 +1,19 @@
+import { animateProgressionBadge } from './progressionBadge';
 import { audio } from "./matchAudio";
 
 /** Presentation only: never changes saved development progress. */
 const runs = new WeakMap<HTMLElement, object>();
 
 /** Resolves after the final notch impact; award badges continue independently. */
-export function animateNotches(scope: ParentNode, replay = false, simultaneous = false, selector = '[data-notch-count]', combineSounds = true, compactSequence = false, randomStaggerMs = 0) {
+export function animateNotches(scope: ParentNode, replay = false, simultaneous = false, selector = '[data-notch-count]', combineSounds = true, compactSequence = false, randomStaggerMs = 0, options: { reducedFlashing?: boolean; sound?: (kind: "notch" | "upgrade") => void } = {}) {
   const sharedStart = performance.now() + (compactSequence ? 0 : 100);
   const lastSound = new Map<string, number>();
   const impact = (kind: "notch" | "upgrade") => {
     const now = performance.now();
     if (simultaneous && combineSounds && now - (lastSound.get(kind) ?? -Infinity) < 50) return;
     lastSound.set(kind, now);
-    if (kind === "upgrade") audio.lineupDrop();
+    if (options.sound) options.sound(kind);
+    else if (kind === "upgrade") audio.lineupDrop();
     else audio.notchImpact();
   };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -77,7 +79,7 @@ export function animateNotches(scope: ParentNode, replay = false, simultaneous =
     const burst = () => {
       if (upgrades > 0) showRating(finalRating - upgrades + ++revealedUpgrades);
       const tile = wrapper.closest<HTMLElement>('.cr-recap-development > div > div, .cr-attribute-tile') ?? wrapper;
-      tile.animate([
+      if (!options.reducedFlashing) tile.animate([
         { backgroundColor: 'var(--burner-orange)', boxShadow: '0 0 28px #e6612e', transform: 'translate(0,0)' },
         { backgroundColor: '#ffb568', transform: 'translate(-5px,3px)', offset: .12 },
         { backgroundColor: 'var(--burner-orange)', transform: 'translate(5px,-3px)', offset: .25 },
@@ -86,7 +88,7 @@ export function animateNotches(scope: ParentNode, replay = false, simultaneous =
         { transform: 'translate(0,0)' },
       ], { duration: 650, easing: 'ease-out' });
       impact("upgrade"); // Shared explosion-1.mp3 impact.
-      for (let p = 0; p < 32; p++) {
+      for (let p = 0; p < (options.reducedFlashing ? 0 : 32); p++) {
         const chip = document.createElement('span');
         chip.className = 'cr-notch-chip';
         chip.style.cssText = `left:${Math.random() * 100}%;top:50%;width:${3 + p % 4}px;height:${3 + p % 4}px;background:${['#e6612e','#ffad36','#fff0a3'][p % 3]};z-index:5;pointer-events:none`;
@@ -103,7 +105,7 @@ export function animateNotches(scope: ParentNode, replay = false, simultaneous =
     let launched = 0;
     let sounded = 0;
     const particles = (index: number, delay: number) => {
-      for (let p = 0; p < 6; p++) {
+      for (let p = 0; p < (options.reducedFlashing ? 0 : 6); p++) {
         const chip = document.createElement('span');
         chip.className = 'cr-notch-chip';
         chip.style.left = `${(index + .5) / total * 100}%`;
@@ -153,32 +155,7 @@ export function animateNotches(scope: ParentNode, replay = false, simultaneous =
         if (upgrades > 0) showRating(finalRating);
         resolve();
         if (badge) {
-          const entrance = 340, hold = 3000, dissolve = 665;
-          const duration = entrance + hold + dissolve;
-          // Small square cells disappear across the whole badge, including its border.
-          const width = badge.offsetWidth, height = badge.offsetHeight;
-          const cell = Math.max(2, Math.round(height / 8));
-          const cells: { path: string; order: number }[] = [];
-          for (let y = 0; y < height; y += cell) {
-            for (let x = 0; x < width; x += cell) {
-              const right = Math.min(width, x + cell), bottom = Math.min(height, y + cell);
-              cells.push({ path: `M${x} ${y}H${right}V${bottom}H${x}Z`,
-                order: Math.sin(x * 12.9898 + y * 78.233) * 43758.5453 % 1 });
-            }
-          }
-          cells.sort((a, b) => a.order - b.order);
-          const clip = (removed: number) => `path("${cells.slice(removed).map(cell => cell.path).join(' ') || 'M0 0H0V0Z'}")`;
-          const frames: Keyframe[] = [
-            { opacity: 0, transform: 'translateY(0) scale(1.15)', clipPath: clip(0), offset: 0 },
-            { opacity: 1, transform: 'translateY(-.4px) scale(.98)', offset: 210 / duration },
-            { opacity: 1, transform: 'translateY(-.8px) scale(1)', offset: entrance / duration },
-            { opacity: 1, transform: 'translateY(-8px) scale(1)', clipPath: clip(0), offset: (entrance + hold) / duration, easing: 'steps(1, end)' },
-          ];
-          for (let step = 1; step <= 12; step++) {
-            frames.push({ opacity: 1, transform: 'translateY(-8px) scale(1)', clipPath: clip(Math.ceil(cells.length * step / 12)),
-              offset: (entrance + hold + dissolve * step / 12) / duration, easing: 'steps(1, end)' });
-          }
-          badge.animate(frames, { duration, easing: 'linear' });
+          animateProgressionBadge(badge, options.reducedFlashing);
         }
       }
       if (!finished) requestAnimationFrame(tick);

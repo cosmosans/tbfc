@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const scope={};vm.createContext(scope);vm.runInContext(readFileSync(new URL('./render-settings.js',import.meta.url),'utf8'),scope);
+const {defaults,normalize,effective,modes}=scope.StaticPeachRender;
+test('default preserves crisp text and scanlines without softness',()=>{const p=defaults(),e=effective(p);assert.equal(p.crispText,true);assert.equal(p.mode,'scanlines');assert.equal(e.scanlines,.22);assert.equal(e.softness,0);assert.equal(e.bleed,0);assert.equal(modes.length,6);});
+test('comfort controls remove motion and noise without changing saved settings',()=>{const p=defaults();p.mode='vhs';p.overrides.vhs={trackingLine:.5,scanlines:.3,mask:.5};const e=effective(p,{motion:true,noise:true});for(const k of ['distortion','trackingLine','grain','scanlines','mask','grid'])assert.equal(e[k],0);assert.equal(p.overrides.vhs.trackingLine,.5);});
+test('clean comparison bypasses effects and retains user preferences',()=>{const p=defaults();p.mode='arcade-crt';const e=effective(p,{enabled:false});for(const k of ['scanlines','glow','curvature','vignette','mask'])assert.equal(e[k],0);assert.equal(e.mode,0);assert.equal(p.mode,'arcade-crt');});
+test('legacy configurations migrate and invalid slider values are bounded',()=>{assert.equal(normalize(undefined).mode,'scanlines');const p=normalize({mode:'vhs',overrides:{vhs:{softness:99,grain:NaN,resolution:-1}}});assert.equal(p.overrides.vhs.softness,1);assert.equal(p.overrides.vhs.resolution,180);assert.equal(p.overrides.vhs.grain,undefined);});

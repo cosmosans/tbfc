@@ -1,0 +1,572 @@
+{
+  "Jan": {
+    "vibe_taking_break": {
+      "file": "jan-vibe-taking-break.png",
+      "cell": 64,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 32,
+      "groundY": 54,
+      "standingHeight": 44
+    },
+    "vibe_disengaging": {
+      "file": "jan-vibe-disengaging.png",
+      "cell": 64,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 32,
+      "groundY": 54,
+      "standingHeight": 44
+    },
+    "vibe_frustrated": {
+      "file": "jan-vibe-frustrated.png",
+      "cell": 64,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 32,
+      "groundY": 54,
+      "standingHeight": 44
+    },
+    "vibe_settled": {
+      "file": "jan-vibe-settled.png",
+      "cell": 64,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 32,
+      "groundY": 54,
+      "standingHeight": 44
+    },
+    "vibe_thriving": {
+      "file": "jan-vibe-thriving.png",
+      "cell": 64,
+      "columns": 15,
+      "rows": 1,
+      "frames": 15,
+      "fps": 5,
+      "anchorX": 32,
+      "groundY": 54,
+      "standingHeight": 44
+    }
+  },
+  "Nadia": {
+    "vibe_disengaging": {
+      "file": "nadia-vibe-disengaging.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_frustrated": {
+      "file": "nadia-vibe-frustrated.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_settled": {
+      "file": "nadia-vibe-settled.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_thriving": {
+      "file": "nadia-vibe-thriving.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_taking_break": {
+      "file": "nadia-vibe-taking-break.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 44
+    }
+  },
+  "Bjorn": {
+    "vibe_taking_break": {
+      "file": "bjorn-vibe-taking-break.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_disengaging": {
+      "file": "bjorn-vibe-disengaging.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_frustrated": {
+      "file": "bjorn-vibe-frustrated.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_settled": {
+      "file": "bjorn-vibe-settled.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_thriving": {
+      "file": "bjorn-vibe-thriving.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 44
+    }
+  },
+  "José": {
+    "vibe_taking_break": {
+      "file": "jose-vibe-taking-break.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 45
+    },
+    "vibe_disengaging": {
+      "file": "jose-vibe-disengaging.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 45
+    },
+    "vibe_frustrated": {
+      "file": "jose-vibe-frustrated.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 45
+    },
+    "vibe_settled": {
+      "file": "jose-vibe-settled.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 45
+    },
+    "vibe_thriving": {
+      "file": "jose-vibe-thriving.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 45
+    }
+  },
+  "Daniel": {
+    "vibe_taking_break": {
+      "file": "daniel-vibe-taking-break.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_disengaging": {
+      "file": "daniel-vibe-disengaging.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_frustrated": {
+      "file": "daniel-vibe-frustrated.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_settled": {
+      "file": "daniel-vibe-settled.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_thriving": {
+      "file": "daniel-vibe-thriving.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 44
+    }
+  },
+  "Spencer": {
+    "vibe_taking_break": {
+      "file": "spencer-vibe-taking-break.png",
+      "cell": 68,
+      "columns": 15,
+      "rows": 1,
+      "frames": 15,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 47
+    },
+    "vibe_disengaging": {
+      "file": "spencer-vibe-disengaging.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 47
+    },
+    "vibe_frustrated": {
+      "file": "spencer-vibe-frustrated.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 47
+    },
+    "vibe_settled": {
+      "file": "spencer-vibe-settled.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 47
+    },
+    "vibe_thriving": {
+      "file": "spencer-vibe-thriving.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 47
+    }
+  },
+  "Nelson": {
+    "vibe_taking_break": {
+      "file": "nelson-vibe-taking-break.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_disengaging": {
+      "file": "nelson-vibe-disengaging.png",
+      "cell": 68,
+      "columns": 13,
+      "rows": 1,
+      "frames": 13,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_frustrated": {
+      "file": "nelson-vibe-frustrated.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_settled": {
+      "file": "nelson-vibe-settled.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 44
+    },
+    "vibe_thriving": {
+      "file": "nelson-vibe-thriving.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 44
+    }
+  },
+  "Chris": {
+    "vibe_taking_break": {
+      "file": "chris-vibe-taking-break.png",
+      "cell": 68,
+      "columns": 15,
+      "rows": 1,
+      "frames": 15,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_disengaging": {
+      "file": "chris-vibe-disengaging.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_frustrated": {
+      "file": "chris-vibe-frustrated.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_settled": {
+      "file": "chris-vibe-settled.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_thriving": {
+      "file": "chris-vibe-thriving.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 46
+    }
+  },
+  "Felipe": {
+    "vibe_taking_break": {
+      "file": "felipe-vibe-taking-break.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 47
+    },
+    "vibe_disengaging": {
+      "file": "felipe-vibe-disengaging.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 47
+    },
+    "vibe_frustrated": {
+      "file": "felipe-vibe-frustrated.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 47
+    },
+    "vibe_settled": {
+      "file": "felipe-vibe-settled.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 47
+    },
+    "vibe_thriving": {
+      "file": "felipe-vibe-thriving.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 35,
+      "groundY": 57,
+      "standingHeight": 47
+    }
+  },
+  "Jeremy": {
+    "vibe_taking_break": {
+      "file": "jeremy-vibe-taking-break.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 33,
+      "groundY": 55,
+      "standingHeight": 41
+    },
+    "vibe_disengaging": {
+      "file": "jeremy-vibe-disengaging.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 33,
+      "groundY": 55,
+      "standingHeight": 41
+    },
+    "vibe_frustrated": {
+      "file": "jeremy-vibe-frustrated.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 33,
+      "groundY": 55,
+      "standingHeight": 41
+    },
+    "vibe_settled": {
+      "file": "jeremy-vibe-settled.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 33,
+      "groundY": 55,
+      "standingHeight": 41
+    },
+    "vibe_thriving": {
+      "file": "jeremy-vibe-thriving.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 33,
+      "groundY": 55,
+      "standingHeight": 41
+    }
+  }
+}

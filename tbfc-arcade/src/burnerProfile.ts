@@ -60,7 +60,7 @@ function matchDetails(row: BurnerMatch) {
     `${esc(row.report.context?.opponent ?? "Opponent unrecorded")} · ${row.result} ${row.report.score.join("–")}`,
     `<p>${esc(row.report.context?.date ?? `Season ${row.season} · Match ${row.round + 1}`)} · ${row.status}${row.report.pens ? ` · Penalties ${row.report.pens.join("–")}` : ""}</p><p>${esc(row.positions.join(" / ") || "Position unrecorded")} · ${row.role}</p>
     ${row.simulated ? '<p class="bp-note">Simulated match. Available statistics are recorded simulation results.</p>' : row.partial ? '<p class="bp-note">The match includes a simulated remainder. Detailed action stats cover the recorded portion.</p>' : ""}
-    <div class="bp-metrics">${metric("Minutes Played", number(row.minutes))}'${metric("Goals", row.goals)}${metric("Assists", number(row.assists))}${metric("Match rating", row.grade === null ? "N/A" : row.grade + "/5")}${metric("Passes completed", number(e?.passesCompleted))}${metric("Passes attempted", number(e?.passesAttempted))}${metric("Tackles", number(e?.tackles))}${metric("Interceptions", number(e?.interceptions))}${metric("Shots", number(e?.shots))}${metric("Shots on target", number(e?.onTarget))}${metric("Chances created", number(e?.chances))}${metric("Distance · meters", e ? String(Math.round(e.distance)) : "N/A")}</div>
+    <div class="bp-metrics">${metric("Minutes Played", number(row.minutes))}'${metric("Goals", row.goals)}${metric("Assists", number(row.assists))}${metric("Match rating", row.grade === null ? "N/A" : row.grade + "/5")}${metric("Passes Completed", number(e?.passesCompleted))}${metric("Passes attempted", number(e?.passesAttempted))}${metric("Tackles", number(e?.tackles))}${metric("Interceptions", number(e?.interceptions))}${metric("Shots", number(e?.shots))}${metric("Shots on target", number(e?.onTarget))}${metric("Chances Created", number(e?.chances))}${metric("Distance · meters", e ? String(Math.round(e.distance)) : "N/A")}</div>
     ${row.grade === null ? '<p class="bp-note">An individual match grade was not recorded.</p>' : ""}
     ${row.award ? `<p class="bp-award">★ Player of the Match · ${esc(row.award.award!.category)}</p>` : ""}`,
   )}
@@ -223,7 +223,7 @@ export function openBurnerProfile(options: {
       return `<button class="bp-back-to-list" data-profile="match-list">← All matches</button>${matchDetails(row)}`;
     return panel(
       "Individual match history",
-      `<p class="bp-note">Newest first · N/A means the statistic was not recorded.</p>${
+      `${
         matches.length
           ? `<div class="bp-match-list">${[...matches]
               .reverse()

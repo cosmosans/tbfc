@@ -4,10 +4,10 @@ import { bios } from "./lineupRoles";
 import { xpFlameTemplate } from "./careerXpFlame";
 
 /** Player card at the top of Player Development's Season Growth panel. */
-export function careerPlayerHeaderTemplate(career: Career, portrait: string) {
+export function careerPlayerHeaderTemplate(career: Career, portrait: string, options: { title?: string; maxLevel?: number } = {}) {
   const name = career.player;
   const [number, position] = bios[name];
-  const level = 1 + Math.floor(career.xp / 100);
+  const level = Math.min(options.maxLevel ?? Infinity, 1 + Math.floor(career.xp / 100));
   const levelXp = career.xp % 100;
   const xpToNextLevel = 100 - levelXp;
 
@@ -24,12 +24,12 @@ export function careerPlayerHeaderTemplate(career: Career, portrait: string) {
         </div>
 
         <h3><div>${name}</div>
-           <small class="cr-details-text-number">#${number} · ${careerTitle(career.xp)} ${position}</small>
+           <small class="cr-details-text-number">#${number} · ${options.title ?? `${careerTitle(career.xp)} ${position}`}</small>
            </h3>
 
       </div>
         <div class="cr-rating cr-profile-xp"><b>${career.xp} XP</b></div>
-        <small class="cr-profile-xp-next">${xpToNextLevel} XP to next level</small>
+        <small class="cr-profile-xp-next">${level === options.maxLevel ? "Maximum captain level" : `${xpToNextLevel} XP to next level`}</small>
       </div>
     </div>`;
 }

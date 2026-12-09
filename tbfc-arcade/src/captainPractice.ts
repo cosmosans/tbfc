@@ -1,3 +1,4 @@
+import { buildTrainingRecap } from './trainingRecap.ts';
 import { drillCatalog, drillId } from './captainDrills.ts';
 import type { Attribute } from './careerDevelopment.ts';
 import { loadSlot, saveSlot } from './careerStore.ts';
@@ -9,6 +10,8 @@ export type PracticeLaunch={slot:number;careerId:string;week:string;sandbox?:boo
 export function abandonPractice(launch:PracticeLaunch) {
   const state=readPractice(launch);
   if(!state||!abandonTraining(state.c))return false;
+  const week=currentTraining(state.c)!;
+  week.recap=buildTrainingRecap(state.c,week);
   savePractice(launch,state.c);
   return true;
 }

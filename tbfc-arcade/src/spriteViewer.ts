@@ -1,3 +1,4 @@
+import { vibeReactionIds, vibeReaction, drawReactionFrame } from './vibeReactions';
 import catalog from './spriteCatalogData.json'
 import {menuDirection,menuPad} from './menuPad'
 import css from './spriteViewer.css?inline'
@@ -39,11 +40,14 @@ export function spriteViewer():Promise<void>{
  for(const [index,club] of teams.entries())teamSelect.add(new Option(club.name,String(index)))
  function current(){return teams[team].players[player]}
  function isOfficial(){return teams[team].name==='Match Officials'}
- function selection(){return slots[slot]===bicycle?{file:'jose-overhead.png',status:'Individual',note:''}:current().animations[slots[slot]]}
- function dimensions(){if(slots[slot]===bicycle)return {cell:48,rows:8,columns:9};const file=selection().file;return file?catalog.dimensions[file]:undefined}
- function frameCount(){const d=dimensions();return !d?0:d.rows===1&&d.columns===8&&([0,8].includes(slot)||slots[slot]==='Keeper idle')?1:d.columns}
+ function isReaction(){return teams[team].name==='Turf Burners FC' && (vibeReactionIds as readonly string[]).includes(slots[slot])}
+ function reactionSpec(){return isReaction()?vibeReaction(current().name,slots[slot]):undefined}
+ function selection(){if(isReaction()){const spec=reactionSpec();return {file:spec?.file??current().animations['Idle (rotations)'].file,status:spec?'Individual':'Placeholder',note:spec?'South-facing · one shot · hold final frame':'Reaction not supplied · standing fallback'}};return slots[slot]===bicycle?{file:'jose-overhead.png',status:'Individual',note:''}:current().animations[slots[slot]]}
+ function dimensions(){if(reactionSpec())return reactionSpec();if(slots[slot]===bicycle)return {cell:48,rows:8,columns:9};const file=selection().file;return file?catalog.dimensions[file]:undefined}
+ function frameCount(){if(isReaction())return reactionSpec()?.frames??1;const d=dimensions();return !d?0:d.rows===1&&d.columns===8&&([0,8].includes(slot)||slots[slot]==='Keeper idle')?1:d.columns}
  function sheetUrl(file:string|null){
   if(!file)return ''
+  if(isReaction())return art[`./art/${file}`]
   const folder=kitFolders[teams[team].name]
   const secondary=kitSelect.value==='secondary' && secondarySheets[`./art/${folder}/${file}`]
   return secondary || art[`./art/${file}`]
@@ -55,6 +59,12 @@ export function spriteViewer():Promise<void>{
   ctx.fillStyle='#87b875';ctx.fillRect(0,278,canvas.width,3)
   ctx.fillStyle='#294a32';ctx.fillRect(0,281,canvas.width,39)
   if(!item.file||!d||!image?.complete||image.naturalWidth===0||loadedUrl!==sheetUrl(item.file))return
+  if(isReaction()) {
+   const spec=reactionSpec();
+   if(spec)drawReactionFrame(ctx,image,spec,frame,160,279,176/spec.standingHeight)
+   else {const scale=176/(standingHeights[current().name]??46),pad=spriteGroundPadding(image,d.columns,d.rows,0,0,false);ctx.drawImage(image,0,0,d.cell,d.cell,160-d.cell*scale/2,279-(d.cell-pad)*scale,d.cell*scale,d.cell*scale)}
+   return
+  }
   const directionalColumns=d.rows===1&&d.columns===8&&([0,8].includes(slot)||slots[slot]==='Keeper idle')
   const col=directionalColumns?direction:Math.min(frame,d.columns-1)
   const row=d.rows>1?Math.min(direction,d.rows-1):0
@@ -67,6 +77,7 @@ export function spriteViewer():Promise<void>{
   if(teams[team].name==='Turf Burners FC' && current().name==='José')slots.push(bicycle)
   for(const label of ['Keeper idle','Keeper run','Keeper kick','Full dive','Quick dive','Carry walk','Hold ball'])
    if(current().animations[label])slots.push(label)
+  if(teams[team].name==='Turf Burners FC')slots.push(...vibeReactionIds)
   slot=Math.min(slot,slots.length-1)
   const folder=kitFolders[teams[team].name]
   const hasSecondary=folder && Object.values(current().animations).some(a=>a.file && secondarySheets[`./art/${folder}/${a.file}`])
@@ -75,7 +86,7 @@ export function spriteViewer():Promise<void>{
   if(!hasSecondary)kitSelect.value='primary'
   slotList.replaceChildren()
   for(const [index,label] of slots.entries()){
-   const item=label===bicycle?{status:"Individual"}:current().animations[label],button=document.createElement('button')
+   const item=(vibeReactionIds as readonly string[]).includes(label)?{status:vibeReaction(current().name,label)?"Individual":"Placeholder"}:label===bicycle?{status:"Individual"}:current().animations[label],button=document.createElement('button')
    button.type='button';button.className='sv-slot';button.dataset.slot=String(index)
    button.setAttribute('aria-pressed',String(index===slot))
    const text=document.createElement('span');text.textContent=label
@@ -91,7 +102,7 @@ export function spriteViewer():Promise<void>{
   $<HTMLElement>('.sv-status').dataset.status=item.status
   $<HTMLElement>('.sv-file').textContent=item.file?`${item.file}${item.note?' · '+item.note:''}`:'No sprite sheet yet'
   $<HTMLElement>('.sv-summary').textContent=`${person.gender} · ${Object.keys(person.animations).filter(label=>person.animations[label].status==='Individual').length} individual animations`
-  $<HTMLElement>('.sv-directions span').textContent=d?.rows===1&&d.columns!==8?'One view':directions[direction]
+  $<HTMLElement>('.sv-directions span').textContent=isReaction()?'South · one shot':d?.rows===1&&d.columns!==8?'One view':directions[direction]
   empty.hidden=!!item.file;empty.textContent=item.file?'':'MISSING SPRITE'
   frame=Math.min(frame,Math.max(0,frameCount()-1))
   $<HTMLElement>('.sv-count').textContent=item.file?`FRAME ${frame+1} / ${frameCount()}`:'NO FRAMES'
@@ -115,9 +126,9 @@ export function spriteViewer():Promise<void>{
  }
  function changeTeam(step:number){team=(team+step+teams.length)%teams.length;slot=0;frame=0;age=0;populatePlayers()}
  function changePlayer(step:number){player=(player+step+teams[team].players.length)%teams[team].players.length;frame=0;age=0;refreshList();refresh()}
- function changeSlot(step:number){slot=(slot+step+slots.length)%slots.length;frame=0;age=0;refresh()}
- function changeDirection(step:number){direction=(direction+step+8)%8;frame=0;age=0;refresh()}
- function toggle(){playing=!playing;$<HTMLButtonElement>('.sv-play').textContent=playing?'PAUSE':'PLAY'}
+ function changeSlot(step:number){playing=true;$<HTMLButtonElement>('.sv-play').textContent='PAUSE';slot=(slot+step+slots.length)%slots.length;frame=0;age=0;refresh()}
+ function changeDirection(step:number){if(isReaction())return;direction=(direction+step+8)%8;frame=0;age=0;refresh()}
+ function toggle(){if(isReaction()&&frame===frameCount()-1){frame=0;age=0;playing=true;render()}else playing=!playing;$<HTMLButtonElement>('.sv-play').textContent=playing?'PAUSE':'PLAY'}
  function step(amount:number){playing=false;$<HTMLButtonElement>('.sv-play').textContent='PLAY';frame=(frame+amount+frameCount())%Math.max(1,frameCount());age=0;refresh()}
  let resolveDone:()=>void
  const done=new Promise<void>(resolve=>{resolveDone=resolve})
@@ -146,7 +157,7 @@ export function spriteViewer():Promise<void>{
  addEventListener('keydown',onKey)
  function tick(now:number){
   const dt=Math.min(.1,(now-last)/1000);last=now
-  if(playing&&frameCount()>1&&selection().file){age+=dt*Number(speed.value);const period=isOfficial()?(slots[slot]==='Yellow card'?.09:.16):1/(rates[slot]??12);if(age>=period){frame=(frame+Math.floor(age/period))%frameCount();age%=period;$<HTMLElement>('.sv-count').textContent=`FRAME ${frame+1} / ${frameCount()}`;render()}}
+  if(playing&&frameCount()>1&&selection().file){age+=dt*Number(speed.value);const period=reactionSpec()?1/reactionSpec()!.fps:isOfficial()?(slots[slot]==='Yellow card'?.09:.16):1/(rates[slot]??12);if(age>=period){frame=isReaction()?Math.min(frameCount()-1,frame+Math.floor(age/period)):(frame+Math.floor(age/period))%frameCount();if(isReaction()&&frame===frameCount()-1){playing=false;$<HTMLButtonElement>('.sv-play').textContent='REPLAY'};age%=period;$<HTMLElement>('.sv-count').textContent=`FRAME ${frame+1} / ${frameCount()}`;render()}}
   const pad=menuPad(),pressed=new Set<string>()
   if(pad){
    for(const [label,index] of [['confirm',0],['back',1],['previous',4],['next',5],['teamPrevious',6],['teamNext',7]] as const)if(pad.buttons[index]?.pressed)pressed.add(label)

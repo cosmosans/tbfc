@@ -65,16 +65,15 @@ export function mountLaunchSettings(
   const tabs = shell.querySelector<HTMLElement>(".settings-tabs")!;
   const body = shell.querySelector<HTMLElement>(".settings-body")!;
   const confirm = shell.querySelector<HTMLElement>(".settings-confirm")!;
-  const resize = () =>
-    shell.style.setProperty(
-      "--settings-ui-scale",
-      String(
-        Math.min(
-          2,
-          Math.max(1, Math.min(innerWidth / 1600, innerHeight / 900)),
-        ),
-      ),
-    );
+  const resize = () => {
+    const frame = document.querySelector("main");
+    const width = frame?.clientWidth || innerWidth;
+    const height = frame?.clientHeight || innerHeight;
+    // Keep the established 4K density; shrink the whole layout on laptops.
+    const scale = Math.min(1.5, width / 1600, height / 900);
+    shell.style.setProperty("--settings-ui-scale", String(scale));
+    shell.style.setProperty("--settings-stack-height", `${height * 0.9 / scale}px`);
+  };
   resize();
   window.addEventListener("resize", resize);
   let category: SettingsCategory = "gameplay";

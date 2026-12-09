@@ -1,0 +1,17 @@
+import meghan_idle from "./art/meghan-new-idle.png?url";
+import pam_idle from "./art/pam-idle.png?url";
+import janIdle from "./art/jan-new-idle.png?url";
+import mandyIdle from "./art/mandy-new-idle.png?url";
+import jeremyIdle from "./art/jeremy-new-idle.png?url";
+import chrisNewIdle from "./art/chris-new-idle.png?url";
+import seanIdle from "./art/sean-idle.png?url";
+import stubbsIdle from "./art/stubbs-new-idle.png?url";
+import spencerIdle from "./art/spencer-idle.png?url";
+import joseIdle from "./art/jose-idle.png?url";
+import stevenIdle from "./art/steven-new-idle.png?url";
+import danielIdle from "./art/daniel-new-idle.png?url";
+import bjornIdle from "./art/bjorn-idle.png?url";
+import nelsonIdle from "./art/nelson-idle.png?url";
+import nadiaIdle from "./art/nadia-new-idle.png?url";
+import felipeIdle from "./art/felipe-idle.png?url";
+export const celebrationSprites: Record<string,string> = {"Meghan":meghan_idle,"Pam":pam_idle,"Jan":janIdle,"Mandy":mandyIdle,"Jeremy":jeremyIdle,"Chris":chrisNewIdle,"Sean":seanIdle,"Stubbs":stubbsIdle,"Spencer":spencerIdle,"José":joseIdle,"Steven":stevenIdle,"Daniel":danielIdle,"Bjorn":bjornIdle,"Nelson":nelsonIdle,"Nadia":nadiaIdle,"Felipe":felipeIdle};
