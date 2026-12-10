@@ -137,9 +137,9 @@ export const settingsDefinitions = {
     label: "Right Stick Switching",
     description:
       "Choose the origin for directional player selection: your current player or the ball. Push the right stick toward a teammate from that origin.",
-    default: "player",
-    values: ["player", "ball"],
-    labels: ["Player Relative", "Ball Relative"],
+    default: "ball",
+    values: ["ball", "player"],
+    labels: ["Ball Relative", "Player Relative"],
     policy: "Immediate",
     scope: "player",
   },

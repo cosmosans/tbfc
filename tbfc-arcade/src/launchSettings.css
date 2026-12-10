@@ -97,8 +97,22 @@
   text-align: left;
 }
 #main-menu .settings-reset button {
-  font: 500 11px var(--ui-font, sans-serif);
-  padding: 7px 12px;
+  min-height: 2vw;
+  padding: 12px 20px;
+  border: 2px solid #6b4438;
+  border-radius: 0;
+  background: #0e0b0a;
+  color: #fff3d8;
+  font:
+    22px/1 Upheaval,
+    monospace;
+  text-transform: uppercase;
+}
+#main-menu
+  .settings-reset
+  button:is(:hover, :focus-visible, .house-cursor-hover) {
+  background: var(--burner-orange);
+  border-color: #f9ad73;
 }
 .settings-reset span {
   font: 400 11px var(--ui-font, sans-serif);
@@ -159,11 +173,15 @@
   z-index: 100;
   width: min(480px, 88vw);
   padding: 26px;
-  border: 2px solid #f49d5c;
-  border-radius: 8px;
-  background: #14221f;
+  border: 0.1vw solid var(--burner-orange);
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.9);
   box-shadow: 0 0 0 100vmax #000b;
-  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
 }
 .settings-confirm h2 {
   font:
@@ -172,11 +190,31 @@
 }
 .settings-confirm p {
   font: 14px/1.6 var(--ui-font, sans-serif);
+  margin: 0;
+  margin-top: -25px;
 }
 #main-menu .settings-confirm button {
-  display: inline-flex;
-  margin-right: 12px;
-  font: 14px var(--ui-font, sans-serif);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2vw;
+  min-width: 160px;
+  margin: 0;
+  padding: 12px 20px;
+  border: 2px solid #6b4438;
+  border-radius: 0;
+  background: #0e0b0a;
+  color: #fff3d8;
+  font:
+    22px/1 Upheaval,
+    monospace;
+  text-transform: uppercase;
+}
+#main-menu
+  .settings-confirm
+  button:is(:hover, :focus-visible, .house-cursor-hover) {
+  background: var(--burner-orange);
+  border-color: #f9ad73;
 }
 @media (max-width: 800px) {
   .settings-header > span {
@@ -348,7 +386,6 @@ body #main-menu[data-screen="settings"] .menu-shell {
   color: #fff3d8;
   background: #171413;
   border: 2px solid #c65226;
-
 }
 
 body #main-menu[data-screen="settings"] .settings-tabbar button:focus::after {
