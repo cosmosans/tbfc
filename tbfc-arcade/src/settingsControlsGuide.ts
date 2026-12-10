@@ -1,5 +1,20 @@
 import { padBadge } from "./screenUI";
-export function settingsControlsGuide() {
+export function settingsControlsGuide(controllerConnected = true) {
+  const keyboard: Record<string, string> = {
+    A: "J / E", B: "Space", X: "K", Y: "U",
+    LS: "WASD / Arrows", RT: "Shift", LB: "Q / Tab", RB: "H", Menu: "Esc",
+  };
+  const badge = (key: string) => controllerConnected
+    ? padBadge(key)
+    : `<kbd class="settings-key-hint">${keyboard[key] ?? key}</kbd>`;
+  const instructions = (text: string) => controllerConnected ? text : text
+    .replace(/\bLS\b/g, "WASD or the arrow keys")
+    .replace(/\bRB\b/g, "H")
+    .replace(/\bA\b/g, "J or E")
+    .replace(/\bB\b/g, "Space")
+    .replace(/\bX\b/g, "K")
+    .replace(/\bY\b/g, "U")
+    .replace(/sweep the left stick/g, "change your aim with WASD or the arrow keys");
   const rows = [
     [
       "A",
@@ -28,7 +43,7 @@ export function settingsControlsGuide() {
     [
       "RB",
       "Shot curve",
-      `${padBadge("RB")} + ${padBadge("B")}: hold RB when shooting to add curve.`,
+      `${badge("RB")} + ${badge("B")}: hold ${controllerConnected ? "RB" : "H"} when shooting to add curve.`,
       "While holding B, sweep the left stick to shape the shot, then release.",
     ],
   ];
@@ -56,17 +71,17 @@ export function settingsControlsGuide() {
       "Pause the match to resume, open Settings, or access match options.",
     ],
   ];
-  return `<section class="settings-controls-guide" aria-label="Controller and keyboard guide">
-    <h2>KNOW YOUR CONTROLS</h2><p>Same buttons. Two ways to play. Choose a default for each player above, or change their style with ${padBadge("Y")} on Side Select. Street uses Classic controls.</p>
+  return `<section class="settings-controls-guide" data-input="${controllerConnected ? "controller" : "keyboard"}" aria-label="Controller and keyboard guide">
+    <h2>KNOW YOUR CONTROLS</h2><p>Same buttons. Two ways to play. Choose a default for each player above, or change their style with ${controllerConnected ? badge("Y") : '<kbd class="settings-key-hint">Y</kbd>'} on Side Select. Street uses Classic controls.</p>
     <div class="settings-mode-summary"><article><h3>ARCADE</h3><p>Tap and go. The game handles power so you can focus on the target and timing.</p></article><article><h3>CLASSIC</h3><p>Take control of power and shot shape with manual charging and timing.</p></article></div>
-    <table class="settings-control-table"><thead><tr><th scope="col">WITH THE BALL</th><th scope="col">ARCADE</th><th scope="col">CLASSIC</th></tr></thead><tbody>${rows.map(([key, label, arcade, classic]) => `<tr><th scope="row">${padBadge(key)} <span>${label}</span></th><td>${arcade}</td><td>${classic}</td></tr>`).join("")}</tbody></table>
-    <h2>IN BOTH MODES</h2><div class="settings-common-controls">${common.map(([key, label, description]) => `<article>${padBadge(key)}<div><h3>${label}</h3><p>${description}</p></div></article>`).join("")}</div>
+    <table class="settings-control-table"><thead><tr><th scope="col">WITH THE BALL</th><th scope="col">ARCADE</th><th scope="col">CLASSIC</th></tr></thead><tbody>${rows.map(([key, label, arcade, classic]) => `<tr><th scope="row">${badge(key)} <span>${label}</span></th><td>${key === "RB" ? arcade : instructions(arcade)}</td><td>${instructions(classic)}</td></tr>`).join("")}</tbody></table>
+    <h2>IN BOTH MODES</h2><div class="settings-common-controls">${common.filter(([key]) => controllerConnected || key !== "RS").map(([key, label, description]) => `<article>${badge(key)}<div><h3>${label}</h3><p>${description}</p></div></article>`).join("")}</div>
     <h2>PLAY AS BURNER</h2>
     <p>When you control your career Burner and a teammate has the ball, use these buttons to ask for the next play.</p>
     <div class="settings-common-controls">
-      <article>${padBadge("A")}<div><h3>Call for Pass</h3><p>Ask the teammate with the ball to pass to your Burner. Move into space to give them a clear passing option.</p></div></article>
-      <article>${padBadge("B")}<div><h3>Encourage Teammate to Shoot</h3><p>Urge the teammate with the ball to take a shot. Use it when they have an opening toward goal.</p></div></article>
+      <article>${badge("A")}<div><h3>Call for Pass</h3><p>Ask the teammate with the ball to pass to your Burner. Move into space to give them a clear passing option.</p></div></article>
+      <article>${badge("B")}<div><h3>Encourage Teammate to Shoot</h3><p>Urge the teammate with the ball to take a shot. Use it when they have an opening toward goal.</p></div></article>
     </div>
-     <div class="settings-guide-note"><h3>KEYBOARD</h3><p><kbd>WASD</kbd> Move · <kbd>Shift</kbd> Sprint · <kbd>J / E</kbd> Pass · <kbd>K / B / Space</kbd> Shoot · <kbd>X</kbd> Cross / lob · <kbd>Y</kbd> Through ball · <kbd>Q / Tab</kbd> Switch player · <kbd>Esc</kbd> Pause.</p><p>Arcade taps and Classic charging follow the same rules on keyboard. Mouse and keyboard remain available throughout Settings.</p></div>
+     <div class="settings-guide-note"><h3>KEYBOARD</h3><p><kbd>WASD</kbd> Move · <kbd>Shift</kbd> Sprint · <kbd>J / E</kbd> Pass · <kbd>Space</kbd> Shoot · <kbd>H + Space</kbd> Shot curve · <kbd>K</kbd> Cross / lob · <kbd>U</kbd> Through ball · <kbd>Q / Tab</kbd> Switch player · <kbd>Esc</kbd> Pause.</p><p>Arcade taps and Classic charging follow the same rules on keyboard. Mouse and keyboard remain available throughout Settings.</p></div>
   </section>`;
 }

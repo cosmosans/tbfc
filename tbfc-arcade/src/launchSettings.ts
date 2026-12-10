@@ -550,6 +550,13 @@ export function mountLaunchSettings(
     try {
       pads = Array.from(navigator.getGamepads?.() ?? []);
     } catch {}
+    const guide = body.querySelector<HTMLElement>(".settings-controls-guide");
+    const connectedInput = pads.some(pad => pad?.connected);
+    if (guide && guide.dataset.input !== (connectedInput ? "controller" : "keyboard")) {
+      const scroll = body.scrollTop;
+      guide.outerHTML = settingsControlsGuide(connectedInput);
+      body.scrollTop = scroll;
+    }
     lights.forEach((light) => {
       const pad = pads[Number(light.dataset.controllerStatus)];
       const connected = !!pad?.connected;

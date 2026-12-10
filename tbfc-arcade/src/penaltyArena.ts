@@ -213,10 +213,7 @@ export function playPenalties(a: Arena) {
     "KeyS",
     "KeyD",
     "Space",
-    "KeyB",
-    "KeyK",
     "KeyH",
-    "KeyC",
   ];
   let flying = false,
     r3Held = false,
@@ -350,7 +347,7 @@ export function playPenalties(a: Arena) {
     if (e.type === "keydown") {
       keys.add(e.code);
       if (arcade && shooting && (!a.controllers || a.controllers[side] === -1) && phase === "ready" && !paused && cut < 0 && !e.repeat &&
-          ["Space", "KeyB", "KeyK"].includes(e.code)) {
+          e.code === "Space") {
         phase = "run"; age = 0;
       }
     } else keys.delete(e.code);
@@ -1019,7 +1016,7 @@ export function playPenalties(a: Arena) {
         button(downButton);
       const kickHeld =
         (keyboard &&
-          (keys.has("Space") || keys.has("KeyK") || keys.has("KeyB"))) ||
+          keys.has("Space")) ||
         button(1);
       return [
         clamp(

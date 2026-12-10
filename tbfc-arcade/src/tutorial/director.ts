@@ -17,8 +17,8 @@ import { template, element, bind, chapterCard } from './templates'
 type Line = { speaker: string; text: string }
 type Hooks = { settings: () => Promise<void>; camera: () => HTMLButtonElement; pause: (on: boolean) => void; reset: () => void; exit: () => void; chapter: (index: number) => void; ready: () => boolean; practiceComplete?: (id: string) => TrainingResult | null; practiceEvent?: (id:string,event:PracticeEvent,actor?:string,attribute?:Attribute,partner?:string) => PracticeProgress|null; practiceReset?: (step:NonNullable<TutorialLaunch["practice"]>[number],attempt:number) => DrillLayout; practiceFrame?:()=>DrillFrame; practiceMarker?:(index:number)=>void }
 const controls: Record<string, [string, string]> = {
- move: ['WASD', 'LS'], pass: ['J', 'A'], shot: ['K', 'B'], cross: ['X', 'X'],
- through: ['Y', 'Y'], sprint: ['Shift', 'RT'], switch: ['→', 'LB'], curve: ['C', 'RB'],
+ move: ['WASD', 'LS'], pass: ['J', 'A'], shot: ['Space', 'B'], cross: ['K', 'X'],
+ through: ['U', 'Y'], sprint: ['Shift', 'RT'], switch: ['→', 'LB'], curve: ['H', 'RB'],
 }
 const escape = (text: string) => text.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!))
 const markup = (text: string) => escape(text).replace(/\{(\w+)\}/g, (_, key: string) => controls[key] ? hint(...controls[key]) : key)

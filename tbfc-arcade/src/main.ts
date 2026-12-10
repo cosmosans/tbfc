@@ -4457,7 +4457,7 @@ async function start() {
     }
     keeperPanel?.say(
       team[outlet].displayName +
-        " · Left stick / WASD to aim · J/A throw · K/B punt",
+        " · Left stick / WASD to aim · J/A throw · Space/B punt",
     );
   }
   function directionalMate(
@@ -4724,9 +4724,9 @@ async function start() {
   function curlPressed(seat = owner(-1, active)) {
     return seat
       ? seat.device < 0
-        ? couchKeys.has("KeyC")
+        ? couchKeys.has("KeyH")
         : !!seatPad(seat)?.buttons[5]?.pressed
-      : keys.has("KeyC") || !!menuPad()?.buttons[5]?.pressed;
+      : keys.has("KeyH") || !!menuPad()?.buttons[5]?.pressed;
   }
   function tryQueuedArcadeShot() {
     if (
@@ -4845,7 +4845,7 @@ async function start() {
       )
         return;
       playground.queueShot(
-        keys.has("KeyC") || !!menuPad()?.buttons[5]?.pressed,
+        keys.has("KeyH") || !!menuPad()?.buttons[5]?.pressed,
       );
       tryPlaygroundShot();
       return;
@@ -11615,7 +11615,7 @@ async function start() {
     if (celebrationLab) {
       if (labControls?.key(e)) return;
       keys.add(e.code);
-      if (["KeyB", "KeyK", "Space"].includes(e.code)) {
+      if (e.code === "Space") {
         e.preventDefault();
         if (!e.repeat) press("shot", e.code);
       }
@@ -11676,10 +11676,10 @@ async function start() {
     }
     keys.add(e.code);
     if (!e.repeat) {
-      if (e.code === "KeyX") press("cross", e.code);
-      if (e.code === "KeyY") press("through", e.code);
+      if (e.code === "KeyK") press("cross", e.code);
+      if (e.code === "KeyU") press("through", e.code);
       if (["KeyE", "KeyJ"].includes(e.code)) press("pass", e.code);
-      if (["KeyB", "KeyK", "Space"].includes(e.code)) press("shot", e.code);
+      if (e.code === "Space") press("shot", e.code);
       if (e.code === "Escape") {
         e.preventDefault();
         void matchMenu();
@@ -11693,10 +11693,8 @@ async function start() {
           KeyE: 0,
           KeyJ: 0,
           Space: 1,
-          KeyB: 1,
-          KeyK: 1,
-          KeyX: 2,
-          KeyY: 3,
+          KeyK: 2,
+          KeyU: 3,
           Tab: 4,
           KeyQ: 4,
         } as Record<string, number>

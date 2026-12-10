@@ -941,3 +941,16 @@ body #main-menu[data-screen="settings"] .settings-panel {
 body #main-menu[data-screen="settings"] .menu-shell {
   gap: 18px;
 }
+
+.settings-controls-guide .settings-key-hint {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 4px 7px;
+  border: 1px solid #a08b78;
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  background: #302820;
+  color: #fff3d8;
+  font: 600 13px/1.3 var(--ui-font, sans-serif);
+  vertical-align: middle;
+}
