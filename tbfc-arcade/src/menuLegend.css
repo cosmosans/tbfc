@@ -157,6 +157,6 @@ kbd.pad-hint[data-pad="LT"] {
  font:600 12px/1 var(--ui-font,sans-serif)!important;
  text-shadow:0 1px 2px #000;
 }
-:root [data-legend-select="true"] { display:none!important; }
+:root[data-legend-input="keyboard"] [data-legend-select="true"] { display:none!important; }
 
 :root[data-legend-input="keyboard"] .pad-direction { display:none!important; }
