@@ -1,4 +1,3 @@
-import { menuPad } from "./menuPad";
 import { loadingTipMarkup } from './loadingTipMarkup';
 import markup from "./loading.html?raw";
 import catalog from "./spriteCatalogData.json";
@@ -117,34 +116,7 @@ export function loadingOverlay() {
   const openedAt = performance.now();
   return async () => {
     await new Promise(resolve => setTimeout(resolve, Math.max(0, loadingMinimumMs - (performance.now() - openedAt))));
-    await new Promise<void>(resolve => {
-      let frame = 0;
-      let continued = false;
-      let held = !!menuPad()?.buttons[0]?.pressed;
-      const finish = () => {
-        if (continued) return;
-        continued = true;
-        cancelAnimationFrame(frame);
-        host.removeEventListener("keydown", key);
-        host.close();
-        host.remove();
-        resolve();
-      };
-      const key = (event: KeyboardEvent) => {
-        if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
-          event.preventDefault();
-          finish();
-        }
-      };
-      loadingReady(host, finish);
-      host.addEventListener("keydown", key);
-      const poll = () => {
-        const pressed = !!menuPad()?.buttons[0]?.pressed;
-        if (pressed && !held) { finish(); return; }
-        held = pressed;
-        frame = requestAnimationFrame(poll);
-      };
-      frame = requestAnimationFrame(poll);
-    });
+    host.close();
+    host.remove();
   };
 }

@@ -9,6 +9,7 @@ const maxPartBytes = 24 * 1024 * 1024;
 const models = [
   ['stationsoccer-west-end', 5],
   ['the-gulch', 4],
+  ['candler-park', 4],
 ];
 
 mkdirSync(output, { recursive: true });

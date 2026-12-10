@@ -32,6 +32,31 @@ export type Recognition = {
     tier: string;
   };
 };
+// Also refresh pending nominations restored from saves made before zero stats were hidden.
+function omitZeroStats(nominee: Nominee) {
+  const labels: Record<string, Record<string, string>> = {
+    "Attacking Masterclass": { Goals: "goal", Assists: "assist" },
+    "Defensive Wall": { Tackles: "tackle", Interceptions: "interception" },
+    "Creative Spark": { Assists: "assist", "Chances Created": "chance created", "Completed Passes": "completed pass" },
+  };
+  const categoryLabels = labels[nominee.category];
+  if (categoryLabels && Object.values(nominee.stats).some(value => value === 0)) {
+    const parts = Object.entries(nominee.stats)
+      .filter(([, value]) => value !== 0)
+      .map(([key, value]) => {
+        const labelKey = Object.keys(categoryLabels).find(label => label.toLowerCase() === key.toLowerCase());
+        const singular = categoryLabels[labelKey ?? key] ?? key.toLowerCase();
+        const plural = singular === "chance created" ? "chances created" : singular === "completed pass" ? "completed passes" : `${singular}s`;
+        return `${value} ${value === 1 ? singular : plural}`;
+      });
+    const summary = parts.join(" and ");
+    const reason = nominee.reason.replace(/^[^.]*\.\s*/, summary ? `${summary}${nominee.category === "Attacking Masterclass" ? " tonight" : ""}. ` : "").trim();
+    nominee.message = nominee.message.replace(nominee.reason, reason);
+    nominee.reason = reason;
+  }
+  nominee.stats = Object.fromEntries(Object.entries(nominee.stats).filter(([, value]) => value !== 0));
+  return nominee;
+}
 const phrases: Record<string, string[]> = {
   attack: [
     "Huge shout-out to {player} tonight!",
@@ -117,7 +142,7 @@ export function prepareRecognition(c: Career, r: Report) {
                 ),
             ),
         );
-      candidates.push({
+      candidates.push(omitZeroStats({
         playerId,
         name,
         category,
@@ -125,7 +150,7 @@ export function prepareRecognition(c: Career, r: Report) {
         reason,
         weight,
         message: `${opening} ${reason}${trained ? " Glad we made time for that recent practice session, too." : ""} #TasteTheTurf`,
-      });
+      }));
     };
     if (goals || assists)
       add(
@@ -212,7 +237,7 @@ export function prepareRecognition(c: Career, r: Report) {
           goals * 4 + 1,
           "attack",
         );
-      if (e.distance > 0)
+      if (Math.round(e.distance) > 0)
         add(
           "Tireless Effort",
           { "Meters covered": Math.round(e.distance) },
@@ -257,8 +282,11 @@ export function prepareRecognition(c: Career, r: Report) {
     status: "pending",
   });
 }
-export const pendingRecognition = (c: Career) =>
-  c.captain?.recognition?.find((x) => x.status === "pending");
+export const pendingRecognition = (c: Career) => {
+  const entry = c.captain?.recognition?.find((x) => x.status === "pending");
+  entry?.nominees.forEach(omitZeroStats);
+  return entry;
+};
 export function confirmRecognition(
   c: Career,
   matchId: string,
@@ -273,6 +301,7 @@ export function confirmRecognition(
     playerId === c.captain?.playerId
   )
     return false;
+  omitZeroStats(nominee);
   initializeVibes(c);
   const state = c.captain!.vibes![playerId],
     before = state.score;

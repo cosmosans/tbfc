@@ -11,7 +11,7 @@ export const atmosphereTier = (score: number) => Math.floor((Math.max(1,Math.min
 type Particle = { x:number; y:number; size:number; life:number; born:number; vx:number; vy:number; phase:number; star:boolean; color:string };
 type Field = { tier:number; born:number; retired?:number; next:number; particles:Particle[]; burst:Particle[] };
 const random = (min:number,max:number) => min+Math.random()*(max-min);
-export function mountVibeFanfare(host: HTMLElement, options: { reduced?: boolean; reducedFlashing?: boolean } = {}) {
+export function mountVibeFanfare(host: HTMLElement, options: { reduced?: boolean; reducedFlashing?: boolean; rays?: boolean } = {}) {
   const canvas=document.createElement('canvas');
   canvas.className='vibe-fanfare'; canvas.width=canvas.height=1024; canvas.setAttribute('aria-hidden','true'); host.prepend(canvas);
   const ctx=canvas.getContext('2d')!;
@@ -32,7 +32,7 @@ export function mountVibeFanfare(host: HTMLElement, options: { reduced?: boolean
     ctx.clearRect(0,0,1024,1024);ctx.save();ctx.translate(512,512);
     fields=fields.filter(f=>f.retired===undefined||now-f.retired<1);
     for(const f of fields){
-      const p=vibeAtmospheres[f.tier],t=now-f.born;
+      const p={...vibeAtmospheres[f.tier], ...(options.rays ? {rays:true} : {})},t=now-f.born;
       const weight=quiet?1:Math.min(1,t/.7)*(f.retired===undefined?1:Math.max(0,1-(now-f.retired)));
       ctx.globalAlpha=weight;
       if(p.glow){
@@ -70,7 +70,7 @@ export function mountVibeFanfare(host: HTMLElement, options: { reduced?: boolean
       const now=performance.now()/1000;
       for(const f of fields)if(f.retired===undefined)f.retired=now;
       current=next;canvas.dataset.tier=['taking-break','disengaging','frustrated','settled','thriving'][next];
-      const p=vibeAtmospheres[next],f:Field={tier:next,born:now,next:now,particles:[],burst:[]};
+      const p={...vibeAtmospheres[next], ...(options.rays ? {rays:true} : {})},f:Field={tier:next,born:now,next:now,particles:[],burst:[]};
       if(!quiet){
         // Sparks start sparsely and ignite at irregular intervals; other fields enter at mixed ages.
         f.particles=Array.from({length:next===2?6:p.density},()=>{const s=particle(p,now);s.born-=random(0,s.life);return s;});

@@ -258,7 +258,7 @@ export function syncTraining(c: Career) {
       let reason =
         i === 0
           ? `Hey ${c.player}, could we get some ${attr.toLowerCase()} practice in this week? I'd like a few extra chances to work on it.`
-          : `${p.name} has ${p.development.progress[attr].toFixed(1)} of 8 development notches in ${attr.toLowerCase()}. Focused practice can build on that progress.`;
+          : `Focused training could help ${p.name} improve ${attr.toLowerCase()}.`;
       const recent = c.reports
         .slice(-3)
         .flatMap((r) =>
@@ -511,9 +511,10 @@ export function expireTrainingWeek(c: Career, w = currentTraining(c)) {
 }
 export function startTraining(c: Career) {
   const w = currentTraining(c);
-  if (!w || !isOpen(c) || allocatedSessions(w) !== 3 || !dueTraining(c).length)
+  if (!w || !isOpen(c) || !dueTraining(c).length)
     return false;
-  if (!w.started) w.recapSessionIds = dueTraining(c).map(s => s.opportunityId);
+  if (!w.started)
+    w.recapSessionIds = dueTraining(c).map((s) => s.opportunityId);
   w.started = true;
   return true;
 }
@@ -713,7 +714,12 @@ export function finishTrainingSession(c: Career, id: string) {
   if (earned > 0) xp += 3;
   xp = Math.round(xp * 100) / 100;
   s.result = {
-    completionOrder: 1 + Math.max(0, ...w.sessions.map(session => session.result?.completionOrder ?? 0)),
+    completionOrder:
+      1 +
+      Math.max(
+        0,
+        ...w.sessions.map((session) => session.result?.completionOrder ?? 0),
+      ),
     tuning: {
       training: structuredClone(trainingConfig),
       development: structuredClone(developmentConfig),
@@ -887,13 +893,23 @@ export function trainingMatchFollowups(
             ? !!e && e.tackles + (e.interceptions ?? 0) >= 3
             : false;
     if (!success) continue;
-    const phrases = matchPracticeReplies[session.attribute as keyof typeof matchPracticeReplies];
+    const phrases =
+      matchPracticeReplies[
+        session.attribute as keyof typeof matchPracticeReplies
+      ];
     // Check openings rather than full text so a different drill name does not
     // disguise a repeated reply. Include this batch and recent match callbacks.
-    const used = box.items.filter(i => i.id.startsWith('training-match:')).slice(-6);
+    const used = box.items
+      .filter((i) => i.id.startsWith("training-match:"))
+      .slice(-6);
     const start = hash(`${c.id}:${c.season}:${c.round}:${id}`) % phrases.length;
-    const ordered = phrases.map((_, offset) => phrases[(start + offset) % phrases.length]);
-    const phrase = ordered.find(p => !used.some(i => i.text.startsWith(p.split('{drill}')[0]))) ?? ordered[0];
+    const ordered = phrases.map(
+      (_, offset) => phrases[(start + offset) % phrases.length],
+    );
+    const phrase =
+      ordered.find(
+        (p) => !used.some((i) => i.text.startsWith(p.split("{drill}")[0])),
+      ) ?? ordered[0];
     box.items.push({
       id: `training-match:${c.season}:${c.round}:${id}`,
       playerId: id,
@@ -902,7 +918,7 @@ export function trainingMatchFollowups(
       day: c.day,
       kind: "growth",
       read: false,
-      text: phrase.replace('{drill}', session.drill.toLowerCase()),
+      text: phrase.replace("{drill}", session.drill.toLowerCase()),
     });
     recordVibeEvent(
       c,

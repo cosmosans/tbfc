@@ -1,0 +1,178 @@
+{
+  "source_sha256": "a65828488a14b6e10352608aa67a99326d5ab2a4a58afa793a1cfb6e08478f4e",
+  "materials": [
+    {
+      "material": "Concrete or cement",
+      "objects": 8,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Concrete or cement.001",
+      "objects": 1,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Tree bark",
+      "objects": 2,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Wood Smooth Mahogany",
+      "objects": 53,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Edge Wear Plastic (Worn Green Plastic)",
+      "objects": 13,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Shingle Roof Tiles Dark",
+      "objects": 11,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Metal Worn Yellow",
+      "objects": 10,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Brick Wall.004",
+      "objects": 17,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Distressed Stucco (Plaster)",
+      "objects": 77,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Edge Wear Plastic (Worn Green Plastic).001",
+      "objects": 6,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Blue Car Paint",
+      "objects": 1,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "Car Paint",
+      "objects": 1,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "th",
+      "objects": 2,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "White_Cooler",
+      "objects": 5,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    },
+    {
+      "material": "White_Cooler_Text",
+      "objects": 1,
+      "resolution": 2048,
+      "channels": [
+        "Normal",
+        "Base Color",
+        "Roughness",
+        "Metallic"
+      ]
+    }
+  ],
+  "texture_compression": {
+    "before_bytes": 180206504,
+    "after_bytes": 89855936,
+    "webp_images": 54,
+    "color_quality": 95,
+    "data_quality": 100,
+    "dimensions_preserved": true
+  }
+}

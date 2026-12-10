@@ -1423,6 +1423,7 @@ async function start() {
               captainPractice: undefined,
               practiceMenu: false,
               arcadeCareer: captainPractice.slot,
+              careerReturnLoading: true,
             },
             "",
           );
@@ -10609,6 +10610,7 @@ async function start() {
           practiceMenu: false,
           tutorialDrills: false,
           arcadeCareer: captainPractice.slot,
+          careerReturnLoading: true,
           arcadeMenu: true,
         },
         "",

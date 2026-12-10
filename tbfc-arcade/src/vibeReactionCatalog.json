@@ -568,5 +568,62 @@
       "groundY": 55,
       "standingHeight": 41
     }
+  },
+  "Mandy": {
+    "vibe_taking_break": {
+      "file": "mandy-vibe-taking-break.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_disengaging": {
+      "file": "mandy-vibe-disengaging.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_frustrated": {
+      "file": "mandy-vibe-frustrated.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_settled": {
+      "file": "mandy-vibe-settled.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_thriving": {
+      "file": "mandy-vibe-thriving.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    }
   }
 }

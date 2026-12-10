@@ -17,7 +17,10 @@ import westEndPart4 from '../art/stadiums/deploy-parts/stationsoccer-west-end.4.
 import westEndPart5 from '../art/stadiums/deploy-parts/stationsoccer-west-end.5.part?url'
 import {loadSplitGlb} from './loadSplitGlb'
 import diamondUrl from '../art/stadiums/southside-diamond.glb?url'
-import parkUrl from '../art/stadiums/eastside-commons.glb?url'
+import parkPart1 from '../art/stadiums/deploy-parts/candler-park.1.part?url'
+import parkPart2 from '../art/stadiums/deploy-parts/candler-park.2.part?url'
+import parkPart3 from '../art/stadiums/deploy-parts/candler-park.3.part?url'
+import parkPart4 from '../art/stadiums/deploy-parts/candler-park.4.part?url'
 import schoolGroundUrl from '../art/stadiums/high-school-track.glb?url'
 import turfUrl from './art/ground/grass.jpg?url'
 
@@ -62,11 +65,26 @@ export async function buildGrounds(scene:T.Scene, renderer:T.WebGLRenderer,setti
     const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js')
     const school=venue==='westend'
       ? await loadSplitGlb([westEndPart1,westEndPart2,westEndPart3,westEndPart4,westEndPart5])
-      : await new GLTFLoader().loadAsync(venue==='mill'?millUrl:venue==='topdeck'?topDeckUrl:venue==='southside'?diamondUrl:eastside?parkUrl:schoolGroundUrl)
+      : eastside ? await loadSplitGlb([parkPart1,parkPart2,parkPart3,parkPart4])
+      : await new GLTFLoader().loadAsync(venue==='mill'?millUrl:venue==='topdeck'?topDeckUrl:venue==='southside'?diamondUrl:schoolGroundUrl)
     school.scene.traverse(object=>{
       if(!(object instanceof T.Mesh))return
       object.receiveShadow=true
       object.castShadow=true
+      if(eastside){
+        for(const material of Array.isArray(object.material)?object.material:[object.material]){
+          if(!(material instanceof T.MeshStandardMaterial))continue
+          // Keep authored textures and a restrained environmental sheen.
+          material.envMapIntensity=.2
+          if(material.name==='Silver'||material.name.startsWith('Hardware • galvanized')){
+            material.metalness=.45
+            material.roughness=Math.max(.32,material.roughness)
+          }
+          for(const texture of [material.map,material.normalMap,material.roughnessMap,material.metalnessMap]){
+            if(texture)texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
+          }
+        }
+      }
       if(venue==='westend'){
         for(const material of Array.isArray(object.material)?object.material:[object.material]){
           if(!(material instanceof T.MeshStandardMaterial))continue
@@ -126,7 +144,7 @@ export async function buildGrounds(scene:T.Scene, renderer:T.WebGLRenderer,setti
     const street=venue==='topdeck'?(await import('./topDeckTraffic')).topDeckTraffic(scene,settings.time):null
     const setLighting=schoolLighting(scene,school.scene,renderer,fill,sun,setSkyTime,venue)
     if(night||venue==='topdeck'&&evening)setLighting.setNight(night)
-    const refreshReflections=venue==='westend'?(await import('./venueReflections')).venueReflections(scene,renderer):null
+    const refreshReflections=(venue==='westend'||eastside)?(await import('./venueReflections')).venueReflections(scene,renderer):null
     refreshReflections?.()
     const setSchoolNight=(on:boolean)=>{setLighting.setNight(on);street?.setTime(on?'Night':'Evening');refreshReflections?.()}
     const neighborhood=eastside?await (await import('./eastsideCrowd')).eastsideStreetLife(scene,school.scene,homeClub,!options.environmentOnly):null

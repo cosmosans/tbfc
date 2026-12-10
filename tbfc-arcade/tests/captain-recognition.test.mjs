@@ -79,3 +79,22 @@ test('loading old expired training does not retroactively deduct Vibe',()=>{
  for(const v of Object.values(c.captain.vibes)){v.score=70;delete v.version;}
  syncTraining(c);assert.ok(Object.values(c.captain.vibes).every(v=>v.score===11));
 });
+
+test('zero stats are omitted from new and saved nominations and the posted preview',()=>{
+ const c=create(),r=report();r.squadEvidence.Jan.interceptions=0;
+ prepareRecognition(c,r);
+ const entry=pendingRecognition(c),n=entry.nominees.find(n=>n.name==='Jan');
+ assert.deepEqual(n.stats,{Tackles:8});
+ assert.match(n.message,/8 tackles\. Appreciate/);
+ assert.doesNotMatch(n.message,/0 interceptions/);
+ // Reproduce a pending nomination from an older save.
+ n.stats.Interceptions=0;
+ n.reason='8 tackles and 0 interceptions. Appreciate that work winning the ball.';
+ n.message=`Shout-out! ${n.reason} #TasteTheTurf`;
+ const restored=JSON.parse(JSON.stringify(c));
+ const pending=pendingRecognition(restored),clean=pending.nominees.find(x=>x.playerId===n.playerId);
+ assert.deepEqual(clean.stats,{Tackles:8});
+ assert.equal(clean.message,'Shout-out! 8 tackles. Appreciate that work winning the ball. #TasteTheTurf');
+ assert.ok(confirmRecognition(restored,pending.matchId,clean.playerId));
+ assert.ok(restored.chat.some(message=>message.name===restored.player && message.text===clean.message));
+});

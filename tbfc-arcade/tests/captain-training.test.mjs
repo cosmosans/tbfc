@@ -118,3 +118,20 @@ test('existing saves start complete promise-season tracking next season',()=>{
  const c=create();delete c.captain.training.promiseTrackingFromSeason;c.revision=5;syncTraining(c);
  assert.equal(c.captain.training.promiseTrackingFromSeason,c.season+1);
 });
+
+test('partial practice plans start with one or two sessions and preserve remaining weekly capacity',()=>{
+ for (const count of [1,2]) {
+  const c=create(), w=currentTraining(c), day=c.day;
+  assert.equal(startTraining(c),false);
+  for(const o of w.opportunities.slice(0,count)) assert.equal(queueTraining(c,o.id,'delegate'),true);
+  assert.equal(startTraining(c),true);
+  for(const s of dueTraining(c)) assert.equal(simulateTraining(c,s.opportunityId),true);
+  assert.equal(c.day,day);
+  assert.equal(allocatedSessions(w),count);
+  const saved=JSON.parse(JSON.stringify(c));syncTraining(saved);
+  assert.equal(allocatedSessions(currentTraining(saved)),count);
+  assert.equal(queueTraining(saved,w.opportunities[count].id,'lead'),true);
+  assert.equal(startTraining(saved),true);
+  assert.equal(cancelTraining(saved,w.opportunities[0].id),false);
+ }
+});

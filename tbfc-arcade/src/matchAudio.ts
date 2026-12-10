@@ -339,6 +339,31 @@ export class MatchAudio {
   source.start()
   return ()=>{if(!ended){ended=true;source.stop();source.disconnect()}}
  }
+ /** Goal celebration for menu reveals, independent of the paused match bus. */
+ menuGoalCelebration(){
+  let cancelled=false
+  const sources:AudioBufferSourceNode[]=[]
+  if(this.muted||document.hidden)return ()=>{}
+  this.unlock()
+  const ctx=this.ctx
+  if(!ctx)return ()=>{}
+  const ready=ctx.state==='suspended'?ctx.resume().catch(()=>{}):Promise.resolve()
+  void Promise.all([ready,this.recordingLoads.get('goal'),this.recordingLoads.get('cheer')]).then(()=>{
+   if(cancelled||this.muted||document.hidden||ctx.state!=='running')return
+   const start=ctx.currentTime
+   for(const [key,gain] of [['goal',.14],['cheer',.25]] as const){
+    const buffer=this.buffers.get(key)
+    if(!buffer)continue
+    const source=ctx.createBufferSource(),level=ctx.createGain()
+    source.buffer=buffer
+    level.gain.value=.83*gain*audioLevel('celebrationVolume')
+    source.connect(level).connect(ctx.destination)
+    source.onended=()=>{source.disconnect();level.disconnect()}
+    sources.push(source);source.start(start)
+   }
+  })
+  return ()=>{cancelled=true;for(const source of sources){try{source.stop()}catch{}}}
+ }
  goalFire(){
   this.play('goal',.14)
   this.play('cheer',.25)

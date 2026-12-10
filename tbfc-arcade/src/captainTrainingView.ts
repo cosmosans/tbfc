@@ -117,6 +117,7 @@ export function trainingCard(
   o: PracticeOpportunity,
   face: (n: string) => string = () => "",
   compact = false,
+  planner = false,
 ) {
   const w = currentTraining(c)!,
     s = w.sessions.find((s) => s.opportunityId === o.id);
@@ -170,7 +171,7 @@ export function trainingCard(
   return render(cardTemplate, {
     id: esc(o.id),
     status: esc(s?.status ?? "available"),
-    names: participants
+    names: planner && participants.length > 1 ? `${participants.length} players · ${esc(o.attribute)}` : participants
       .map((p) =>
         render(nameTemplate, {
           portrait: face(p.name),
@@ -181,10 +182,10 @@ export function trainingCard(
       .join(""),
     source: esc(o.source),
     drill: esc(o.drill),
-    reason: esc(o.reason) + (o.requestId && !completed ? '<span class="cc-vibe-request-note">Unanswered request: −1 Vibe at week’s end. Broken promise: −2, including the unanswered-request penalty.</span>' : ""),
+    reason: esc(o.reason || (!o.requestId ? `Focused training could help ${participants.map(p => p.name).join(", ")} improve ${o.attribute.toLowerCase()}.` : "")) + (o.requestId && !completed ? '<span class="cc-vibe-request-note">Unanswered request: −1 Vibe at week’s end. Broken promise: −2, including the unanswered-request penalty.</span>' : ""),
     participants: participants
       .map((p) =>
-        render(participantTemplate, {
+        (planner && participants.length > 1 ? `<div class="cc-planner-group-player"><div class="cc-planner-card-heading">${face(p.name)}<strong>${esc(p.name)}</strong></div>${vibeMarkup(c.captain?.vibes?.[p.development.rosterId], {hideCount:true})}` : "") + render(participantTemplate, {
           playerId: esc(p.development.rosterId),
           name: esc(p.name),
           attribute: esc(o.attribute),
@@ -201,7 +202,7 @@ export function trainingCard(
                 ) * 100,
             }),
           ).join(""),
-        }),
+        }) + (planner && participants.length > 1 ? "</div>" : ""),
       )
       .join(""),
     statusLabel: esc(s?.status ?? "Available"),
@@ -209,20 +210,39 @@ export function trainingCard(
     commitment: o.commitment
       ? detail("commitment", `Practice promise: ${o.commitment.status}`)
       : "",
-    results: s?.result ? trainingResultView(c, o, s) : "",
+    results: s?.result ? (planner ? `<div class="cc-training-result"><strong>${esc(s.result.valid === false ? 'Failed · no growth earned' : s.result.tier)}</strong><p>${s.result.xp} XP · ${s.mode === 'lead' ? 'Led personally' : 'Delegated'}</p>${Object.entries(s.result.changes).map(([id, changes]) => `<p>${esc(c.captain!.development![id].name)}: ${Object.entries(changes).filter(([,x]) => x.earned > 0).map(([attribute,x]) => `+${num(x.earned)} ${esc(attribute)}`).join(', ') || 'No attribute growth'}</p>`).join('')}</div>` : trainingResultView(c, o, s)) : "",
     booking,
   });
+}
+export function trainingInspector(c: Career, id: string, face: (n: string) => string, portraits: Record<string, string> = {}) {
+  const o = currentTraining(c)?.opportunities.find(o => o.id === id);
+  if (!o) return "";
+  const people = o.participants.map(id => c.captain!.development![id]);
+  const hero = people.length === 1 ? `<div class="cc-planner-stage" data-player="${esc(people[0].name)}" data-score="${c.captain?.vibes?.[o.playerId]?.score ?? 11}"><span class="cc-planner-sprite" style="background-image:url('${esc(portraits[people[0].name] ?? '')}')"></span></div>` : "";
+  return `<section class="cr-panel cc-planner-inspector ${people.length > 1 ? 'is-group' : ''}" data-inspection="${esc(id)}" aria-label="Practice details">${hero}<div class="cc-planner-detail">${trainingCard(c, o, face, false, true)}</div></section>`;
 }
 export function trainingView(
   c: Career,
   face: (n: string) => string = () => "",
+  selected = "",
+  portraits: Record<string, string> = {},
 ) {
   const w = currentTraining(c);
   if (!w) return "";
-  const completed = w.sessions.filter((s) => s.completed).length,
-    allocated = allocatedSessions(w),
-    reserved = allocated - completed;
-  return `<section class="cr-panel cc-training"><h2>Weekly Practice Opportunities</h2><p>You've got time for 3 practice sessions this week. Lead any drill yourself or delegate. Practice sessions return you to the same career day.</p><div class="cc-training-allocation" aria-label="${completed} completed, ${reserved} reserved, ${3 - allocated} available">${Array.from({ length: 3 }, (_, i) => `<span class="${i < completed ? "completed" : i < allocated ? "reserved" : "available"}">${i < completed ? "Completed" : i < allocated ? "Reserved" : "Available"}</span>`).join("")}</div><p>${3 - allocated} / 3 sessions available · ${completed} completed</p><div class="cc-training-options">${w.opportunities.map((o) => trainingCard(c, o, face)).join("")}</div><button data-action="training-start" ${allocated !== 3 || !dueTraining(c).length || c.day >= 5 ? "disabled" : ""}>${completed === 3 ? "Practice Complete" : w.started ? "Continue Practice" : "Begin Selected Sessions"}</button>${w.recap?.players.length ? '<button data-action="training-report">View Training Recap</button>' : ""}</section>`;
+  const id = w.opportunities.some(o => o.id === selected) ? selected : w.opportunities[0]?.id;
+  const sessions = w.sessions.filter(s => ["scheduled", "inProgress", "completed"].includes(s.status));
+  const completed = sessions.filter(s => s.completed).length;
+  const cards = w.opportunities.map(o => {
+    const people = o.participants.map(id => c.captain!.development![id]);
+    const session = sessions.find(s => s.opportunityId === o.id);
+    return `<button class="cc-planner-opportunity" data-action="training-inspect-${esc(o.id)}" aria-pressed="${o.id === id}"><span class="cc-planner-card-heading"><span class="cc-planner-heads">${people.map(p => face(p.name)).join('')}</span><strong>${people.length === 1 ? esc(people[0].name) : `${people.length} players`}</strong><small>${esc(session?.status ?? (o.commitment ? 'Promised' : o.source))}</small></span><span class="cc-planner-drill">${esc(o.drill)}<span class="cc-planner-card-focus">${esc(o.attribute)}${people.length === 1 ? ` · ${people[0].attributes[o.attribute]}` : ""}</span></span>${people.length === 1 ? vibeMarkup(c.captain?.vibes?.[o.playerId], {hideCount:true}) : `<span>${people.length} participants · ${esc(o.attribute)} focus</span>`}</button>`;
+  }).join('');
+  const slots = Array.from({length:3}, (_, i) => {
+    const session = sessions[i], o = w.opportunities.find(o => o.id === session?.opportunityId);
+    if (!session || !o) return `<div class="cc-planner-slot empty"><span>+</span><strong>Available Session</strong><small>Choose an opportunity above</small></div>`;
+    return `<div class="cc-planner-slot ${session.completed ? 'completed' : 'reserved'}" data-slot-opportunity="${esc(o.id)}"><div class="cc-planner-card-heading"><span class="cc-planner-heads">${o.participants.map(id => face(c.captain!.development![id].name)).join('')}</span><strong>${esc(o.name)}</strong></div><b>${esc(o.drill)}</b><small>${session.completed ? `Completed · ${esc(session.result?.tier ?? '')} · ${session.result?.xp ?? 0} XP` : session.mode === 'lead' ? 'Led personally' : 'Delegated'}</small><div class="cr-actions">${trainingButton('inspect', `training-inspect-${o.id}`, session.completed ? 'View Result' : 'Modify')}${session.status === 'scheduled' ? trainingButton('cancel', `training-cancel-${o.id}`, 'Remove') : ''}</div></div>`;
+  }).join('');
+  return `<section class="cc-practice-planner"><div class="cc-planner-top"><section class="cr-panel cc-planner-list"><header><h2>Practice Opportunities</h2><small>${3-sessions.length} sessions available · ${completed} completed</small></header><div class="cc-planner-opportunities">${cards}</div></section>${trainingInspector(c,id,face,portraits)}</div><section class="cc-planner-plan" aria-label="This week's practice sessions"><div class="cc-planner-slots">${slots}</div><button class="cc-planner-begin" data-action="training-start" ${!dueTraining(c).length || c.day >= 5 || c.reports.length !== c.round ? 'disabled' : ''}>${completed === 3 ? 'Practice Complete' : 'Begin Selected Sessions'}</button>${w.recap?.players.length ? '<button class="cc-planner-recap" data-action="training-report">View Training Recap</button>' : ''}</section></section>`;
 }
 export function trainingHistoryView(c: Career, id: string, showHeading = true) {
   const entries =

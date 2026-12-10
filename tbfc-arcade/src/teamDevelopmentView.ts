@@ -39,7 +39,13 @@ export function growthChart(
   );
   const average = () =>
     [...values.values()].reduce((a, b) => a + b, 0) / Math.max(1, values.size);
-  const points = [{ label: "Start of tracking", value: average(), season: Number(keys[0]?.split(":")[0] ?? 1) }];
+  const points = [
+    {
+      label: "Start of tracking",
+      value: average(),
+      season: Number(keys[0]?.split(":")[0] ?? 1),
+    },
+  ];
   for (const key of keys) {
     for (const p of players) {
       const h = p.history.find((h) => h.fixtureId === key),
@@ -62,13 +68,13 @@ export function growthChart(
       low + 3,
       Math.ceil(Math.max(...points.map((p) => p.value))) + 1,
     );
-  const groups: {season:number;first:number;last:number}[] = [];
+  const groups: { season: number; first: number; last: number }[] = [];
   points.forEach((point, i) => {
     const group = groups.at(-1);
     if (group?.season === point.season) group.last = i;
-    else groups.push({season:point.season,first:i,last:i});
+    else groups.push({ season: point.season, first: i, last: i });
   });
-  const pointX = (i:number) => 40 + i * 720 / Math.max(1, points.length - 1);
+  const pointX = (i: number) => 40 + (i * 720) / Math.max(1, points.length - 1);
   const range = high - low;
   const step = range <= 6 ? 1 : range <= 12 ? 2 : range <= 30 ? 5 : 10;
   const ticks = Array.from(
@@ -78,18 +84,23 @@ export function growthChart(
   const bottom = tall ? 780 : 160;
   const position = (i: number, value: number) =>
     `${40 + (i * 720) / Math.max(1, points.length - 1)},${bottom - ((value - low) / (high - low)) * (bottom - 30)}`;
-  return `<div class="cc-growth-chart">${tall ? `<header class="cc-squad-chart-heading"><h3>${label}</h3><span>TEAMWIDE AVG RATING</span></header>` : `<p>${label} · ${players.length === 1 ? "Player" : "Roster average"} rating, including notch progress</p>`}<svg ${tall ? 'preserveAspectRatio="none"' : ""} viewBox="0 0 800 ${bottom + 30}" role="img" aria-label="${label} growth from ${points[0].value.toFixed(2)} to ${points.at(-1)!.value.toFixed(2)}">${ticks.map(value => `<text x="0" y="${bottom - ((value - low) / (high - low)) * (bottom - 30)}" dominant-baseline="middle">${value}</text>`).join("")}<path d="M40 20 V${bottom} H780" fill="none" stroke="#766c55"/><polyline class="cc-growth-line" points="${points.map((p, i) => position(i, p.value)).join(" ")}" fill="none" stroke="var(--burner-orange)" stroke-width="4" pathLength="1"/>${points
+  return `<div class="cc-growth-chart">${tall ? `<header class="cc-squad-chart-heading"><h3>${label}</h3><span>TEAMWIDE AVG RATING</span></header>` : `<p>${label} · ${players.length === 1 ? "Player" : "Roster average"} rating, including notch progress</p>`}<svg ${tall ? 'preserveAspectRatio="none"' : ""} viewBox="0 0 800 ${bottom + 30}" role="img" aria-label="${label} growth from ${points[0].value.toFixed(2)} to ${points.at(-1)!.value.toFixed(2)}">${ticks.map((value) => `<text x="0" y="${bottom - ((value - low) / (high - low)) * (bottom - 30)}" dominant-baseline="middle">${value}</text>`).join("")}<path d="M40 20 V${bottom} H780" fill="none" stroke="#766c55"/><polyline class="cc-growth-line" points="${points.map((p, i) => position(i, p.value)).join(" ")}" fill="none" stroke="var(--burner-orange)" stroke-width="4" pathLength="1"/>${points
     .map((p, i) => {
       const [x, y] = position(i, p.value).split(",");
       return `<rect x="${Number(x) - 5}" y="${Number(y) - 5}" width="10" height="10" fill="#ffc28a"><title>${p.label}: ${p.value.toFixed(2)}</title></rect>`;
     })
-    .join(
-      "",
-    )}${tall ? groups.map((group,i) => {
-      const left = i ? pointX(group.first - .5) : 40;
-      const right = i < groups.length - 1 ? pointX(group.last + .5) : 780;
-      return `${i ? `<line x1="${left}" x2="${left}" y1="20" y2="${bottom}" stroke="#766c55" stroke-width="1" opacity=".5"/>` : ""}<text class="cc-season-label" x="${(left+right)/2}" y="${bottom+22}" text-anchor="middle">Season ${group.season}</text>`;
-    }).join("") : ""}</svg>${tall ? "" : `<div class="cc-chart-values">${points.map((p) => `<span tabindex="0" data-cursor-action>${p.label}<b>${p.value.toFixed(2)}</b></span>`).join("")}</div>`}${keys.length ? "" : "<p>Play a match to record the first growth snapshot.</p>"}</div>`;
+    .join("")}${
+    tall
+      ? groups
+          .map((group, i) => {
+            const left = i ? pointX(group.first - 0.5) : 40;
+            const right =
+              i < groups.length - 1 ? pointX(group.last + 0.5) : 780;
+            return `${i ? `<line x1="${left}" x2="${left}" y1="20" y2="${bottom}" stroke="#766c55" stroke-width="1" opacity=".5"/>` : ""}<text class="cc-season-label" x="${(left + right) / 2}" y="${bottom + 22}" text-anchor="middle">Season ${group.season}</text>`;
+          })
+          .join("")
+      : ""
+  }</svg>${tall ? "" : `<div class="cc-chart-values">${points.map((p) => `<span tabindex="0" data-cursor-action>${p.label}<b>${p.value.toFixed(2)}</b></span>`).join("")}</div>`}${keys.length ? "" : "<p>Play a match to record the first growth snapshot.</p>"}</div>`;
 }
 export function teamPerformanceChart(c: Career, points: boolean, tall = false) {
   let cumulative = 0;
@@ -152,7 +163,7 @@ export function playerGrowthHistory(p: SquadPlayerDevelopment, stat: number) {
             .map((label) => {
               const x = h.changes[label],
                 b = h.breakdown[label];
-              return `<tr><th>${label}</th><td>${x?.before} <span class="upgrade-arrow">→</span> ${x?.after}</td><td>+${x?.earned}</td><td>${x?.progressAfter}/8</td><td>${b.quality.toFixed(2)} (${b.grade === 3 ? "Great" : b.grade === 2 ? "Good" : "Below threshold"})</td></tr>`;
+              return `<tr><th>${label}</th><td>${x?.before} <span class="upgrade-arrow">→</span> ${x?.after}</td><td>+${x?.earned}</td><td>${x?.progressAfter}/8</td><td>${b.quality.toFixed(2)} (${b.grade === 3 ? "Great" : b.grade === 2 ? "Good" : "Poor"})</td></tr>`;
             })
             .join("")}</tbody></table></section>`,
       )
@@ -163,42 +174,68 @@ export function playerGrowthHistory(p: SquadPlayerDevelopment, stat: number) {
 const chartObservers = new WeakMap<HTMLElement, ResizeObserver>();
 export function fitSquadGraph(root: HTMLElement) {
   chartObservers.get(root)?.disconnect();
-  const svg = root.querySelector<SVGSVGElement>('.cc-growth-graph-panel svg');
+  const svg = root.querySelector<SVGSVGElement>(".cc-growth-graph-panel svg");
   if (!svg) return;
   const original = svg.innerHTML;
   const observer = new ResizeObserver(() => {
-    const {width, height} = svg.getBoundingClientRect();
+    const { width, height } = svg.getBoundingClientRect();
     if (!width || !height) return;
-    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    svg.removeAttribute('preserveAspectRatio');
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    svg.removeAttribute("preserveAspectRatio");
     svg.innerHTML = original;
-    const scale = Number(getComputedStyle(root).getPropertyValue('--career-canvas-scale')) || 1;
-    const x = (n: number) => 40 * scale + (n - 40) / 740 * (width - 55 * scale);
-    const y = (n: number) => 20 * scale + (n - 20) / 760 * (height - 65 * scale);
-    svg.querySelectorAll('text').forEach(t => {
-      if(t.classList.contains('cc-season-label')) {
-        t.setAttribute('x', String(x(Number(t.getAttribute('x')))));
-        t.setAttribute('y', String(height - 15 * scale));
-      } else t.setAttribute('y', String(y(Number(t.getAttribute('y')))));
+    const scale =
+      Number(
+        getComputedStyle(root).getPropertyValue("--career-canvas-scale"),
+      ) || 1;
+    const x = (n: number) =>
+      40 * scale + ((n - 40) / 740) * (width - 55 * scale);
+    const y = (n: number) =>
+      20 * scale + ((n - 20) / 760) * (height - 65 * scale);
+    svg.querySelectorAll("text").forEach((t) => {
+      if (t.classList.contains("cc-season-label")) {
+        t.setAttribute("x", String(x(Number(t.getAttribute("x")))));
+        t.setAttribute("y", String(height - 15 * scale));
+      } else t.setAttribute("y", String(y(Number(t.getAttribute("y")))));
     });
-    svg.querySelectorAll('line').forEach(l => {
-      for(const a of ['x1','x2']) l.setAttribute(a, String(x(Number(l.getAttribute(a)))));
-      l.setAttribute('y1', String(20 * scale));
-      l.setAttribute('y2', String(height - 45 * scale));
-      l.setAttribute('stroke-width', String(scale));
+    svg.querySelectorAll("line").forEach((l) => {
+      for (const a of ["x1", "x2"])
+        l.setAttribute(a, String(x(Number(l.getAttribute(a)))));
+      l.setAttribute("y1", String(20 * scale));
+      l.setAttribute("y2", String(height - 45 * scale));
+      l.setAttribute("stroke-width", String(scale));
     });
-    svg.querySelector('path')?.setAttribute('d', `M${40 * scale} ${20 * scale} V${height - 45 * scale} H${width - 15 * scale}`);
-    svg.querySelector('path')?.setAttribute('stroke-width', String(scale));
-    const line = svg.querySelector('polyline');
-    line?.setAttribute('stroke-width', String(4 * scale));
-    if (line) line.setAttribute('points', line.getAttribute('points')!.split(' ').map(pair => {
-      const [a,b] = pair.split(',').map(Number); return `${x(a)},${y(b)}`;
-    }).join(' '));
-    svg.querySelectorAll('rect').forEach(r => {
-      r.setAttribute('x', String(x(Number(r.getAttribute('x')) + 5) - 5 * scale));
-      r.setAttribute('y', String(y(Number(r.getAttribute('y')) + 5) - 5 * scale));
-      r.setAttribute('width', String(10 * scale));
-      r.setAttribute('height', String(10 * scale));
+    svg
+      .querySelector("path")
+      ?.setAttribute(
+        "d",
+        `M${40 * scale} ${20 * scale} V${height - 45 * scale} H${width - 15 * scale}`,
+      );
+    svg.querySelector("path")?.setAttribute("stroke-width", String(scale));
+    const line = svg.querySelector("polyline");
+    line?.setAttribute("stroke-width", String(4 * scale));
+    if (line)
+      line.setAttribute(
+        "points",
+        line
+          .getAttribute("points")!
+          .split(" ")
+          .map((pair) => {
+            const [a, b] = pair.split(",").map(Number);
+            return `${x(a)},${y(b)}`;
+          })
+          .join(" "),
+      );
+    svg.querySelectorAll("rect").forEach((r) => {
+      r.setAttribute(
+        "x",
+        String(x(Number(r.getAttribute("x")) + 5) - 5 * scale),
+      );
+      r.setAttribute(
+        "y",
+        String(y(Number(r.getAttribute("y")) + 5) - 5 * scale),
+      );
+      r.setAttribute("width", String(10 * scale));
+      r.setAttribute("height", String(10 * scale));
     });
   });
   observer.observe(svg);

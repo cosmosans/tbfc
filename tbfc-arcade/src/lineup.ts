@@ -1,8 +1,8 @@
-import { placeBurner, nearestPosition } from './lineupLabPlacement.ts';
+import { placeBurner, nearestPosition } from "./lineupLabPlacement.ts";
 import { playerRole } from "./playerRoles.ts";
-import {assignBurnerField, burnerFormationRoles} from './burnerPositions.ts';
-import {contextForRules} from "./achievements/eligibility";
-import {indicatorElement} from "./achievements/ui";
+import { assignBurnerField, burnerFormationRoles } from "./burnerPositions.ts";
+import { contextForRules } from "./achievements/eligibility";
+import { indicatorElement } from "./achievements/ui";
 import { renderMarkup } from "./templates/renderMarkup";
 import lineupPlayerNumberTemplate from "./templates/street/lineup-player-number.html?raw";
 import lineupQuitTemplate from "./templates/street/lineup-quit.html?raw";
@@ -294,7 +294,8 @@ export function selectLineup(
     `<span class="lu-avatar" style="background-image:url('${portraits[name]}')"></span>`;
   return new Promise((resolve) => {
     let carried: string | null = null;
-    let pointerX = innerWidth / 2, pointerY = innerHeight / 2;
+    let pointerX = innerWidth / 2,
+      pointerY = innerHeight / 2;
     const ghost = document.createElement("div");
     ghost.className = "lu-carried-burner";
     ghost.hidden = true;
@@ -310,27 +311,54 @@ export function selectLineup(
           const r = element.getBoundingClientRect();
           return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
         };
-        const area = within(root.querySelector(".lu-field")) ? ".lu-field" : within(root.querySelector(".lu-bench")) ? ".lu-bench" : null;
-        if (area) nearest = nearestPosition(x,y,Array.from(root.querySelectorAll<HTMLElement>(`${area} [data-slot]`), tile => {
-          const r=tile.getBoundingClientRect();
-          return {slot:Number(tile.dataset.slot),x:r.left+r.width/2,y:r.top+r.height/2};
-        }).filter(position => carried || slots[position.slot]));
+        const area = within(root.querySelector(".lu-field"))
+          ? ".lu-field"
+          : within(root.querySelector(".lu-bench"))
+            ? ".lu-bench"
+            : null;
+        if (area)
+          nearest = nearestPosition(
+            x,
+            y,
+            Array.from(
+              root.querySelectorAll<HTMLElement>(`${area} [data-slot]`),
+              (tile) => {
+                const r = tile.getBoundingClientRect();
+                return {
+                  slot: Number(tile.dataset.slot),
+                  x: r.left + r.width / 2,
+                  y: r.top + r.height / 2,
+                };
+              },
+            ).filter((position) => carried || slots[position.slot]),
+          );
       }
-      root.querySelectorAll<HTMLElement>("[data-slot]").forEach(tile => {
-        tile.classList.toggle("lu-drop-target", !!carried && Number(tile.dataset.slot) === nearest);
-        tile.classList.toggle("lu-pickup-target", !carried && Number(tile.dataset.slot) === nearest);
+      root.querySelectorAll<HTMLElement>("[data-slot]").forEach((tile) => {
+        tile.classList.toggle(
+          "lu-drop-target",
+          !!carried && Number(tile.dataset.slot) === nearest,
+        );
+        tile.classList.toggle(
+          "lu-pickup-target",
+          !carried && Number(tile.dataset.slot) === nearest,
+        );
       });
     }
     const updateCarry = (x: number, y: number) => {
-      pointerX = x; pointerY = y;
-      ghost.style.left = `${x}px`; ghost.style.top = `${y}px`;
-      updateDropTarget(x,y);
+      pointerX = x;
+      pointerY = y;
+      ghost.style.left = `${x}px`;
+      ghost.style.top = `${y}px`;
+      updateDropTarget(x, y);
     };
     const mouseCarry = (e: PointerEvent) => updateCarry(e.clientX, e.clientY);
-    const padCarry = (e: Event) => { const {x,y} = (e as CustomEvent).detail; updateCarry(x,y); };
+    const padCarry = (e: Event) => {
+      const { x, y } = (e as CustomEvent).detail;
+      updateCarry(x, y);
+    };
     const padDrop = (e: Event) => {
-      const {x,y} = (e as CustomEvent).detail;
-      updateDropTarget(x,y);
+      const { x, y } = (e as CustomEvent).detail;
+      updateDropTarget(x, y);
       if (nearest !== null) {
         e.preventDefault();
         activateNearest();
@@ -341,8 +369,10 @@ export function selectLineup(
       window.addEventListener("pointermove", mouseCarry);
       cursorSurface?.addEventListener("menu-cursor-move", padCarry);
     }
-    const headTile = (name: string) => `<img src="${lab!.headshots[name]}" alt=""><strong>${name}</strong>`;
-    const bodyTile = (name: string) => `<span class="lu-body-sprite" style="background-image:url('${portraits[name]}')"></span><strong>${name}</strong>`;
+    const headTile = (name: string) =>
+      `<img src="${lab!.headshots[name]}" alt=""><strong>${name}</strong>`;
+    const bodyTile = (name: string) =>
+      `<span class="lu-body-sprite" style="background-image:url('${portraits[name]}')"></span><strong>${name}</strong>`;
     function setCarried(name: string | null) {
       carried = name;
       ghost.hidden = !name;
@@ -354,44 +384,79 @@ export function selectLineup(
       if (!target) return;
       audio.lineupDrop();
       if (still.matches) return;
-      target.animate([{scale:"1.3",filter:"brightness(2)"},{scale:".88",offset:.65},{scale:"1"}],{duration:260,easing:"ease-out"});
+      target.animate(
+        [
+          { scale: "1.3", filter: "brightness(2)" },
+          { scale: ".88", offset: 0.65 },
+          { scale: "1" },
+        ],
+        { duration: 260, easing: "ease-out" },
+      );
       // Square orange/gold chips match the career XP and standings impacts.
-      for (let i=0;i<12;i++) {
-        const chip=document.createElement("i"); chip.className="lu-impact-chip";
-        chip.style.background=["#fff6be","#ffe34d","#ffaf32","#ff7025"][i%4];
+      for (let i = 0; i < 12; i++) {
+        const chip = document.createElement("i");
+        chip.className = "lu-impact-chip";
+        chip.style.background = ["#fff6be", "#ffe34d", "#ffaf32", "#ff7025"][
+          i % 4
+        ];
         target.append(chip);
-        const angle=i*Math.PI/6, distance=28+Math.random()*35;
-        chip.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${Math.cos(angle)*distance}px,${Math.sin(angle)*distance}px)`,opacity:0}],{duration:350+Math.random()*160,easing:"ease-out"}).onfinish=()=>chip.remove();
+        const angle = (i * Math.PI) / 6,
+          distance = 28 + Math.random() * 35;
+        chip.animate(
+          [
+            { transform: "translate(0,0)", opacity: 1 },
+            {
+              transform: `translate(${Math.cos(angle) * distance}px,${Math.sin(angle) * distance}px)`,
+              opacity: 0,
+            },
+          ],
+          { duration: 350 + Math.random() * 160, easing: "ease-out" },
+        ).onfinish = () => chip.remove();
       }
     }
     function activateNearest() {
       if (nearest === null) return;
       const index = nearest;
       if (carried) dropBurner(index);
-      else if (slots[index]) { setCarried(slots[index]); audio.lineupPickup(); draw(`slot-${index}`); }
+      else if (slots[index]) {
+        setCarried(slots[index]);
+        audio.lineupPickup();
+        draw(`slot-${index}`);
+      }
     }
     function dropBurner(target: number | null) {
       if (!carried) return;
+      const returnedPlayer = carried;
       const next = placeBurner(slots, carried, target);
       slots.splice(0, slots.length, ...next);
       setCarried(null);
-      draw(target === null ? "lu-return-pool" : `slot-${target}`);
-      impact(root.querySelector(target === null ? "#lu-return-pool" : `#slot-${target}`));
+      const focusId = target === null
+        ? `lu-pickup-${names.indexOf(returnedPlayer)}`
+        : `slot-${target}`;
+      draw(focusId);
+      impact(root.querySelector(`#${focusId}`));
     }
 
     function finish(back = false) {
       const result = {
         shape,
-        starters: slots.slice(0, count).map(name => name ?? ""),
+        starters: slots.slice(0, count).map((name) => name ?? ""),
         bench: slots.slice(count).filter((n): n is string => !!n),
       };
       if (!back && lab) {
         lab.onSave(result);
         audio.menu("success");
-        root.querySelector(".lu-lab-status strong")!.textContent = `Saved · ${result.starters.filter(Boolean).length}/7 starters`;
+        // root.querySelector(".lu-lab-status strong")!.textContent =
+        //   `Saved · ${result.starters.filter(Boolean).length}/7 starters`;
         return;
       }
-      if (!back && !lab && (slots.slice(0, count).some(n => !n) || (!match && !street && availableWomen(slots) < 2))) return;
+      if (
+        !back &&
+        !lab &&
+        (slots.slice(0, count).some((n) => !n) ||
+          (!match && !street && availableWomen(slots) < 2))
+      )
+        return;
       if (!match) audio.menu(back ? "nav" : "success");
       if (!back && !match && !career)
         try {
@@ -420,8 +485,7 @@ export function selectLineup(
       dialog = document.createElement("dialog");
       dialog.className = "lu-confirm lu-audio";
       dialog.setAttribute("aria-labelledby", "audio-heading");
-      dialog.innerHTML =
-        `<h2 id="audio-heading">Settings</h2><div><button data-channel="music"></button><button data-channel="effects"></button></div><div class="menu-legend controller-legend"><button id="lu-cancel">${padBadge('B')} Back</button><span>${padBadge('LS')} Move</span><span>${padBadge('A')} Select</span></div>`;
+      dialog.innerHTML = `<h2 id="audio-heading">Settings</h2><div><button data-channel="music"></button><button data-channel="effects"></button></div><div class="menu-legend controller-legend"><button id="lu-cancel">${padBadge("B")} Back</button><span>${padBadge("LS")} Move</span><span>${padBadge("A")} Select</span></div>`;
       for (const btn of dialog.querySelectorAll<HTMLButtonElement>(
         "[data-channel]",
       )) {
@@ -467,8 +531,11 @@ export function selectLineup(
     }
     function confirmKickoff() {
       if (dialog) return;
-      if (lab) { finish(); return; }
-      if (slots.slice(0, count).some(n => !n)) return;
+      if (lab) {
+        finish();
+        return;
+      }
+      if (slots.slice(0, count).some((n) => !n)) return;
       if (match) {
         finish();
         return;
@@ -496,7 +563,12 @@ export function selectLineup(
         return;
       }
       const previous = document.activeElement as HTMLElement | null;
-      dialog = matchConfirmDialog(fixture, settings, rules.mode === "snowpocalypse", rules.mode === "firstToFive" ? rules.targetScore : undefined);
+      dialog = matchConfirmDialog(
+        fixture,
+        settings,
+        rules.mode === "snowpocalypse",
+        rules.mode === "firstToFive" ? rules.targetScore : undefined,
+      );
       root.append(dialog);
       dialog.onclose = () => {
         dialog?.remove();
@@ -512,13 +584,24 @@ export function selectLineup(
       reveal(dialog, "h2,fieldset,#lu-confirm,#lu-cancel");
       root.querySelector<HTMLElement>("#lu-confirm")!.focus();
     }
-    let savedDraft = JSON.stringify({shape, starters:slots.slice(0,count).map(n=>n??""), bench:slots.slice(count).filter(Boolean)});
+    let savedDraft = JSON.stringify({
+      shape,
+      starters: slots.slice(0, count).map((n) => n ?? ""),
+      bench: slots.slice(count).filter(Boolean),
+    });
     let lastShape = shape;
     function draw(focus: string) {
       if (lab) {
-        const draft = {shape, starters:slots.slice(0,count).map(n=>n??""), bench:slots.slice(count).filter((n): n is string => !!n)};
+        const draft = {
+          shape,
+          starters: slots.slice(0, count).map((n) => n ?? ""),
+          bench: slots.slice(count).filter((n): n is string => !!n),
+        };
         const serialized = JSON.stringify(draft);
-        if (serialized !== savedDraft) { lab.onSave(draft); savedDraft = serialized; }
+        if (serialized !== savedDraft) {
+          lab.onSave(draft);
+          savedDraft = serialized;
+        }
       }
       const moving = lastShape !== shape && !still.matches;
       const previous = moving
@@ -561,11 +644,13 @@ export function selectLineup(
             })
           : "",
         home_name: home.name,
-        title: lab ? "Lineup Lab" : match
-          ? "Substitutions"
-          : street
-            ? "STREET LINEUP"
-            : "Lineup Select",
+        title: lab
+          ? "Lineup Lab"
+          : match
+            ? "Substitutions"
+            : street
+              ? "STREET LINEUP"
+              : "Lineup Select",
         navigation: match
           ? lineupSettingsTemplate.slice(0, -1) +
             (progress ? "" : lineupQuitTemplate.slice(0, -1))
@@ -575,7 +660,7 @@ export function selectLineup(
           "previous",
           "Previous Formation",
           'id="lu-prev"',
-          lab ? 'LT' : undefined,
+          lab ? "LT" : undefined,
         ),
         formations: shapes
           .map((f, i) =>
@@ -587,7 +672,12 @@ export function selectLineup(
             }),
           )
           .join(""),
-        nextFormation: menuBumper("next", "Next formation", 'id="lu-next"', lab ? "RT" : undefined),
+        nextFormation: menuBumper(
+          "next",
+          "Next formation",
+          'id="lu-next"',
+          lab ? "RT" : undefined,
+        ),
         rulesHidden: street ? "hidden" : "",
         rules: street
           ? ""
@@ -630,8 +720,12 @@ export function selectLineup(
                   })
                 : "",
               p_role_14: p.role,
-              slot15: slots[i] ? avatar(slots[i]!) : '<span class="lu-open-slot">+</span>',
-              slot16: slots[i] ? nameplate(slots[i]!) : '<span class="lu-name">Open</span>',
+              slot15: slots[i]
+                ? avatar(slots[i]!)
+                : '<span class="lu-open-slot">+</span>',
+              slot16: slots[i]
+                ? nameplate(slots[i]!)
+                : '<span class="lu-name">Open</span>',
             }),
           )
           .join(""),
@@ -694,21 +788,29 @@ export function selectLineup(
                   )
                   .join(""),
                 slot03:
-                  editing >= count || lab ? lineupClearTemplate.slice(0, -1) : "",
+                  editing >= count || lab
+                    ? lineupClearTemplate.slice(0, -1)
+                    : "",
               })
             : "",
         legend: renderMarkup(lineupLegendTemplate, {
           // Keep the primary action last, with the same Start shortcut as before.
-        startDisabled:
-          !lab && (slots.slice(0, count).some(n => !n) || (!match && !street && availableWomen(slots) < 2)) ? "disabled" : "",
-        startHint: padBadge("Menu"),
-        startLabel: lab ? "Save Provisional Lineup" : match
-          ? "Resume"
-          : turn?.first
-            ? "Next lineup"
-            : career
-              ? "Confirm Lineup"
-              : "Match Settings",
+          startDisabled:
+            !lab &&
+            (slots.slice(0, count).some((n) => !n) ||
+              (!match && !street && availableWomen(slots) < 2))
+              ? "disabled"
+              : "",
+          startHint: padBadge("Menu"),
+          startLabel: lab
+            ? "Save Provisional Lineup"
+            : match
+              ? "Resume"
+              : turn?.first
+                ? "Next lineup"
+                : career
+                  ? "Confirm Lineup"
+                  : "Match Settings",
 
           moveHint: street ? padBadge("LS") : hint("Arrows", "LS"),
           selectHint: street ? padBadge("A") : hint("Enter", "A"),
@@ -721,32 +823,50 @@ export function selectLineup(
               : "",
         }),
       });
-      if (!lab && !match && progress) root.querySelector('.lu-wrap')!.append(indicatorElement(contextForRules(rules, {seasonSaveId:progress.id,difficulty:settings.difficulty,halfMinutes:({5:5,10:3.5,20:2}[settings.speed])})));
+      if (!lab && !match && progress)
+        root.querySelector(".lu-wrap")!.append(
+          indicatorElement(
+            contextForRules(rules, {
+              seasonSaveId: progress.id,
+              difficulty: settings.difficulty,
+              halfMinutes: { 5: 5, 10: 3.5, 20: 2 }[settings.speed],
+            }),
+          ),
+        );
       if (lab) {
+        const chemistryBar = root.querySelector(".lu-chem");
+        if (chemistryBar) {
+          root.querySelector(".lu-layout > div:first-child")!.prepend(chemistryBar);
+        }
         root.classList.toggle("lu-carrying", !!carried);
         const details = root.querySelector<HTMLElement>(".lu-details")!;
-        const available = names.filter(name => !slots.includes(name));
-        details.innerHTML = `<h2>Available Burners</h2><p class="lu-pickup-help" aria-live="polite">${carried ? `Carrying ${carried} · Select a position to place. Back to cancel.` : "Pick up a Burner, then place them on the field."}</p><div class="lu-burner-grid">${available.map(name => `<button class="lu-burner-tile ${carried === name ? "is-carried" : ""}" id="lu-pickup-${names.indexOf(name)}" data-pickup="${name}" aria-label="Pick up ${name}">${headTile(name)}</button>`).join("")}</div><button id="lu-return-pool" ${carried ? "" : "disabled"}>Return to available players</button>`;
-        root.querySelectorAll<HTMLElement>("[data-slot]").forEach(tile => {
+        const available = names.filter((name) => !slots.includes(name));
+        details.innerHTML = `<h2>Available Burners</h2><p class="lu-pickup-help" aria-live="polite">${carried ? `Carrying ${carried} · Select a position to place. Back to cancel.` : "Pick up a Burner, then place them on the field."}</p><div class="lu-burner-grid">${available.map((name) => `<button class="lu-burner-tile ${carried === name ? "is-carried" : ""}" id="lu-pickup-${names.indexOf(name)}" data-pickup="${name}" aria-label="Pick up ${name}">${headTile(name)}</button>`).join("")}</div>`;
+        root.querySelectorAll<HTMLElement>("[data-slot]").forEach((tile) => {
           const name = slots[Number(tile.dataset.slot)];
           tile.classList.toggle("is-carried", !!name && name === carried);
           if (name) {
             tile.querySelector(".lu-avatar")?.remove();
             tile.querySelector(".lu-name")?.remove();
-            tile.insertAdjacentHTML("beforeend", `<span class="lu-field-body">${bodyTile(name)}</span>`);
+            tile.insertAdjacentHTML(
+              "beforeend",
+              `<span class="lu-field-body">${bodyTile(name)}</span>`,
+            );
           }
         });
         const legend = root.querySelector<HTMLElement>(".lu-legend")!;
-        legend.innerHTML = `<button id="lu-legend-back">${hint("Esc", "B")} Back</button><span>${hint("Arrows", "LS")} Move</span><span>${padBadge("LT")} ${padBadge("RT")} Formation</span><span>${hint("Enter", "A")} Select</span>`;
+        legend.innerHTML = `<button id="lu-legend-back">${hint("Esc", "B")} Back</button><span>${hint("Arrows", "LS")} Move</span><span>${padBadge("LT")} ${padBadge("RT")} Formation</span><span>${hint("Enter", "A")} Select</span>${carried ? `<button id="lu-remove-player">${hint("Del / Backspace", "X")} Remove Player</button>` : ""}`;
         const filled = slots.slice(0, count).filter(Boolean).length;
         const summary = document.createElement("section");
-        summary.className = "lu-lab-status";
-        summary.innerHTML = `<strong>Starting VII · ${filled}/7</strong><span>${names.length} confirmed · ${7 - filled} positions open</span><span>Changes saved automatically.</span>`;
+        // summary.className = "lu-lab-status";
+        // summary.innerHTML = `<strong>Starting VII · ${filled}/7</strong><span>${names.length} confirmed · ${7 - filled} positions open</span><span>Changes saved automatically.</span>`;
         root.querySelector(".lu-heading")?.after(summary);
       }
       const slideDuration = 340;
       root.querySelectorAll<HTMLElement>(".lu-marker").forEach((marker, i) => {
-        const before = slots[i] ? previous.find((p) => p.name === slots[i]) : previous[i];
+        const before = slots[i]
+          ? previous.find((p) => p.name === slots[i])
+          : previous[i];
         if (before)
           marker.animate(
             [
@@ -807,9 +927,7 @@ export function selectLineup(
         return;
       }
       const [number, role] =
-        home === burners
-          ? bios[name]
-          : [null, playerRole(home.name, name)];
+        home === burners ? bios[name] : [null, playerRole(home.name, name)];
 
       panel.innerHTML = `<div class="lu-portrait" data-player="${name}"><span class="lu-portrait-field" aria-hidden="true"></span><canvas class="lu-fire" width="96" height="20" aria-hidden="true"></canvas>${avatar(name)}</div><small>${number ? "#" + number + " · " : ""}${role}</small><h3>${name === "Stubbs" ? "STUBBS" : name}</h3>`;
       fire = panel.querySelector("canvas")!.getContext("2d");
@@ -888,12 +1006,21 @@ export function selectLineup(
       } else if (b.dataset.name) profile(b.dataset.name);
     });
     function remapBurnerFormation() {
-      if(street || home !== burners)return;
-      const field=slots.slice(0,6);
-      if(field.some(name=>!name))return;
-      const mapped=assignBurnerField(field as string[],burnerFormationRoles[shape],countsTowardMinimum,
-        Math.min(2,slots.slice(0,7).filter(name=>name&&countsTowardMinimum.has(name)).length)-Number(!!slots[6]&&countsTowardMinimum.has(slots[6])));
-      if(mapped.length===6)slots.splice(0,6,...mapped);
+      if (street || home !== burners) return;
+      const field = slots.slice(0, 6);
+      if (field.some((name) => !name)) return;
+      const mapped = assignBurnerField(
+        field as string[],
+        burnerFormationRoles[shape],
+        countsTowardMinimum,
+        Math.min(
+          2,
+          slots
+            .slice(0, 7)
+            .filter((name) => name && countsTowardMinimum.has(name)).length,
+        ) - Number(!!slots[6] && countsTowardMinimum.has(slots[6])),
+      );
+      if (mapped.length === 6) slots.splice(0, 6, ...mapped);
     }
     function cycleShape(step: number) {
       const index =
@@ -929,25 +1056,47 @@ export function selectLineup(
       draw("slot-" + slot);
     }
     root.onclick = (e) => {
-      if (lab && e.detail && (e.target as Element).closest(".lu-field,.lu-bench")) {
-        if (e.detail) updateDropTarget(e.clientX,e.clientY);
-        if (nearest !== null) { activateNearest(); return; }
+      if (
+        lab &&
+        e.detail &&
+        (e.target as Element).closest(".lu-field,.lu-bench")
+      ) {
+        if (e.detail) updateDropTarget(e.clientX, e.clientY);
+        if (nearest !== null) {
+          activateNearest();
+          return;
+        }
       }
       const b = (e.target as HTMLElement).closest("button");
       if (!b) return;
       if (lab) {
         if (b.dataset.pickup) {
-          if (!carried) { setCarried(b.dataset.pickup); audio.lineupPickup(); draw(b.id); }
+          if (!carried) {
+            setCarried(b.dataset.pickup);
+            audio.lineupPickup();
+            draw(b.id);
+          }
           return;
         }
         if (b.dataset.slot !== undefined) {
           const index = Number(b.dataset.slot);
           if (carried) dropBurner(index);
-          else if (slots[index]) { setCarried(slots[index]); audio.lineupPickup(); draw(b.id); }
+          else if (slots[index]) {
+            setCarried(slots[index]);
+            audio.lineupPickup();
+            draw(b.id);
+          }
           return;
         }
-        if (b.id === "lu-return-pool") { dropBurner(null); return; }
-        if (b.id === "lu-legend-back" && carried) { setCarried(null); draw("slot-0"); return; }
+        if (b.id === "lu-remove-player") {
+          dropBurner(null);
+          return;
+        }
+        if (b.id === "lu-legend-back" && carried) {
+          setCarried(null);
+          draw("slot-0");
+          return;
+        }
       }
       if (dialog) {
         if (b.id === "quit-yes") {
@@ -978,7 +1127,8 @@ export function selectLineup(
           }
           if (key === "targetScore" && rules.mode === "firstToFive") {
             const target = Number(b.value);
-            if (target === 3 || target === 5 || target === 10) rules.targetScore = target;
+            if (target === 3 || target === 5 || target === 10)
+              rules.targetScore = target;
           }
           if (key === "speed")
             settings.speed =
@@ -1015,8 +1165,9 @@ export function selectLineup(
         const target = Number(b.dataset.slot);
         if (!match && editing >= 0) {
           if (
-            !lab && ((target < count && !slots[editing]) ||
-            (editing < count && !slots[target]))
+            !lab &&
+            ((target < count && !slots[editing]) ||
+              (editing < count && !slots[target]))
           )
             return;
           [slots[target], slots[editing]] = [slots[editing], slots[target]];
@@ -1026,7 +1177,9 @@ export function selectLineup(
         editing = target;
         if (match) {
           const candidate = slots.slice(count).find((n) => n && legalSwap(n));
-          draw(candidate ? "name-" + names.indexOf(candidate) : "lu-legend-back");
+          draw(
+            candidate ? "name-" + names.indexOf(candidate) : "lu-legend-back",
+          );
           return;
         }
         const firstAvailable =
@@ -1045,7 +1198,13 @@ export function selectLineup(
           return;
         const old = slots.indexOf(b.dataset.name);
         // A filled starting spot always needs a replacement.
-        if (!lab && old >= 0 && old < count && !slots[editing] && editing >= count)
+        if (
+          !lab &&
+          old >= 0 &&
+          old < count &&
+          !slots[editing] &&
+          editing >= count
+        )
           return;
         if (old >= 0) slots[old] = slots[editing];
         slots[editing] = b.dataset.name;
@@ -1175,6 +1334,11 @@ export function selectLineup(
     function keydown(e: KeyboardEvent) {
       if (lab && !root.contains(document.activeElement)) return;
       if (!dialog && !e.repeat) {
+        if (lab && carried && (e.key === "Delete" || e.key === "Backspace")) {
+          e.preventDefault();
+          dropBurner(null);
+          return;
+        }
         if (street && !match && e.code === "KeyY") {
           e.preventDefault();
           autoPickLineup();
@@ -1185,7 +1349,12 @@ export function selectLineup(
           confirmKickoff();
           return;
         }
-        if (!match && (lab ? e.code === "KeyQ" || e.code === "KeyE" : e.code === "BracketLeft" || e.code === "BracketRight")) {
+        if (
+          !match &&
+          (lab
+            ? e.code === "KeyQ" || e.code === "KeyE"
+            : e.code === "BracketLeft" || e.code === "BracketRight")
+        ) {
           e.preventDefault();
           cycleShape(e.code === "BracketLeft" || e.code === "KeyQ" ? -1 : 1);
           return;
@@ -1203,7 +1372,11 @@ export function selectLineup(
       }
       if (e.key === "Escape" && !dialog) {
         e.preventDefault();
-        if (lab && carried) { setCarried(null); draw("slot-0"); return; }
+        if (lab && carried) {
+          setCarried(null);
+          draw("slot-0");
+          return;
+        }
         if (editing >= 0) close();
         else if (match) finish();
         else if (lab) lab.onClose();
@@ -1237,7 +1410,8 @@ export function selectLineup(
       if (pad) {
         const start = !!pad.buttons[9]?.pressed,
           opening = start && !startHeld && !dialog;
-        const launchSettings = start && !startHeld && dialog?.classList.contains("lu-settings");
+        const launchSettings =
+          start && !startHeld && dialog?.classList.contains("lu-settings");
         startHeld = start;
         if (opening) confirmKickoff();
         // Match the Start/Menu shortcut advertised by the settings legend.
@@ -1268,12 +1442,13 @@ export function selectLineup(
           else if (editing >= 0) close();
           else if (match) finish();
           else if (lab) lab.onClose();
-        else finish(true);
+          else finish(true);
         }
         if (!opening && pad.buttons[0]?.pressed && !a)
           (dialog?.matches(".lu-sim-confirm")
             ? dialog.querySelector<HTMLButtonElement>("#lu-confirm")
-            : document.activeElement as HTMLElement)?.click();
+            : (document.activeElement as HTMLElement)
+          )?.click();
         a = !!pad.buttons[0]?.pressed;
         b = !!pad.buttons[1]?.pressed;
       } else {

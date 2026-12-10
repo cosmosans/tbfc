@@ -181,10 +181,13 @@
   padding: 6px 12px;
 }
 .lu-layout {
-  display: grid;
-  grid-template-columns: minmax(145px, 0.6fr) minmax(280px, 1.4fr);
-  gap: clamp(12px, 3vw, 30px);
+  display: flex;
+  gap: 1vw;
 }
+.lu-layout {
+  flex: 1;
+}
+
 .lu-player {
   display: flex;
   width: 100%;
@@ -404,7 +407,13 @@
   background: rgb(0 0 0 / 75%);
   padding: 12px 16px;
   align-self: start;
+  width: 27.7vw;
 }
+
+#career #lineup[data-embedded] .lu-layout > div:first-child {
+  flex: 1;
+}
+
 .lu-details h3 {
   font-size: clamp(20px, 3vw, 30px);
   margin: 4px 0;
@@ -478,6 +487,11 @@
 #lineup .lu-bench-head small {
   color: #ed7029;
 }
+
+.lu-bench-head .lu-rule {
+  color: white;
+}
+
 .lu-bench-head .lu-rule[hidden] {
   display: none;
 }
@@ -1029,6 +1043,11 @@
   padding: 12px 0;
   color: #ffc18e;
 }
+#lineup[data-lineup-lab] .lu-lab-status button {
+  height: 2vw;
+  letter-spacing: 3px;
+  font-size: 1.2vw;
+}
 #lineup[data-lineup-lab] .lu-lab-status span {
   font:
     16px/1.4 Oxanium,
@@ -1101,7 +1120,7 @@
   background: #100e0bcc;
 }
 .lu-burner-tile img {
-  width: 65%;
+  width: 45%;
   aspect-ratio: 1;
   object-fit: contain;
   image-rendering: pixelated;
@@ -1311,13 +1330,32 @@
   transform: scale(2);
   transform-origin: center;
 }
+/* Wide bench slots must not change the square sprite-sheet frame. */
+#career #lineup[data-lineup-lab] .lu-bench .lu-field-body {
+  inset: 0 auto 0 50%;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+}
+#career #lineup[data-lineup-lab] .lu-bench .lu-body-sprite {
+  transform: none;
+}
+#career #lineup[data-lineup-lab] .lu-bench .lu-field-body > strong {
+  top: auto;
+  bottom: 0;
+  margin-top: 0;
+}
 #career #lineup[data-lineup-lab] .lu-bench [data-slot] {
   border: 4px solid var(--burner-orange);
 }
 #career #lineup[data-lineup-lab] :is(.lu-pickup-target, .lu-drop-target) {
   border-color: var(--burner-orange);
 }
-#career #lineup[data-lineup-lab].lu-carrying .lu-bench [data-slot].lu-drop-target {
+#career
+  #lineup[data-lineup-lab].lu-carrying
+  .lu-bench
+  [data-slot].lu-drop-target {
   border-color: #ffe34d;
   background: #ffb52e22;
   outline: 3px solid #ffe34d;

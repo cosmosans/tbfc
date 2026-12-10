@@ -148,6 +148,7 @@
   image-rendering: pixelated;
 }
 #career .msg p {
+  font-size: 0.6vw;
   margin: 0;
 }
 #career .fixture img {
@@ -926,12 +927,6 @@ button {
   background: transparent !important;
   border: 0;
 }
-#career .cr-sections button:not(.menu-bumper) {
-  min-width: 0;
-  min-height: 64px;
-  padding: 12px 16px;
-  font-size: clamp(20px, 2.2vw, 28px);
-}
 #career .cr-sections button.menu-bumper {
   flex: none;
   padding: 0;
@@ -960,7 +955,6 @@ button {
     white-space: normal;
     min-width: 0;
     padding: 5px 2px;
-    font-size: clamp(11px, 2.7vw, 16px);
   }
 }
 
@@ -1473,8 +1467,8 @@ body:has(> .career-backdrop) #career nav {
   gap: 0.8vw;
 }
 #career .cr-sections button:not(.menu-bumper) {
-  height: 52px;
-  min-height: 0;
+  height: 2.5vw !important;
+  font-size: 1vw !important;
   padding: 6px 14px;
   font-size: clamp(18px, 1.4vw, 28px);
   white-space: nowrap;
@@ -3518,7 +3512,6 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   transform-origin: left;
 }
 
-
 #career .cr-development-table .cr-stat-sort {
   width: 100%;
   margin: 0;
@@ -3530,6 +3523,7 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   font-weight: bold;
   text-align: inherit;
   cursor: pointer;
+  padding-block: 0.5vw;
 }
 #career .cr-development-table .cr-stat-sort:hover,
 #career .cr-development-table .cr-stat-sort:focus-visible,

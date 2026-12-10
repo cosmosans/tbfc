@@ -47,6 +47,7 @@ export function showRecognition(
       )!;
       dialog.classList.add("is-celebrating");
       const stats = Object.entries(award.stats)
+        .filter(([, value]) => value !== 0)
         .slice(0, 2)
         .map(([key, value]) => {
           const label = key.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -97,6 +98,7 @@ export function showRecognition(
           return `<button data-recognition="select" data-player-id="${n.playerId}" aria-pressed="${n.playerId === entry!.selected}" ${awarded ? "disabled" : ""} class="cc-recognition-card ${awarded && !winner ? "is-dim" : ""} ${winner ? "is-winner" : ""}"><span class="cc-recognition-art">${portrait(n.name)}</span><strong>${esc(n.name)}</strong><b>${n.category}</b><span>${Object.entries(
             n.stats,
           )
+            .filter(([, value]) => value !== 0)
             .slice(0, 2)
             // Normalize labels from older saved match breakdowns as well.
             .map(
