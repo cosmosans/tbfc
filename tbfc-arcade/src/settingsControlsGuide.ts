@@ -82,6 +82,5 @@ export function settingsControlsGuide(controllerConnected = true) {
       <article>${badge("A")}<div><h3>Call for Pass</h3><p>Ask the teammate with the ball to pass to your Burner. Move into space to give them a clear passing option.</p></div></article>
       <article>${badge("B")}<div><h3>Encourage Teammate to Shoot</h3><p>Urge the teammate with the ball to take a shot. Use it when they have an opening toward goal.</p></div></article>
     </div>
-     <div class="settings-guide-note"><h3>KEYBOARD</h3><p><kbd>WASD</kbd> Move · <kbd>Shift</kbd> Sprint · <kbd>J / E</kbd> Pass · <kbd>Space</kbd> Shoot · <kbd>H + Space</kbd> Shot curve · <kbd>K</kbd> Cross / lob · <kbd>U</kbd> Through ball · <kbd>Q / Tab</kbd> Switch player · <kbd>Esc</kbd> Pause.</p><p>Arcade taps and Classic charging follow the same rules on keyboard. Mouse and keyboard remain available throughout Settings.</p></div>
   </section>`;
 }
