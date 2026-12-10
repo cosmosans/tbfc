@@ -1,0 +1,10 @@
+
+# Revalidate entry pages so new sessions use the current hashed JavaScript chunks.
+/tbfc-arcade/play
+  Cache-Control: no-cache
+/tbfc-arcade/play.html
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache

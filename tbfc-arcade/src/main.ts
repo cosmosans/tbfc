@@ -17226,6 +17226,13 @@ start().catch((error) => {
       : null;
   const resource = target?.currentSrc || target?.src || target?.responseURL;
   console.error("Pitch startup failed", resource || error, error);
+  if (new URLSearchParams(location.search).has("broadcast") && window.frameElement) {
+    (window.frameElement as HTMLElement).dataset.broadcastError = "startup";
+  }
+  document.querySelectorAll<HTMLDialogElement>('dialog[aria-label="Loading Career"]').forEach(dialog => {
+    dialog.close();
+    dialog.remove();
+  });
   const detail = resource
     ? `Could not load ${decodeURIComponent(new URL(resource, location.href).pathname.split("/").pop() || "an asset")}.`
     : error instanceof Error
