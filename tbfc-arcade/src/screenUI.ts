@@ -1,11 +1,45 @@
 import './menuLegend.css'
-export function padBadge(button:string){
- const glyph:Record<string,string>={Menu:'☰',View:'⧉'}
- return `<kbd class="pad-hint" data-pad="${button}" aria-label="${button==='Menu'?'Start':button}">${glyph[button]??button}</kbd>`
+const menuKeys: Record<string, string> = {
+ A:'Enter', B:'Esc', X:'X', Y:'Y', LB:'[', RB:']', LT:'Q', RT:'E',
+ LS:'Mouse', RS:'Wheel', Menu:'Enter', View:'Tab',
+};
+const escapeKey = (key:string) => key.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+export function padBadge(button:string, keyboard = menuKeys[button] ?? button){
+ const glyph:Record<string,string>={Menu:'☰',View:'⧉'};
+ return `<kbd class="key-hint" data-key="${escapeKey(keyboard)}">${escapeKey(keyboard)}</kbd><kbd class="pad-hint" data-pad="${button}" aria-label="${button==='Menu'?'Start':button}">${glyph[button]??button}</kbd>`;
 }
 export function hint(key:string,pad:string){
- const [button,direction]=pad.split(" ")
- return `<kbd class="key-hint">${key}</kbd>${padBadge(button)}${direction ? `<span class="pad-direction">${direction}</span>` : ""}`
+ const [button,direction]=pad.split(" ");
+ return `${padBadge(button,key)}${direction ? `<span class="pad-direction">${direction}</span>` : ""}`;
+}
+
+// Shared device state also covers screens that render their legends only once.
+if (typeof document !== 'undefined' && typeof navigator !== 'undefined') {
+ const updateInput = () => {
+  let connected = false;
+  try { connected = Array.from(navigator.getGamepads?.() ?? []).some(pad => !!pad?.connected); } catch {}
+  const input = connected ? 'controller' : 'keyboard';
+  if (document.documentElement.dataset.legendInput !== input) document.documentElement.dataset.legendInput = input;
+ };
+ const markSelectionPrompts = () => {
+  document.querySelectorAll<HTMLElement>('.controller-legend > :is(span,button), .menu-legend > :is(span,button)').forEach(item => {
+   if (!item.querySelector('[data-pad="A"]')) return;
+   const copy = item.cloneNode(true) as HTMLElement;
+   copy.querySelectorAll('kbd').forEach(key => key.remove());
+   if (/^select$/i.test(copy.textContent?.trim() ?? '')) item.dataset.legendSelect = 'true';
+  });
+ };
+ updateInput();
+ window.addEventListener('gamepadconnected', updateInput);
+ window.addEventListener('gamepaddisconnected', updateInput);
+ window.setInterval(updateInput, 500);
+ let pending = false;
+ new MutationObserver(() => {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(() => { pending = false; markSelectionPrompts(); });
+ }).observe(document.documentElement, {childList:true,subtree:true});
+ markSelectionPrompts();
 }
 
 // A repeating ordered-dither tile reveals opaque square pixels in eight passes.

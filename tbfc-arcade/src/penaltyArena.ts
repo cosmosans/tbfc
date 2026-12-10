@@ -412,9 +412,9 @@ export function playPenalties(a: Arena) {
   function updateLegend() {
     legend.hidden = phase !== "ready" || (!shooting && !defending);
     if (shooting)
-      legend.innerHTML = `<span>${padBadge("LS")} Aim</span><span>${padBadge("B")} ${arcade ? "Tap to Shoot" : "Charge Shot"}</span><span>${padBadge("RB")} <span class="pk-reticle-action">${reticleHidden ? "Show" : "Hide"} Reticle</span></span>`;
+      legend.innerHTML = `<span>${padBadge("LS", "WASD")} Aim</span><span>${padBadge("B", "Space")} ${arcade ? "Tap to Shoot" : "Charge Shot"}</span><span>${padBadge("RB", "H")} <span class="pk-reticle-action">${reticleHidden ? "Show" : "Hide"} Reticle</span></span>`;
     else if (defending)
-      legend.innerHTML = `<span>${padBadge("LS")} Move</span><span>${padBadge("B")} Dive</span>`;
+      legend.innerHTML = `<span>${padBadge("LS", "WASD")} Move</span><span>${padBadge("B", "Space")} Dive</span>`;
     else legend.replaceChildren();
   }
   let z = 0,

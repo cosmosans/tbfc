@@ -14,3 +14,7 @@ test('preserves prose and supports explicitly marked A',()=>{
 test('escapes user-edited tips without interpreting HTML',()=>{
  assert.equal(loadingTipMarkup('<img src=x onerror="bad"> &'), '&lt;img src=x onerror=&quot;bad&quot;&gt; &amp;');
 });
+test('loading tips carry the current keyboard gameplay mappings',()=>{
+ const html=loadingTipMarkup('Tap A, B, X, Y. Hold RB and RT. Aim with LS.');
+ assert.deepEqual([...html.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]),['J','Space','K','U','H','Shift','WASD']);
+});

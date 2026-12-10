@@ -134,3 +134,29 @@ kbd.pad-hint:is([data-pad="LT"], [data-pad="RT"]) {
 kbd.pad-hint[data-pad="LT"] {
   background-image: url("./art/trigger-left.svg");
 }
+
+/* Device-aware keycap artwork, shared by legends and inline gameplay tips. */
+:root[data-legend-input="keyboard"] kbd.pad-hint { display:none!important; }
+:root[data-legend-input="controller"] kbd.key-hint { display:none!important; }
+:root[data-legend-input="keyboard"] kbd.key-hint {
+ display:inline-flex!important;
+ align-items:center;
+ justify-content:center;
+ vertical-align:middle;
+ min-width:2em;
+ width:auto;
+ height:2em;
+ padding:0 .45em;
+ margin:0;
+ border:1px solid #b3b5b9;
+ border-bottom:3px solid #73767c;
+ border-radius:5px;
+ background:linear-gradient(#484b51,#292c31);
+ box-shadow:inset 0 1px 0 #ffffff30,0 1px 2px #0008;
+ color:#fff!important;
+ font:600 12px/1 var(--ui-font,sans-serif)!important;
+ text-shadow:0 1px 2px #000;
+}
+:root [data-legend-select="true"] { display:none!important; }
+
+:root[data-legend-input="keyboard"] .pad-direction { display:none!important; }

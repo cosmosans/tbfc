@@ -1,5 +1,7 @@
 import { padBadge } from './screenUI';
 
+const gameplayKeys: Record<string,string> = {A:'J',B:'Space',X:'K',Y:'U',LB:'Q / Tab',RB:'H',LT:'Q',RT:'Shift',LS:'WASD',RS:'Controller only'};
+
 const escape = (text: string) => text.replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!));
 
@@ -13,7 +15,7 @@ export function loadingTipMarkup(text: string): string {
     const isButton = button !== 'A' || !!(match[1] || match[2]) ||
       /\b(?:press|tap|hold|release|use|hit|push|double-tap)\s+$/i.test(before) ||
       /[+\/]\s*$/.test(before) || /^\s*(?:[+\/]|button\b|to\s+(?:pass|continue|select|confirm)\b)/i.test(after);
-    result += escape(text.slice(end, at)) + (isButton ? padBadge(button) : escape(match[0]));
+    result += escape(text.slice(end, at)) + (isButton ? padBadge(button, gameplayKeys[button]) : escape(match[0]));
     end = at + match[0].length;
   }
   return result + escape(text.slice(end));
