@@ -2282,8 +2282,8 @@ export async function careerHub(
       }
       if (a === "delete" && c) {
         const dialog = document.createElement("dialog");
-        dialog.className = "cr-keypad cr-delete-dialog";
-        dialog.innerHTML = `<h2>Delete career?</h2><p>This permanently deletes this career and its season history.</p><div class="menu-legend controller-legend">${btn("cancel-delete", hint("Esc", "B") + " Cancel")}${btn("confirm-delete", hint("Enter", "A") + " Delete")}</div>`;
+        dialog.className = "cr-keypad cr-delete-dialog tb-confirm";
+        dialog.innerHTML = `<h2>Delete career?</h2><p>This permanently deletes this career and its season history.</p><div class="tb-confirm-actions">${btn("cancel-delete", hint("Esc", "B") + " Cancel")}${btn("confirm-delete", hint("Enter", "A") + " Delete").replace("<button", "<button data-confirm-primary")}</div>`;
         shell.append(dialog);
         dialog.showModal();
         dialog

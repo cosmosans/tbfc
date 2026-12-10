@@ -162,10 +162,8 @@
         padding: 18px;
       }
       #shotResult {
-        position: absolute;
-        left: 50%;
-        bottom: max(12%, env(safe-area-inset-bottom));
-        transform: translateX(-50%);
+        position: relative;
+        margin: 8px auto 0;
         width: max-content;
         max-width: 90%;
         padding: 3px 10px 5px;
@@ -174,9 +172,9 @@
         font:
           clamp(16px, 2.6vw, 32px)/1.1 Upheaval,
           monospace;
-        color: #fff7ce;
+        color: #ffffff;
         background: #101914e0;
-        border-bottom: 2px solid #cc6530;
+        border: 2px solid var(--burner-orange, #ec6024);
       }
       #passCall {
         position: absolute;
@@ -204,11 +202,6 @@
       }
       #shotResult:empty {
         display: none;
-      }
-      @media (pointer: coarse), (hover: none) {
-        #shotResult {
-          max-width: clamp(110px, calc(100% - 365px), 78%);
-        }
       }
       #message:empty {
         display: none;
@@ -916,8 +909,7 @@
           bottom: calc(max(15px, env(safe-area-inset-bottom)) + 62px);
         }
         #shotResult {
-          left: calc(50% - 6px);
-          max-width: calc(100% - 228px);
+          max-width: 90%;
           font-size: 14px;
           padding-inline: 3px;
         }
@@ -1445,6 +1437,7 @@
             ></strong
           >
           <div id="burnHud" hidden></div>
+          <div id="shotResult" role="status"></div>
           <div class="bug-penalties">
             <div id="homePenalties" aria-label="TBFC penalties"></div>
             <div
@@ -1577,7 +1570,6 @@
       <div hidden id="passCall" aria-label="Teammate asking for a pass">
         PASS
       </div>
-      <div id="shotResult" role="status"></div>
       <div hidden id="goalBanner" role="status">GOAL!</div>
       <div id="goalPresentation">
         <div

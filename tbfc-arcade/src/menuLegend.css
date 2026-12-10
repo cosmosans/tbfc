@@ -136,6 +136,16 @@ kbd.pad-hint[data-pad="LT"] {
 }
 
 /* Device-aware keycap artwork, shared by legends and inline gameplay tips. */
+kbd.pad-hint[data-pad="DPadRight"] {
+  width: 2.2em;
+  min-width: 2.2em;
+  height: 2.2em;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: url("./art/dpad-right.svg") center / contain no-repeat;
+}
 :root[data-legend-input="keyboard"] kbd.pad-hint { display:none!important; }
 :root[data-legend-input="controller"] kbd.key-hint { display:none!important; }
 :root[data-legend-input="keyboard"] kbd.key-hint {

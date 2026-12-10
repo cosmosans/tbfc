@@ -83,6 +83,17 @@ export function pauseMenu(home:Club,away:Club,goals:number[],period:number,secon
     const text=document.createElement('p');text.className='house-rules-text';text.textContent=rulesSummary.slice(1).join(' • ');rules.append(text);section.prepend(rules);
    }
    section.insertAdjacentHTML('beforeend',`<div class="menu-legend controller-legend"><button data-choice="back">${hint('Esc','B')} Back</button><span>${hint('Arrows','LS')} Cursor</span><span>${hint('Enter','A')} Select</span>${requesting||confirming?'':`<button data-choice="resume">${hint('Esc','Menu')} Resume</button>`}</div>`)
+   dialog.classList.toggle('tb-confirm', confirming || requesting)
+   if(confirming || requesting){
+    const actions=document.createElement('div');actions.className='tb-confirm-actions'
+    const backButton=section.querySelector<HTMLButtonElement>('[data-choice=back]')!
+    backButton.innerHTML=hint('Esc','B')+' Cancel';actions.append(backButton)
+    for(const button of Array.from(section.querySelectorAll<HTMLButtonElement>(':scope > button'))){
+     if(button.dataset.choice==='simulate'||button.dataset.choice==='watch')button.dataset.confirmPrimary=''
+     actions.append(button)
+    }
+    section.append(actions)
+   }
    if(camera && !confirming && !requesting) section.querySelector('.controller-legend')!.insertBefore(cameraButton(camera,hint('Y','Y')),section.querySelector('[data-choice=resume]'))
    section.querySelector<HTMLButtonElement>(requesting||confirming?'[data-choice=watch], [data-choice=simulate]':'[data-choice=resume]')!.focus()
   }

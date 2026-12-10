@@ -1,3 +1,4 @@
+import {confirmAction} from './confirmation';
 import {loadingScreen,getLoadingContent,setLoadingContent} from './loading';
 import {loadingImageUrl,type LoadingContent,type LoadingImage,type LoadingTip} from './loadingContent';
 import css from './loadingWorkshop.css?inline';
@@ -75,7 +76,7 @@ export function loadingWorkshop(host:HTMLElement,onClose:()=>void){
  const tabs=root.querySelector<HTMLElement>('[role=tablist]')!;
  tabs.onkeydown=e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const buttons=Array.from(tabs.querySelectorAll<HTMLButtonElement>('button'));const current=buttons.indexOf(document.activeElement as HTMLButtonElement);const next=buttons[(current+(e.key==='ArrowRight'?1:buttons.length-1))%buttons.length];next.click();next.focus()};
  root.querySelector<HTMLButtonElement>('[data-preview]')!.onclick=()=>showFull(tab==='preview'?previewImage:undefined,tab==='preview'?previewTip:undefined);
- root.querySelector<HTMLButtonElement>('[data-close]')!.onclick=()=>{if(!dirty||confirm('Discard unsaved loading-screen changes?'))onClose()};
+ root.querySelector<HTMLButtonElement>('[data-close]')!.onclick=async()=>{if(!dirty||await confirmAction('Discard unsaved changes?', 'Discard unsaved loading-screen changes?', 'Discard'))onClose()};
  save.onclick=async()=>{
   save.disabled=true;root.inert=true;
   try{const result=await api('library',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({data,revision})});data=result.data;revision=result.revision;setLoadingContent(data);dirty=false;say('Saved to the project. The main loading screen now uses this library.');}

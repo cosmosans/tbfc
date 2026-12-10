@@ -210,6 +210,10 @@
     monospace;
   text-transform: uppercase;
 }
+#main-menu .settings-confirm button[data-setting="confirm"] {
+  background: var(--burner-orange);
+  border-color: #f9ad73;
+}
 #main-menu
   .settings-confirm
   button:is(:hover, :focus-visible, .house-cursor-hover) {

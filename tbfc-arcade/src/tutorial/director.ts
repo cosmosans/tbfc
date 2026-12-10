@@ -14,8 +14,9 @@ import './tutorial.css'
 import '../menuLegend.css'
 import { template, element, bind, chapterCard } from './templates'
 
-type Line = { speaker: string; text: string }
-type Hooks = { settings: () => Promise<void>; camera: () => HTMLButtonElement; pause: (on: boolean) => void; reset: () => void; exit: () => void; chapter: (index: number) => void; ready: () => boolean; practiceComplete?: (id: string) => TrainingResult | null; practiceEvent?: (id:string,event:PracticeEvent,actor?:string,attribute?:Attribute,partner?:string) => PracticeProgress|null; practiceReset?: (step:NonNullable<TutorialLaunch["practice"]>[number],attempt:number) => DrillLayout; practiceFrame?:()=>DrillFrame; practiceMarker?:(index:number)=>void }
+type ControlText = { arcade: string; simulation: string }
+type Line = { speaker: string; text: string; textModes?: ControlText }
+type Hooks = { controlMode: () => 'arcade' | 'simulation'; settings: () => Promise<void>; camera: () => HTMLButtonElement; pause: (on: boolean) => void; reset: () => void; exit: () => void; chapter: (index: number) => void; ready: () => boolean; practiceComplete?: (id: string) => TrainingResult | null; practiceEvent?: (id:string,event:PracticeEvent,actor?:string,attribute?:Attribute,partner?:string) => PracticeProgress|null; practiceReset?: (step:NonNullable<TutorialLaunch["practice"]>[number],attempt:number) => DrillLayout; practiceFrame?:()=>DrillFrame; practiceMarker?:(index:number)=>void }
 const controls: Record<string, [string, string]> = {
  move: ['WASD', 'LS'], pass: ['J', 'A'], shot: ['Space', 'B'], cross: ['K', 'X'],
  through: ['U', 'Y'], sprint: ['Shift', 'RT'], switch: ['→', 'LB'], curve: ['H', 'RB'],
@@ -102,7 +103,9 @@ export class TutorialDirector {
    }
    this.draw();return;
   }
-  if (this.tracker.record(event) && this.tracker.demonstrated(chapters[this.chapter].events)) this.pendingSuccess = true
+  if (this.capturesInput || this.settingsOpen) return
+  this.tracker.record(event)
+  if (chapters[this.chapter].events.includes(event) && !this.tracker.praiseShown()) this.pendingSuccess = true
   if (this.chapter === 11 && performance.now() > this.banterAt) {
    const reaction = chapters[11].ambient.find(line => line.event === event)
    if (reaction) { this.banter = reaction; this.banterAt = performance.now() + 30000 }
@@ -112,7 +115,8 @@ export class TutorialDirector {
   this.practiceElapsed=0;this.practiceTransition=0;this.practiceResult=null;this.practiceError=false; if(this.practiceStep) this.tracker.events.clear();
   this.nextRequested = false; this.banter = undefined
   this.tracker.go(index); this.chapterTime = 0; this.announcedHint = false; this.scrimmageTime = 0
-  this.pendingSuccess = this.tracker.demonstrated(chapters[index].events)
+  this.pendingSuccess = false
+  this.idleTime = 0
   this.hooks.chapter(index)
   const chapter = chapters[index]
   if (this.practiceStep) {
@@ -121,7 +125,7 @@ export class TutorialDirector {
    this.say([{speaker:step.name,text:drillCatalog[drillId(step)].instruction+' {pass} Pass · {shot} Shoot · {sprint} Sprint.'}]);
    return;
   }
-  this.say([...chapter.intro, { speaker: chapter.intro[0]?.speaker ?? 'Chris', text: chapter.prompt }, ...(chapter.afterPrompt ?? [])])
+  this.say([...chapter.intro, { speaker: chapter.intro[0]?.speaker ?? 'Chris', text: chapter.prompt, textModes: chapter.promptModes }, ...(chapter.afterPrompt ?? [])])
  }
  private say(lines: Line[], optional = false, after?: () => void) {
   if (!lines.length) { after?.(); return }
@@ -183,6 +187,7 @@ export class TutorialDirector {
    this.inputRouter = new TutorialInput(menuPad())
    this.inputRouter.read(menuPad(), true, true)
    this.settingsOpen = false
+   this.draw()
    this.root.querySelector<HTMLButtonElement>('[data-settings]')?.focus()
   }
  }
@@ -200,7 +205,10 @@ export class TutorialDirector {
   const chapter = chapters[this.chapter], card = template('lesson')
   element(card, '[data-title]').textContent = this.practiceStep ? `Led Drill ${this.practiceIndex+1} / ${this.launch.practice!.length} · ${this.practiceStep.name} · ${this.practiceStep.attribute}` : chapter.title
   const prompt = element(card, '[data-prompt]')
-  if (chapter.instructions) {
+  if (chapter.promptModes) {
+   const mode = this.hooks.controlMode()
+   prompt.innerHTML = `<span class="ft-control-instruction"><b>${mode === 'arcade' ? 'Arcade' : 'Classic'} Controls:</b> ${markup(chapter.promptModes[mode])}</span>`
+  } else if (chapter.instructions) {
    for (const text of chapter.instructions) {
     const instruction = template('instruction')
     element(instruction, '[data-instruction]').innerHTML = markup(text)
@@ -209,9 +217,8 @@ export class TutorialDirector {
   } else prompt.innerHTML = markup(chapter.prompt)
   element(card, '[data-demonstrated]').hidden = this.practiceStep ? !this.practiceResult : !this.tracker.demonstrated(chapter.events)
   element(card, '[data-storage]').hidden = this.tracker.storageAvailable
-  bind(card, '[data-options]', () => this.options())
   element(card, '[data-next]').hidden = this.speaking
-  element(card, '[data-next-label]').textContent = this.practiceStep ? this.practiceResult ? 'Continue' : 'Complete all eight attempts' : this.launch.mode === 'skill' ? 'Return to drills' : this.chapter === 11 ? 'Finish when ready' : 'Continue when ready'
+  element(card, '[data-next-label]').textContent = this.practiceStep ? this.practiceResult ? 'Continue' : 'Complete all eight attempts' : this.launch.mode === 'skill' ? 'Return to drills' : this.chapter === 11 ? 'Finish when ready' : 'Next Chapter'
   if(this.practiceStep){
    const step=this.practiceStep,m=step.progress.metrics,def=drillCatalog[drillId(step)];
    element(card,'[data-next]').hidden=!this.practiceResult;
@@ -226,7 +233,7 @@ export class TutorialDirector {
    if (this.portraits[line.speaker]) portrait.style.backgroundImage = `url("${this.portraits[line.speaker]}")`
    else portrait.textContent = line.speaker.slice(0, 1)
    element(panel, '[data-speaker]').textContent = line.speaker
-   element(panel, '[data-line]').innerHTML = markup(line.text)
+   element(panel, '[data-line]').innerHTML = markup(line.textModes?.[this.hooks.controlMode()] ?? line.text)
    element(panel, '[data-line]').classList.toggle('ft-reveal', !this.revealed)
    element(panel, '[data-continue-label]').textContent = this.revealed ? 'Continue' : 'Reveal'
    bind(panel, '[data-continue]', () => this.advance())
@@ -349,7 +356,7 @@ export class TutorialDirector {
   if (this.chapter === 11 && playing) this.scrimmageTime += dt
   if (this.chapter === 11 && this.scrimmageTime >= 180 && this.idleTime > 1 && this.launch.mode === 'story') { this.end(); return }
   if (this.pendingSuccess && this.idleTime > 1.2 && !this.successShown.has(this.chapter)) {
-   this.pendingSuccess = false; this.successShown.add(this.chapter)
+   this.pendingSuccess = false; this.successShown.add(this.chapter); this.tracker.markPraised()
    this.say(chapters[this.chapter].success.length ? chapters[this.chapter].success : [{ speaker: 'Jeremy', text: 'You’ve already got the hang of that. Nice!' }], true)
   } else if (this.banter && this.idleTime > 1.2) {
    const line = this.banter; this.banter = undefined; this.say([line], true)

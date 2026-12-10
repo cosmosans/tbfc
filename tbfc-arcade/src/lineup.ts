@@ -516,9 +516,9 @@ export function selectLineup(
     function confirmQuit() {
       if (!match || dialog) return;
       dialog = document.createElement("dialog");
-      dialog.className = "lu-confirm lu-quit-confirm";
+      dialog.className = "lu-confirm lu-quit-confirm tb-confirm";
       dialog.setAttribute("aria-labelledby", "quit-question");
-      dialog.innerHTML = `<h2 id="quit-question">Quit match?</h2><p>Are you sure? This match will end.</p><div class="menu-legend controller-legend"><button id="quit-yes">${hint("Enter", "A")} Quit</button><button id="lu-cancel">${hint("Esc", "B")} Keep Playing</button></div>`;
+      dialog.innerHTML = `<h2 id="quit-question">Quit match?</h2><p>Are you sure? This match will end.</p><div class="tb-confirm-actions"><button data-confirm-primary id="quit-yes">${hint("Enter", "A")} Quit</button><button id="lu-cancel">${hint("Esc", "B")} Keep Playing</button></div>`;
       root.append(dialog);
       dialog.onclose = () => {
         dialog?.remove();
@@ -544,9 +544,9 @@ export function selectLineup(
       if (simulate) {
         const previous = document.activeElement as HTMLElement | null;
         dialog = document.createElement("dialog");
-        dialog.className = "lu-confirm lu-sim-confirm";
+        dialog.className = "lu-confirm lu-sim-confirm tb-confirm";
         dialog.setAttribute("aria-labelledby", "lu-sim-title");
-        dialog.innerHTML = `<section><h2 id="lu-sim-title">Simulate match?</h2><p>Use this lineup and advance straight to the final result.</p></section><div class="menu-legend controller-legend"><button id="lu-cancel">${hint("Esc", "B")} Cancel</button><button id="lu-confirm">${hint("Enter", "A")} Simulate Match</button></div>`;
+        dialog.innerHTML = `<section><h2 id="lu-sim-title">Simulate match?</h2><p>Use this lineup and advance straight to the final result.</p></section><div class="tb-confirm-actions"><button id="lu-cancel">${hint("Esc", "B")} Cancel</button><button data-confirm-primary id="lu-confirm">${hint("Enter", "A")} Simulate Match</button></div>`;
         root.append(dialog);
         dialog.onclose = () => {
           dialog?.remove();

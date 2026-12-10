@@ -54,7 +54,7 @@ function latestUpdateMarkup(index = 0) {
   safe.textContent = summary;
   return `<article class="home-updates" aria-label="Recent updates">
     <button class="home-update-open" data-action="changeLog"><span class="home-update-title">Around the Turf</span><span class="home-update-story"><span class="home-update-slide">${headline}<span class="home-update-date">${dateLabel}</span><span class="home-update-copy" aria-live="polite">${safe.innerHTML}</span>${tags}</span></span><span class="home-update-link">Full change log ↗</span>
-    <span class="home-update-controls" aria-label="Right stick to browse updates">${padBadge("RS")}<span class="home-pips" aria-hidden="true">${entries.map((_, i) => `<i class="${i === index ? "active" : ""}"></i>`).join("")}</span></span></button>
+    <span class="home-update-controls" aria-label="Left or right arrow keys, or right stick, to browse updates">${padBadge("RS", "← / →")}<span class="home-pips" aria-hidden="true">${entries.map((_, i) => `<i class="${i === index ? "active" : ""}"></i>`).join("")}</span></span></button>
   </article>`;
 }
 
@@ -672,6 +672,11 @@ export function mainMenu(
         challengeCarousel?.step(
           e.key === "ArrowLeft" || e.key === "PageUp" ? -1 : 1,
         );
+        return;
+      }
+      if (screen === "menu" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+        e.preventDefault();
+        stepUpdate(e.key === "ArrowLeft" ? -1 : 1);
         return;
       }
       if (screen === "loading") {

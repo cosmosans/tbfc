@@ -1,7 +1,7 @@
 /** Versioned, local-only tutorial progress, separate from Career saves. */
 export type TutorialMode = 'story' | 'skill'
 export type TutorialLaunch = { chapter: number; mode: TutorialMode; practice?: import("../captainPractice").PracticeStep[] }
-export type TutorialProgress = { version: 1; chapter: number; furthestChapter?: number; completed: boolean; completedChapters: number[]; demonstrated: string[] }
+export type TutorialProgress = { version: 1; chapter: number; furthestChapter?: number; completed: boolean; completedChapters: number[]; praisedChapters?: number[]; demonstrated: string[] }
 export const progressKey = 'tbfc-first-touch-v1'
 export const chapterCount = 12
 export const freshProgress = (): TutorialProgress => ({ version: 1, chapter: 0, completed: false, completedChapters: [], demonstrated: [] })
@@ -15,6 +15,7 @@ export function decodeProgress(raw: string | null): TutorialProgress {
    completedChapters: Array.isArray(value.completedChapters)
     ? [...new Set<number>(value.completedChapters.filter((n: unknown): n is number => Number.isInteger(n) && Number(n) >= 0 && Number(n) < chapterCount))].sort((a, b) => a - b)
     : Array.from({length: value.completed === true ? chapterCount : Math.max(0, Math.min(chapterCount - 1, Math.max(value.chapter ?? 0, value.furthestChapter ?? 0)))}, (_, i) => i),
+   ...(Array.isArray(value.praisedChapters) ? { praisedChapters: [...new Set<number>(value.praisedChapters.filter((n: unknown): n is number => Number.isInteger(n) && Number(n) >= 0 && Number(n) < chapterCount))] } : {}),
    demonstrated: Array.isArray(value.demonstrated) ? [...new Set<string>(value.demonstrated.filter((e: unknown): e is string => typeof e === 'string' && e.length < 64))] : [] }
  } catch { return freshProgress() }
 }
@@ -49,6 +50,14 @@ export class TutorialProgressTracker {
  }
  demonstrated(events: string[]) { return events.some(e => this.events.has(e)) }
  go(chapter: number) { this.chapter = Math.max(0, Math.min(chapterCount - 1, chapter)); this.save() }
+ praiseShown() {
+  return this.progress.completedChapters.includes(this.chapter) || (this.progress.praisedChapters ?? []).includes(this.chapter)
+ }
+ markPraised() {
+  this.progress.praisedChapters ??= []
+  if (!this.progress.praisedChapters.includes(this.chapter)) this.progress.praisedChapters.push(this.chapter)
+  this.save()
+ }
  markCompleted() {
   if (this.launch.mode !== 'story') return
   if (!this.progress.completedChapters.includes(this.chapter)) this.progress.completedChapters.push(this.chapter)

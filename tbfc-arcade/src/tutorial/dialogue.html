@@ -3,22 +3,19 @@
   <aside class="ft-lesson">
     <strong data-title></strong>
     <p data-prompt></p>
+    <div class="ft-lesson-footer">
     <small data-demonstrated hidden
       ><svg class="ft-check" viewBox="0 0 16 16" aria-hidden="true">
         <path d="M2 8l4 4 8-8" />
       </svg>
       Skill Demonstrated</small
     >
-    <small data-storage hidden
-      >Progress cannot be saved in this browser session.</small
-    >
-    <button data-options>
-      <span data-glyph="Esc|Menu"></span> Tutorial options
-    </button>
     <button data-next>
-      <span data-glyph="N|RB"></span>
+      <span data-glyph="N|DPadRight"></span>
       <span data-next-label>Continue when ready</span>
     </button>
+    </div>
+    <small data-storage hidden>Progress cannot be saved in this browser session.</small>
   </aside>
 </template>
 <template id="dialogue">
@@ -43,7 +40,7 @@
         <button data-hint>Coaching Hint</button>
         <button data-open-chapters>Chapters</button>
         <button data-settings>Settings</button>
-        <button data-exit>Return to Practice</button>
+        <button data-exit>Quit Practice</button>
       </nav>
       <div class="picker-hints menu-legend controller-legend">
         <span><span data-glyph="Arrows|LS"></span> Move</span>

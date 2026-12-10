@@ -1,3 +1,4 @@
+import './confirmation.css'
 import './menuLegend.css'
 const menuKeys: Record<string, string> = {
  A:'Enter', B:'Esc', X:'X', Y:'Y', LB:'[', RB:']', LT:'Q', RT:'E',
@@ -6,7 +7,7 @@ const menuKeys: Record<string, string> = {
 const escapeKey = (key:string) => key.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 export function padBadge(button:string, keyboard = menuKeys[button] ?? button){
  const glyph:Record<string,string>={Menu:'☰',View:'⧉'};
- return `<kbd class="key-hint" data-key="${escapeKey(keyboard)}">${escapeKey(keyboard)}</kbd><kbd class="pad-hint" data-pad="${button}" aria-label="${button==='Menu'?'Start':button}">${glyph[button]??button}</kbd>`;
+ return `<kbd class="key-hint" data-key="${escapeKey(keyboard)}">${escapeKey(keyboard)}</kbd><kbd class="pad-hint" data-pad="${button}" aria-label="${button==='Menu'?'Start':button==='DPadRight'?'D-pad Right':button}">${button==='DPadRight'?'':glyph[button]??button}</kbd>`;
 }
 export function hint(key:string,pad:string){
  const [button,direction]=pad.split(" ");

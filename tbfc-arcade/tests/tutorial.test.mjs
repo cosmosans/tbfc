@@ -69,7 +69,13 @@ test('controller Menu, B, chapter navigation and camera preserve separate respon
  input.read(pad(),false,true)
  assert.deepEqual(input.read(pad(1),false,true),['dismiss'])
  input.read(pad(),false,false)
- assert.deepEqual(input.read(pad(5),false,false),['next'])
+ assert.deepEqual(input.read(pad(5),false,false),[]) // RB remains available for shot curve.
+ assert.deepEqual(input.read(pad(15),false,false),['next'])
+ assert.deepEqual(input.read(pad(15),false,false),[]) // Holding right advances only once.
+ input.read(pad(),true,true)
+ assert.deepEqual(input.read(pad(15),true,true),['right']) // Pause menus still navigate.
+ input.read(pad(),false,true)
+ assert.deepEqual(input.read(pad(15),false,true),[]) // Do not skip active dialogue.
  input.read(pad(),false,true)
  assert.deepEqual(input.read(pad(11),false,true),[]) // Real camera action remains with the match input.
 })
@@ -208,3 +214,16 @@ test('Y cycles camera once per press only while the tutorial menu is open',()=>{
  input.read(pad(),false,false);
  assert.deepEqual(input.read(pad(3),false,false),[]);
 });
+
+test('chapter praise survives reload and completed chapters suppress it', () => {
+ let saved
+ const tracker = new TutorialProgressTracker({chapter:2,mode:'story'}, freshProgress(), p => { saved=JSON.stringify(p); return true })
+ assert.equal(tracker.praiseShown(),false)
+ tracker.markPraised()
+ const resumed = new TutorialProgressTracker({chapter:2,mode:'story'},decodeProgress(saved),()=>true)
+ assert.equal(resumed.praiseShown(),true)
+ resumed.go(7)
+ assert.equal(resumed.praiseShown(),false)
+ resumed.markCompleted()
+ assert.equal(resumed.praiseShown(),true)
+})

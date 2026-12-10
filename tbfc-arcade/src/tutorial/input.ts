@@ -20,7 +20,7 @@ export class TutorialInput {
   } else if (dialogue) {
    if (edge(0)) commands.push('advance')
    else if (edge(1)) commands.push('dismiss')
-  } else if (edge(5)) commands.push('next')
+  } else if (edge(15)) commands.push('next')
   this.held = down
   return commands
  }

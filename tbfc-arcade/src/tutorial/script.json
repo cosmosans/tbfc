@@ -48,7 +48,7 @@
     "id": 1,
     "title": "First Touch",
     "description": "José wants you to get comfortable with the ball before anyone starts showing off. With Jeremy and Chris nearby, take a few touches, change direction, and settle into the afternoon’s rhythm.",
-    "prompt": "Move with {move}; change direction to keep the ball close. Receive a teammate’s pass in space.",
+    "prompt": "Move with {move}; Receive a teammate’s pass in space.",
     "events": ["dribble", "receive"],
     "cast": ["José", "Jeremy", "Chris"],
     "intro": [
@@ -90,11 +90,13 @@
     "id": 2,
     "title": "Knock It Around",
     "description": "Jeremy’s ready to knock the ball around, and José would appreciate not being left out. Trade passes with the group, find the open space, and try sending the ball straight back with a first-touch pass.",
-    "prompt": "Aim with {move}. Hold {pass} for distance, release to pass.",
+    "prompt": "Aim with {move}. Hold {pass} for distance, then release to pass.",
+    "promptModes": {"arcade": "Aim with {move}. Tap {pass} to kick away a pass.", "simulation": "Aim with {move}. Hold {pass} for distance, then release to pass."},
     "afterPrompt": [
       {
         "speaker": "Jeremy",
-        "text": "You can also queue up a first-touch pass by holding {pass} while the ball is traveling to you."
+        "text": "You can also queue up a first-touch pass by pre-charging {pass} while the ball is traveling to you.",
+        "textModes": {"arcade": "You can also queue up a first-touch pass by tapping {pass} while the ball is traveling to you.", "simulation": "You can also queue up a first-touch pass by pre-charging {pass} while the ball is traveling to you."}
       }
     ],
     "events": ["passCompleted"],
@@ -196,7 +198,8 @@
     "id": 4,
     "title": "Thread the Needle",
     "description": "Nadia has a suggestion: pass to where your teammate is going, not where they’re standing. Steven’s happy to do the running—give him a through-ball worth chasing.",
-    "prompt": "Aim into space and release {through} to lead a teammate’s run.",
+    "prompt": "Aim into space, then hold and release {through} to lead a teammate’s run.",
+    "promptModes": {"arcade": "Tap {through} to send a pass leading a teammate's run.", "simulation": "Aim into space, then hold and release {through} to lead a teammate’s run."},
     "events": ["throughReceived"],
     "cast": ["José", "Jeremy", "Chris", "Steven", "Nadia"],
     "intro": [
@@ -250,7 +253,7 @@
     "id": 5,
     "title": "Win It Back",
     "description": "Meghan and Daniel fancy a little two-on-two keep-away. Your partner will help apply pressure, but winning the ball back is your job—close the gap and pick your moment to tackle.",
-    "prompt": "Pass with {pass} to Meghan or Daniel to start keep-away. Then use {switch} to switch and {shot} to tackle. Win it back, then pass to them to go again.",
+    "prompt": "Pass with {pass} to Meghan or Daniel to start keep-away. Then use {shot} to tackle. Win it back, then pass to them to go again.",
     "events": ["playerTackleWon"],
     "cast": ["José", "Jeremy", "Chris", "Steven", "Nadia", "Meghan", "Daniel"],
     "intro": [
@@ -313,6 +316,7 @@
     "title": "Take to the Skies",
     "description": "Meghan thinks the best route past a defender might be over their head. Pam’s already calling for the ball, so send a lofted pass her way and give her time to get underneath it.",
     "prompt": "Hold and release {cross} for a lofted pass. Aim across the field with {move}.",
+    "promptModes": {"arcade": "Tap {cross} for a lofted pass.", "simulation": "Hold and release {cross} for a lofted pass. Aim across the field with {move}."},
     "events": ["crossReceived"],
     "cast": ["José", "Jeremy", "Chris", "Steven", "Nadia", "Meghan", "Pam"],
     "intro": [
@@ -433,7 +437,8 @@
     "id": 8,
     "title": "Have a Crack",
     "description": "Sean’s inviting you to take a shot, and Steven’s been waiting all afternoon to hear that. Pick your spot, find the right amount of power, and see whether Sean’s confidence survives a few attempts.",
-    "prompt": "Hold {shot}, aim with {move}, and release to shoot. In Arcade mode, just tap {shot}.",
+    "prompt": "Hold {shot} aim with {move}, and release to shoot.",
+    "promptModes": {"arcade": "Tap {shot} to shoot.", "simulation": "Hold {shot} aim with {move}, and release to shoot."},
     "events": ["shot"],
     "cast": [
       "José",
@@ -501,7 +506,8 @@
     "id": 9,
     "title": "Bend It",
     "description": "Steven’s decided ordinary shots aren’t quite enough—time to put some bend on the ball. Learn to curl one toward the corner while Sean wonders why anyone thought teaching this was a good idea.",
-    "prompt": "While charging {shot}, sweep {move} in a quarter or half circle, then release to add spin. In Arcade mode, hold {curve} while pressing {shot}.",
+    "prompt": "While charging {shot}, sweep {move} in a quarter or half circle, then release to add spin.",
+    "promptModes": {"arcade": "Hold {curve} while pressing {shot}.", "simulation": "While charging {shot}, sweep {move} in a quarter or half circle, then release to add spin."},
     "events": ["curve"],
     "cast": [
       "José",

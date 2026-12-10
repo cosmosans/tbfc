@@ -1,3 +1,4 @@
+import {confirmAction} from './confirmation';
 import { spectatorChallengeTime } from "./achievements/careerLive.ts";
 import { CareerTakeOns, CareerTackleEscapes } from "./careerTakeOns";
 import { careerStadium } from "./careerStadiums";
@@ -1817,7 +1818,7 @@ async function start() {
     initialControlMode,
     classicControlsOnly,
   );
-  const soloControlMode = matchControlMode(
+  let soloControlMode = matchControlMode(
     seats ? matchControlDefault : readPlayerControlMode(1),
     classicControlsOnly,
   );
@@ -10130,7 +10131,8 @@ async function start() {
         ticket?.mode === "burner" &&
         current.starters.includes(ticket.career.player) &&
         !result.starters.includes(ticket.career.player) &&
-        !window.confirm(
+        !await confirmAction(
+          "Substitute your Burner?",
           `Substitute ${ticket.career.player}? You will watch the rest of the match unless they can return.`,
         )
       ) {
@@ -11266,7 +11268,14 @@ async function start() {
       });
     }
     tutorial = new TutorialDirector(tutorialLaunch, headshots, {
-      settings: () => pauseSettings(music),
+      controlMode: () => actorControlMode(),
+      settings: async () => {
+        await pauseSettings(music);
+        soloControlMode = matchControlMode(readPlayerControlMode(1), classicControlsOnly);
+        for (const seat of seats ?? []) {
+          seat.controlMode = matchControlMode(readPlayerControlMode(seat.number), classicControlsOnly);
+        }
+      },
       camera: () => cameraButton(cameraControl, hint("Y", "Y")),
       pause: (on) => {
         cancelCharge();

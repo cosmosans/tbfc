@@ -57,7 +57,7 @@ const optionRow = (
 const action = (id: string, label: string, description: string) =>
   row(id, label, "→", description);
 export function launchSettingsMarkup() {
-  return `<style>${css}</style><div class="settings-panel"><header class="settings-header"><h1 id="menu-title">Settings</h1></header><nav class="settings-tabbar" aria-label="Settings navigation"><button class="settings-bumper" data-tab-step="-1" aria-label="Previous Settings category">${padBadge("LB")}</button><div class="settings-tabs" role="tablist" aria-label="Settings categories"></div><button class="settings-bumper" data-tab-step="1" aria-label="Next Settings category">${padBadge("RB")}</button></nav><section class="settings-body" role="tabpanel" id="settings-category-panel"></section><div class="settings-reset"><button data-setting="reset-category">Reset category</button><span data-settings-notice role="status"></span></div><section class="settings-confirm" role="alertdialog" aria-modal="true" aria-label="Confirm settings change" hidden></section></div>`;
+  return `<style>${css}</style><div class="settings-panel"><header class="settings-header"><h1 id="menu-title">Settings</h1></header><nav class="settings-tabbar" aria-label="Settings navigation"><button class="settings-bumper" data-tab-step="-1" aria-label="Previous Settings category">${padBadge("LB")}</button><div class="settings-tabs" role="tablist" aria-label="Settings categories"></div><button class="settings-bumper" data-tab-step="1" aria-label="Next Settings category">${padBadge("RB")}</button></nav><section class="settings-body" role="tabpanel" id="settings-category-panel"></section><div class="settings-reset"><button data-setting="reset-category">Reset category</button><span data-settings-notice role="status"></span></div><section class="settings-confirm tb-confirm" role="alertdialog" aria-modal="true" aria-label="Confirm settings change" hidden></section></div>`;
 }
 export function mountLaunchSettings(
   shell: HTMLElement,
@@ -285,7 +285,7 @@ export function mountLaunchSettings(
     confirm.hidden = false;
     body.inert = true;
     tabs.parentElement!.inert = true;
-    confirm.innerHTML = `<h2>Confirm change</h2><p>${text}</p><button data-setting="cancel">Cancel</button><button data-setting="confirm">Confirm</button>`;
+    confirm.innerHTML = `<h2>Confirm change</h2><p>${text}</p><div class="tb-confirm-actions"><button data-setting="cancel">Cancel</button><button data-confirm-primary data-setting="confirm">Confirm</button></div>`;
     confirm.querySelector<HTMLButtonElement>("button")!.focus();
   }
   function reset(categoryToReset?: SettingsCategory) {

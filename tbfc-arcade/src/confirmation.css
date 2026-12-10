@@ -1,0 +1,33 @@
+/* Shared confirmation treatment; action colors do not depend on focus. */
+:root .tb-confirm {
+  border: .1vw solid var(--burner-orange, #ec6024) !important;
+  border-radius: 0 !important;
+  background: #100c09f5 !important;
+  color: #fff3d8;
+  text-align: center !important;
+  padding: 26px;
+}
+:root dialog.tb-confirm { width: min(560px, 88vw); }
+.tb-confirm::backdrop { background: #000b; }
+:root .tb-confirm h2, :root .tb-confirm h3 { text-align:center; font: 28px/1.2 Upheaval, monospace; }
+:root .tb-confirm p { text-align:center; font: 16px/1.6 var(--ui-font, sans-serif); }
+:root .tb-confirm .tb-confirm-actions {
+  display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:16px;
+  margin-top:20px;
+}
+:root .tb-confirm .tb-confirm-actions > button,
+:root .tb-confirm .tb-confirm-actions > button:is(:hover,:focus,:active) {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:2vw; min-width:150px; width:auto; margin:0; padding:12px 20px;
+  border:2px solid #6b4438 !important; border-radius:0 !important;
+  background:#0e0b0a !important; color:#fff3d8 !important;
+  font:22px/1.1 Upheaval,monospace !important; text-transform:uppercase;
+  box-shadow:none !important;
+}
+:root .tb-confirm .tb-confirm-actions > button[data-confirm-primary],
+:root .tb-confirm .tb-confirm-actions > button[data-confirm-primary]:is(:hover,:focus,:active) {
+  background:var(--burner-orange, #ec6024) !important; border-color:#f9ad73 !important;
+}
+:root .tb-confirm .tb-confirm-actions > button:is(:focus-visible,.house-cursor-hover) {
+  outline:2px solid #ffcf9e !important; outline-offset:4px;
+}

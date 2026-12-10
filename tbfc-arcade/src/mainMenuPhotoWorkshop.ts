@@ -1,3 +1,4 @@
+import {confirmAction} from './confirmation';
 import {environmentCapture} from './environmentCapture';
 import {getMenuPhotos,setMenuPhotos,menuPhotoTiles,menuPhotoUrl,type MenuPhotos} from './mainMenuPhotos';
 import css from './loadingWorkshop.css?inline';
@@ -18,7 +19,7 @@ export function mainMenuPhotoWorkshop(host:HTMLElement,onClose:()=>void){
  function changed(){dirty=true;save.disabled=!revision;say('Unsaved photo assignments. Save changes to update the main menu.')}
  select.onchange=render;
  root.querySelector<HTMLButtonElement>('[data-reset]')!.onclick=()=>{data.images=data.images.filter(p=>p.id!==select.value);changed();render()};
- root.querySelector<HTMLButtonElement>('[data-close]')!.onclick=()=>{if(!busy&&(!dirty||confirm('Discard unsaved menu photo assignments?')))onClose()};
+ root.querySelector<HTMLButtonElement>('[data-close]')!.onclick=async()=>{if(!busy&&(!dirty||await confirmAction('Discard unsaved changes?', 'Discard unsaved menu photo assignments?', 'Discard')))onClose()};
  save.onclick=async()=>{busy=true;root.inert=true;save.disabled=true;try{const result=await api('library',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({data,revision})});if(disposed)return;data=result.data as MenuPhotos;revision=result.revision;setMenuPhotos(data);dirty=false;say('Saved. Your photos now appear on the main menu and will be included in the next build.')}catch(error){say((error as Error).message)}finally{busy=false;root.inert=false;save.disabled=!dirty||!revision}};
  void api('library').then(result=>{if(disposed)return;data=result.data;revision=result.revision;render();say('Photos are saved into the project. Choose a tile, then capture its new image.');cleanup=environmentCapture(root.querySelector('[data-capture]')!,async blob=>{
   const id=select.value;busy=true;select.disabled=true;save.disabled=true;
