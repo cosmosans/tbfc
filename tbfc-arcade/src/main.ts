@@ -7894,6 +7894,12 @@ async function start() {
         blueCarrier === i
       )
         o.goal.set(-attackSign * 4, 0, 0);
+      // A keeper-held ball cannot be challenged. Recover shape instead of
+      // pressing against the protected box until distribution resumes play.
+      if (keeperGather > 0 && keeperActor() === sean &&
+          (!tutorial || isTutorialParticipant(tutorial.chapter, o.displayName, true))) {
+        o.goal.set(attackSign * (blueBack ? 8 : -6), 0, lanes[i]);
+      }
       o.goal.x = T.MathUtils.clamp(
         o.goal.x,
         enclosed ? -runX : -20.4,
@@ -14395,6 +14401,17 @@ async function start() {
             0,
             T.MathUtils.clamp(coaching.z, runNorth, runSouth),
           );
+        const opposingKeeperHolds = !!keeperRestart?.blueBuild ||
+          (keeperGather > 0 && keeperActor() === awayGK);
+        if (opposingKeeperHolds &&
+            (!tutorial || isTutorialParticipant(tutorial.chapter, partner.displayName, false))) {
+          const role = homeShape[i];
+          partner.goal.set(
+            attackSign * (role?.back ? -8 : role?.front ? 6 : 0),
+            0,
+            T.MathUtils.clamp(role?.lane ?? 0, runNorth, runSouth),
+          );
+        }
         if (slippery) {
           const pace =
             i === reboundRunner ||

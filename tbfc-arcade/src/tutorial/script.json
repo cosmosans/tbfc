@@ -370,6 +370,7 @@
     "title": "Heads Up",
     "description": "Pam wants to work on headers (of course), and Meghan’s ready to help with the timing. Send in a cross, meet the ball in the air, and give Sean something to worry about in goal.",
     "prompt": "Send a cross with {cross}, then charge {shot} as the receiver meets it high. Timing and ball height determine the aerial strike.",
+    "promptModes": {"arcade": "Send a cross with {cross}, then tap {shot} while the ball is in the air. Timing and ball height determine the aerial strike.", "simulation": "Send a cross with {cross}, then charge {shot} as the receiver meets it high. Timing and ball height determine the aerial strike."},
     "events": ["header"],
     "cast": [
       "José",

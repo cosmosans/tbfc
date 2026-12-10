@@ -29,6 +29,7 @@ export class TutorialDirector {
  readonly tracker: TutorialProgressTracker
  readonly root = document.createElement('section')
  private lines: Line[] = []
+ private instructional = false
  private optional = false
  private afterDialogue: (() => void) | undefined
  private revealed = false
@@ -122,22 +123,24 @@ export class TutorialDirector {
   if (this.practiceStep) {
    const step=this.practiceStep;
    this.updatePractice('resume');
-   this.say([{speaker:step.name,text:drillCatalog[drillId(step)].instruction+' {pass} Pass · {shot} Shoot · {sprint} Sprint.'}]);
+   this.say([{speaker:step.name,text:drillCatalog[drillId(step)].instruction+' {pass} Pass · {shot} Shoot · {sprint} Sprint.'}], false, undefined, true);
    return;
   }
-  this.say([...chapter.intro, { speaker: chapter.intro[0]?.speaker ?? 'Chris', text: chapter.prompt, textModes: chapter.promptModes }, ...(chapter.afterPrompt ?? [])])
+  this.say([...chapter.intro, { speaker: chapter.intro[0]?.speaker ?? 'Chris', text: chapter.prompt, textModes: chapter.promptModes }, ...(chapter.afterPrompt ?? [])], false, undefined, true)
  }
- private say(lines: Line[], optional = false, after?: () => void) {
+ private say(lines: Line[], optional = false, after?: () => void, instructional = false) {
   if (!lines.length) { after?.(); return }
+  this.instructional = instructional
   this.lines = [...lines]; this.optional = optional; this.afterDialogue = after
   this.revealed = false; this.revealAt = performance.now() + 650; this.draw()
  }
+ private get continueLabel() { return this.instructional && this.lines.length === 1 ? 'Try It' : 'Continue' }
  private finishReveal() {
   this.revealed = true
   // Keep the current panel mounted: rebuilding it restarts its pop-in animation.
   // The same path handles natural completion and A/Enter skipping the reveal.
   element(this.root, '[data-line]').classList.remove('ft-reveal')
-  element(this.root, '[data-continue-label]').textContent = 'Continue'
+  element(this.root, '[data-continue-label]').textContent = this.continueLabel
  }
  advance() {
   if(this.practiceResult){this.next();return;}
@@ -235,7 +238,7 @@ export class TutorialDirector {
    element(panel, '[data-speaker]').textContent = line.speaker
    element(panel, '[data-line]').innerHTML = markup(line.textModes?.[this.hooks.controlMode()] ?? line.text)
    element(panel, '[data-line]').classList.toggle('ft-reveal', !this.revealed)
-   element(panel, '[data-continue-label]').textContent = this.revealed ? 'Continue' : 'Reveal'
+   element(panel, '[data-continue-label]').textContent = this.revealed ? this.continueLabel : 'Reveal'
    bind(panel, '[data-continue]', () => this.advance())
    element(panel, '[data-dismiss]').hidden = !this.optional
    bind(panel, '[data-dismiss]', () => this.dismiss()); this.root.append(panel)
