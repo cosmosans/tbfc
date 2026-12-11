@@ -1434,3 +1434,110 @@
 .lu-player small:empty {
   display: none;
 }
+
+/* Kick Off settings mirror the Penalties settings presentation. */
+#lineup .lu-confirm.lu-settings {
+  zoom: 2;
+  width: 20vw;
+  max-width: 46vw;
+  max-height: 47dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: #fff6da;
+  font: 14px Upheaval, monospace;
+  overflow: auto;
+}
+#lineup .lu-settings::backdrop { background: #060606b8; }
+#lineup .lu-settings > h2 {
+  margin: 0 0 0.75em;
+  font: 1.5vw Upheaval, monospace;
+  text-align: center;
+  color: var(--burner-orange);
+  text-shadow: 2px 2px black;
+}
+#lineup .lu-settings > .match-settings-panel {
+  display: block;
+  margin: 0;
+  padding: 18px;
+  border: 2px solid #ca5126;
+  background: rgba(0, 0, 0, 0.7);
+  max-height: none;
+  overflow: visible;
+}
+#lineup .lu-settings .lu-matchup strong { display: block; }
+#lineup .lu-settings fieldset {
+  border: 0;
+  padding: 0;
+  margin: 14px 0;
+}
+#lineup .lu-settings legend {
+  color: var(--burner-orange);
+  margin-bottom: 0.25vw;
+  text-align: center;
+  font: 0.5vw Upheaval, monospace;
+}
+#lineup .lu-settings fieldset div[data-options] {
+  display: flex;
+  gap: 5px;
+  flex-wrap: nowrap;
+  margin: 0;
+  font: 600 0.35vw Oxanium, sans-serif;
+  text-align: center;
+  justify-content: center;
+}
+#lineup .lu-settings fieldset button[data-setting] {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  white-space: nowrap;
+  color: #fff6ef;
+  background: #0c0806;
+  border: 1px solid #69403a;
+  font: 600 0.35vw Oxanium, sans-serif;
+  text-transform: capitalize;
+}
+#lineup .lu-settings fieldset button[data-setting][aria-pressed="true"] {
+  color: white;
+  background: #ca5126;
+  border-color: #ef864c;
+}
+#lineup .lu-settings fieldset button[data-setting]:focus-visible {
+  outline: 2px solid #ffba7b;
+  outline-offset: 1px;
+}
+#lineup .lu-settings .match-setting-description,
+#lineup .lu-settings .lu-division-detail { display: none; }
+#lineup .lu-settings > .controller-legend {
+  margin: 0;
+  padding: 14px 0 0;
+  color: #fff6da;
+  zoom: 0.75 !important;
+  justify-content: center;
+}
+#lineup .lu-settings fieldset div[data-options="difficulty"] { flex-wrap: wrap; }
+#lineup .lu-settings button[data-setting="difficulty"] { flex: 1 0 max-content; }
+@media (max-width: 520px) {
+  #lineup .lu-confirm.lu-settings { width: 46vw; }
+  #lineup .lu-settings > .match-settings-panel { padding: 12px; }
+  #lineup .lu-settings fieldset div[data-options] { flex-wrap: wrap; }
+  #lineup .lu-settings fieldset button[data-setting] { font-size: 12px; }
+}
+/* Hide the underlying lineup while its full-screen settings step is open. */
+#lineup:has(.lu-settings[open]) > .lu-wrap { visibility: hidden; }
+
+/* Give standalone lineup selection the available screen width without enlarging its UI. */
+#lineup:not([data-embedded]):not([data-lineup-lab]) > .lu-wrap {
+  width: calc(94vw / var(--menu-scale, 1));
+  max-width: none;
+  box-sizing: border-box;
+  padding-inline: 0;
+}
+#lineup:not([data-embedded]):not([data-lineup-lab]) .lu-heading {
+  border-bottom-color: var(--club);
+}
+#lineup:not([data-embedded]):not([data-lineup-lab]) .lu-heading small {
+  color: var(--club);
+}

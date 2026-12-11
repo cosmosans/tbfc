@@ -1,8 +1,8 @@
 import { divisionLabel } from "./difficulty.ts";
-import {padBadge} from "./screenUI";
+import { padBadge } from "./screenUI";
 import matchConfirmMarkup from "./matchConfirm.html?raw";
 import type { Fixture } from "./opponentSquads";
-import {firstToFiveTargets} from "./matchRules";
+import { firstToFiveTargets } from "./matchRules";
 import {
   selectableDivisions,
   preferredDivision,
@@ -44,7 +44,9 @@ export function matchConfirmDialog(
   const template = document.createElement("template");
   template.innerHTML = matchConfirmMarkup;
   const dialog = template.content.querySelector("dialog")!;
-  for (const badge of dialog.querySelectorAll<HTMLElement>("[data-legend-pad]")) {
+  for (const badge of dialog.querySelectorAll<HTMLElement>(
+    "[data-legend-pad]",
+  )) {
     badge.innerHTML = padBadge(badge.dataset.legendPad!);
   }
   const option = template.content
@@ -66,14 +68,14 @@ export function matchConfirmDialog(
         const button = option.cloneNode(true) as HTMLButtonElement;
         button.dataset.setting = "targetScore";
         button.value = String(target);
-        button.textContent = `${target} GOALS`;
+        button.textContent = `${target} Goals`;
         button.setAttribute("aria-pressed", String(target === targetScore));
         group.append(button);
       }
       continue;
     }
     if (key === "weather" && weatherLocked) {
-      group.textContent = "SNOWPOCALYPSE · Snow · 100% cover (locked)";
+      group.textContent = "SNOWPOCALYPSE · 100% Snow Cover";
       continue;
     }
     for (const value of settingsOptions[key]) {
@@ -83,9 +85,7 @@ export function matchConfirmDialog(
       button.setAttribute("aria-pressed", String(settings[key] === value));
       if (typeof value === "number")
         button.textContent = halfDurationLabel(value);
-      else if (key === "difficulty")
-        button.textContent =
-          divisionLabel(value);
+      else if (key === "difficulty") button.textContent = divisionLabel(value);
       else button.textContent = value;
       group.append(button);
     }
