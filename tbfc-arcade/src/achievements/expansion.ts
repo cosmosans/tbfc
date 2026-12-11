@@ -3,7 +3,7 @@ import {eligible, type Context, type Policy} from './eligibility.ts';
 import {penaltyStakes, shootout} from '../shootoutRules.ts';
 import type {Goal, Result} from './engine.ts';
 
-const active = new Set(['EXP-002','EXP-003','EXP-JAN-MOONEY','EXP-ROCKET-MAN',
+const active = new Set(['EXP-010','EXP-045','EXP-002','EXP-003','EXP-JAN-MOONEY','EXP-ROCKET-MAN',
   'EXP-011','EXP-014','EXP-015','EXP-018','EXP-029','EXP-033','EXP-038','EXP-042','EXP-043','EXP-044',
   'EXP-048','EXP-049','EXP-052','EXP-053','EXP-054','EXP-055','EXP-057','EXP-059','EXP-061',
   'EXP-067','EXP-070','EXP-071','EXP-072','EXP-075','EXP-077','EXP-079','EXP-083','EXP-086',
@@ -37,6 +37,7 @@ export function evaluateExpansion(c:Context,r:Result,goals:Goal[],team:number,st
       award('EXP-029',win && clean && ['Chris','Jeremy','Jan'].every(p=>(stats.tackles[team][p]??0)>0));
       award('EXP-033',win && r.score[team]===5 && clean && attacking.length===5 && scorerCounts(attacking).size===5);
     }
+    award('EXP-010',attacking.some(g=>(stats.tackles[team][g.player]??0)>=5 && attacking.some(other=>other.assist===g.player)));
     award('EXP-018',stats.bestSaveRuns[team]>=3);
     // Standard matches are 50 in-game minutes. The decisive goal takes the
     // winner past the losing side's FINAL score, not merely into an early lead.
@@ -50,6 +51,7 @@ export function evaluateExpansion(c:Context,r:Result,goals:Goal[],team:number,st
   award('EXP-014',r.clubs[team]==='Turf Burners FC' && attacking.some(g=>g.player==='Pam' && g.header===true));
   switch(c.mode) {
     case 'street': {
+      award('EXP-045',goals.some(g=>g.team===team && g.bankShot===true));
       award('EXP-042',win && clean);
       const everyone=r.starters[team].length===r.teamSize && r.starters[team].every(p=>attacking.some(g=>g.player===p));
       award('EXP-043',r.teamSize===3 && everyone);award('EXP-044',r.teamSize===5 && everyone);break;

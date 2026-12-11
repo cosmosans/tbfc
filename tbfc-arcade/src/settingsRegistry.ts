@@ -89,17 +89,6 @@ export const settingsDefinitions = {
     policy: "Immediate",
     scope: "device",
   },
-  fpsCounter: {
-    category: "graphics",
-    label: "FPS counter",
-    description:
-      "Shows measured render frequency during gameplay. It does not change match simulation or claim GPU timing.",
-    default: false,
-    values: [false, true],
-    labels: ["OFF", "ON"],
-    policy: "Immediate",
-    scope: "device",
-  },
   cursorSpeed: {
     category: "accessibility",
     label: "Cursor Speed",

@@ -1,3 +1,5 @@
+import {playableClubNames} from '../playableClubNames.ts';
+import {perfectWinningShootout} from './shootout.ts';
 import seed from './seed.json' with {type:'json'};
 import careerSeed from './career-seed.json' with {type:'json'};
 import {expansionDefinitions, evaluateExpansion, freshPerformance} from './expansion.ts';
@@ -7,7 +9,7 @@ import type {Kick, Side} from '../shootoutRules.ts';
 import {eligible, invalidate, releaseModes, releaseStadiums, type Context, type Policy} from './eligibility.ts';
 
 export const storageKey = 'tbfc.achievements.v1';
-const liveIds = [1,2,4,5,6,8,12,13,15,23,24,30,31,37,40,41,46,47,48,50,57,58,59,61,62,64,67,69,73,74,76,77,78,79,81,94,95,96,97,103,104,107,108,109,110,115];
+const liveIds = [1,2,4,5,6,7,8,12,13,15,22,23,24,30,31,37,40,41,46,47,48,50,51,57,58,59,61,62,64,67,69,73,74,76,77,78,79,80,81,85,86,92,94,95,96,97,101,103,104,107,108,109,110,111,113,115];
 export const definitions = [...seed.map(d => ({...d, policy:d.policy as Policy,
   live:d.status === 'Approved' && liveIds.includes(Number(d.sourceId.slice(4)))})), ...expansionDefinitions,
   ...careerSeed.map(d => ({...d, policy:d.policy as Policy, live:d.status === 'Approved' && ['CM-001','CM-002','CM-003','CM-004','CM-008','CM-009','CM-010','CM-011','CM-007','CM-069','CM-072','CM-073','CM-074','CM-075','CM-076','CM-079','CM-013','CM-014','CM-015','CM-016','CM-017','CM-018','CM-019','CM-020','CM-021','CM-022','CM-023','CM-025','CM-026','CM-027','CM-028','CM-029','CM-030','CM-031','CM-032','CM-005','CM-006','CM-034','CM-041','CM-047','CM-053','CM-054','CM-055','CM-056','CM-077','CM-080','CM-087','CM-088','CM-089','CM-090','CM-091','CM-097','CM-098','CM-099','CM-100','CM-102','CM-103','CM-037','CM-040','CM-042','CM-051','CM-052','CM-111','CM-125','CM-131','CM-113','CM-114','CM-117','CM-118','CM-120','CM-122','CM-124','CM-128','CM-101','CM-104','CM-105','CM-132','CM-081','CM-082','CM-084','CM-085','CM-107','CM-108','CM-109','CM-035','CM-036','CM-057','CM-059','CM-061','CM-062','CM-063','CM-066','CM-067','CM-068','CM-046','CM-049','CM-126','CM-078','CM-092','CM-038','CM-039','CM-044','CM-045','CM-106'].includes(d.id)}))];
@@ -25,11 +27,13 @@ export function readState(storage: Storage): State {
     (data.liveCounters !== undefined && (!data.liveCounters || typeof data.liveCounters !== 'object' || Object.values(data.liveCounters).some(receipt => !receipt || typeof receipt !== 'object' || Object.values(receipt).some(n => !Number.isFinite(n) || n < 0))))) throw new Error('Challenge save could not be read. Existing progress has been preserved.');
   return data;
 }
-export type Goal = {id:string; team:number; playerTeam:number; player:string; assist?:string; ownGoal:boolean; kind:'open'|'penalty'|'freeKick'|'unknown'; minute:number; points:number; burn?:boolean; bothBurn?:boolean; curved?:boolean; header?:boolean; finish?:AirFinish; outsideBox?:boolean};
+export type Goal = {id:string; team:number; playerTeam:number; player:string; assist?:string; ownGoal:boolean; kind:'open'|'penalty'|'freeKick'|'unknown'; minute:number; points:number; burn?:boolean; bothBurn?:boolean; curved?:boolean; header?:boolean; finish?:AirFinish; outsideBox?:boolean; bankShot?:boolean; defenderInLane?:boolean};
 export type Result = {score:[number,number]; clubs:[string,string]; stars:[number,number]; starters:[string[],string[]]; weather:string; time:string; teamSize:number; targetScore:number; yellow:number[]; fouls:number[]; woodwork:number[]; possession:number[]; eliminations:number[]; shootout?:{kicks:Kick[];first:Side;limit:3|5|7}};
 // Only irreversible event conditions can unlock before the final whistle.
 // Wins, clean sheets, exact final scores, and a whole foul-free match wait.
 const immediateIds = new Set([
+  'ACH-051','ACH-080',
+  'ACH-007','ACH-101','EXP-010','EXP-045',
   'ACH-002','ACH-004','ACH-005','ACH-006','ACH-008','ACH-015','ACH-023','ACH-024',
   'ACH-030','ACH-031','ACH-037','ACH-046','ACH-047','ACH-048','ACH-050','ACH-059',
   'ACH-073','ACH-076','ACH-094','ACH-095','ACH-097',
@@ -42,17 +46,24 @@ export function beginMatch(context: Context) {
   const c:Context = structuredClone(context);
   const goals:Goal[] = [], events = new Set<string>(), roof = [0,0];
   const performance = freshPerformance();
-  let activeSeconds=0;
+  let activeSeconds=0, lastWallContact=-Infinity;
+  const touchlineOuts=[0,0];
   const formationChangedAt=[-Infinity,-Infinity];
   let closed = false, dirty = false;
   return {
     context:c,
     invalidate:(change:Parameters<typeof invalidate>[1]) => invalidate(c,change),
     abandon:() => {closed=true;},
-    goal(g: Goal) {if (!closed && !c.replay && !events.has(g.id)) {dirty=true;events.add(g.id);goals.push({...g});performance.saveRuns[1-g.team]=0;
+    goal(g: Goal) {if (!closed && !c.replay && !events.has(g.id)) {dirty=true;events.add(g.id);goals.push({...g,bankShot:c.mode==='street' && activeSeconds-lastWallContact<=5});lastWallContact=-Infinity;performance.saveRuns[1-g.team]=0;
       if(activeSeconds-formationChangedAt[1-g.team]<=60)performance.concededAfterFormation[1-g.team]=true;
     }},
     advanceActiveTime(seconds:number) {if(!closed && !c.replay && Number.isFinite(seconds) && seconds>0)activeSeconds+=seconds;},
+    wallContact() {if(!closed && !c.replay && c.mode==='street')lastWallContact=activeSeconds;},
+    restart() {lastWallContact=-Infinity;},
+    touchlineOut(id:string,team:number) {
+      if(closed || c.replay || ![0,1].includes(team) || events.has(id))return;
+      events.add(id);touchlineOuts[team]++;dirty=true;
+    },
     formationChanged(team:number) {if(!closed && !c.replay && [0,1].includes(team))formationChangedAt[team]=activeSeconds;},
     action(id:string, team:number, player:string, kind:'tackles'|'fouls'|'saves', humanTriggered=false) {
       if(closed || c.replay || ![0,1].includes(team) || events.has(id))return;
@@ -109,6 +120,7 @@ export function beginMatch(context: Context) {
         }
         for (const team of c.humanTeams) {
           evaluateExpansion(c,r,goals,team,performance,add,count,offer,completed);
+          offer(80,perfectWinningShootout(r.shootout,team));
           const rival=1-team, win=r.score[team]>r.score[rival];
           const attacking=goals.filter(g=>g.team===team && g.playerTeam===team && !g.ownGoal);
           const own=goals.filter(g=>g.playerTeam===team && g.ownGoal);
@@ -117,6 +129,8 @@ export function beginMatch(context: Context) {
             const total=add('goals',attacking.length);
             offer(2,total>=1);offer(4,total>=100);offer(5,total>=300);
             offer(6,attacking.some(g=>g.kind==='penalty'));
+            offer(7,attacking.some(g=>g.kind==='freeKick'));
+            offer(101,touchlineOuts[team]>=5);
             const byPlayer=new Map<string,number>(), assists=new Map<string,number>();
             for(const g of attacking) {byPlayer.set(g.player,(byPlayer.get(g.player)??0)+1);if(g.assist)assists.set(g.assist,(assists.get(g.assist)??0)+1);}
             offer(8,[...byPlayer.values()].some(n=>n>=3));offer(20,[...assists.values()].some(n=>n>=3));
@@ -124,6 +138,7 @@ export function beginMatch(context: Context) {
             offer(15,r.starters[team].length>0 && r.starters[team].every(p=>byPlayer.has(p)));
             offer(23,r.clubs[team]==='Turf Burners FC' && attacking.some(g=>g.player==='Daniel' && g.curved));
             offer(50,attacking.some(g=>g.curved));
+            offer(51,attacking.some(g=>g.curved && g.defenderInLane));
             const burns=attacking.filter(g=>g.burn);offer(46,burns.length>0);offer(47,burns.length>=3);offer(48,burns.some(g=>g.bothBurn));
             offer(37,attacking.some(g=>g.minute<=.5));offer(94,own.length>=1);offer(95,own.length>=2);
             offer(96,r.woodwork[team]>=5 && r.score[team]===0);offer(97,r.fouls[team]>=5);
@@ -133,6 +148,10 @@ export function beginMatch(context: Context) {
             if(r.score[rival]===0)offer(67,add('cleanSheets')>=5);
             offer(12,win && r.score[rival]===0);offer(13,win && r.clubs[team]==='Turf Burners FC');
             offer(40,win && r.weather==='Rain' && c.stadium==='eastside');
+            if(win && completed && playableClubNames.includes(r.clubs[team])) {
+              add(`club-win:${r.clubs[team]}`);
+              offer(113,playableClubNames.every(club=>count(`club-win:${club}`)>0));
+            }
             if(win){offer(`ACH-041-${c.stadium}`,add(`wins:${c.stadium}`)>=10);}
             offer(61,win && r.stars[rival]-r.stars[team]>=2);offer(62,win && r.yellow[team]>0);
             const possession=r.possession[team]+r.possession[rival];offer(64,win && possession>0 && r.possession[team]/possession<.25);

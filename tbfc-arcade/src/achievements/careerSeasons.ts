@@ -20,7 +20,7 @@ export function seasonChallenges(c:Career, state:State):string[] {
     if(schedule.length!==8 || reports.length!==8 || schedule.some(round=>!round.some(g=>(g.a===0||g.b===0)&&winnerOrDraw(g))))continue;
     completed.add(season.season);
     if(winner(schedule[7]?.[0])!==0)continue;
-    champions.add(season.season);found.add('CM-113');
+    champions.add(season.season);found.add('CM-113');found.add('ACH-085');
     state.counters[`career:champion:${c.careerType}`]=1;
     // Top four qualify for the title bracket; use the game's own tiebreakers.
     if(schedule.slice(0,3).every(round=>round.every(g=>g.score)) && table({...c,schedule} as Career,3).findIndex(row=>row.club===0)>=4)found.add('CM-117');
@@ -36,3 +36,27 @@ export function seasonChallenges(c:Career, state:State):string[] {
   return [...found];
 }
 function winnerOrDraw(g:Game) {return !!g.score && g.score.every(Number.isFinite);}
+
+/** Original season challenges also apply to legacy team careers. */
+export function originalSeasonChallenges(c:Career,state:State):string[] {
+  const seasons=new Map(c.history.map(s=>[s.season,s]));
+  if(!seasons.has(c.season))seasons.set(c.season,{season:c.season,division:c.division,place:0,points:0,reports:c.reports,schedule:c.schedule});
+  const completed=new Set<number>(),titles=new Set<number>();
+  for(const s of seasons.values()){
+    if(s.schedule?.length!==8 || s.reports.length!==8 || s.schedule.some(round=>!round.some(g=>(g.a===0||g.b===0)&&winnerOrDraw(g))))continue;
+    completed.add(s.season);
+    if(winner(s.schedule[7]?.[0])===0)titles.add(s.season);
+    if(c.id)state.counters[`career:completed-season:${c.id}:${s.season}`]=1;
+  }
+  const longestRun=(values:Set<number>)=>{
+    let best=0,run=0,previous=-Infinity;
+    for(const value of [...values].sort((a,b)=>a-b)){run=value===previous+1?run+1:1;best=Math.max(best,run);previous=value;}
+    return best;
+  };
+  const total=Math.max(completed.size,Object.keys(state.counters).filter(key=>key.startsWith('career:completed-season:')).length);
+  state.counters['career:completed-seasons']=Math.max(state.counters['career:completed-seasons']??0,total);
+  const run=longestRun(completed),titleRun=longestRun(titles);
+  state.counters['career:best-completed-run']=Math.max(state.counters['career:best-completed-run']??0,run);
+  state.counters['career:best-title-run']=Math.max(state.counters['career:best-title-run']??0,titleRun);
+  return [titles.size>0?'ACH-085':'',run>=3?'ACH-022':'',titleRun>=3?'ACH-086':'',state.counters['career:completed-seasons']>=10?'ACH-092':''].filter(Boolean);
+}

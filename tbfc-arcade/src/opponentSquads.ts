@@ -1,3 +1,4 @@
+import {playableClubNames} from "./playableClubNames.ts";
 import burnersCrest from "./art/ground/crest.png?url";
 import orangeKit from "./art/kits/orange-slices.webp?url";
 import onsiderKit from "./art/kits/onsider-trading-fc.webp?url";
@@ -289,6 +290,11 @@ export const careerPool = [
   cleatwoodMac,
   sweeperCreepers,
 ];
+export const playableClubs = playableClubNames.map(name => {
+  const club = careerPool.find(club => club.name === name);
+  if (!club) throw new Error(`Unknown playable club: ${name}`);
+  return club;
+});
 export function careerClubs(c: { leagueClubs?: number[] }) {
   return (
     c.leagueClubs?.map((index) => careerPool[index] ?? clubs[index]) ?? clubs

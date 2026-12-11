@@ -625,5 +625,119 @@
       "groundY": 57,
       "standingHeight": 46
     }
+  },
+  "Pam": {
+    "vibe_taking_break": {
+      "file": "pam-vibe-taking-break.png",
+      "cell": 68,
+      "columns": 41,
+      "rows": 1,
+      "frames": 41,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_disengaging": {
+      "file": "pam-vibe-disengaging.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_frustrated": {
+      "file": "pam-vibe-frustrated.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_settled": {
+      "file": "pam-vibe-settled.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_thriving": {
+      "file": "pam-vibe-thriving.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    }
+  },
+  "Meghan": {
+    "vibe_taking_break": {
+      "file": "meghan-vibe-taking-break.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_disengaging": {
+      "file": "meghan-vibe-disengaging.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_frustrated": {
+      "file": "meghan-vibe-frustrated.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_settled": {
+      "file": "meghan-vibe-settled.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    },
+    "vibe_thriving": {
+      "file": "meghan-vibe-thriving.png",
+      "cell": 68,
+      "columns": 17,
+      "rows": 1,
+      "frames": 17,
+      "fps": 5,
+      "anchorX": 34,
+      "groundY": 57,
+      "standingHeight": 46
+    }
   }
 }

@@ -6,7 +6,7 @@ import teamRankingTemplate from './templates/street/team-ranking.html?raw'
 import teamCardTemplate from './templates/street/team-card.html?raw'
 import { audio } from "./matchAudio";
 import { padBadge, reveal } from "./screenUI";
-import { burners, alternateOpponent, onsiderTrading, barelyUnited, atleticoEspresso, grassAssassins, netSixAndChill, crossbarCowboys, goalDiggers, cleatwoodMac, sweeperCreepers, clubAccent, clubs, type Fixture } from "./opponentSquads";
+import { burners, playableClubs, sweeperCreepers, clubAccent, clubs, type Fixture } from "./opponentSquads";
 import { menuPad, menuDirection } from "./menuPad";
 import css from "./teamSelect.css?inline";
 import { rememberTeams, restoreTeams } from "./teamSelectionMemory";
@@ -22,7 +22,7 @@ export function selectTeams(
   standings?: ReadonlyMap<string, number>,
   _navigation?: {back:string;next:string},
 ): Promise<Fixture | null> {
-  const selectable=[...clubs,alternateOpponent,onsiderTrading,barelyUnited,atleticoEspresso,grassAssassins,netSixAndChill,crossbarCowboys,goalDiggers,cleatwoodMac,sweeperCreepers]
+  const selectable=[...playableClubs]
     .sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
   const picks = restoreTeams(selectable, [
     previous?.home ?? clubs[0],

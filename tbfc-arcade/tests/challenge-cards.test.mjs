@@ -57,7 +57,7 @@ test('developer mode off includes testing and verified challenges with secret ar
   assert.doesNotMatch(markup,/data-challenge-category-filter|data-challenge-status-filter|Status:/s);
   assert.doesNotMatch(markup,/Pending work|In development/);
   assert.match(markup,/data-challenge-id="mastery"/);
-  assert.match(markup,/0 \/ 3 unlocked/);
+  assert.match(markup,/0 \/ 3 Unlocked/);
   assert.match(markup,/Renamed &amp; ready/);
   assert.match(markup,/secret.png/);
   assert.match(markup,/Secret challenge/);

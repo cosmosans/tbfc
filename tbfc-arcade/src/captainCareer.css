@@ -33,7 +33,7 @@
   flex: 0 1 auto;
   min-height: 0;
   width: 70vw;
-  height: 20vw;
+  height: auto;
   margin-inline: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -63,41 +63,17 @@
 }
 #career .cc-path-art {
   display: block;
-  flex: 1 0 30%;
-  min-height: 110px;
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
-  position: relative;
-  background:
-    linear-gradient(0deg, #171917 0%, #151e2455 45%, #131e2499),
-    var(--career-field) center/cover;
+  background: #131e24;
 }
-#career .cc-path-art .cc-solo {
-  position: absolute;
-  width: clamp(80px, 8vw, 145px);
-  height: auto;
-  aspect-ratio: 1;
-  left: 50%;
-  top: 52%;
-  transform: translate(-50%, -50%);
-  image-rendering: pixelated;
-  background-size: 800% 100%;
-  background-position: 0 0;
-  filter: drop-shadow(0 10px 6px #0008);
-}
-#career .cc-path-art .cr-ceremony {
-  position: absolute;
-  left: 4%;
-  right: 4%;
-  top: 50%;
-  height: 45%;
-  max-height: 220px;
-  transform: translateY(-50%);
-  aspect-ratio: auto;
-  border: 0;
-  background: none;
-}
-#career .cc-path-art .cr-ceremony::before {
-  display: none;
+#career .cc-path-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 #career .cc-path-copy {
   display: grid;

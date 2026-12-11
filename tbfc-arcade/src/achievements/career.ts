@@ -5,7 +5,7 @@ import {lineupChallenges} from './careerLineups.ts';
 import {promiseChallenges} from './careerPromises.ts';
 import {trainingChallenges} from './careerTraining.ts';
 import {cultureChallenges} from './careerCulture.ts';
-import {seasonChallenges} from './careerSeasons.ts';
+import {seasonChallenges, originalSeasonChallenges} from './careerSeasons.ts';
 import {careerMatchChallenges} from './careerMatches.ts';
 import {recognitionChallenges} from './careerRecognition.ts';
 import {ratingLabels} from '../playerRatings.ts';
@@ -16,11 +16,17 @@ import {readState, storageKey, type Storage} from './engine.ts';
 // Evaluate persisted evidence, never increment counters on load or replay.
 export function syncCareerChallenges(storage: Storage, career: Career) {
   const unlocked: string[] = [];
-  if (career.careerType !== 'player' && career.careerType !== 'captain') return {unlocked, saved:true};
   try {
     const state = readState(storage);
     const countersBefore = JSON.stringify(state.counters);
-    const candidates = new Set<string>();
+    const candidates = new Set<string>(originalSeasonChallenges(career,state));
+    if (career.careerType !== 'player' && career.careerType !== 'captain') {
+      for(const id of candidates)if(!state.unlocked[id]){
+        state.unlocked[id]=new Date().toISOString();unlocked.push(id);
+      }
+      if(unlocked.length || JSON.stringify(state.counters)!==countersBefore)storage.setItem(storageKey,JSON.stringify(state));
+      return {unlocked,saved:true};
+    }
     if (career.careerType === 'player') {
     candidates.add('CM-001');
     if (career.development && Object.entries(career.development.start).some(([key, start]) => (career.attributes?.[key as Attribute] ?? start) > start)) candidates.add('CM-007');

@@ -25,3 +25,9 @@ No ball detector or automatic goal detection has been validated. Adjacent player
 `scripts/full_half.py` resolves the angle compound clips into their constituent camera files and samples across file boundaries using rational timeline times and the existing rate conformity. It preserves the approved opening edit and uses its activity normalization for the remainder. Analysis caches are tied to the source XML hash. Both audio sources stay enabled; video selection falls back to Cam A at the exact end of Cam B's recording. A short terminal sampling pad affects analysis frames only, never the edited source footage.
 
 Run with the same Python environment. Hardware decoding requires access to macOS VideoToolbox. Outputs are under `output/whiff-first-half/`. Full timeline coverage is retained; the script does not detect the halftime whistle or trim postgame footage.
+
+## All Luck No Skill — December 10
+
+`scripts/alns_match.py` handles this match's three original multicam sections independently, preserving both original edit boundaries and the halftime source jump. The XML angle named `Untitled 1` references the GoPro 11 compound clip; selection uses its actual angle ID. Both audio angles remain enabled. Match-specific pitch masks account for the changed camera placement. Per-camera motion caches include the XML and configuration fingerprint, allowing re-export without decoding again.
+
+Run `tests/check_alns.py` after export to verify original edit boundaries, source mapping, frame alignment, resource preservation, and both audio selections. This remains the previously approved motion-based directing method, not a validated ball detector.

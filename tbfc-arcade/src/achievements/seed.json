@@ -96,7 +96,7 @@
     "condition": "Score directly from a free kick.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "Verify rules and gameplay event support.",
     "policy": {
       "class": "competitive",
@@ -292,11 +292,10 @@
     "condition": "Complete three consecutive seasons with TBFC.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "Same save file, 3 seasons completed in a row",
     "policy": {
-      "class": "participation",
-      "seasonOnly": true
+      "class": "career"
     }
   },
   {
@@ -772,8 +771,8 @@
     "condition": "Curve a shot around a defender and score.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
-    "notes": "",
+    "developmentStatus": "Testing",
+    "notes": "At shot release, an opposing outfield player must be between shooter and goal in a goal-width corridor with 1.5 units of padding on each side. Curved goals qualify without exact trajectory clearance.",
     "policy": {
       "class": "competitive",
       "halfMinutes": [2, 3.5, 5]
@@ -1191,11 +1190,11 @@
     "condition": "Convert every penalty in a winning shootout.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": ["penaltyShootout"]
+      "modes": ["penaltyShootout", "classic"]
     }
   },
   {
@@ -1268,12 +1267,10 @@
     "condition": "Finish a season in first place.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
-      "class": "competitive",
-      "seasonOnly": true,
-      "halfMinutes": [2, 3.5, 5]
+      "class": "career"
     }
   },
   {
@@ -1284,12 +1281,10 @@
     "condition": "Win three consecutive league titles.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
-      "class": "competitive",
-      "seasonOnly": true,
-      "halfMinutes": [2, 3.5, 5]
+      "class": "career"
     }
   },
   {
@@ -1378,11 +1373,10 @@
     "condition": "Complete ten seasons.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
-    "notes": "Verify season tracking and eligibility.",
+    "developmentStatus": "Testing",
+    "notes": "Counts distinct completed seasons across saved careers; loading a save does not count twice.",
     "policy": {
-      "class": "participation",
-      "seasonOnly": true
+      "class": "career"
     }
   },
   {
@@ -1510,10 +1504,10 @@
     "sourceId": "ACH-101",
     "category": "Ridiculous Ones",
     "name": "Ball Ball Ball",
-    "condition": "Kick the ball into touch 10 times.",
+    "condition": "Kick the ball out over the sideline five times in one match.",
     "hidden": true,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -1659,7 +1653,7 @@
     "condition": "Complete the Practice tutorial.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "training"
@@ -1687,8 +1681,8 @@
     "condition": "Win a match with every playable club.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
-    "notes": "Define eligible roster, modes or maps at release.",
+    "developmentStatus": "Testing",
+    "notes": "Win an eligible Classic match with each club available in team selection.",
     "policy": {
       "class": "competitive",
       "halfMinutes": [2, 3.5, 5]

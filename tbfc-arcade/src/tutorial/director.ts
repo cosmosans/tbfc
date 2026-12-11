@@ -16,7 +16,7 @@ import { template, element, bind, chapterCard } from './templates'
 
 type ControlText = { arcade: string; simulation: string }
 type Line = { speaker: string; text: string; textModes?: ControlText }
-type Hooks = { controlMode: () => 'arcade' | 'simulation'; settings: () => Promise<void>; camera: () => HTMLButtonElement; pause: (on: boolean) => void; reset: () => void; exit: () => void; chapter: (index: number) => void; ready: () => boolean; practiceComplete?: (id: string) => TrainingResult | null; practiceEvent?: (id:string,event:PracticeEvent,actor?:string,attribute?:Attribute,partner?:string) => PracticeProgress|null; practiceReset?: (step:NonNullable<TutorialLaunch["practice"]>[number],attempt:number) => DrillLayout; practiceFrame?:()=>DrillFrame; practiceMarker?:(index:number)=>void }
+type Hooks = { complete?: () => void; controlMode: () => 'arcade' | 'simulation'; settings: () => Promise<void>; camera: () => HTMLButtonElement; pause: (on: boolean) => void; reset: () => void; exit: () => void; chapter: (index: number) => void; ready: () => boolean; practiceComplete?: (id: string) => TrainingResult | null; practiceEvent?: (id:string,event:PracticeEvent,actor?:string,attribute?:Attribute,partner?:string) => PracticeProgress|null; practiceReset?: (step:NonNullable<TutorialLaunch["practice"]>[number],attempt:number) => DrillLayout; practiceFrame?:()=>DrillFrame; practiceMarker?:(index:number)=>void }
 const controls: Record<string, [string, string]> = {
  move: ['WASD', 'LS'], pass: ['J', 'A'], shot: ['Space', 'B'], cross: ['K', 'X'],
  through: ['U', 'Y'], sprint: ['Shift', 'RT'], switch: ['→', 'LB'], curve: ['H', 'RB'],
@@ -175,7 +175,7 @@ export class TutorialDirector {
   this.ending = true
   this.record('scrimmage')
   this.say(chapters[11].ending, false, () => {
-   this.tracker.complete(); this.finished = true; this.hooks.pause(true); this.draw()
+   this.tracker.complete(); this.hooks.complete?.(); this.finished = true; this.hooks.pause(true); this.draw()
   })
  }
  options() {

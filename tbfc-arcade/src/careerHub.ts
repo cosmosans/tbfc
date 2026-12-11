@@ -44,7 +44,8 @@ import {
 } from "./captainCareer.ts";
 import captainCss from "./captainCareer.css?inline";
 import burnerProfileCss from "./burnerProfile.css?inline";
-import careerField from "./art/stadium-previews/grant-park-career.jpg?url";
+import playerCareerArt from "./art/career-paths/player-career.png?url";
+import captainCareerArt from "./art/career-paths/captain-career.png?url";
 import { escapeMarkup } from "./snapkickGraphic.ts";
 import { ensureCaptainBrief } from "./captainBrief.ts";
 import { divisionLabel } from "./difficulty.ts";
@@ -993,8 +994,8 @@ export async function careerHub(
           description: string,
           art: string,
         ) =>
-          `<button class="cc-path-tile" data-action="path-${kind}"><span class="cc-path-art" style="--career-field:url('${careerField}')" aria-hidden="true">${art}</span><span class="cc-path-copy"><strong>${title}</strong><span>${description}</span></span></button>`;
-        content = `<header class="cc-path-heading"><h1>CHOOSE YOUR PATH</h1></header><div class="cc-paths">${tile("player", "PLAYER CAREER", "Choose your Burner. Develop your skills, earn your place, rise through the divisions and become a club legend.", `<span class="cc-solo cr-mode-sprite" style="background-image:url('${portraits[setup.player]}')"></span>`)}${tile("captain", "CAPTAIN CAREER", "Become the captain. Develop your teammates, build chemistry, bring the squad together and lead the Burners to glory.", trophyCircle("Pam", roster, false))}</div>`;
+          `<button class="cc-path-tile" data-action="path-${kind}"><span class="cc-path-art" aria-hidden="true"><img src="${art}" alt="" decoding="async"></span><span class="cc-path-copy"><strong>${title}</strong><span>${description}</span></span></button>`;
+        content = `<header class="cc-path-heading"><h1>CHOOSE YOUR PATH</h1></header><div class="cc-paths">${tile("player", "PLAYER CAREER", "Choose your Burner. Develop your skills, earn your place, rise through the divisions and become a club legend.", playerCareerArt)}${tile("captain", "CAPTAIN CAREER", "Become the captain. Develop your teammates, build chemistry, bring the squad together and lead the Burners to glory.", captainCareerArt)}</div>`;
       } else if (screen === "election" && state?.captain) {
         content = `<section class="cc-election"><div class="cr-election-modal"><h1>It's ${escapeMarkup(captainName(state))}!</h1><section class="cc-award-stage cc-election-stage"><div class="cc-award-character"><span class="cc-award-sprite" role="img" aria-label="${escapeMarkup(state.player)}" style="background-image:url('${portraits[state.player]}')"></span></div></section><div class="cc-welcome">${state.captain.openingChat.map((message) => chatRow(roster.find((name) => captainPlayerId(name) === message.playerId) ?? "The Burners", escapeMarkup(message.text), "JUST NOW", undefined, "•")).join("")}</div></div></section>`;
       } else if (screen === "setup") {
