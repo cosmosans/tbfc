@@ -24,8 +24,9 @@ dialog.stadium-picker[open] {
   font:
     3.4vw/1 Upheaval,
     monospace;
-  color: #ffb17b;
-  margin: 0 0 1.4vw;
+  color: var(--burner-orange);
+  text-shadow: 2px 2px black;
+  font-size: 3.25vw;
 }
 .stadium-cards {
   display: grid;

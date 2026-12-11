@@ -12,7 +12,7 @@ function mount(initial='mode0') {
   setAttribute(key,value){this.attributes[key]=value}
   focus(){} click(){this.onclick?.()}
  }
- const parts=Object.fromEntries(['.mode-carousel-title','.mode-carousel-viewport','.mode-carousel-description','.mode-carousel-pips','.mode-carousel-count','[data-confirm]','[data-back]','[data-pad-button="4"]','[data-pad-button="5"]'].map(k=>[k,new Element()]));
+ const parts=Object.fromEntries(['.mode-carousel-title','.mode-carousel-viewport','.mode-carousel-status','.mode-carousel-pips','.mode-carousel-count','[data-confirm]','[data-back]','[data-pad-button="4"]','[data-pad-button="5"]'].map(k=>[k,new Element()]));
  const selected=[];
  const exports={};
  runInNewContext(ts.transpile(readFileSync(new URL('../src/modeCarousel.ts',import.meta.url),'utf8'),{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}),{exports,require:name=>name.includes('carouselPosition')?{wrapIndex,carouselOffset}:name.includes('matchAudio')?{audio:{menu(){}}}:{},document:{createElement:()=>new Element()},performance:{now:()=>1000}});
@@ -32,7 +32,7 @@ test('rapid movement and reversal confirm logical selection immediately, with no
  nav.move('l');nav.confirm();assert.equal(selected.pop(),'mode11');
  nav.move('r');nav.move('r');nav.move('r');nav.move('l');nav.confirm();assert.equal(selected.pop(),'mode1');
  nav.move('u');nav.move('d');nav.confirm();assert.equal(selected.pop(),'mode1');
- assert.equal(parts['.mode-carousel-description'].textContent,'Description 1');
+ assert.equal(parts['.mode-carousel-status'].textContent,'MODE 1. Description 1');
 });
 test('shoulder jumps wrap and restoration starts on the requested mode',()=>{
  const {nav,parts,selected}=mount('mode11');
@@ -51,4 +51,16 @@ test('swiping browses without also confirming the synthetic tap',()=>{
  viewport.onpointerup({pointerId:1,clientX:100,clientY:100});
  assert.equal(parts['.mode-carousel-count'].textContent,'02 / 12');
  viewport.children[1].click();assert.equal(selected.length,0);
+});
+
+test('heading stays fixed and every card contains its own title and description',()=>{
+ const {nav,parts}=mount();
+ const cards=parts['.mode-carousel-viewport'].children;
+ cards.forEach((card,i)=>{
+  const copy=card.children[1];
+  assert.equal(copy.children[0].textContent,modes[i].title);
+  assert.equal(copy.children[1].textContent,modes[i].tag);
+ });
+ nav.move('r');
+ assert.equal(parts['.mode-carousel-title'].textContent,'SELECT GAME MODE');
 });

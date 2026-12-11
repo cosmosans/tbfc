@@ -7,7 +7,8 @@ type Mode<Id extends string> = {id: Id; title: string; tag: string; image: strin
 export function mountModeCarousel<Id extends string>(root: HTMLElement, modes: readonly Mode<Id>[], initial: Id, finish: (mode: Id | null) => void): ScreenNavigation {
   const viewport = root.querySelector<HTMLElement>('.mode-carousel-viewport')!;
   const heading = root.querySelector<HTMLElement>('.mode-carousel-title')!;
-  const description = root.querySelector<HTMLElement>('.mode-carousel-description')!;
+  const status = root.querySelector<HTMLElement>('.mode-carousel-status')!;
+  heading.textContent = 'SELECT GAME MODE';
   const pips = root.querySelector<HTMLElement>('.mode-carousel-pips')!;
   const count = root.querySelector<HTMLElement>('.mode-carousel-count')!;
   let selected = Math.max(0, modes.findIndex(mode => mode.id === initial));
@@ -23,7 +24,15 @@ export function mountModeCarousel<Id extends string>(root: HTMLElement, modes: r
     const img = document.createElement('img');
     img.src = mode.image; img.alt = ''; img.draggable = false;
     img.loading = 'eager'; img.decoding = 'async';
-    button.append(img); viewport.append(button);
+    const copy = document.createElement('span');
+    copy.className = 'mode-carousel-copy';
+    const title = document.createElement('strong');
+    title.textContent = mode.title;
+    const description = document.createElement('span');
+    description.textContent = mode.tag;
+    copy.append(title, description);
+    button.setAttribute('aria-label', `${mode.title}. ${mode.tag}`);
+    button.append(img, copy); viewport.append(button);
     button.onclick = () => {
       if (performance.now() < suppressClickUntil) return;
       if (i === selected) confirm(); else select(i);
@@ -52,8 +61,7 @@ export function mountModeCarousel<Id extends string>(root: HTMLElement, modes: r
       pip.tabIndex = -1;
       previousOffsets[i] = offset;
     });
-    heading.textContent = modes[selected].title;
-    description.textContent = modes[selected].tag;
+    status.textContent = `${modes[selected].title}. ${modes[selected].tag}`;
     count.textContent = `${String(selected + 1).padStart(2, '0')} / ${String(modes.length).padStart(2, '0')}`;
     cards[selected].focus({preventScroll: true});
   }

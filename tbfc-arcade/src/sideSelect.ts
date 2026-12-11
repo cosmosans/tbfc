@@ -21,11 +21,13 @@ export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock
  root.id='team-select'
  root.className='side-select'
  if(beatTheClock)root.dataset.beatClock=''
- root.innerHTML=`<style>${css}</style><div class="ts-wrap"><h1>Side Select</h1><p class="beat-side-error" role="alert" hidden></p><div class="ts-match"></div>${renderMarkup(sideLegendTemplate, {backHint:padBadge("B"),moveHint:padBadge("LS"),continueHint:padBadge("A"),modeHint:padBadge("Y")})}</div>`
+ root.innerHTML=`<style>${css}</style><div class="ts-wrap"><h1>Side Select</h1><p class="beat-side-error" role="alert" hidden></p><div class="ts-match"></div>${renderMarkup(sideLegendTemplate, {backHint:padBadge("B"),moveHint:padBadge("LS"),continueHint:padBadge("A"),modeHint:padBadge("Y"),joinHint:padBadge("Menu"),leaveHint:padBadge("X")})}</div>`
  if(lockSides){
   root.querySelector('.ts-foot > span')!.textContent='Request a substitution before changing sides or watching.'
   root.querySelector('.ts-match')!.setAttribute('aria-label','Side assignments locked. Control modes can still be changed.')
  }
+ const joinLegend=root.querySelector<HTMLElement>('.ts-controller-join')!
+ const leaveLegend=root.querySelector<HTMLElement>('.ts-controller-leave')!
  const modeLegend=root.querySelector<HTMLButtonElement>('.ts-control-mode')!
  modeLegend.disabled=classicOnly
  if(classicOnly)modeLegend.title='Street uses Classic controls while Arcade shooting is being balanced for matches without goalkeepers.'
@@ -216,6 +218,7 @@ export function selectSides(fixture:Fixture, keyboardSide:-1|0|1=0, beatTheClock
   }
   function poll(){
    const pads=Array.from(navigator.getGamepads?.()??[]).filter((p):p is Gamepad=>!!p)
+   joinLegend.hidden=leaveLegend.hidden=lockSides||!pads.some(p=>p.connected!==false)
    // Disconnection does not remove a player or change their team.
    const paired=sharedPad()?.index
    joinKeyboard.hidden=lockSides||(sides.has(-1)&&paired===undefined)
