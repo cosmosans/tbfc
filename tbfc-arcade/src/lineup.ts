@@ -1,4 +1,5 @@
 import { placeBurner, nearestPosition } from "./lineupLabPlacement.ts";
+import { rivalHeadshot } from "./rivalHeadshots";
 import { playerRole } from "./playerRoles.ts";
 import { assignBurnerField, burnerFormationRoles } from "./burnerPositions.ts";
 import { contextForRules } from "./achievements/eligibility";
@@ -56,6 +57,37 @@ import css from "./lineup.css?inline";
 
 import { formations, classicFormations, bios, type Shape } from "./lineupRoles";
 export { bios, type Shape } from "./lineupRoles";
+const playerHeadshots = import.meta.glob<string>("./art/headshots/*.png", {
+  eager: true, query: "?url", import: "default",
+});
+// Measure visible pixels so sheets with different transparent padding share a scale.
+const spriteBounds = new Map<string, Promise<{ size: string; position: string }>>();
+function fieldSpriteStyle(src: string) {
+  if (!spriteBounds.has(src)) spriteBounds.set(src, new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => {
+      const cell = image.naturalHeight;
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = cell;
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(image, 0, 0);
+      const pixels = ctx.getImageData(0, 0, cell, cell).data;
+      let left = cell, right = 0, top = cell, bottom = 0;
+      for (let y = 0; y < cell; y++) for (let x = 0; x < cell; x++) {
+        if (pixels[(y * cell + x) * 4 + 3] > 16) {
+          left = Math.min(left, x); right = Math.max(right, x);
+          top = Math.min(top, y); bottom = Math.max(bottom, y);
+        }
+      }
+      const scale = 48 / Math.max(1, bottom - top + 1);
+      resolve({ size: `${image.naturalWidth * scale}px ${cell * scale}px`,
+        position: `${32 - (left + right + 1) * scale / 2}px ${-top * scale}px` });
+    };
+    image.onerror = () => resolve({ size: "800% 100%", position: "left" });
+    image.src = src;
+  }));
+  return spriteBounds.get(src)!;
+}
 const classicShapes = Object.keys(formations).filter(
   (s) => !isStreetShape(s),
 ) as Shape[];
@@ -292,6 +324,15 @@ export function selectLineup(
   }
   const avatar = (name: string) =>
     `<span class="lu-avatar" style="background-image:url('${portraits[name]}')"></span>`;
+  const headshot = (name: string) => {
+    const slug = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const src = home === burners
+      ? playerHeadshots[`./art/headshots/${slug}.png`]
+      : rivalHeadshot(home, name);
+    return src
+      ? `<img class="lu-headshot" src="${src}" alt="">`
+      : `<span class="lu-headshot-crop">${avatar(name)}</span>`;
+  };
   return new Promise((resolve) => {
     let carried: string | null = null;
     let pointerX = innerWidth / 2,
@@ -635,7 +676,7 @@ export function selectLineup(
             .join("")}</svg>`
         : "";
       const role = (i: number) =>
-        i < 0 ? "Available" : i >= count ? "Sub" : field[i].role;
+        i < 0 ? "" : i >= count ? "Sub" : field[i].role;
       root.innerHTML = renderMarkup(lineupTemplate, {
         home_crest: home.crest,
         playerNumber: turn
@@ -781,7 +822,7 @@ export function selectLineup(
                           slots.slice(0, count).includes(n))
                           ? "disabled"
                           : "",
-                      slot05: avatar(n),
+                      slot05: headshot(n),
                       slot06: nameplate(n),
                       slot07: street ? "" : role(slots.indexOf(n)),
                     }),
@@ -862,6 +903,14 @@ export function selectLineup(
         // summary.innerHTML = `<strong>Starting VII · ${filled}/7</strong><span>${names.length} confirmed · ${7 - filled} positions open</span><span>Changes saved automatically.</span>`;
         root.querySelector(".lu-heading")?.after(summary);
       }
+      if (!lab && !match) root.querySelectorAll<HTMLElement>(".lu-marker").forEach((marker, i) => {
+        const sprite = marker.querySelector<HTMLElement>(".lu-avatar");
+        const src = slots[i] && portraits[slots[i]!];
+        if (sprite && src) fieldSpriteStyle(src).then(({ size, position }) => {
+          sprite.style.backgroundSize = size;
+          sprite.style.backgroundPosition = position;
+        });
+      });
       const slideDuration = 340;
       root.querySelectorAll<HTMLElement>(".lu-marker").forEach((marker, i) => {
         const before = slots[i]
@@ -929,7 +978,7 @@ export function selectLineup(
       const [number, role] =
         home === burners ? bios[name] : [null, playerRole(home.name, name)];
 
-      panel.innerHTML = `<div class="lu-portrait" data-player="${name}"><span class="lu-portrait-field" aria-hidden="true"></span><canvas class="lu-fire" width="96" height="20" aria-hidden="true"></canvas>${avatar(name)}</div><small>${number ? "#" + number + " · " : ""}${role}</small><h3>${name === "Stubbs" ? "STUBBS" : name}</h3>`;
+      panel.innerHTML = `<div class="lu-portrait" data-player="${name}"><span class="lu-portrait-field" aria-hidden="true"></span><canvas class="lu-fire" width="96" height="20" aria-hidden="true"></canvas>${headshot(name)}</div><small>${number ? "#" + number + " · " : ""}${role}</small><h3>${name === "Stubbs" ? "STUBBS" : name}</h3>`;
       fire = panel.querySelector("canvas")!.getContext("2d");
       paintFire(0);
     }

@@ -104,11 +104,12 @@ export function loadingScreen(
 
 export const loadingMinimumMs = 1500;
 
-/** Full-screen version of the startup screen for returning from a match. */
-export function loadingOverlay() {
+/** Full-screen startup screen for transitions into and out of matches. */
+export function loadingOverlay(label = "Loading Career") {
   const host = document.createElement("dialog");
   host.style.cssText = "position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#101a22;overflow:hidden";
-  host.setAttribute("aria-label", "Loading Career");
+  host.setAttribute("aria-label", label);
+  host.dataset.loadingOverlay = "";
   host.append(loadingScreen());
   host.addEventListener("cancel", event => event.preventDefault());
   document.body.append(host);

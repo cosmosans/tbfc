@@ -129,6 +129,17 @@ export function screen<T>(
         e.key !== "Escape"
       )
         return;
+      const shortcut = ({ x: "2", y: "3" } as Record<string, string>)[e.key.toLowerCase()];
+      if (shortcut && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const button = root.querySelector<HTMLButtonElement>(
+          `[data-pad-button="${shortcut}"]:enabled`,
+        );
+        if (button) {
+          e.preventDefault();
+          if (!e.repeat) button.click();
+          return;
+        }
+      }
       const direction = (
         {
           ArrowLeft: "l",

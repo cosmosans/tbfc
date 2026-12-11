@@ -17,6 +17,7 @@
   margin: auto;
   padding: clamp(10px, 3vh, 32px) 0;
 }
+
 .ts-wrap h1 {
   font:
     clamp(32px, 7vh, 60px)/1 Upheaval,

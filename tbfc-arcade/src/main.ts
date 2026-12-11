@@ -859,7 +859,22 @@ document.fonts.add(hudFont);
 void hudFont.load();
 
 const el = (id: string) => document.getElementById(id)!;
+let reloadingWithOverlay = false;
+function reloadWithLoading() {
+  if (reloadingWithOverlay) return;
+  reloadingWithOverlay = true;
+  loadingOverlay("Loading Menu");
+  history.replaceState({ ...history.state, menuReturnLoading: true }, "");
+  // Paint the transition before replacing the running simulation.
+  requestAnimationFrame(() => requestAnimationFrame(() => location.reload()));
+}
 async function start() {
+  const finishMenuLoading = history.state?.menuReturnLoading
+    ? loadingOverlay("Loading Menu")
+    : undefined;
+  if (finishMenuLoading)
+    history.replaceState({ ...history.state, menuReturnLoading: false }, "");
+  let finishKickOffLoading: (() => Promise<void>) | undefined;
   let finishCareerLoading = history.state?.careerReturnLoading
     ? loadingOverlay()
     : undefined;
@@ -1046,6 +1061,10 @@ async function start() {
     let resume = history.state?.arcadeCareer as number | undefined;
     let careerBackdrop = resume !== undefined;
     let removeBackdrop = mountMenuBackdrop(careerBackdrop ? "career" : "menu");
+    if (finishMenuLoading) {
+      await removeBackdrop.ready;
+      await finishMenuLoading();
+    }
     function showCareerBackdrop(show: boolean) {
       if (careerBackdrop === show) return;
       removeBackdrop();
@@ -1434,7 +1453,7 @@ async function start() {
             },
             "",
           );
-          location.reload();
+          reloadWithLoading();
           return;
         }
         if (practicePlan) {
@@ -1789,8 +1808,13 @@ async function start() {
         { ...history.state, kickoffMenu: true, arcadeMenu: true },
         "",
       );
-      location.reload();
+      reloadWithLoading();
       return;
+    }
+    {
+      finishKickOffLoading = loadingOverlay("Loading Match");
+      // Give the overlay a paint before match construction starts.
+      await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     }
     removeBackdrop();
     music.finish();
@@ -2217,6 +2241,13 @@ async function start() {
     eastCannons(fireEnd === 1 ? time : -1, scoringColor);
   }
   const matchView = renderer.domElement.parentElement!;
+  async function completeMatchLoading() {
+    if (!finishKickOffLoading) return;
+    renderer.render(scene, camera);
+    await finishKickOffLoading();
+    finishKickOffLoading = undefined;
+  }
+
   const careerLocator = document.createElement("div");
   careerLocator.className = "career-offscreen-marker";
   careerLocator.setAttribute("aria-hidden", "true");
@@ -9818,7 +9849,7 @@ async function start() {
     );
     music?.carryOver();
     await music?.finish();
-    location.reload();
+    reloadWithLoading();
   }
   function careerSpectatorAvailable() {
     return careerSpectatorAllowed(
@@ -10116,7 +10147,7 @@ async function start() {
         }
         fullTimeScreen = true;
         audio.finishMatch();
-        location.reload();
+        reloadWithLoading();
         return;
       }
       if (choice === "sides" && !beatTheClock) {
@@ -10707,7 +10738,7 @@ async function start() {
         "",
       );
       music?.carryOver();
-      location.reload();
+      reloadWithLoading();
       return;
     }
     tutorialMusic?.finish();
@@ -10722,7 +10753,7 @@ async function start() {
       "",
     );
     music?.carryOver();
-    location.reload();
+    reloadWithLoading();
   }
   new ResizeObserver(resize).observe(renderer.domElement.parentElement!);
   resize();
@@ -10879,7 +10910,7 @@ async function start() {
         { ...history.state, keeperDebug: true, arcadeMenu: true },
         "",
       );
-      location.reload();
+      reloadWithLoading();
     });
     resetKeeperTest();
   }
@@ -10920,6 +10951,7 @@ async function start() {
       const controllers: [number | null, number | null] = [null, null];
       for (const seat of seats ?? [])
         controllers[seat.side === -1 ? 0 : 1] ??= seat.device;
+      await completeMatchLoading();
       enterPenalties((kicks) => void showStandaloneResults(kicks), {
         teams,
         keepers,
@@ -11038,7 +11070,7 @@ async function start() {
         { ...history.state, kickoffMenu: kickoff, arcadeMenu: true },
         "",
       );
-      location.reload();
+      reloadWithLoading();
     }
     await startStandalone();
     return;
@@ -11047,6 +11079,7 @@ async function start() {
     homeScore = awayScore = 2;
     phase = "fulltime";
     matchSeconds = 1500;
+    await completeMatchLoading();
     enterPenalties(() => {});
     return;
   }
@@ -12019,7 +12052,7 @@ async function start() {
             homeSlots.length;
           resetLab();
         } else if (command === "reset") resetLab();
-        else location.reload();
+        else reloadWithLoading();
       },
       menuPad(),
     );
@@ -12895,7 +12928,7 @@ async function start() {
       );
       music?.carryOver();
       await music?.finish();
-      location.reload();
+      reloadWithLoading();
     }
     async function finish() {
       if (finishing) return;
@@ -12936,7 +12969,7 @@ async function start() {
       cancelAnimationFrame(cycle);
       music?.carryOver();
       await music?.finish();
-      location.reload();
+      reloadWithLoading();
     }
     function openSummary() {
       if (hubPlaybackDone) {
@@ -13324,7 +13357,7 @@ async function start() {
               },
               "",
             );
-            location.reload();
+            reloadWithLoading();
           }
         : undefined,
       introVenue,
@@ -17372,6 +17405,8 @@ async function start() {
     }
     requestAnimationFrame(tick);
   }
+  await completeMatchLoading();
+  last = undefined;
   requestAnimationFrame(tick);
 }
 start().catch((error) => {
@@ -17384,7 +17419,7 @@ start().catch((error) => {
   if (new URLSearchParams(location.search).has("broadcast") && window.frameElement) {
     (window.frameElement as HTMLElement).dataset.broadcastError = "startup";
   }
-  document.querySelectorAll<HTMLDialogElement>('dialog[aria-label="Loading Career"]').forEach(dialog => {
+  document.querySelectorAll<HTMLDialogElement>('dialog[data-loading-overlay]').forEach(dialog => {
     dialog.close();
     dialog.remove();
   });

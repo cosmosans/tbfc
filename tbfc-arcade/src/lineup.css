@@ -699,7 +699,9 @@
 .lu-chem {
   display: flex;
   align-items: center;
-  width: 59.3333vw;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   gap: 6px 14px;
   flex-wrap: wrap;
   background: #0c0806e8;
@@ -970,9 +972,9 @@
 }
 .lu-settings > .match-settings-panel {
   display: block;
-  padding: 18px;
-  border: 2px solid #ca5126;
-  background: #191514;
+  padding: 1vw;
+  border: 0.1vw solid #ca5126;
+  background: rgba(0, 0, 0, 0.75);
 }
 .lu-settings > .controller-legend {
   margin-top: 0;
@@ -1360,4 +1362,75 @@
   background: #ffb52e22;
   outline: 3px solid #ffe34d;
   box-shadow: 0 0 20px #ffb52e66;
+}
+
+/* Standalone Lineup Select: keep the field dominant over player details. */
+#lineup:not([data-embedded]):not([data-lineup-lab]) .lu-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  align-items: start;
+}
+#lineup:not([data-embedded]):not([data-lineup-lab])
+  .lu-layout
+  > div:first-child {
+  min-width: 0;
+}
+#lineup:not([data-embedded]):not([data-lineup-lab]) .lu-details {
+  width: auto;
+  min-width: 0;
+  box-sizing: border-box;
+}
+@media (max-width: 520px) {
+  #lineup:not([data-embedded]):not([data-lineup-lab]) .lu-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Right-panel portraits use the same headshots as the rest of the menus. */
+.lu-headshot,
+.lu-headshot-crop {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.lu-headshot-crop {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+}
+.lu-headshot-crop .lu-avatar {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  left: -16px;
+  top: -2px;
+  background-size: auto 100%;
+}
+.lu-portrait > .lu-headshot,
+.lu-portrait > .lu-headshot-crop {
+  position: relative;
+  z-index: 1;
+  width: 128px;
+  height: 128px;
+  max-width: 100%;
+}
+.lu-portrait > .lu-headshot-crop .lu-avatar {
+  width: 230px;
+  height: 230px;
+  left: -51px;
+  top: -6px;
+}
+
+#lineup:not([data-embedded]):not([data-lineup-lab]) .lu-marker .lu-avatar {
+  width: 64px;
+  height: 48px;
+  background-repeat: no-repeat;
+}
+.lu-headshot-crop .lu-avatar {
+  animation: none;
+}
+.lu-player small:empty {
+  display: none;
 }
