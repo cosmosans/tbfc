@@ -1,4 +1,4 @@
-import {playableClubNames} from '../playableClubNames.ts';
+import {playableClubNames, rivalClubNames} from '../playableClubNames.ts';
 import type {State} from './engine.ts';
 import {masteryRequirements} from './mastery.ts';
 import {releaseModes, releaseStadiums} from './eligibility.ts';
@@ -17,6 +17,7 @@ export function challengeProgress(id:string,state:State):ChallengeProgress|null 
   else {
     const cumulative:Record<string,[string,number]>={
       'ACH-022':['career:best-completed-run',3], 'ACH-086':['career:best-title-run',3], 'ACH-092':['career:completed-seasons',10],
+      'ACH-003':['goals',10],
       'ACH-004':['goals',100], 'ACH-005':['goals',300],
       'ACH-067':['cleanSheets',5], 'ACH-108':['night',10], 'ACH-115':['matches',100],
       'EXP-003':['exp:meghan-snow-slide-metres',100], 'EXP-053':['exp:snow-slide-metres',100], 'EXP-096':['exp:air-wins',10],
@@ -26,6 +27,7 @@ export function challengeProgress(id:string,state:State):ChallengeProgress|null 
     if(entry){current=counter(entry[0]);target=entry[1];}
     else {
       const collections:Record<string,string[]>={
+        'ACH-114':rivalClubNames.map(club=>`rival-beaten:${club}`),
         'ACH-113':playableClubNames.map(club=>`club-win:${club}`),
         'ACH-069':releaseModes.map(mode=>`mode:${mode}`),
         'ACH-107':['Sun','Clouds','Rain','Snow'].map(weather=>`weather:${weather}`),

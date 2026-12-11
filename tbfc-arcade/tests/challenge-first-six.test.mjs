@@ -87,6 +87,6 @@ test('CHAMPIONS waits for the completed championship final, including shootouts'
 
 test('legacy team seasons award CHAMPIONS without granting Player or Captain challenges',()=>{
  const s=storage(),c={careerType:'team',history:[],schedule:Array.from({length:8},()=>[{a:0,b:1,score:[1,0]}]),reports:Array.from({length:8},()=>({goals:[]}))};
- assert.deepEqual(syncCareerChallenges(s,c).unlocked,['ACH-085']);
+ assert.deepEqual(syncCareerChallenges(s,c).unlocked.sort(),['ACH-068','ACH-085','ACH-089']);
  assert.deepEqual(syncCareerChallenges(s,c).unlocked,[]);
 });

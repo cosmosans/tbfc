@@ -25,18 +25,18 @@ import {
   type StreetPreferences,
 } from "./matchRules";
 import { selectableDivisions, profiles } from "./difficulty";
-import firstToFiveArt from "./art/mode-cards/first-to-five.png";
-import streetArt from "./art/mode-cards/street.png";
-import classicModeArt from "./art/mode-cards/classic.png";
-import snowpocalypseArt from "./art/mode-cards/snowpocalypse.png";
-import infernoArt from "./art/mode-cards/inferno.png";
-import penaltyShootoutArt from "./art/mode-cards/penalty-shootout.png";
-import longRangeArt from "./art/mode-cards/long-range.png";
-import survivalArt from "./art/mode-cards/survival.png";
-import beatTheClockArt from "./art/mode-cards/beat-the-clock.png";
-import airBallsArt from "./art/mode-cards/air-balls.png";
-import houseRulesArt from "./art/mode-cards/house-rules.png";
-import mysteryMatchArt from "./art/mode-cards/mystery-match.png";
+import firstToFiveArt from "./art/mode-cards/first-to-five-pixel-scoreboard.png";
+import streetArt from "./art/mode-cards/street-pixel-court.png";
+import classicModeArt from "./art/mode-cards/classic-pixel-field.png";
+import snowpocalypseArt from "./art/mode-cards/snowpocalypse-pixel-field.png";
+import infernoArt from "./art/mode-cards/inferno-pixel-court.png";
+import penaltyShootoutArt from "./art/mode-cards/penalty-shootout-pixel-goal.png";
+import longRangeArt from "./art/mode-cards/long-range-pixel-cannon.png";
+import survivalArt from "./art/mode-cards/survival-pixel-foosball.png";
+import beatTheClockArt from "./art/mode-cards/beat-the-clock-pixel-timer.png";
+import airBallsArt from "./art/mode-cards/air-balls-pixel-sky.png";
+import houseRulesArt from "./art/mode-cards/house-rules-pixel-board.png";
+import mysteryMatchArt from "./art/mode-cards/mystery-match-pixel-orb.png";
 import "./kickOff.css";
 
 // One input lifecycle shared by the mode grid, team sizes and court settings.

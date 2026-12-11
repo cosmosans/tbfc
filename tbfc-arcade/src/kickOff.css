@@ -26,7 +26,8 @@
   font:
     clamp(30px, 5vh, 54px)/1 Upheaval,
     monospace;
-  color: #ffad72;
+  color: var(--burner-orange);
+  text-shadow: 2px 2px #000;
   margin: 8px 0 0;
 }
 .ko-shell header small {
@@ -463,11 +464,98 @@
   font-size: 36px;
 }
 
-
 /* Division names stay intact; wrap whole choices when the panel is narrow. */
-.ko-settings .ko-options:has([data-difficulty]) { flex-wrap: wrap; }
+.ko-settings .ko-options:has([data-difficulty]) {
+  flex-wrap: wrap;
+}
 .ko-settings .ko-options button[data-difficulty] {
   flex: 1 0 max-content;
   white-space: nowrap;
   font-size: clamp(14px, 1.1vw, 19px);
+}
+
+/* Street size selection uses the Career path card presentation. */
+.kickoff-screen:has(.ko-sizes) .ko-shell {
+  width: 61vw;
+  zoom: 1;
+  --legend-parent-scale: 1;
+}
+.kickoff-screen .ko-sizes {
+  gap: 1vw;
+}
+.kickoff-screen .ko-sizes .ko-card {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 20vw;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  background: #171917;
+  border: 2px solid #805643;
+  box-shadow: 0 5px 0 #080706;
+  transform: none;
+  font-weight: normal !important;
+  transition:
+    border-color 120ms,
+    box-shadow 120ms;
+}
+.kickoff-screen .ko-sizes .ko-card img.ko-players {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border: 0;
+}
+.kickoff-screen .ko-sizes .ko-card > span {
+  display: grid;
+  gap: 6px;
+  padding: 3vw 1vw 1vw;
+  font-family: Oxanium, system-ui, sans-serif;
+  background: linear-gradient(transparent, #11160fed 35%, #11160ff5);
+  text-shadow: 0 2px 3px #000;
+}
+.kickoff-screen .ko-sizes .ko-card strong {
+  color: white;
+  font-family: Upheaval;
+  font-size: 1.25vw;
+  line-height: normal;
+  letter-spacing: normal;
+}
+.kickoff-screen .ko-sizes .ko-card > span > span {
+  font-size: 0.55vw;
+  font-weight: normal;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ffffff14;
+}
+.kickoff-screen .ko-sizes .ko-card:is(:hover, :focus-visible),
+[data-pad-focus] .kickoff-screen .ko-sizes .ko-card:focus {
+  outline: none;
+  border-color: #f89b4e;
+  box-shadow:
+    0 0 0 2px #f89b4e55,
+    0 12px 32px #0008;
+}
+@media (max-width: 550px) {
+  .kickoff-screen:has(.ko-sizes) .ko-shell {
+    width: 92vw;
+  }
+  .kickoff-screen .ko-sizes {
+    gap: 10px;
+  }
+  .kickoff-screen .ko-sizes .ko-card {
+    min-height: 180px;
+  }
+  .kickoff-screen .ko-sizes .ko-card > span {
+    padding: 3vw 12px 12px;
+  }
+  .kickoff-screen .ko-sizes .ko-card strong {
+    font-size: 25px;
+  }
 }

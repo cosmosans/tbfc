@@ -400,7 +400,6 @@ export function mountLaunchSettings(
       return;
     } else if (id === "safe") {
       setSetting("renderScale", 1);
-      setSetting("fpsCounter", false);
       saveRenderPreferences({ ...readRenderPreferences(), mode: "clean" });
       notice("Safe graphics restored.");
     } else if (id === "diagnostics") {

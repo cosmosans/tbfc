@@ -2,7 +2,6 @@ const copy: Record<string, readonly string[]> = {
   celebrations: ['Advance through the normal goal transition.', 'Shorten goal celebrations to four seconds.', 'Allow goal celebrations to finish in full.'],
   autoReplay: ['Skip automatic goal replays. Manual highlights remain available.', 'Play a replay automatically after each goal.'],
   muteUnfocused: ['Keep audio playing when the game window loses focus.', 'Mute audio when the game window loses focus, then restore your levels when you return.'],
-  fpsCounter: ['Hide the gameplay frame-rate counter.', 'Show the measured rendering frame rate during gameplay.'],
   rightStickSwitching: ['Choose teammates in the direction you push the right stick from your current player.', 'Choose teammates in the direction you push the right stick from the ball.'],
   enhancedBall: ['Use the normal ball appearance.', 'Add a contrasting ring around the ball without changing its size or physics.'],
   teamSymbols: ['Use the normal team appearance. Pocket Retro retains its identification symbols.', 'Add distinct team markers to help tell opponents and teammates apart.'],

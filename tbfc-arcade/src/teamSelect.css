@@ -128,9 +128,9 @@
 #team-select .ts-kit img{height:clamp(28px,7vh,40px);width:auto;image-rendering:pixelated}
 
 /* Beat the Clock keeps the opposing side CPU-only. */
-.side-select[data-beat-clock] .beat-side-error{text-align:center;color:#fff4df;background:#a92a24;padding:8px 12px;font:15px/1.2 Upheaval,monospace;margin:0 0 8px}
-.side-select[data-beat-clock] .beat-side-error[hidden]{display:none}
-.side-select[data-beat-clock] .beat-side-pulse{animation:beat-side-pulse .4s ease-out}
+.side-select .beat-side-error{text-align:center;color:#fff4df;background:#a92a24;padding:8px 12px;font:15px/1.2 Upheaval,monospace;margin:0 0 8px}
+.side-select .beat-side-error[hidden]{display:none}
+.side-select .beat-side-pulse{animation:beat-side-pulse .4s ease-out}
 @keyframes beat-side-pulse{50%{transform:scale(1.035)}}
 .side-select[data-beat-clock] .ts-next:disabled{opacity:.45;cursor:not-allowed}
 
@@ -142,3 +142,15 @@
 .side-control-mode:focus-visible { outline: 2px solid white; outline-offset: 2px; }
 .side-control-mode:disabled { opacity: .55; cursor: default; }
 #team-select .ts-control-mode:disabled { opacity: .45; cursor: default; }
+
+.side-badge--shared { grid-template-columns: 2.5em 5em; }
+.side-badge--shared i { display: flex; align-items: center; justify-content: center; gap: .2em; }
+#team-select .ts-join-keyboard { display: block; margin: 14px auto 0; padding: 10px 18px; min-height: 2vw; border: 2px solid #624b3b; border-radius: 0; background: #100b08; color: #fff; font: 16px Upheaval, monospace; cursor: pointer; }
+#team-select .ts-join-keyboard[hidden] { display: none; }
+#team-select .ts-join-help { margin: 10px 0 0; color: #fff; text-align: center; font: 14px var(--ui-font); }
+
+.side-player-actions { position: absolute; top: calc(100% + 5px); left: 50%; transform: translateX(-50%); display: flex; gap: 4px; width: max-content; }
+.side-player-actions .side-control-mode { position: static; transform: none; }
+.side-remove-player { padding: 4px 9px; border: 1px solid #624b3b; border-radius: 0; background: #100b08; color: #fff; font: .66em/1.15 Upheaval, monospace; cursor: pointer; pointer-events: auto; }
+.side-remove-player:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+#team-select .ts-join-keyboard:disabled { opacity: .45; cursor: not-allowed; }

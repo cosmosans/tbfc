@@ -33,10 +33,10 @@
     "sourceId": "ACH-003",
     "category": "Fundamentals",
     "name": "Finding Your Feet",
-    "condition": "Score 10 goals in open play.",
+    "condition": "Score 10 goals.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -156,11 +156,11 @@
     "condition": "Save a penalty.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
-      "class": "competitive",
-      "halfMinutes": [2, 3.5, 5]
+      "class": "participation",
+      "customParticipation": true
     }
   },
   {
@@ -228,10 +228,10 @@
     "sourceId": "ACH-018",
     "category": "Once a Burner",
     "name": "Friendship Goals",
-    "condition": "Score following a passing sequence involving 5 different teammates.",
+    "condition": "Score after five different players touch the ball in one uninterrupted possession.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -243,10 +243,10 @@
     "sourceId": "ACH-019",
     "category": "Once a Burner",
     "name": "Super Sub",
-    "condition": "Score within one in-game minute of being substituted on.",
+    "condition": "Score within one real-world minute of being substituted on.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -336,11 +336,11 @@
     "condition": "Complete an entire match with Jeremy without substituting him.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "Confirm player identity, condition and preferred title.",
     "policy": {
-      "class": "competitive",
-      "halfMinutes": [2, 3.5, 5]
+      "class": "participation",
+      "customParticipation": true
     }
   },
 
@@ -445,7 +445,7 @@
     "condition": "Score while a train is passing.",
     "hidden": true,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "Verify stadium and event/trigger support.",
     "policy": {
       "class": "environmental",
@@ -504,14 +504,13 @@
     "sourceId": "ACH-038",
     "category": "Environmental",
     "name": "Return Ticket",
-    "condition": "Score immediately after the opposition scores, without losing possession.",
+    "condition": "Concede, then score from the ensuing kickoff without losing possession.",
     "hidden": true,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
-      "stadiums": ["westend"],
       "halfMinutes": [2, 3.5, 5]
     }
   },
@@ -663,11 +662,11 @@
     "sourceId": "ACH-042",
     "category": "Environmental",
     "name": "Heavy Metal",
-    "condition": "Hit the crossbar three times in one match.",
+    "condition": "Hit the woodwork three times in one match.",
     "hidden": true,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
-    "notes": "Verify stadium and event/trigger support.",
+    "developmentStatus": "Testing",
+    "notes": "Posts and crossbar hits both count.",
     "policy": {
       "class": "competitive",
       "halfMinutes": [2, 3.5, 5]
@@ -681,7 +680,7 @@
     "condition": "Activate Burn Mode for the first time.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -741,7 +740,7 @@
     "condition": "Save an opposition BURN shot.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -843,14 +842,13 @@
     "sourceId": "ACH-056",
     "category": "Arcade Madness",
     "name": "Frame Perfect",
-    "condition": "Score an airborne first-touch goal.",
+    "condition": "Score an aerial goal.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
-      "class": "competitive",
-      "halfMinutes": [2, 3.5, 5]
+      "class": "modeSpecific"
     }
   },
   {
@@ -936,8 +934,8 @@
     "condition": "Defend a one-goal lead for an entire half.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
-    "notes": "",
+    "developmentStatus": "Testing",
+    "notes": "Start the second half one goal ahead and keep that score unchanged until full time.",
     "policy": {
       "class": "competitive",
       "halfMinutes": [2, 3.5, 5]
@@ -1011,12 +1009,10 @@
     "condition": "Finish a season undefeated.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
-      "class": "competitive",
-      "seasonOnly": true,
-      "halfMinutes": [2, 3.5, 5]
+      "class": "career"
     }
   },
   {
@@ -1115,7 +1111,7 @@
     "condition": "Score while at maximum Survival player disadvantage.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
@@ -1235,12 +1231,10 @@
     "condition": "Earn your first promotion.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
-      "class": "competitive",
-      "seasonOnly": true,
-      "halfMinutes": [2, 3.5, 5]
+      "class": "career"
     }
   },
   {
@@ -1248,10 +1242,10 @@
     "sourceId": "ACH-084",
     "category": "Road to Glory",
     "name": "Started From the Bottom",
-    "condition": "Reach Division 5 from BEGINNER’S LEAGUE",
+    "condition": "Reach Terminus Premier from Beginner's League.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
       "class": "competitive",
@@ -1325,12 +1319,10 @@
     "condition": "Win every home match in a season.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
-      "class": "competitive",
-      "seasonOnly": true,
-      "halfMinutes": [2, 3.5, 5]
+      "class": "career"
     }
   },
   {
@@ -1341,7 +1333,7 @@
     "condition": "Win every away match in a season.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "Verify season tracking and eligibility.",
     "policy": {
       "class": "competitive",
@@ -1567,11 +1559,11 @@
     "condition": "Miss every penalty in a shootout.",
     "hidden": true,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "modeSpecific",
-      "modes": ["penaltyShootout"]
+      "modes": ["penaltyShootout", "classic"]
     }
   },
   {
@@ -1696,7 +1688,7 @@
     "condition": "Defeat every rival club as TBFC.",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "Define eligible roster, modes or maps at release.",
     "policy": {
       "class": "competitive",

@@ -52,6 +52,7 @@ type Arena = {
   finish: (kicks: Kick[]) => void;
   attempts?: 3 | 5 | 7;
   controllers?: [number | null, number | null];
+  controllerPad?: (team: Side) => Gamepad | undefined;
   controlModes?: [ShootingMode, ShootingMode];
   pause?: (kicks: Kick[]) => Promise<boolean>;
   onKick?: (kicks: Kick[]) => void;
@@ -908,6 +909,7 @@ export function playPenalties(a: Arena) {
     const dt = Math.min(0.04, (now - last) / 1000);
     last = now;
     const padFor = (team: Side) => {
+      if (a.controllerPad) return a.controllerPad(team);
       const device = a.controllers?.[team];
       return device === undefined
         ? menuPad()

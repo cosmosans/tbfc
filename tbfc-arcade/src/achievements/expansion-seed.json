@@ -75,7 +75,7 @@
     "target": "Steven",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -109,7 +109,7 @@
     "target": "",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -244,7 +244,7 @@
     "target": "TBFC",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -257,12 +257,12 @@
     "sourceRow": 21,
     "category": "Squad Chemistry",
     "name": "From the Back",
-    "condition": "Score from a possession started by Sean distributing the ball.",
+    "condition": "Score from one uninterrupted TBFC possession starting with Sean.",
     "target": "TBFC",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
-    "notes": " Verify gameplay instrumentation; define precise event/window.",
+    "developmentStatus": "Testing",
+    "notes": "Sean possession or distribution starts the chain. Opponent possession, dead balls, and goals reset it; no pass-count or time requirement.",
     "policy": {
       "class": "competitive",
       "halfMinutes": [2, 3.5, 5]
@@ -347,7 +347,7 @@
     "target": "Classic",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": "",
     "policy": {
       "class": "competitive",
@@ -504,7 +504,7 @@
     "target": "STREET",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
+    "developmentStatus": "Testing",
     "notes": " Verify gameplay instrumentation; define precise event/window.",
     "policy": {
       "class": "modeSpecific",
@@ -895,7 +895,7 @@
     "condition": "Score three headers in a single match.",
     "target": "Air Balls",
     "hidden": false,
-    "status": "Approved",
+    "status": "Cut",
     "developmentStatus": "Needs Implementation",
     "notes": " Merged into Air Traffic Control by user decision; no duplicate reward.",
     "policy": {
@@ -1089,8 +1089,8 @@
     "target": "Beat the Clock",
     "hidden": false,
     "status": "Approved",
-    "developmentStatus": "Needs Implementation",
-    "notes": " Deferred by user until Beat the Clock wins are defined.",
+    "developmentStatus": "Testing",
+    "notes": "Win by finishing ahead when the timer expires.",
     "policy": {
       "class": "modeSpecific",
       "modes": ["beatTheClock"]

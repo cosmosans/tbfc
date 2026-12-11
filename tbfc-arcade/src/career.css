@@ -1911,10 +1911,9 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
   gap: clamp(12px, 2vw, 32px);
 }
 #career .cr-player-identity {
-  min-width: 0;
+  min-width: 10vw;
   text-align: center;
   margin-top: -40px;
-  min-width: 310px;
 }
 #career .cr-player-info .cr-hero {
   transform: translate(var(--run-x, 0%), var(--run-y, 0%))

@@ -44,8 +44,8 @@ import {
 } from "./captainCareer.ts";
 import captainCss from "./captainCareer.css?inline";
 import burnerProfileCss from "./burnerProfile.css?inline";
-import playerCareerArt from "./art/career-paths/player-career.png?url";
-import captainCareerArt from "./art/career-paths/captain-career.png?url";
+import playerCareerArt from "./art/career-paths/player-career-bedroom.png?url";
+import captainCareerArt from "./art/career-paths/captain-career-sideline.png?url";
 import { escapeMarkup } from "./snapkickGraphic.ts";
 import { ensureCaptainBrief } from "./captainBrief.ts";
 import { divisionLabel } from "./difficulty.ts";

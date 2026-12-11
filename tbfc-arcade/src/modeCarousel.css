@@ -77,10 +77,11 @@
 .mode-carousel-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 8/5;
+  aspect-ratio: 9/5;
   object-fit: cover;
   transition: filter var(--carousel-duration) ease-out;
   filter: brightness(var(--brightness, 1)) saturate(var(--saturation, 1));
+  image-rendering: crisp-edges;
 }
 .mode-carousel-card[data-distance="1"] {
   --scale: var(--adjacent-scale);
@@ -138,7 +139,8 @@
   gap: 4px;
   align-items: center;
 }
-:is(.kickoff-screen, #main-menu[data-screen="achievements"]) .mode-carousel-pip {
+:is(.kickoff-screen, #main-menu[data-screen="achievements"])
+  .mode-carousel-pip {
   position: relative;
   width: 17px;
   height: 24px;
@@ -179,7 +181,9 @@
 .mode-carousel-jump > span {
   margin-left: 4px;
 }
-:is(.kickoff-screen, #main-menu[data-screen="achievements"]) .mode-carousel-jump > button {
+:is(.kickoff-screen, #main-menu[data-screen="achievements"])
+  .mode-carousel-jump
+  > button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -194,7 +198,9 @@
   text-shadow: inherit;
   cursor: pointer;
 }
-:is(.kickoff-screen, #main-menu[data-screen="achievements"]) .mode-carousel-jump > button:focus-visible {
+:is(.kickoff-screen, #main-menu[data-screen="achievements"])
+  .mode-carousel-jump
+  > button:focus-visible {
   outline: 2px solid #ffad63;
   outline-offset: 2px;
 }

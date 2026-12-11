@@ -30,11 +30,6 @@ export function installRenderModes(renderer: T.WebGLRenderer) {
   Object.assign(overlay.style, { position: 'absolute', inset: '0', pointerEvents: 'none', overflow: 'hidden', zIndex: '2' });
   overlay.setAttribute('aria-hidden', 'true');
   renderer.domElement.parentElement?.append(overlay);
-  const fps = document.createElement('div');
-  Object.assign(fps.style, {position:'absolute',right:'12px',top:'12px',zIndex:'3',background:'#08100ddd',color:'#fffbe2',padding:'5px 8px',font:'12px monospace',pointerEvents:'none'});
-  fps.hidden = true;
-  renderer.domElement.parentElement?.append(fps);
-  let fpsStart = performance.now(), fpsFrames = 0;
   const update = (p: RenderPreferences) => { preferences = p; };
   const changed = (event: Event) => update(normalizeRenderPreferences((event as CustomEvent).detail));
   const stored = (event: StorageEvent) => { if (event.key === renderStorageKey || event.key === null) update(readRenderPreferences()); };
@@ -157,8 +152,6 @@ export function installRenderModes(renderer: T.WebGLRenderer) {
         window.parent.postMessage({ type: 'tbfc-render-capture-result', image: sheet.toDataURL('image/png'), timings },location.origin);
       } finally { preferences = saved; comparing = wasComparing; capturing = false; render(scene,camera); }
     }
-    fps.hidden = !setting('fpsCounter');
-    if (!capturing) { fpsFrames++; const now = performance.now(); if(now-fpsStart >= 1000) { fps.textContent = `${Math.round(fpsFrames * 1000 / (now-fpsStart))} FPS`; fpsFrames=0; fpsStart=now; } }
     overlay.hidden = mode !== 'pocket-retro' && !setting('teamSymbols') && !setting('enhancedBall');
     if (!overlay.hidden) for (const marker of markers) {
       let visible = true;
@@ -176,7 +169,7 @@ export function installRenderModes(renderer: T.WebGLRenderer) {
   const render = renderer.render;
   function dispose() {
     if (disposed) return;
-    disposed = true; release(); overlay.remove(); fps.remove();
+    disposed = true; release(); overlay.remove();
     window.removeEventListener(renderChangeEvent, changed); window.removeEventListener('storage', stored); window.removeEventListener('message', message);
     window.removeEventListener('pagehide', dispose);
     renderer.domElement.removeEventListener('webglcontextlost', contextLost); renderer.domElement.removeEventListener('webglcontextrestored', contextRestored);

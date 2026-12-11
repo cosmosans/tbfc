@@ -19,3 +19,5 @@ export const playableClubNames: readonly string[] = [
   "Cleatwood Mac",
   "Sweeper Creepers FC"
 ];
+
+export const rivalClubNames = playableClubNames.filter(name=>name!=='Turf Burners FC');

@@ -3,7 +3,7 @@ import {eligible, type Context, type Policy} from './eligibility.ts';
 import {penaltyStakes, shootout} from '../shootoutRules.ts';
 import type {Goal, Result} from './engine.ts';
 
-const active = new Set(['EXP-010','EXP-045','EXP-002','EXP-003','EXP-JAN-MOONEY','EXP-ROCKET-MAN',
+const active = new Set(['EXP-008','EXP-035','EXP-107','EXP-005','EXP-046','EXP-027','EXP-028','EXP-010','EXP-045','EXP-002','EXP-003','EXP-JAN-MOONEY','EXP-ROCKET-MAN',
   'EXP-011','EXP-014','EXP-015','EXP-018','EXP-029','EXP-033','EXP-038','EXP-042','EXP-043','EXP-044',
   'EXP-048','EXP-049','EXP-052','EXP-053','EXP-054','EXP-055','EXP-057','EXP-059','EXP-061',
   'EXP-067','EXP-070','EXP-071','EXP-072','EXP-075','EXP-077','EXP-079','EXP-083','EXP-086',
@@ -30,6 +30,9 @@ export function evaluateExpansion(c:Context,r:Result,goals:Goal[],team:number,st
   award('EXP-002',eligible(c,{class:'humanAction'}) && r.clubs[team]==='Turf Burners FC' && (stats.bestHumanTackleRuns[team].Chris??0)>=5);
   if(eligible(c,{class:'competitive'})) {
     if(r.clubs[team]==='Turf Burners FC') {
+      award('EXP-027',attacking.some(g=>g.player==='Chris' && g.assist==='Meghan') && attacking.some(g=>g.player==='Meghan' && g.assist==='Chris'));
+      award('EXP-005',attacking.some(g=>g.player==='Steven' && g.speedDemon));
+      award('EXP-028',attacking.some(g=>g.fromSean));
       for(const [id,player] of [['EXP-JAN-MOONEY','Jan']])
         award(id,(stats.tackles[team][player]??0)>=5 && !(stats.fouls[team][player]>0));
       award('EXP-ROCKET-MAN',attacking.some(g=>g.player==='Bjorn' && g.outsideBox===true));
@@ -43,6 +46,8 @@ export function evaluateExpansion(c:Context,r:Result,goals:Goal[],team:number,st
     // winner past the losing side's FINAL score, not merely into an early lead.
     if(win){let scored=0;const winner=goals.find(g=>g.team===team && (scored+=g.points)>r.score[rival]);
       award('EXP-015',!!winner && !winner.ownGoal && winner.playerTeam===team && winner.minute>=45 && winner.minute<=50);}
+    const credited=goals.filter(g=>g.team===team);
+    award('EXP-035',win && credited.length>0 && credited.reduce((sum,g)=>sum+g.points,0)===r.score[team] && credited.every(g=>!g.ownGoal && g.playerTeam===team && g.kind==='open' && !!g.assist?.trim() && g.assist!==g.player));
     award('EXP-038',win && r.score[rival]>=3);
     award('EXP-136',win && goals.some(g=>g.playerTeam===team && g.ownGoal));
     award('EXP-141',stats.concededAfterFormation[team]);
@@ -51,6 +56,7 @@ export function evaluateExpansion(c:Context,r:Result,goals:Goal[],team:number,st
   award('EXP-014',r.clubs[team]==='Turf Burners FC' && attacking.some(g=>g.player==='Pam' && g.header===true));
   switch(c.mode) {
     case 'street': {
+      award('EXP-046',attacking.some(g=>Number.isFinite(g.regainedSeconds) && g.regainedSeconds!>=0 && g.regainedSeconds!<=5));
       award('EXP-045',goals.some(g=>g.team===team && g.bankShot===true));
       award('EXP-042',win && clean);
       const everyone=r.starters[team].length===r.teamSize && r.starters[team].every(p=>attacking.some(g=>g.player===p));
@@ -96,6 +102,6 @@ export function evaluateExpansion(c:Context,r:Result,goals:Goal[],team:number,st
       award('EXP-105',data.kicks.some((k,i)=>k.side===team && k.outcome==='Goal' && penaltyStakes(data.kicks.slice(0,i),data.first,data.limit).kicker==='MUST SCORE!'));
       if(won)award('EXP-106',add('exp:shootout-wins')>=10);break;
     }
-    case 'beatTheClock': award('EXP-111',attacking.length>=5);break;
+    case 'beatTheClock': award('EXP-107',win);award('EXP-111',attacking.length>=5);break;
   }
 }
