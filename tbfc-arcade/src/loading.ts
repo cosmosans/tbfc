@@ -12,7 +12,7 @@ import {
 import css from "./loading.css?inline";
 import arcadeLogo from "../../src/img/arcade-logo.png?url";
 import runnerSizes from "./loadingRunnerSizes.json";
-import {padBadge} from './screenUI';
+import {reveal} from './screenUI';
 import {recentLoadingTips,rememberLoadingTip} from './loadingTipHistory';
 
 let content = initialContent as LoadingContent;
@@ -48,18 +48,54 @@ const runners = burners.flatMap((player) => {
 const loadingTemplate = document.createElement("template");
 loadingTemplate.innerHTML = markup;
 
-export function loadingReady(host:HTMLElement,onContinue:()=>void){
-  const activity=host.querySelector<HTMLElement>('.menu-loading-activity');
-  if(!activity)return;
-  const button=document.createElement('button');
-  button.type='button';button.className='menu-loading-continue';
-  button.innerHTML=`${padBadge('A')} Continue`;
-  let continued=false;
-  button.onclick=event=>{event.stopPropagation();if(continued)return;continued=true;onContinue()};
-  const legend=document.createElement('div');legend.className='controller-legend';legend.append(button);
-  activity.replaceChildren(legend);
-  host.querySelector('.menu-loading-tip-label')!.textContent='READY';
-  button.focus({preventScroll:true});
+export async function loadingReady(host: HTMLElement, onContinue: () => void) {
+  const previous = host.querySelector<HTMLElement>(".menu-loading");
+  if (!previous) return;
+  const ready = document.createElement("section");
+  ready.className = "menu-loading menu-loading-ready";
+  ready.setAttribute("aria-label", "Ready to play");
+  const center = document.createElement("div");
+  center.className = "menu-loading-ready-center";
+  const logo = document.createElement("img");
+  logo.className = "menu-loading-ready-logo";
+  logo.src = arcadeLogo;
+  logo.alt = "Turf Burners ARCADE";
+  const legend = document.createElement("div");
+  legend.className = "controller-legend";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "menu-loading-continue";
+  button.disabled = true;
+  button.textContent = "Press any button to continue";
+  let continued = false;
+  button.onclick = event => {
+    event.stopPropagation();
+    if (continued || button.disabled) return;
+    continued = true;
+    onContinue();
+  };
+  ready.onpointerdown = event => {
+    if (button.disabled) return;
+    event.preventDefault();
+    event.stopPropagation();
+    button.click();
+  };
+  legend.append(button);
+  center.append(logo, legend);
+  ready.append(center);
+  await logo.decode().catch(() => {});
+  if (!host.isConnected) return;
+  previous.inert = true;
+  host.append(ready);
+  host.closest<HTMLElement>("#main-menu")?.setAttribute("data-loading-ready", "true");
+  // Dissolve the still loading screen away to expose the already-running match.
+  // The logo and prompt remain above both layers.
+  const transition = reveal(previous, ":scope > .unused", 1000, "reverse");
+  await transition?.finished.catch(() => {});
+  if (!ready.isConnected) return;
+  previous.remove();
+  button.disabled = false;
+  button.focus({preventScroll: true});
 }
 
 export function loadingScreen(

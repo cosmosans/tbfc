@@ -680,13 +680,11 @@ export function mainMenu(
         return;
       }
       if (screen === "loading") {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          if (!e.repeat && loadingComplete)
-            shell
-              .querySelector<HTMLButtonElement>(".menu-loading-continue")
-              ?.click();
-        }
+        e.preventDefault();
+        if (!e.repeat && loadingComplete)
+          shell
+            .querySelector<HTMLButtonElement>(".menu-loading-continue")
+            ?.click();
         return;
       }
       if (e.repeat && (e.key === "Enter" || e.key === " ")) {
@@ -732,12 +730,13 @@ export function mainMenu(
           Math.max(0, loadingMinimumMs - (performance.now() - openedAt)),
         ),
       );
-      void Promise.all([backdropReady, minimum]).then(() => {
+      void Promise.all([backdropReady, minimum]).then(async () => {
         if (!root.isConnected || screen !== "loading") return;
-        loadingComplete = true;
-        loadingAHeld = !!menuPad()?.buttons[0]?.pressed;
         // Keep playback inside the initial Continue gesture.
-        loadingReady(shell, enterMenu);
+        await loadingReady(shell, enterMenu);
+        if (!root.isConnected || screen !== "loading") return;
+        loadingAHeld = !!menuPad()?.buttons.some(button => button.pressed);
+        loadingComplete = true;
       });
     } else {
       void backdropReady.then(enterMenu);
@@ -760,7 +759,7 @@ export function mainMenu(
       const pad = menuPad(),
         dir = pad ? menuDirection(pad) : "";
       if (screen === "loading") {
-        const a = !!pad?.buttons[0]?.pressed;
+        const a = !!pad?.buttons.some(button => button.pressed);
         if (loadingComplete && a && !loadingAHeld)
           shell
             .querySelector<HTMLButtonElement>(".menu-loading-continue")

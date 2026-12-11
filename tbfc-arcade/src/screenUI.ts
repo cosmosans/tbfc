@@ -46,7 +46,7 @@ if (typeof document !== 'undefined' && typeof navigator !== 'undefined') {
 // A repeating ordered-dither tile reveals opaque square pixels in eight passes.
 const order=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]
 let masks:Keyframe[]|undefined
-export function reveal(root:HTMLElement,selector=':scope > *'){
+export function reveal(root:HTMLElement,selector=':scope > *',duration=260,direction:PlaybackDirection='normal'){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
  if(!masks){
   masks=Array.from({length:9},(_,i)=>{
@@ -56,11 +56,12 @@ export function reveal(root:HTMLElement,selector=':scope > *'){
    return {maskImage:'url('+cv.toDataURL()+')',maskSize:'32px 32px',maskRepeat:'repeat',easing:'steps(1,end)'}
   })
  }
- root.animate(masks,{duration:260})
+ const animation=root.animate(masks,{duration,direction})
  // The whole legend enters with the screen. Its interactive prompts share that timing.
  const targets=Array.from(root.querySelectorAll<HTMLElement>(selector))
   .filter(el=>!el.closest('.controller-legend'))
  targets.forEach((el,i)=>el.animate(masks!,{duration:300,delay:i*72,fill:'backwards'}))
+ return animation
 }
 
 export function menuBumper(direction:'previous'|'next',label:string,attributes:string,pad?:string){
