@@ -550,7 +550,7 @@
     "sourceId": "ACH-041",
     "category": "Environmental",
     "name": "Parkside Player",
-    "condition": "Win 10 matches in Candler Park.",
+    "condition": "Win 10 matches in Kirkwood.",
     "hidden": false,
     "status": "Approved",
     "developmentStatus": "Testing",
