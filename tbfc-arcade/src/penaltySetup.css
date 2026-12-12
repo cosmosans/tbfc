@@ -246,3 +246,148 @@
   white-space: nowrap;
   font-size: 0.35vw;
 }
+
+.pk-results {
+  max-width: 92vw;
+  padding: clamp(16px, 2vw, 32px);
+  background: #17130f;
+  border-color: #694432;
+}
+.pk-results h2 {
+  text-align: center;
+  margin: 0 0 16px;
+}
+.pk-results > p {
+  text-align: center;
+  color: #e4d3c2;
+}
+.pk-team-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.pk-team-stats section {
+  background: #090807;
+  border-top: 3px solid var(--club);
+  padding: 16px;
+  text-align: center;
+}
+.pk-team-stats img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+.pk-team-stats h3 {
+  color: var(--club);
+  font:
+    22px Upheaval,
+    monospace;
+  margin: 8px 0;
+}
+.pk-team-stats strong {
+  font:
+    38px Upheaval,
+    monospace;
+}
+.pk-team-stats p {
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+.pk-results ol {
+  padding: 0;
+  list-style: none;
+}
+.pk-results li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  margin: 5px 0;
+  background: #090807;
+  border-left: 3px solid var(--club);
+}
+.pk-results li img {
+  width: 28px;
+  height: 32px;
+  object-fit: contain;
+}
+.pk-results .pk-outcome {
+  margin-left: auto;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.pk-outcome.goal {
+  color: #82df90;
+}
+.pk-outcome.save {
+  color: #91cfff;
+}
+.pk-outcome.miss {
+  color: #ff6258;
+}
+.pk-results nav {
+  justify-content: center;
+  padding-top: 1vw;
+}
+.pk-results nav button {
+  flex: 1;
+  padding: 14px;
+  background: #090807;
+  border: 2px solid #4d392b;
+}
+.pk-results nav button:is(:hover, :focus-visible, .house-cursor-hover) {
+  background: #342014;
+  border-color: #ffba7b;
+  outline: none;
+}
+.pk-results .pk-results-legend {
+  margin: 0;
+  padding: 1vw 0 0;
+  gap: 32px;
+  font: 400 clamp(14px, 1.6vw, 20px) var(--ui-font);
+}
+.pk-results-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.pk-results-legend > .house-cursor-hover,
+.pk-end-legend > .house-cursor-hover {
+  color: var(--burner-orange, #ec6024);
+}
+
+/* Keep the legend in the modal top layer, but outside the painted panel. */
+.pk-results {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  max-height: 94vh;
+  overflow: visible;
+}
+.pk-results[open] {
+  display: flex;
+  flex-direction: column;
+}
+.pk-results-content {
+  width: 32vw;
+
+  overflow: auto;
+  padding: 2vw;
+  background: rgba(0, 0, 0, 0.75);
+  border: 0.1vw solid var(--burner-orange);
+}
+.pk-results .pk-results-legend {
+  flex-shrink: 0;
+  padding: 0.5vw 0 0;
+  margin: 0;
+  text-shadow: 0 2px 4px #000;
+}
+
+.pk-settings-panel .pk-setting-row button:is(:hover,.house-cursor-hover) {
+  border-color:#ffba7b;
+  box-shadow:inset 0 0 0 1px #ffba7b;
+}
+.pk-settings-legend .house-cursor-hover { color:var(--burner-orange,#ec6024); }

@@ -90,7 +90,7 @@
 }
 
 /* Legend actions must never inherit menu-card chrome, including active/hover
-   states and legacy ID selectors. Keep the visible focus outline for keyboard use. */
+   states and legacy ID selectors. Selection is shown by the game UI. */
 .controller-legend > button,
 .controller-legend > button:is(:hover, :focus, :active, :disabled) {
   background: transparent !important;
@@ -116,8 +116,7 @@
   gap: 6px;
 }
 .controller-legend > button:focus-visible {
-  outline: 2px solid #ffad63 !important;
-  outline-offset: 4px;
+  outline: none !important;
 }
 
 /* The inner edge scoops inward like the physical Xbox triggers. */

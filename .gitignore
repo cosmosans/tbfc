@@ -12,3 +12,6 @@ outputs/production-backup-*.json
 # Local Blender sources and backup files
 *.blend
 *.blend[0-9]*
+
+# Local sprite-edit recovery snapshots
+tbfc-arcade/sprite-workshop/backups/

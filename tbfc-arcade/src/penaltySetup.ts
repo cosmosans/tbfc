@@ -52,7 +52,7 @@ export function selectPenaltySettings<
       )
       .join(
         "",
-      )}</div><div class="menu-legend controller-legend pk-settings-legend" aria-label="Shootout settings controls"><button data-back>${padBadge("B")} Back</button><span>${padBadge("LS")} Move</span><span>${padBadge("A")} Select</span><button data-next>${padBadge("Menu")} Start Shootout</button></div></div>`;
+      )}</div><div class="menu-legend controller-legend pk-settings-legend" aria-label="Shootout settings controls"><button data-back>${padBadge("B")} Back</button><span>${padBadge("LS")} Cursor</span><span>${padBadge("A")} Select</span><button data-next>${padBadge("Menu")} Start Shootout</button></div></div>`;
     root.onclick = (e) => {
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
       if (!b) return;

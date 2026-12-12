@@ -1,0 +1,26 @@
+{
+  "[\"Turf Burners FC\",\"Meghan\",\"Primary\",\"Kick\"]": {
+    "revision": "ad250452d4567855ebd6ebc7fde8f65938267ade6a5a60a8d52689dbe2d88e5f",
+    "at": "2026-12-12T00:31:03.345Z"
+  },
+  "[\"Turf Burners FC\",\"Meghan\",\"Primary\",\"Idle (rotations)\"]": {
+    "revision": "e31fc814a3dc51953f189147a851a20eb4844d64ea542e988f8272ba90e336d9",
+    "at": "2026-12-12T00:31:23.796Z"
+  },
+  "[\"Turf Burners FC\",\"Meghan\",\"Primary\",\"Run\"]": {
+    "revision": "497367b7845236e6501cfdeceff865a5cbee84263d1dd161699a7e5995fc52f4",
+    "at": "2026-12-12T00:54:31.395Z"
+  },
+  "[\"Turf Burners FC\",\"Meghan\",\"Primary\",\"Foul reaction (fall)\"]": {
+    "revision": "a72afe19f5c73a66cc65d96fb561143a034d41bf64b356cb68115fe2c533a0e1",
+    "at": "2026-12-12T01:30:49.642Z"
+  },
+  "[\"Turf Burners FC\",\"Meghan\",\"Secondary\",\"Idle (rotations)\"]": {
+    "revision": "9e6e77b031b5630eeceac7c30ade42c7b312b71afb1d9758c262dda3d09b9f41",
+    "at": "2026-12-12T02:08:51.047Z"
+  },
+  "[\"Turf Burners FC\",\"Meghan\",\"Secondary\",\"Run\"]": {
+    "revision": "8a85f369efdb1b7d86d232fdba8f422f08ed3f1e7d039dbaf4f2c170577a84de",
+    "at": "2026-12-12T04:15:05.538Z"
+  }
+}

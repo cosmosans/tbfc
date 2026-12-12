@@ -1,13 +1,14 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { mainMenuPhotosDev } from './scripts/mainMenuPhotosDev.mjs';
+import { spriteWorkshopDev } from './scripts/spriteWorkshopDev.mjs';
 import { loadingScreenDev } from './scripts/loadingScreenDev.mjs';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'TBFC_');
   const target = env.TBFC_API_ORIGIN || 'https://turfburnersfc.soccer';
   return {
-    plugins: [react(), loadingScreenDev(), mainMenuPhotosDev()],
+    plugins: [react(), spriteWorkshopDev(), loadingScreenDev(), mainMenuPhotosDev()],
     build: {
       rollupOptions: {
         input: { club: 'index.html', arcade: 'tbfc-arcade/play.html' },

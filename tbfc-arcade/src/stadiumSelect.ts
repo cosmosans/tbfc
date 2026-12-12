@@ -39,7 +39,7 @@ export function selectStadium(home?:StadiumId,initial:StadiumId=home??'school',m
  dialog.innerHTML=`<div class="stadium-inner"><h1 id="stadium-title">Select Stadium</h1>
  <div class="stadium-cards">${eligible.map(g=>`<button type="button" class="stadium-card">
  <img src="${g.image}" alt=""><span class="stadium-copy"><strong>${g.name}</strong><small>${g.area} · ${g.surface}</small></span></button>`).join('')}</div>
- ${renderMarkup(stadiumLegendTemplate, {backHint:padBadge("B"),moveHint:padBadge("LS"),continueHint:padBadge("A")})}</div>`
+ ${renderMarkup(stadiumLegendTemplate, {backHint:padBadge("B"),moveHint:padBadge("LS"),selectHint:padBadge("A")})}</div>`
  document.body.append(dialog);dialog.showModal()
  const cards=Array.from(dialog.querySelectorAll<HTMLButtonElement>('.stadium-card'))
  let index=eligible.findIndex(g=>g.id===initial)
@@ -50,17 +50,20 @@ export function selectStadium(home?:StadiumId,initial:StadiumId=home??'school',m
  }
  select(Math.max(0,index))
  return new Promise(resolve=>{
-  let frame=0
+  let frame=0,finished=false
   function finish(back:boolean){
+   if(finished)return
+   finished=true
    cancelAnimationFrame(frame);dialog.close();dialog.remove();audio.menu(back?'nav':'success')
    resolve(back?null:eligible[index].id)
   }
   function cycle(step:number){audio.menu('nav');select(index+step)}
-  cards.forEach((c,n)=>{c.onclick=()=>select(n)})
+  cards.forEach((c,n)=>{c.onclick=()=>{index=n;finish(false)}})
   dialog.querySelector<HTMLButtonElement>('[data-back]')!.onclick=()=>finish(true)
-  dialog.querySelector<HTMLButtonElement>('[data-next]')!.onclick=()=>finish(false)
   dialog.oncancel=e=>{e.preventDefault();finish(true)}
   dialog.onkeydown=e=>{
+   // Do not let stadium confirmation reach the next screen’s window listener.
+   e.stopPropagation()
    const arrows:Record<string,number>={ArrowLeft:-1,ArrowRight:1,ArrowUp:-3,ArrowDown:3}
    if(e.key in arrows){e.preventDefault();cycle(arrows[e.key])}
    if(e.key==='Enter'&&cards.includes(document.activeElement as HTMLButtonElement)){

@@ -11,6 +11,9 @@ import {
   type HouseConfig,
 } from "./houseRules";
 import "./houseRules.css";
+import "./penaltySetup.css";
+import { divisionLabel } from "./difficulty";
+import type { Fixture } from "./opponentSquads";
 import carnageIcon from "./art/house-presets/absolute-carnage.png";
 import frozenIcon from "./art/house-presets/hell-has-frozen-over.png";
 import lunarIcon from "./art/house-presets/lunar-football.png";
@@ -306,7 +309,11 @@ export function houseBuilder(
 export function houseRulesReview(config: HouseConfig): Promise<boolean | null> {
   return screen((root, finish) => {
     root.classList.add("house-screen");
-    root.innerHTML = `<div class="house-review"><h1>HOUSE RULES</h1><p class="house-rules-text">${houseSummary(config).slice(1).map(escape).join(" • ")}</p><div class="menu-legend controller-legend"><button data-back>${padBadge("B")} Edit Rules</button><button data-next>${padBadge("Menu")} Play Match</button></div></div>`;
+    const items = houseSummary(config);
+    const conditionsCount = config.snow ? 5 : 4;
+    const modifiers = items.slice(4, -conditionsCount);
+    const tiles = (values: string[]) => values.map(value => `<li>${escape(value)}</li>`).join("");
+    root.innerHTML = `<div class="house-review-shell"><section class="house-review-panel"><h1>HOUSE RULES</h1><div class="house-review-basics">${["Format", "Win Condition", "Scoring"].map((label, i) => `<div><h2>${label}</h2><p>${escape(items[i + 1])}</p></div>`).join("")}</div><section class="house-review-section"><h2>Active Modifiers</h2>${modifiers.length ? `<ul class="house-review-tiles">${tiles(modifiers)}</ul>` : `<p class="house-review-empty">No modifiers · Standard play</p>`}</section><section class="house-review-section"><h2>Match Conditions</h2><ul class="house-review-tiles house-review-conditions">${tiles(items.slice(-conditionsCount))}</ul></section></section><div class="menu-legend controller-legend house-review-legend"><button data-back>${padBadge("B")} Edit Rules</button><button data-next>${padBadge("Menu")} Play Match</button></div></div>`;
     root.querySelector<HTMLButtonElement>("[data-back]")!.onclick = () =>
       finish(null);
     root.querySelector<HTMLButtonElement>("[data-next]")!.onclick = () =>
@@ -318,16 +325,17 @@ export function houseEnvironment(
   initial: MatchSettings,
   initialCourt: CourtPreset,
   outdoor: boolean,
+  fixture: Fixture,
 ): Promise<{ settings: MatchSettings; court: CourtPreset } | null> {
   return screen((root, finish) => {
-    root.classList.add("house-screen");
+    root.classList.add("pk-setup", "pk-settings-screen", "match-settings-screen");
     const settings = {
       ...initial,
       weather: config.snow ? "Snow" : outdoor ? initial.weather : "Sun",
     } as MatchSettings;
     let court = initialCourt;
     const group = (key: "time" | "weather" | "difficulty") =>
-      `<fieldset><legend>${key === "time" ? "Time of day" : key}</legend>${settingsOptions[
+      `<fieldset><legend>${key === "time" ? "Time of day" : key === "difficulty" ? "Division Difficulty" : key}</legend><div class="pk-setting-row">${settingsOptions[
         key
       ]
         .filter(
@@ -338,11 +346,11 @@ export function houseEnvironment(
         )
         .map(
           (v) =>
-            `<button data-setting="${key}" data-value="${v}" aria-pressed="${settings[key] === v}">${v.toUpperCase()}</button>`,
+            `<button data-setting="${key}" data-value="${v}" aria-pressed="${settings[key] === v}">${key === "difficulty" ? divisionLabel(v) : v}</button>`,
         )
-        .join("")}</fieldset>`;
+        .join("")}</div></fieldset>`;
     function draw(focus?: string) {
-      root.innerHTML = `<div class="house-review house-environment"><h1>MATCH SETTINGS</h1>${group("time")}${group("weather")}${group("difficulty")}${config.format !== "classic" ? `<fieldset><legend>Court Color</legend>${courtPresets.map((c) => `<button data-court="${c.id}" aria-pressed="${c.id === court}">${c.name}</button>`).join("")}</fieldset>` : ""}<div class="menu-legend controller-legend"><button data-back>${padBadge("B")} Back</button><span>${padBadge("LS")} Move</span><span>${padBadge("A")} Select</span><button data-next>${padBadge("Menu")} Review Rules</button></div></div>`;
+      root.innerHTML = `<div class="pk-settings-shell"><h1>MATCH SETTINGS</h1><div class="pk-settings-panel"><section class="pk-matchup">${[fixture.home, fixture.away].map((club, i) => `${i ? "<b>VS</b>" : ""}<div><img src="${escape(club.crest)}" alt=""><strong>${escape(club.name)}</strong></div>`).join("")}</section>${group("time")}${group("weather")}${group("difficulty")}${config.format !== "classic" ? `<fieldset><legend>Court Color</legend><div class="pk-setting-row">${courtPresets.map((c) => `<button data-court="${c.id}" aria-pressed="${c.id === court}">${c.name}</button>`).join("")}</div></fieldset>` : ""}</div><div class="menu-legend controller-legend pk-settings-legend"><button data-back>${padBadge("B")} Back</button><span>${padBadge("LS")} Cursor</span><span>${padBadge("A")} Select</span><button data-next>${padBadge("Menu")} Review Rules</button></div></div>`;
       if (focus) root.querySelector<HTMLElement>(focus)?.focus();
     }
     root.onclick = (e) => {

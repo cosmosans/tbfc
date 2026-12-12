@@ -469,3 +469,64 @@
     font-size: 12px;
   }
 }
+
+.house-screen:has(.house-review-shell) { zoom: 1; }
+
+.house-review-shell {
+  width: 30vw;
+  margin: auto;
+  color: white;
+}
+.house-review-panel {
+  box-sizing: border-box;
+  max-height: 30dvh;
+  overflow: auto;
+  padding: .65vw;
+  background: rgba(0, 0, 0, .75);
+  border: .1vw solid var(--burner-orange);
+  font:  .7vw/1.25 Oxanium, sans-serif;
+}
+.house-review-panel h1 {
+  margin: 0 0 .6vw;
+  color: var(--burner-orange);
+  text-align: center;
+  font: 1vw/1 Upheaval, monospace;
+}
+.house-review-panel h2 {
+  margin: 0 0 .25vw;
+  color: var(--burner-orange);
+  font: .75vw/1.2 Upheaval, monospace;
+}
+.house-review-basics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .35vw;
+}
+.house-review-basics p,
+.house-review-tiles li {
+  background: rgba(0, 0, 0, .45);
+  padding: .35vw;
+}
+.house-review-basics p { margin: 0; }
+.house-review-section { margin-top: .6vw; }
+.house-review-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .3vw;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.house-review-basics p,
+.house-review-tiles li { border-left: .1vw solid var(--burner-orange); }
+.house-review-conditions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.house-review-empty { margin: 0; color: #d4c4b6; }
+.house-review-legend { margin: 0; padding: .5vw 0 0; }
+@media (max-width: 700px) {
+  .house-review-shell { width: 94vw; }
+  .house-review-panel { padding: 16px; max-height: 75dvh; font-size: 14px; }
+  .house-review-panel h1 { font-size: 22px; }
+  .house-review-panel h2 { font-size: 15px; }
+  .house-review-basics { grid-template-columns: 1fr; }
+  .house-review-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

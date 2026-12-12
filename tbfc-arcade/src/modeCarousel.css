@@ -141,6 +141,7 @@
   font:
     normal clamp(20px, 1.25vw, 32px)/1.1 Upheaval,
     monospace;
+  font-size: 2vw;
 }
 .kickoff-screen .mode-carousel-copy > span {
   font:

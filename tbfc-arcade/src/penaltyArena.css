@@ -12,12 +12,37 @@ main.pk-active .bug-stack > :not(#scoreboard) {
     sans-serif;
   color: #fff5df;
 }
-/* Use the match score bug and its First to 5 pip elements for shootout attempts. */
+/* Reserve enough room for every attempt; pips must never spill into crests or time. */
 #scoreboard[data-penalties="true"] {
-  grid-template-columns: minmax(0, 1fr) 62px 96px 62px minmax(0, 1fr);
+  --attempt-width: 116px;
+  width: max-content;
+  grid-template-columns: max-content var(--attempt-width) max-content var(
+      --attempt-width
+    ) max-content;
+  height: 60px;
+}
+#scoreboard[data-penalties="true"][data-attempts="3"] {
+  --attempt-width: 80px;
+}
+#scoreboard[data-penalties="true"][data-attempts="7"] {
+  --attempt-width: 152px;
+}
+#scoreboard[data-penalties="true"] .bug-team {
+  min-width: 0;
+  padding: 4px 12px;
+  gap: 10px;
+  white-space: nowrap;
+}
+#scoreboard[data-penalties="true"] .bug-team :is(.bug-long, .bug-away-name) {
+  font-size: 20px;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-wrap: nowrap;
 }
 #scoreboard[data-penalties="true"] .bug-goals {
   font-size: 0;
+  min-width: 0;
+  padding: 0 8px;
 }
 #scoreboard[data-penalties="true"] .bug-goals .bug-pips {
   display: flex;
@@ -30,6 +55,7 @@ main.pk-active .bug-stack > :not(#scoreboard) {
   display: grid;
   place-items: center;
   flex: none;
+  box-sizing: border-box;
   width: 15px;
   height: 15px;
   border: 2px solid #a9a99d;
@@ -37,20 +63,8 @@ main.pk-active .bug-stack > :not(#scoreboard) {
   background: #484843;
   color: #ff564c;
   font:
-    900 16px/1 Arial,
+    900 22px/15px Arial,
     sans-serif;
-}
-#scoreboard[data-penalties="true"][data-attempts="7"] .bug-goals .bug-pips {
-  gap: 5px;
-}
-#scoreboard[data-penalties="true"][data-attempts="7"] .bug-goals i {
-  width: 7px;
-  height: 7px;
-  border-width: 1px;
-}
-#scoreboard[data-penalties="true"] .bug-team .bug-long,
-#scoreboard[data-penalties="true"] .bug-team .bug-away-name {
-  font-size: 14px;
 }
 #scoreboard[data-penalties="true"] .bug-goals i.filled {
   background: #5dea76;
@@ -58,49 +72,55 @@ main.pk-active .bug-stack > :not(#scoreboard) {
 }
 #scoreboard[data-penalties="true"] .bug-goals i.miss {
   background: transparent;
-  font-size: 26px;
-  position: relative;
-  top: -4px;
   border: 0;
 }
-
+#scoreboard[data-penalties="true"] .bug-time {
+  padding: 6px 10px;
+}
 #scoreboard[data-penalties="true"] #bugPeriod {
-  font-size: 12px;
+  font-size: 14px;
   white-space: nowrap;
 }
 #scoreboard[data-penalties="true"] #bugClock {
-  font-size: 15px;
+  font-size: 20px;
 }
-#scoreboard[data-penalties="true"][data-sudden-death="true"] #bugPeriod {
-  font-size: 9px;
-}
-@container (max-width:545px) {
+@container (max-width:635px) {
   #scoreboard[data-penalties="true"] {
-    grid-template-columns: minmax(0, 1fr) 53px 70px 53px minmax(0, 1fr);
+    --attempt-width: 86px;
+    grid-template-columns: max-content var(--attempt-width) max-content var(
+        --attempt-width
+      ) max-content;
+  }
+  #scoreboard[data-penalties="true"][data-attempts="3"] {
+    --attempt-width: 60px;
+  }
+  #scoreboard[data-penalties="true"][data-attempts="7"] {
+    --attempt-width: 112px;
+  }
+  #scoreboard[data-penalties="true"] .bug-goals {
+    padding: 0 5px;
   }
   #scoreboard[data-penalties="true"] .bug-goals .bug-pips {
-    gap: 1px;
+    gap: 3px;
   }
   #scoreboard[data-penalties="true"] .bug-goals i {
-    width: 7px;
-    height: 7px;
-    border-width: 1px;
-    font-size: 11px;
+    width: 12px;
+    height: 12px;
+    font-size: 18px;
+    line-height: 12px;
+  }
+  #scoreboard[data-penalties="true"] .bug-team {
+    padding: 4px 6px;
+    gap: 5px;
+  }
+  #scoreboard[data-penalties="true"] .bug-team :is(.bug-long, .bug-away-name) {
+    font-size: 14px;
   }
   #scoreboard[data-penalties="true"] #bugPeriod {
-    font-size: 9px;
-  }
-  #scoreboard[data-penalties="true"] #bugClock {
     font-size: 11px;
-  }
-  #scoreboard[data-penalties="true"] .bug-team .bug-away-name {
-    font-size: 11px;
-  }
-  #scoreboard[data-penalties="true"][data-attempts="7"] .bug-goals i {
-    width: 5px;
-    height: 5px;
   }
 }
+
 .pk-status,
 .pk-end {
   background: #191813f5;
@@ -135,11 +155,22 @@ main.pk-active .bug-stack > :not(#scoreboard) {
   margin: 0;
   padding: 6px 12px max(8px, env(safe-area-inset-bottom));
   color: #fff6dc;
-  text-shadow: 0 2px 3px #08120d, 1px 0 #08120d, -1px 0 #08120d;
+  text-shadow:
+    0 2px 3px #08120d,
+    1px 0 #08120d,
+    -1px 0 #08120d;
   font: 400 clamp(13px, 1.6vw, 18px)/1.3 var(--ui-font);
 }
-.pk-ui .pk-legend > span {display: inline-flex;align-items: center;gap: 6px}
-@media (max-width: 600px) { .pk-ui .pk-power { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 76px); } }
+.pk-ui .pk-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (max-width: 600px) {
+  .pk-ui .pk-power {
+    bottom: calc(max(8px, env(safe-area-inset-bottom)) + 76px);
+  }
+}
 .pk-ui .pk-power i {
   transform-origin: left;
   transition: none;
@@ -157,7 +188,6 @@ main.pk-active .bug-stack > :not(#scoreboard) {
   width: max-content;
   max-width: 94%;
   padding: 1em 1.25em 1.15em;
-  box-shadow: 0 4px #0e0e0a;
 }
 .pk-end strong {
   display: block;
@@ -235,4 +265,70 @@ main.pk-active .bug-stack > :not(#scoreboard) {
   font:
     1em Upheaval,
     monospace;
+}
+
+.pk-winner-crest {
+  display: block;
+  width: clamp(72px, 8vw, 140px);
+  height: clamp(72px, 8vw, 140px);
+  object-fit: contain;
+  margin: 0 auto 1vw;
+}
+.pk-end strong {
+  color: var(--winner, #fff5df);
+}
+.pk-end nav {
+  padding-top: 1vw;
+}
+.pk-end button,
+.pk-end button:first-of-type {
+  background: #090807;
+  border: 2px solid #4d392b;
+  color: #fff0d8;
+}
+.pk-end button:is(:hover, :focus-visible, .house-cursor-hover) {
+  background: #342014;
+  border-color: #ffba7b;
+  outline: none;
+}
+
+.pk-end {
+  border: 0.1vw solid var(--burner-orange, #ec6024);
+}
+.pk-end .pk-end-legend {
+  margin: 0;
+  padding: 1vw 0 0;
+  font: 400 clamp(14px, 1.6vw, 20px) var(--ui-font);
+}
+.pk-end-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.pk-end {
+  background: rgba(0, 0, 0, 0.75);
+  overflow: visible;
+}
+.pk-end .pk-end-legend {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: 0.5vw 0 0;
+  margin: 0;
+  text-shadow: 0 2px 4px #000;
+}
+
+/* Penalty names determine the bug width instead of squeezing into the regular HUD. */
+main.pk-active .bug-stack {
+  width: max-content;
+  max-width: none;
+  container-type: normal;
+}
+#scoreboard[data-penalties="true"] .bug-team :is(.bug-long, .bug-away-name) {
+  white-space: nowrap;
+  text-wrap: nowrap;
 }

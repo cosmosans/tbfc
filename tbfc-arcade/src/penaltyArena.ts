@@ -8,6 +8,7 @@ import seanRhythmSouth from "./art/sean-keeper-rhythm-south.png?url";
 import seanRhythmNorth from "./art/sean-keeper-rhythm-north.png?url";
 import * as T from "three";
 import { audio } from "./matchAudio";
+import { menuCursor } from "./menuCursor";
 import { menuPad } from "./menuPad";
 import { padBadge } from "./screenUI";
 import { shootout, type Kick, type Outcome, type Side } from "./shootoutRules";
@@ -42,6 +43,7 @@ type Arena = {
   keepers: [Actor, Actor];
   names: [string, string];
   crests?: [string, string];
+  colors?: [string, string];
   level: number;
   rating: (actor: Actor, keeping: boolean) => number;
   render: (dt: number) => void;
@@ -301,6 +303,11 @@ export function playPenalties(a: Arena) {
   }
   function key(e: KeyboardEvent) {
     if (paused) return;
+    if (phase === 'end' && !a.test && e.code === 'Enter') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      if(e.type === 'keydown' && !e.repeat) end.querySelector<HTMLElement>('[data-continue]')?.click();
+      return;
+    }
     if (e.code === "Escape" && a.pause) {
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -783,22 +790,38 @@ export function playPenalties(a: Arena) {
       }
     }
   }
+  let endCursor: ReturnType<typeof menuCursor> | undefined;
+  let endConfirmHeld = false;
   function actions() {
     const s = state();
     phase = "end";
     end.hidden = false;
     end.replaceChildren();
+    const winner = s.winner!;
+    end.style.setProperty('--winner', a.colors?.[winner] ?? '#fff5df');
+    if (a.crests?.[winner]) {
+      const crest = document.createElement('img');
+      crest.className = 'pk-winner-crest';
+      crest.src = a.crests[winner];
+      crest.alt = a.names[winner] + ' crest';
+      end.append(crest);
+    }
     const title = document.createElement("strong");
-    title.textContent = a.names[s.winner!] + " wins!";
+    title.textContent = a.names[winner] + " WINS!";
     end.append(title);
     audio.menu("success");
     audio.play("cheer", 1);
     const nav = document.createElement("nav");
     end.append(nav);
     const button = (label: string, act: () => void) => {
-      const b = document.createElement("button");
-      b.textContent = label;
-      b.onclick = act;
+      const b = document.createElement(a.test ? "button" : "span");
+      if(a.test) b.textContent = label;
+      else {
+        nav.className = 'controller-legend menu-legend pk-end-legend';
+        b.innerHTML = padBadge('A', 'Enter') + ' Continue';
+        b.dataset.continue = ''; b.dataset.cursorAction = '';
+      }
+      b.onclick = () => { endCursor?.destroy(); endCursor = undefined; act(); };
       nav.append(b);
     };
     if (a.test) {
@@ -828,6 +851,9 @@ export function playPenalties(a: Arena) {
         }
         a.finish(kicks);
       });
+    endCursor?.destroy();
+    endCursor = menuCursor(end);
+    endConfirmHeld = !!menuPad()?.buttons[0]?.pressed;
     end.querySelector("button")?.focus();
   }
   function launch() {
@@ -1040,17 +1066,11 @@ export function playPenalties(a: Arena) {
       13,
     );
     if (phase === "end") {
-      const buttons = Array.from(end.querySelectorAll("button")),
-        idx = buttons.indexOf(document.activeElement as HTMLButtonElement);
-      const nav = pressed(14) || pressed(15) || pressed(0);
-      if (nav && !held) {
-        if (pressed(0)) buttons[Math.max(0, idx)]?.click();
-        else
-          buttons[
-            (idx + (pressed(15) ? 1 : -1) + buttons.length) % buttons.length
-          ]?.focus();
-      }
-      held = nav;
+      const endPad = menuPad();
+      endCursor?.update(endPad, now, panel);
+      const confirm = !!endPad?.buttons[0]?.pressed;
+      if (confirm && !endConfirmHeld) { if(a.test) endCursor?.click(); else end.querySelector<HTMLElement>('[data-continue]')?.click(); }
+      endConfirmHeld = confirm;
     } else {
       if (phase === "ready" && shooting) {
         if (!arcade && down && !shotHeld) charging = true;
@@ -1072,13 +1092,10 @@ export function playPenalties(a: Arena) {
           power = clamp(power + dt * 0.88, 0.08, 1);
           setPower(power);
         }
-        const reticleRadius = 0.155 * (1 + 1.8 * power);
-        z = clamp(
-          z,
-          -goalHalfWidth + reticleRadius,
-          goalHalfWidth - reticleRadius,
-        );
-        y = clamp(y, 0.13 + reticleRadius, goalHeight - reticleRadius);
+        // Aim may pass the frame; power changes spread, not the legal aim area.
+        const aimMargin = 0.35;
+        z = clamp(z, -goalHalfWidth - aimMargin, goalHalfWidth + aimMargin);
+        y = clamp(y, 0.13, goalHeight + aimMargin);
         if ((arcade && down && !shotHeld) || (charging && !down)) {
           phase = "run";
           age = 0;

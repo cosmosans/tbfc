@@ -170,7 +170,7 @@ export function screen<T>(
     navigation = draw(root, finish) || undefined;
     if (!root.contains(document.activeElement))
       root.querySelector<HTMLButtonElement>("button")?.focus();
-    if (root.classList.contains("house-builder")) cursor = menuCursor(root);
+    if (root.matches(".house-builder, .pk-settings-screen, .match-settings-screen")) cursor = menuCursor(root);
     reveal(root, "h1,.ko-card,.ko-preview,.ko-settings,footer,.ko-mode-legend");
     function poll(now: number) {
       if (done) return;
@@ -348,6 +348,7 @@ export function selectStreetSize(preferences = readStreetPreferences()) {
 }
 export function customizeStreet(preferences: StreetPreferences) {
   return screen<StreetPreferences>((root, finish) => {
+    root.classList.add("match-settings-screen");
     let p = { ...preferences };
     root.innerHTML = renderMarkup(courtSettingsTemplate, {
       p_teamSize: p.teamSize,

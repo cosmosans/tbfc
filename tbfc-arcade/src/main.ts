@@ -1,3 +1,4 @@
+import "./arcadeReset.css";
 import {confirmAction} from './confirmation';
 import { spectatorChallengeTime } from "./achievements/careerLive.ts";
 import { CareerTakeOns, CareerTackleEscapes } from "./careerTakeOns";
@@ -259,7 +260,7 @@ import {
   broadcastShirt,
   broadcastStarters,
 } from "./menuBroadcast";
-import { hint, reveal } from "./screenUI";
+import { hint, reveal, padBadge } from "./screenUI";
 import { spriteGroundPadding } from "./spriteGround";
 import { createChipBins } from "./chipBins";
 import { practiceMenu } from "./tutorial/practiceMenu";
@@ -352,6 +353,7 @@ import {
 import { selectSides, playerColor, type Seat } from "./sideSelect";
 import { playerPad } from "./playerDevices";
 import { selectTeams } from "./teamSelect";
+import { menuCursor } from "./menuCursor";
 import { menuPad, menuDirection } from "./menuPad";
 import type { Selection } from "./lineup";
 import trainingIdle from "./art/blue-chris-idle.png?url";
@@ -1695,11 +1697,13 @@ async function start() {
         if (step === 0) portraits = art;
         const controllers = orderedSeats.filter((seat) => seat.side === side);
         const turn =
-          sides.length === 2
+          controllers.length
             ? {
                 number: controllers[0].number,
+                context: `${rules.mode === "street" ? `${rules.teamSize}v${rules.teamSize} Street` : rules.mode.replace(/([A-Z])/g, " $1")} • ${stadiumName(kickOffVenue)}`,
+                sharedController: controllers.some((seat) => seat.sharedController),
                 devices: controllers.map((seat) => seat.device),
-                first: step === 0,
+                first: step < sides.length - 1,
                 draft: drafts.get(side),
               }
             : undefined;
@@ -1785,6 +1789,7 @@ async function start() {
           kickOffSettings,
           houseCourt,
           kickOffVenue !== "mill",
+          fixture,
         );
         if (!environment) {
           lineup = null;
@@ -4779,6 +4784,12 @@ async function start() {
       : keys.has("KeyH") || !!menuPad()?.buttons[5]?.pressed;
   }
   function tryQueuedArcadeShot() {
+    const readyFreeKick =
+      phase === "freeKick" &&
+      freeKick &&
+      !freeKick.blue &&
+      !freeKick.penaltyKick &&
+      freeKick.wait === 0;
     if (
       playground ||
       queued?.action !== "shot" ||
@@ -4793,7 +4804,7 @@ async function start() {
     if (
       paused ||
       squadOpen ||
-      phase !== "play" ||
+      (phase !== "play" && !readyFreeKick) ||
       celebrating ||
       replay.cut >= 0 ||
       blastShooter ||
@@ -10857,8 +10868,9 @@ async function start() {
         checkLiveChallenges(kicks, custom ? penaltyLength : 5);
       },
       keeperDiveSheet,
-      names: [homeLabel, matchOpponent.name],
+      names: [home.name, matchOpponent.name],
       crests: [home.crest, matchOpponent.crest],
+      colors: [clubAccent(home), clubAccent(matchOpponent)],
       test: penaltyLab,
       finish: (kicks) => {
         completedChallengeShootout = {kicks, first: (kicks[0]?.side ?? 0) as 0 | 1, limit: custom ? penaltyLength : 5};
@@ -11006,10 +11018,12 @@ async function start() {
       const winner = final.winner === 0 ? home : matchOpponent;
       const heading = document.createElement("h2");
       heading.textContent = winner.name + " WINS THE SHOOTOUT";
-      panel.append(heading);
-      const summary = document.createElement("p");
-      summary.textContent = `${home.name} ${final.score[0]} – ${final.score[1]} ${matchOpponent.name} · ${penaltyLength} KICKS${kicks.length > 2 * penaltyLength ? " · SUDDEN DEATH" : ""}`;
-      panel.append(summary);
+      heading.style.color = clubAccent(winner);
+      const crest = document.createElement('img');
+      crest.className = 'pk-winner-crest';
+      crest.src = winner.crest;
+      crest.alt = winner.name + ' crest';
+      panel.append(crest, heading);
       const achievementResult = achievementMatch.finish(localStorage, {
         score: final.score,
         clubs: [home.name, matchOpponent.name],
@@ -11032,37 +11046,80 @@ async function start() {
         },
       });
       showChallengeAlerts(achievementResult.unlocked, achievementResult.error);
-      const stats = document.createElement("p");
+      const stats = document.createElement("div");
+      stats.className = "pk-team-stats";
       const sideStats = (side: 0 | 1) => {
         const attempts = kicks.filter((k) => k.side === side);
-        return `${attempts.length} attempts · ${attempts.filter((k) => k.outcome === "Goal").length} scored · ${kicks.filter((k) => k.side !== side && k.outcome === "Save").length} keeper saves · ${attempts.filter((k) => k.outcome === "Wide" || k.outcome === "Woodwork").length} missed`;
+        const saves = kicks.filter((k) => k.side !== side && k.outcome === "Save").length;
+        const misses = attempts.filter((k) => k.outcome === "Wide" || k.outcome === "Woodwork").length;
+        return `${attempts.filter((k) => k.outcome === "Goal").length}/${attempts.length} Attempts Converted · ${saves} Keeper ${saves === 1 ? "Save" : "Saves"} · ${misses} ${misses === 1 ? "Miss" : "Misses"}`;
       };
-      stats.textContent = `${homeLabel}: ${sideStats(0)}  |  ${matchOpponent.name}: ${sideStats(1)}`;
+      [home, matchOpponent].forEach((team, side) => {
+        const card = document.createElement('section');
+        card.style.setProperty('--club', clubAccent(team));
+        const badge = document.createElement('img');
+        badge.src = team.crest; badge.alt = '';
+        const name = document.createElement('h3'); name.textContent = team.name;
+        const score = document.createElement('strong'); score.textContent = String(final.score[side]);
+        const detail = document.createElement('p'); detail.textContent = sideStats(side as 0 | 1);
+        card.append(badge, name, score, detail); stats.append(card);
+      });
       panel.append(stats);
       const history = document.createElement("ol");
       for (const kick of kicks) {
         const item = document.createElement("li");
-        item.textContent = `${kick.side === 0 ? home.name : matchOpponent.name} · ${kick.kicker ?? "Kicker"} vs ${kick.keeper ?? "Keeper"} · ${kick.outcome}`;
+        const team = kick.side === 0 ? home : matchOpponent;
+        item.style.setProperty('--club', clubAccent(team));
+        const badge = document.createElement('img'); badge.src = team.crest; badge.alt = team.name;
+        const matchup = document.createElement('span'); matchup.textContent = `${kick.kicker ?? "Kicker"} vs ${kick.keeper ?? "Keeper"}`;
+        const outcome = document.createElement('span');
+        outcome.className = 'pk-outcome ' + (kick.outcome === 'Goal' ? 'goal' : kick.outcome === 'Save' ? 'save' : 'miss');
+        outcome.textContent = `${kick.outcome === 'Goal' ? '⚽' : kick.outcome === 'Save' ? '🧤' : '✕'} ${kick.outcome}`;
+        item.append(badge, matchup, outcome);
         history.append(item);
       }
       panel.append(history);
       const nav = document.createElement("nav");
-      const button = (label: string, action: () => void) => {
-        const b = document.createElement("button");
-        b.textContent = label;
-        b.onclick = action;
-        nav.append(b);
+      nav.className = 'controller-legend menu-legend pk-results-legend';
+      nav.innerHTML = `<span data-cursor-action data-rematch>${padBadge('Menu','Enter')} Rematch</span><span data-cursor-action data-menu>${padBadge('B','Esc')} Main Menu</span>`;
+      let leaving = false;
+      const rematch = () => {
+        if(leaving)return; leaving=true;
+        panel.close(); panel.remove(); void startStandalone();
       };
-      button("REMATCH", () => {
-        panel.close();
-        panel.remove();
-        void startStandalone();
-      });
-      button("KICK OFF", () => leaveShootout(true));
-      button("MAIN MENU", () => leaveShootout(false));
-      panel.append(nav);
+      const mainMenu = () => { if(leaving)return; leaving=true; leaveShootout(false); };
+      nav.querySelector<HTMLElement>('[data-rematch]')!.onclick = rematch;
+      nav.querySelector<HTMLElement>('[data-menu]')!.onclick = mainMenu;
+      panel.oncancel = e => { e.preventDefault(); mainMenu(); };
+      panel.onkeydown = e => {
+        if(e.key !== 'Enter' && e.key !== 'Escape')return;
+        e.preventDefault(); e.stopPropagation();
+        if(!e.repeat)(e.key === 'Enter' ? rematch : mainMenu)();
+      };
+      const content = document.createElement('section');
+      content.className = 'pk-results-content';
+      content.append(...Array.from(panel.childNodes));
+      panel.append(content, nav);
       document.body.append(panel);
       panel.showModal();
+      const cursor = menuCursor(panel);
+      let cursorFrame = 0, confirmHeld = !!menuPad()?.buttons[0]?.pressed, startHeld = !!menuPad()?.buttons[9]?.pressed, backHeld = !!menuPad()?.buttons[1]?.pressed;
+      const stopCursor = () => { cancelAnimationFrame(cursorFrame); cursor.destroy(); };
+      panel.addEventListener('close', stopCursor, {once:true});
+      const updateCursor = (now:number) => {
+        if (!panel.isConnected || !panel.open) { stopCursor(); return; }
+        const pad = menuPad();
+        cursor.update(pad, now);
+        const confirm = !!pad?.buttons[0]?.pressed;
+        const start = !!pad?.buttons[9]?.pressed, back = !!pad?.buttons[1]?.pressed;
+        if(back && !backHeld)mainMenu();
+        else if(start && !startHeld)rematch();
+        else if (confirm && !confirmHeld) cursor.click();
+        startHeld = start; backHeld = back;
+        confirmHeld = confirm;
+        if (panel.isConnected && panel.open) cursorFrame = requestAnimationFrame(updateCursor);
+      };
+      cursorFrame = requestAnimationFrame(updateCursor);
       nav.querySelector("button")?.focus();
     }
     function leaveShootout(kickoff: boolean) {
@@ -12564,7 +12621,7 @@ async function start() {
             const face = portrait
               ? `<img src="${portrait}" alt="">`
               : `<span class="ft-rival" style="background-image:url('${rivalSprites(club === 0 ? home : matchOpponent, g.player)?.idle ?? blueIdle}')"></span>`;
-            return `<li>${face}<b>${g.player}</b> ${g.minute}′${longRange || mystery || house ? ` · +${goalValues.get(g) ?? 1}` : ""}</li>`;
+            return `<li>${face}<b>${g.player}</b> ${g.minute}′${(longRange || mystery || house) && (goalValues.get(g) ?? 1) !== 1 ? ` · +${goalValues.get(g) ?? 1}` : ""}</li>`;
           })
           .join("");
         return (
@@ -12576,12 +12633,11 @@ async function start() {
         );
       })
       .join("");
-    const score = ticket
-      ? scoreRow(0, rival, [homeScore, awayScore], status)
-      : scoreRow(0, 1, [homeScore, awayScore], status, "", "vs", [
-          home,
-          matchOpponent,
-        ]);
+    // Career club numbers are season-local, not indices into the default clubs.
+    const score = scoreRow(0, 1, [homeScore, awayScore], status, "", "vs", [
+      home,
+      matchOpponent,
+    ]);
     return (
       `<div style="--stat-home:${clubAccent(home)};--stat-away:${clubAccent(matchOpponent)}">` +
       score +
@@ -12714,9 +12770,7 @@ async function start() {
     if (ticket) {
       summary.querySelector("p")!.remove();
     } else if (house) {
-      summary.querySelector("p")!.textContent = houseSummary(house.config).join(
-        " · ",
-      );
+      summary.querySelector("p")!.remove();
       saveHouseResult(house.config, {
         score: [homeScore, awayScore],
         goals: careerGoals,
@@ -12729,20 +12783,7 @@ async function start() {
       summary.querySelector("p")!.textContent =
         `AIR BALLS · ${invalidAirGoals} grounded goals disallowed`;
     } else if (mystery) {
-      summary.querySelector("p")!.textContent =
-        `MYSTERY MATCH · ${mystery.history.length} modifiers activated (active gameplay time): ${mystery.history
-          .map(
-            (entry) =>
-              `${Math.floor(entry.at / 60)
-                .toString()
-                .padStart(2, "0")}:${Math.floor(entry.at % 60)
-                .toString()
-                .padStart(
-                  2,
-                  "0",
-                )} ${mysteryModifiers.find((mod) => mod.id === entry.id)?.name}`,
-          )
-          .join(" · ")}`;
+      summary.querySelector("p")!.remove();
     } else if (firstToFive) {
       const seconds = Math.floor(matchSeconds);
       summary.querySelector("p")!.textContent =
@@ -12785,7 +12826,7 @@ async function start() {
       watching = false;
     const caption = document.createElement("div");
     caption.className = "career-caption";
-    matchView.append(caption);
+    summary.prepend(caption);
     matchView.classList.add("ft-footage");
     caption.hidden = true;
     const watch = summary.querySelector<HTMLButtonElement>(".ft-watch")!;
@@ -12830,31 +12871,30 @@ async function start() {
         );
         void finish();
       };
-      proceed.before(rematch);
-      if (house) {
-        const edit = document.createElement("button");
-        edit.textContent = "Edit Rules";
-        edit.onclick = () => {
-          history.replaceState(
-            {
-              ...history.state,
-              houseEdit: { config: house.config, court: rules.court, fixture },
-              kickoffMenu: true,
-              arcadeMenu: true,
-            },
-            "",
-          );
-          void finish();
-        };
-        const menu = document.createElement("button");
-        menu.textContent = "Main Menu";
-        menu.onclick = () => {
-          history.replaceState({ ...history.state, houseMainMenu: true }, "");
-          void finish();
-        };
-        proceed.before(edit, menu);
-      }
+      if (house || firstToFive || mystery) {
+        summary.classList.add("ft-rules-result");
+        rematch.className = "ft-rematch";
+        panel.append(rematch);
+        proceed.innerHTML = hint("Esc", "B") +
+          (mystery ? " Back to Kick Off" : " Back to Rules");
+      } else proceed.before(rematch);
     }
+    function backFromSummary() {
+      if (house || firstToFive) {
+        history.replaceState({
+          ...history.state,
+          houseEdit: {
+            config: house?.config ?? { ...houseDefaults(), lifecycle: "target", target: rules.targetScore ?? 5 },
+            court: rules.court,
+            fixture,
+          },
+          kickoffMenu: true,
+          arcadeMenu: true,
+        }, "");
+      }
+      void finish();
+    }
+
     if (ticket) proceed.innerHTML = hint("Esc", "B") + " Back to Career";
     if (proCameraMatch)
       proceed.innerHTML = hint("Esc", "B") + " Return to Debug";
@@ -13048,8 +13088,6 @@ async function start() {
           name = parts[1];
         caption.replaceChildren();
         if (parts.length === 3 && name) {
-          const minute = document.createElement("span");
-          minute.textContent = parts[0] + " -";
           const face = document.createElement("span");
           face.className = "career-caption-face";
           const homePlayer = [
@@ -13068,10 +13106,15 @@ async function start() {
             face.append(img);
           } else
             face.style.backgroundImage = `url("${rivalSprites(homePlayer ? home : matchOpponent, name)?.idle ?? (homePlayer ? portraits[name] : blueIdle)}")`;
+          const details = document.createElement("span");
+          details.className = "career-caption-details";
+          const playerName = document.createElement("strong");
+          playerName.textContent = name;
           const event = document.createElement("span");
-          event.textContent =
-            name.toUpperCase() + " - " + parts[2].toUpperCase();
-          caption.append(minute, face, event);
+          event.className = "career-caption-event";
+          event.textContent = parts[0] + " · " + parts[2].toUpperCase();
+          details.append(playerName, event);
+          caption.append(face, details);
         } else caption.textContent = label;
         caption.dataset.slide = String(slide);
       }
@@ -13095,11 +13138,11 @@ async function start() {
     };
     nextClip.onclick = () => advanceClip(performance.now());
     skip.onclick = openSummary;
-    proceed.onclick = finish;
+    proceed.onclick = backFromSummary;
     summary.oncancel = (e) => {
       e.preventDefault();
       if (watching) openSummary();
-      else void finish();
+      else backFromSummary();
     };
     summary.addEventListener("keydown", (e) => {
       if (
@@ -13123,6 +13166,10 @@ async function start() {
       if (e.code !== "Enter" && e.code !== "NumpadEnter") return;
       e.preventDefault();
       e.stopPropagation();
+      if (!watching && (house || firstToFive || mystery)) {
+        if (highlights.length) watch.click();
+        return;
+      }
       if (
         (street ||
           snowpocalypse ||
@@ -13152,7 +13199,7 @@ async function start() {
     function moveResult(step: number) {
       const buttons = [
         ...summary.querySelectorAll<HTMLButtonElement>(
-          ".ft-legend button:not([hidden])",
+          ".ft-rematch, .ft-legend button:not([hidden])",
         ),
       ];
       const i = buttons.indexOf(document.activeElement as HTMLButtonElement);
@@ -13206,7 +13253,7 @@ async function start() {
         (document.activeElement as HTMLButtonElement)?.click();
       else if (watching && back && !backHeld) openSummary();
       else if (watching && down && !held) advanceClip(performance.now());
-      else if (!watching && back && !backHeld) void finish();
+      else if (!watching && back && !backHeld) backFromSummary();
       else if (!watching && start && !startHeld && highlights.length)
         watch.click();
       backHeld = back;
@@ -17348,6 +17395,11 @@ async function start() {
         celebrating || blastShooter ? Math.min(elapsed, 0.1) : dt,
         (shotDirection === 1 ? attackingGoal : homeGoal).rippleTime,
       );
+    // Spectator-only matches do not need player-selection or pass-target rings.
+    if (seats ? seats.length === 0 : aiHome) {
+      ring.visible = false;
+      targetRing.visible = false;
+    }
     renderer.render(scene, camera);
     // Parent watchdog observes completed rendering, not just iframe/network loading.
     if (

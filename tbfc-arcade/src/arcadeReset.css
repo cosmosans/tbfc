@@ -1,0 +1,8 @@
+/* Arcade surfaces use authored selection borders and cursors, not browser chrome. */
+* { -webkit-tap-highlight-color: transparent; }
+:focus, :focus-visible { outline: none !important; }
+button, select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  -webkit-appearance: none;
+  appearance: none;
+}
+button::-moz-focus-inner { border: 0; }

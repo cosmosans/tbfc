@@ -36,3 +36,8 @@
 @media (prefers-reduced-motion: reduce) {
   .house-pad-cursor-pulse::after { animation: none; opacity: 0; }
 }
+
+:is(.lu-settings, .match-settings-screen) button.house-cursor-hover {
+  outline: .1vw solid var(--burner-orange);
+  outline-offset: 2px;
+}

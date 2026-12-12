@@ -1,3 +1,4 @@
+import { playerColor } from "./sideSelect";
 import { placeBurner, nearestPosition } from "./lineupLabPlacement.ts";
 import { rivalHeadshot } from "./rivalHeadshots";
 import { playerRole } from "./playerRoles.ts";
@@ -47,6 +48,7 @@ import { audio } from "./matchAudio";
 import { menuBumper, hint, padBadge, reveal } from "./screenUI";
 import { clubAccent, burners, type Fixture } from "./opponentSquads";
 import { menuDirection, menuPad } from "./menuPad";
+import { menuCursor } from "./menuCursor";
 import {
   defaultSettings,
   matchConfirmDialog,
@@ -60,34 +62,6 @@ export { bios, type Shape } from "./lineupRoles";
 const playerHeadshots = import.meta.glob<string>("./art/headshots/*.png", {
   eager: true, query: "?url", import: "default",
 });
-// Measure visible pixels so sheets with different transparent padding share a scale.
-const spriteBounds = new Map<string, Promise<{ size: string; position: string }>>();
-function fieldSpriteStyle(src: string) {
-  if (!spriteBounds.has(src)) spriteBounds.set(src, new Promise((resolve) => {
-    const image = new Image();
-    image.onload = () => {
-      const cell = image.naturalHeight;
-      const canvas = document.createElement("canvas");
-      canvas.width = canvas.height = cell;
-      const ctx = canvas.getContext("2d")!;
-      ctx.drawImage(image, 0, 0);
-      const pixels = ctx.getImageData(0, 0, cell, cell).data;
-      let left = cell, right = 0, top = cell, bottom = 0;
-      for (let y = 0; y < cell; y++) for (let x = 0; x < cell; x++) {
-        if (pixels[(y * cell + x) * 4 + 3] > 16) {
-          left = Math.min(left, x); right = Math.max(right, x);
-          top = Math.min(top, y); bottom = Math.max(bottom, y);
-        }
-      }
-      const scale = 48 / Math.max(1, bottom - top + 1);
-      resolve({ size: `${image.naturalWidth * scale}px ${cell * scale}px`,
-        position: `${32 - (left + right + 1) * scale / 2}px ${-top * scale}px` });
-    };
-    image.onerror = () => resolve({ size: "800% 100%", position: "left" });
-    image.src = src;
-  }));
-  return spriteBounds.get(src)!;
-}
 const classicShapes = Object.keys(formations).filter(
   (s) => !isStreetShape(s),
 ) as Shape[];
@@ -162,6 +136,8 @@ export function selectLineup(
   managedClub?: typeof burners,
   turn?: {
     number: number;
+    context?: string;
+    sharedController?: boolean;
     devices: number[];
     first: boolean;
     draft?: Selection;
@@ -181,6 +157,8 @@ export function selectLineup(
   managedClub?: typeof burners,
   turn?: {
     number: number;
+    context?: string;
+    sharedController?: boolean;
     devices: number[];
     first: boolean;
     draft?: Selection;
@@ -200,6 +178,8 @@ export function selectLineup(
   managedClub = fixture.home,
   turn?: {
     number: number;
+    context?: string;
+    sharedController?: boolean;
     devices: number[];
     first: boolean;
     draft?: Selection;
@@ -288,6 +268,8 @@ export function selectLineup(
   function legalSwap(incoming: string) {
     if (!match) return true;
     const trial = slots.slice();
+    const previous = trial.indexOf(incoming);
+    if (previous >= 0) trial[previous] = trial[editing];
     trial[editing] = incoming;
     return street || availableWomen(trial) >= 2;
   }
@@ -326,9 +308,9 @@ export function selectLineup(
     `<span class="lu-avatar" style="background-image:url('${portraits[name]}')"></span>`;
   const headshot = (name: string) => {
     const slug = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    const src = home === burners
+    const src = lab?.headshots[name] ?? (home === burners
       ? playerHeadshots[`./art/headshots/${slug}.png`]
-      : rivalHeadshot(home, name);
+      : rivalHeadshot(home, name));
     return src
       ? `<img class="lu-headshot" src="${src}" alt="">`
       : `<span class="lu-headshot-crop">${avatar(name)}</span>`;
@@ -417,7 +399,7 @@ export function selectLineup(
     function setCarried(name: string | null) {
       carried = name;
       ghost.hidden = !name;
-      ghost.innerHTML = name ? bodyTile(name) : "";
+      ghost.innerHTML = name ? headTile(name) : "";
       updateCarry(pointerX, pointerY);
       root.classList.toggle("lu-carrying", !!name);
     }
@@ -508,6 +490,8 @@ export function selectLineup(
       cursorSurface?.removeEventListener("menu-cursor-move", padCarry);
       cursorSurface?.removeEventListener("menu-cursor-select", padDrop);
       cancelAnimationFrame(frame);
+      settingsCursor?.destroy();
+      settingsCursor = undefined;
       window.removeEventListener("keydown", keydown);
       root.remove();
       style.remove();
@@ -520,6 +504,7 @@ export function selectLineup(
         ".lu-heading,.lu-form:not([hidden]),.lu-field,.lu-details,.lu-bench",
       );
     let dialog: HTMLDialogElement | null = null;
+    let settingsCursor: ReturnType<typeof menuCursor> | undefined;
     function openAudioSettings() {
       if (!match || dialog) return;
       const music = match.music;
@@ -612,6 +597,8 @@ export function selectLineup(
       );
       root.append(dialog);
       dialog.onclose = () => {
+        settingsCursor?.destroy();
+        settingsCursor = undefined;
         dialog?.remove();
         dialog = null;
         if (root.isConnected) {
@@ -622,6 +609,7 @@ export function selectLineup(
       };
       audio.menu("success");
       dialog.showModal();
+      settingsCursor = menuCursor(dialog);
       reveal(dialog, "h2,fieldset,#lu-confirm,#lu-cancel");
       root.querySelector<HTMLElement>("#lu-confirm")!.focus();
     }
@@ -682,9 +670,11 @@ export function selectLineup(
         playerNumber: turn
           ? renderMarkup(lineupPlayerNumberTemplate, {
               turn_number: turn.number,
+              player_color: playerColor(turn.number),
             })
           : "",
         home_name: home.name,
+        matchContext: turn?.context ?? "",
         title: lab
           ? "Lineup Lab"
           : match
@@ -739,8 +729,7 @@ export function selectLineup(
               slot01: slots[i],
               slot02:
                 match &&
-                (match.unavailable.has(slots[i]!) ||
-                  !slots.slice(count).some(Boolean))
+                match.unavailable.has(slots[i]!)
                   ? "disabled"
                   : "",
               slot03: editing === i,
@@ -762,7 +751,7 @@ export function selectLineup(
                 : "",
               p_role_14: p.role,
               slot15: slots[i]
-                ? avatar(slots[i]!)
+                ? `<span class="lu-field-headshot">${headshot(slots[i]!)}</span>`
                 : '<span class="lu-open-slot">+</span>',
               slot16: slots[i]
                 ? nameplate(slots[i]!)
@@ -775,7 +764,7 @@ export function selectLineup(
           .slice(count)
           .map((n, i) =>
             renderMarkup(lineupBenchSlotTemplate, {
-              slot01: match ? "disabled" : "",
+              slot01: match && (!n || match.unavailable.has(n)) ? "disabled" : "",
               slot02: editing === i + count,
               slot03: i + count,
               slot04: i + count,
@@ -864,6 +853,10 @@ export function selectLineup(
               : "",
         }),
       });
+      if (!lab) {
+        const chemistryBar = root.querySelector(".lu-chem");
+        if (chemistryBar) root.querySelector(".lu-details")!.prepend(chemistryBar);
+      }
       if (!lab && !match && progress)
         root.querySelector(".lu-wrap")!.append(
           indicatorElement(
@@ -886,7 +879,7 @@ export function selectLineup(
         root.querySelectorAll<HTMLElement>("[data-slot]").forEach((tile) => {
           const name = slots[Number(tile.dataset.slot)];
           tile.classList.toggle("is-carried", !!name && name === carried);
-          if (name) {
+          if (name && !tile.classList.contains("lu-marker")) {
             tile.querySelector(".lu-avatar")?.remove();
             tile.querySelector(".lu-name")?.remove();
             tile.insertAdjacentHTML(
@@ -903,14 +896,6 @@ export function selectLineup(
         // summary.innerHTML = `<strong>Starting VII · ${filled}/7</strong><span>${names.length} confirmed · ${7 - filled} positions open</span><span>Changes saved automatically.</span>`;
         root.querySelector(".lu-heading")?.after(summary);
       }
-      if (!lab && !match) root.querySelectorAll<HTMLElement>(".lu-marker").forEach((marker, i) => {
-        const sprite = marker.querySelector<HTMLElement>(".lu-avatar");
-        const src = slots[i] && portraits[slots[i]!];
-        if (sprite && src) fieldSpriteStyle(src).then(({ size, position }) => {
-          sprite.style.backgroundSize = size;
-          sprite.style.backgroundPosition = position;
-        });
-      });
       const slideDuration = 340;
       root.querySelectorAll<HTMLElement>(".lu-marker").forEach((marker, i) => {
         const before = slots[i]
@@ -1212,22 +1197,22 @@ export function selectLineup(
       if (b.dataset.slot !== undefined) {
         audio.menu("nav");
         const target = Number(b.dataset.slot);
-        if (!match && editing >= 0) {
+        if (editing >= 0) {
           if (
             !lab &&
             ((target < count && !slots[editing]) ||
               (editing < count && !slots[target]))
           )
             return;
+          if (match && (!slots[target] || !legalSwap(slots[target]!))) return;
           [slots[target], slots[editing]] = [slots[editing], slots[target]];
           close();
           return;
         }
         editing = target;
         if (match) {
-          const candidate = slots.slice(count).find((n) => n && legalSwap(n));
           draw(
-            candidate ? "name-" + names.indexOf(candidate) : "lu-legend-back",
+            b.id,
           );
           return;
         }
@@ -1381,6 +1366,7 @@ export function selectLineup(
       draw("slot-0");
     }
     function keydown(e: KeyboardEvent) {
+      if (turn && !turn.devices.includes(-1)) return;
       if (lab && !root.contains(document.activeElement)) return;
       if (!dialog && !e.repeat) {
         if (lab && carried && (e.key === "Delete" || e.key === "Backspace")) {
@@ -1437,7 +1423,8 @@ export function selectLineup(
         ? Array.from(navigator.getGamepads?.() ?? []).find(
             (p) =>
               p &&
-              turn.devices.includes(p.index) &&
+              (turn.devices.includes(p.index) ||
+                (turn.sharedController && p.index === Array.from(navigator.getGamepads?.() ?? []).find(Boolean)?.index)) &&
               (p.buttons.some((b) => b.pressed) ||
                 p.axes.some((v) => Math.abs(v) > 0.3)),
           )
@@ -1456,6 +1443,7 @@ export function selectLineup(
       if (lab) updateDropTarget(pointerX, pointerY);
       paintFire(still.matches ? 0 : Math.floor(t / 130) % 32);
       const pad = lab ? null : lineupPad();
+      settingsCursor?.update(pad, t);
       if (pad) {
         const start = !!pad.buttons[9]?.pressed,
           opening = start && !startHeld && !dialog;
@@ -1478,7 +1466,7 @@ export function selectLineup(
         lb = left;
         rb = right;
         const dir = menuDirection(pad);
-        if (dir && (dir !== held || t - lastMove > 240)) {
+        if (!settingsCursor && dir && (dir !== held || t - lastMove > 240)) {
           move(
             dir === "l" ? -1 : dir === "r" ? 1 : 0,
             dir === "u" ? -1 : dir === "d" ? 1 : 0,
@@ -1493,11 +1481,13 @@ export function selectLineup(
           else if (lab) lab.onClose();
           else finish(true);
         }
-        if (!opening && pad.buttons[0]?.pressed && !a)
-          (dialog?.matches(".lu-sim-confirm")
+        if (!opening && pad.buttons[0]?.pressed && !a) {
+          if (settingsCursor) settingsCursor.click();
+          else (dialog?.matches(".lu-sim-confirm")
             ? dialog.querySelector<HTMLButtonElement>("#lu-confirm")
             : (document.activeElement as HTMLElement)
           )?.click();
+        }
         a = !!pad.buttons[0]?.pressed;
         b = !!pad.buttons[1]?.pressed;
       } else {
