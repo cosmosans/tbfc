@@ -1,0 +1,27 @@
+{
+  "name": "tbfc-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turf Burners FC: Arcade Soccer",
+  "author": "Static Peach Studios",
+  "main": "main.cjs",
+  "scripts": {
+    "smoke": "electron smoke.cjs --windowed",
+    "start": "electron .",
+    "win": "electron-builder --win dir --x64 --publish never",
+    "mac": "electron-builder --mac dir --arm64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.staticpeachstudios.tbfcArcade",
+    "productName": "Turf Burners FC Arcade Soccer",
+    "directories": { "output": "release" },
+    "files": ["main.cjs", "assets.cjs", "package.json"],
+    "extraResources": [{ "from": "game", "to": "game" }],
+    "win": { "executableName": "TBFCArcade" },
+    "mac": { "category": "public.app-category.sports-games", "identity": "-", "hardenedRuntime": false }
+  }
+}

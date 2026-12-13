@@ -98,7 +98,7 @@ export function achievementsMarkup() {
     (_, index) =>
       `<div class="achievement-grid challenge-page" role="group" aria-roledescription="slide" aria-label="Page ${index + 1}" ${index ? "hidden" : ""}>${challengeCardsMarkup(active.slice(index * 12, index * 12 + 12), state)}</div>`,
   );
-  return `<h1 id="menu-title">Challenges</h1><div class="achievement-list" role="region" aria-label="Challenges" tabindex="0"><div class="achievement-summary"><p>${earned} / ${live.length} Unlocked</p>${error ? `<p role="alert">${escape(error)}</p>` : ""}<p>Challenges unlock as you earn them in eligible matches. More challenges are in development.</p><div style="display:flex; align-items:center; gap:0.65rem;">${categoryFilter}</div></div><div class="challenge-carousel-viewport" aria-roledescription="carousel" aria-label="Challenge pages">${pages.join("")}</div><div class="mode-carousel-position"><div class="mode-carousel-pips" aria-label="Choose challenge page">${pages.map((_, index) => `<button type="button" class="mode-carousel-pip" data-challenge-page="${index}" aria-label="Page ${index + 1}" aria-current="${index === 0}"></button>`).join("")}</div><span class="mode-carousel-count" role="status" aria-live="polite">${pages.length ? 1 : 0} / ${pages.length}</span></div></div>`;
+  return `<h1 id="menu-title">Challenges</h1><div class="achievement-list" role="region" aria-label="Challenges" tabindex="0"><div class="achievement-summary"><p>${earned} / ${live.length} Unlocked</p>${error ? `<p role="alert">${escape(error)}</p>` : ""}<div style="display:flex; align-items:center; gap:0.65rem;">${categoryFilter}</div></div><div class="challenge-carousel-viewport" aria-roledescription="carousel" aria-label="Challenge pages">${pages.join("")}</div><div class="mode-carousel-position"><div class="mode-carousel-pips" aria-label="Choose challenge page">${pages.map((_, index) => `<button type="button" class="mode-carousel-pip" data-challenge-page="${index}" aria-label="Page ${index + 1}" aria-current="${index === 0}"></button>`).join("")}</div><span class="mode-carousel-count" role="status" aria-live="polite">${pages.length ? 1 : 0} / ${pages.length}</span></div></div>`;
 }
 /** Shared card rendering for the catalog and the artwork preview. */
 export function challengeCardsMarkup(
@@ -108,7 +108,10 @@ export function challengeCardsMarkup(
   const revealSecrets = isLocalChallengePreview();
   return active
     .map((d) => {
-      const inDevelopment = revealSecrets && !d.live && (d.status === "Approved" || d.id.startsWith("CM-"));
+      const inDevelopment =
+        revealSecrets &&
+        !d.live &&
+        (d.status === "Approved" || d.id.startsWith("CM-"));
       const date = state.unlocked[d.id],
         secret = d.hidden && !date && !revealSecrets;
       const requirements = masteryRequirements[d.id];
@@ -320,7 +323,10 @@ export function showChallengeAlerts(ids: string[], error?: string) {
 }
 
 // Career persistence stays independent of the DOM and asset-heavy alert renderer.
-if (typeof window !== "undefined") window.addEventListener("tbfc:career-challenges", event => {
-  const result = (event as CustomEvent<{unlocked:string[]; error?:string}>).detail;
-  showChallengeAlerts(result.unlocked, result.error);
-});
+if (typeof window !== "undefined")
+  window.addEventListener("tbfc:career-challenges", (event) => {
+    const result = (
+      event as CustomEvent<{ unlocked: string[]; error?: string }>
+    ).detail;
+    showChallengeAlerts(result.unlocked, result.error);
+  });

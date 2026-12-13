@@ -18,8 +18,8 @@
   outline: none;
 }
 #main-menu[data-screen="achievements"] #menu-title {
-  font-size: 2.5vw;
-  text-shadow: 2px 2px 2px #000000;
+  font-size: 4vw;
+  text-shadow: 2px 2px #000000;
   color: var(--burner-orange);
 }
 #main-menu[data-screen="achievements"] .menu-shell {
@@ -60,7 +60,9 @@
     gap: clamp(0.7rem, 1.3dvh, 1.15rem);
     padding: clamp(0.5rem, 1.1dvh, 0.85rem);
     height: auto;
-    min-height: calc(clamp(80px, 12dvh, 160px) + 2 * clamp(0.5rem, 1.1dvh, 0.85rem) + 4px);
+    min-height: calc(
+      clamp(80px, 12dvh, 160px) + 2 * clamp(0.5rem, 1.1dvh, 0.85rem) + 4px
+    );
   }
   #main-menu[data-screen="achievements"] .challenge-card-badge {
     width: clamp(80px, 12dvh, 160px);
@@ -112,6 +114,11 @@
 .achievement-summary {
   margin: 1rem 0 1.5rem;
 }
+
+.achievement-summary p {
+  margin: 1rem 0 1.5rem;
+}
+
 .achievement-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -149,7 +156,11 @@
 }
 
 .achievement-list p {
-  font: 1rem/1.45 var(--ui-font);
+  font-size: 0.75vw;
+  margin: 0;
+  color: white;
+  font-family: "Oxanium";
+  font-weight: bold;
 }
 .achievement-grid .challenge-card p {
   margin: 0;

@@ -54,7 +54,7 @@ function latestUpdateMarkup(index = 0) {
   safe.textContent = summary;
   return `<article class="home-updates" aria-label="Recent updates">
     <button class="home-update-open" data-action="changeLog"><span class="home-update-title">Around the Turf</span><span class="home-update-story"><span class="home-update-slide">${headline}<span class="home-update-date">${dateLabel}</span><span class="home-update-copy" aria-live="polite">${safe.innerHTML}</span>${tags}</span></span><span class="home-update-link">Full change log ↗</span>
-    <span class="home-update-controls" aria-label="Left or right arrow keys, or right stick, to browse updates">${padBadge("RS", "← / →")}<span class="home-pips" aria-hidden="true">${entries.map((_, i) => `<i class="${i === index ? "active" : ""}"></i>`).join("")}</span></span></button>
+    <span class="home-update-controls" aria-label="Left or right bracket keys, or right stick, to browse updates">${padBadge("RS", "[ / ]")}<span class="home-pips" aria-hidden="true">${entries.map((_, i) => `<i class="${i === index ? "active" : ""}"></i>`).join("")}</span></span></button>
   </article>`;
 }
 
@@ -135,6 +135,7 @@ export function mainMenu(
     | Extract<Destination, { kind: "matchIntro" }> = "menu",
   requireStartupInput = false,
 ): Promise<Destination> {
+  const desktop = location.protocol === "tbfc:";
   const debugMenuEnabled = ["localhost", "127.0.0.1", "[::1]"].includes(
     location.hostname,
   );
@@ -246,7 +247,9 @@ export function mainMenu(
         shell.innerHTML =
           title +
           homeTilesMarkup() +
-          (debugMenuEnabled
+          (desktop
+            ? '<button class="home-debug" data-action="quitGame">Quit Game</button>'
+            : debugMenuEnabled
             ? '<button class="home-debug" data-action="debug">Debug</button>'
             : "");
       if (next === "debug")
@@ -290,7 +293,7 @@ export function mainMenu(
           next === "achievements"
             ? `<span>${padBadge("LS")} Page / Scroll</span><span class="mode-carousel-jump"><button data-action="challenge-prev" aria-label="Jump back three challenge pages">${padBadge("LB")}</button><button data-action="challenge-next" aria-label="Jump forward three challenge pages">${padBadge("RB")}</button><span>Jump</span></span><button data-action="challenge-filter">${padBadge("X")} <span data-challenge-filter-label>Filter • All Challenges</span></button><button data-action="challenge-sort">${padBadge("Y")} <span data-challenge-sort-label>Sort • NAME</span></button>${backControl}`
             : next === "settings"
-              ? `${backControl}<span>${padBadge("LS")} Cursor</span><span>${padBadge("RS")} Scroll</span><span>${padBadge("A")} Select</span><span>${padBadge("LB")} ${padBadge("RB")} Category</span>`
+              ? `${backControl}<span>${padBadge("LS")} Cursor</span><span>${padBadge("RS")} Scroll</span><span>${padBadge("A")} Select</span><span>${padBadge("LB")} ${padBadge("RB")} Category</span><button data-setting="reset-category">${padBadge("Y", "Backspace")} Reset to Defaults</button>`
               : isScrollingPage
                 ? `<span>${padBadge("LS")} Cursor</span><span>${padBadge("RS")} Scroll</span>${backControl}`
                 : `${backControl}<span>${padBadge("LS")} ${next === "menu" ? "Cursor" : "Move"}</span><span>${padBadge("A")} Select</span>`;
@@ -381,6 +384,9 @@ export function mainMenu(
         }
       }
       switch (button?.dataset.action) {
+        case "quitGame":
+          if (desktop) window.close();
+          break;
         case "career":
           leave("career");
           break;
@@ -631,9 +637,9 @@ export function mainMenu(
         );
         return;
       }
-      if (screen === "menu" && ["PageUp", "PageDown"].includes(e.key)) {
+      if (screen === "menu" && ["[", "]", "PageUp", "PageDown"].includes(e.key)) {
         e.preventDefault();
-        if (!e.repeat) stepUpdate(e.key === "PageUp" ? -1 : 1);
+        if (!e.repeat) stepUpdate(e.key === "[" || e.key === "PageUp" ? -1 : 1);
         return;
       }
       if (
@@ -666,17 +672,20 @@ export function mainMenu(
       }
       if (
         screen === "achievements" &&
+        (e.key === "[" || e.key === "]")
+      ) {
+        e.preventDefault();
+        if (!e.repeat) challengeCarousel?.step(e.key === "[" ? -3 : 3);
+        return;
+      }
+      if (
+        screen === "achievements" &&
         ["ArrowLeft", "ArrowRight", "PageUp", "PageDown"].includes(e.key)
       ) {
         e.preventDefault();
         challengeCarousel?.step(
           e.key === "ArrowLeft" || e.key === "PageUp" ? -1 : 1,
         );
-        return;
-      }
-      if (screen === "menu" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
-        e.preventDefault();
-        stepUpdate(e.key === "ArrowLeft" ? -1 : 1);
         return;
       }
       if (screen === "loading") {

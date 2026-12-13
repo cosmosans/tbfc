@@ -15,3 +15,7 @@ outputs/production-backup-*.json
 
 # Local sprite-edit recovery snapshots
 tbfc-arcade/sprite-workshop/backups/
+
+# Arcade desktop build outputs
+tbfc-arcade/desktop/game/
+tbfc-arcade/desktop/release/

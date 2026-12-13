@@ -836,7 +836,7 @@ export async function careerHub(
               ".cc-growth-roster [data-notch-count]",
               false,
               true,
-              100,
+              70,
             )
           : animateNotches(scope);
       if (!tiles.length || !c) return notchesFinished;
@@ -1544,7 +1544,8 @@ export async function careerHub(
             : null;
         void animateAttributes();
         if (development) animateXpFlames(development);
-        if (state?.captain && screen === "hub") animateXpFlames(shell);
+        if (state?.captain && screen === "hub" && focus !== "captain-sleep")
+          animateXpFlames(shell);
       }
       const target = shell.querySelector<HTMLElement>(
         focus
@@ -1681,11 +1682,16 @@ export async function careerHub(
           shell.querySelector(".cr-league-notification")?.remove();
           void playLeagueStandings();
         });
-      if (screen === "hub" && tab === "My Career")
+      if (screen === "hub" && tab === "My Career") {
+        if (focus === "captain-sleep") {
+          const reward = shell.querySelector<HTMLElement>(".cc-xp-reward");
+          if (reward) reward.dataset.presented = "true";
+        }
         requestAnimationFrame(() => {
           presentCaptainXp();
           playStandings();
         });
+      }
     }
     async function playLeagueStandings() {
       if (
@@ -2351,31 +2357,6 @@ export async function careerHub(
       }
       if (a === "captain-sleep" && c?.captain && canSleep()) {
         if (shell.querySelector("dialog[open]")) return;
-        const unread = inboxUnread(c);
-        const dialog = document.createElement("dialog");
-        dialog.className = "cc-sleep-dialog";
-        dialog.tabIndex = -1;
-        dialog.innerHTML = `<section class="cc-sleep-panel"><h2>Ready to call it a day?</h2><p>${unread > 0 ? `${unread} unread private messages. You can catch up now or leave them for tomorrow.` : "You’re caught up on your messages."}</p><p>Wake up on ${calendarDate(c, c.day + 1)}.</p></section><div class="menu-legend controller-legend cc-sleep-legend"><button data-action="cancel-sleep">${hint("Esc", "B")} Back</button><button data-action="confirm-sleep">${padBadge("Menu")} Go to Sleep</button></div>`;
-        dialog.onclose = () => {
-          dialog.remove();
-          shell
-            .querySelector<HTMLElement>('[data-action="captain-sleep"]')
-            ?.focus();
-        };
-        shell.append(dialog);
-        dialog.showModal();
-        dialog.focus({ preventScroll: true });
-        return;
-      }
-      if (a === "cancel-sleep") {
-        shell.querySelector<HTMLDialogElement>(".cc-sleep-dialog")?.close();
-        return;
-      }
-      if (
-        a === "confirm-sleep" &&
-        c?.captain &&
-        shell.querySelector(".cc-sleep-dialog[open]")
-      ) {
         advanceCaptainDay(c);
         save();
         audio.menu("success");
@@ -2986,7 +2967,7 @@ export async function careerHub(
         !root.hidden &&
         (!openDialog ||
           openDialog.matches(
-            ".cr-play-dialog, .cr-timeline-dialog, .cc-sleep-dialog, .cc-growth-dialog, .cc-recognition-dialog",
+            ".cr-play-dialog, .cr-timeline-dialog, .cc-growth-dialog, .cc-recognition-dialog",
           ));
       cursor?.update(freeCursor ? p : undefined, now, openDialog ?? root);
       if (!root.hidden && p) {
@@ -3087,8 +3068,7 @@ export async function careerHub(
             openDialog
               .querySelector<HTMLButtonElement>('[data-recognition="award"]')
               ?.click();
-          } else if (openDialog?.matches(".cc-sleep-dialog")) {
-            void action("confirm-sleep").catch(error);
+
           } else if (tab === "Lineup Lab" && screen === "hub")
             shell.querySelector<HTMLButtonElement>("#lu-start")?.click();
           else if (screen === "election")

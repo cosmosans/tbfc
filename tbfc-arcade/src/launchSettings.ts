@@ -57,7 +57,7 @@ const optionRow = (
 const action = (id: string, label: string, description: string) =>
   row(id, label, "→", description);
 export function launchSettingsMarkup() {
-  return `<style>${css}</style><div class="settings-panel"><header class="settings-header"><h1 id="menu-title">Settings</h1></header><nav class="settings-tabbar" aria-label="Settings navigation"><button class="settings-bumper" data-tab-step="-1" aria-label="Previous Settings category">${padBadge("LB")}</button><div class="settings-tabs" role="tablist" aria-label="Settings categories"></div><button class="settings-bumper" data-tab-step="1" aria-label="Next Settings category">${padBadge("RB")}</button></nav><section class="settings-body" role="tabpanel" id="settings-category-panel"></section><div class="settings-reset"><button data-setting="reset-category">Reset category</button><span data-settings-notice role="status"></span></div><section class="settings-confirm tb-confirm" role="alertdialog" aria-modal="true" aria-label="Confirm settings change" hidden></section></div>`;
+  return `<style>${css}</style><div class="settings-panel"><header class="settings-header"><h1 id="menu-title">Settings</h1></header><nav class="settings-tabbar" aria-label="Settings navigation"><button class="settings-bumper" data-tab-step="-1" aria-label="Previous Settings category">${padBadge("LB")}</button><div class="settings-tabs" role="tablist" aria-label="Settings categories"></div><button class="settings-bumper" data-tab-step="1" aria-label="Next Settings category">${padBadge("RB")}</button></nav><section class="settings-body" role="tabpanel" id="settings-category-panel"></section><div class="settings-reset"><span data-settings-notice role="status"></span></div><section class="settings-confirm tb-confirm" role="alertdialog" aria-modal="true" aria-label="Confirm settings change" hidden></section></div>`;
 }
 export function mountLaunchSettings(
   shell: HTMLElement,
@@ -152,9 +152,23 @@ export function mountLaunchSettings(
         )}</div><small>Arcade uses automatic power. Classic preserves manual timing and power. Press A to change a player’s default for new matches.</small></fieldset>` +
         genericRows() +
         settingsControlsGuide();
-    if (category === "graphics")
+    if (category === "graphics") {
       body.insertAdjacentHTML(
+        "beforeend",
+        '<div class="settings-retro">' + renderModeSettingsMarkup() + "</div>",
+      );
+      const host = body.querySelector<HTMLElement>(".settings-retro")!;
+      const preview = host.querySelector(".display-showcase")!;
+      const left = document.createElement("div");
+      left.className = "settings-render-column";
+      preview.replaceWith(left);
+      left.insertAdjacentHTML(
         "afterbegin",
+        '<header class="retro-intro"><h3>RETRO EFFECTS</h3><p>Click the preview below to cycle through different vintage render styles.</p></header>',
+      );
+      left.append(preview);
+      left.insertAdjacentHTML(
+        "beforeend",
         document.fullscreenEnabled
           ? action(
               "fullscreen",
@@ -165,31 +179,20 @@ export function mountLaunchSettings(
             )
           : '<p class="settings-note">Fullscreen is unavailable in this browser. Window size follows your browser window.</p>',
       );
-    if (category === "graphics") {
-      body.insertAdjacentHTML(
-        "beforeend",
-        '<div class="settings-retro">' + renderModeSettingsMarkup() + "</div>",
-      );
-      const host = body.querySelector<HTMLElement>(".settings-retro")!;
-      retro = mountRenderModeSettings(host);
-      host.querySelector(".display-header")?.remove();
-      host.querySelector(".display-existing")?.remove();
-      host.querySelector("[data-render-comfort]")?.setAttribute("hidden", "");
-      host.querySelectorAll(".display-section-label").forEach((el, i) => {
-        if (i > 0) el.remove();
-      });
-      const fixed = ["console-16bit", "pocket-retro"].includes(
-        readRenderPreferences().mode,
-      );
       const scale = body
         .querySelector<HTMLElement>('[data-setting="renderScale"]')!
         .closest("fieldset")!;
-      scale.disabled = fixed;
-      if (fixed)
-        scale.insertAdjacentHTML(
-          "afterend",
-          '<p class="settings-note">This retro mode uses its own pixel resolution. Your world render scale is saved for other modes.</p>',
-        );
+      const panel = host.querySelector(".display-panel")!;
+      const column = document.createElement("div");
+      column.className = "settings-render-column";
+      panel.replaceWith(column);
+      column.append(panel, scale);
+      scale.insertAdjacentHTML(
+        "afterend",
+        '<p class="settings-note" data-scale-note hidden>This retro mode uses its own pixel resolution. Your world render scale is saved for other modes.</p>',
+      );
+      retro = mountRenderModeSettings(host);
+      renderChanged();
     }
     if (category === "audio")
       body.insertAdjacentHTML(
@@ -516,6 +519,12 @@ export function mountLaunchSettings(
     paint(true);
   }
   const keys = (event: KeyboardEvent) => {
+    if (event.key === "Backspace" && !(event.target instanceof HTMLInputElement) && !(event.target instanceof HTMLTextAreaElement)) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat && confirm.hidden) void change("reset-category");
+      return;
+    }
     const box = (event.target as HTMLElement).closest<HTMLElement>(
       "[data-volume-box]",
     );
@@ -540,6 +549,7 @@ export function mountLaunchSettings(
       ?.closest("fieldset");
     if (scale) {
       scale.disabled = fixed;
+      body.querySelector<HTMLElement>("[data-scale-note]")!.hidden = !fixed;
       scale.title = fixed
         ? "Overridden by this mode’s fixed pixel resolution"
         : "";
@@ -614,7 +624,14 @@ export function mountLaunchSettings(
     notice("Saved.");
     return true;
   }
+  let resetHeld = false;
   function controller(pad: Gamepad | undefined, now: number) {
+    const resetPressed = !!pad?.buttons[3]?.pressed;
+    if (resetPressed && !resetHeld && confirm.hidden) {
+      finishVolume();
+      void change("reset-category");
+    }
+    resetHeld = resetPressed;
     const scrollDt = scrollTime
       ? Math.min(0.05, Math.max(0, (now - scrollTime) / 1000))
       : 1 / 60;

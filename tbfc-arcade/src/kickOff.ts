@@ -129,7 +129,7 @@ export function screen<T>(
         e.key !== "Escape"
       )
         return;
-      const shortcut = ({ x: "2", y: "3" } as Record<string, string>)[e.key.toLowerCase()];
+      const shortcut = ({ x: "2", y: "3", "[": "4", "]": "5" } as Record<string, string>)[e.key.toLowerCase()];
       if (shortcut && !e.ctrlKey && !e.metaKey && !e.altKey) {
         const button = root.querySelector<HTMLButtonElement>(
           `[data-pad-button="${shortcut}"]:enabled`,

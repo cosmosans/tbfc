@@ -313,7 +313,7 @@ export function selectLineup(
       : rivalHeadshot(home, name));
     return src
       ? `<img class="lu-headshot" src="${src}" alt="">`
-      : `<span class="lu-headshot-crop">${avatar(name)}</span>`;
+      : `<span class="lu-headshot-crop"><span class="lu-headshot-sprite" style="background-image:url('${portraits[name]}')"></span></span>`;
   };
   return new Promise((resolve) => {
     let carried: string | null = null;
@@ -869,13 +869,11 @@ export function selectLineup(
         );
       if (lab) {
         const chemistryBar = root.querySelector(".lu-chem");
-        if (chemistryBar) {
-          root.querySelector(".lu-layout > div:first-child")!.prepend(chemistryBar);
-        }
         root.classList.toggle("lu-carrying", !!carried);
         const details = root.querySelector<HTMLElement>(".lu-details")!;
         const available = names.filter((name) => !slots.includes(name));
         details.innerHTML = `<h2>Available Burners</h2><p class="lu-pickup-help" aria-live="polite">${carried ? `Carrying ${carried} · Select a position to place. Back to cancel.` : "Pick up a Burner, then place them on the field."}</p><div class="lu-burner-grid">${available.map((name) => `<button class="lu-burner-tile ${carried === name ? "is-carried" : ""}" id="lu-pickup-${names.indexOf(name)}" data-pickup="${name}" aria-label="Pick up ${name}">${headTile(name)}</button>`).join("")}</div>`;
+        if (chemistryBar) details.prepend(chemistryBar);
         root.querySelectorAll<HTMLElement>("[data-slot]").forEach((tile) => {
           const name = slots[Number(tile.dataset.slot)];
           tile.classList.toggle("is-carried", !!name && name === carried);

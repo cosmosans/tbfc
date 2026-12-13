@@ -5284,6 +5284,21 @@ async function start() {
     supportTimer = 0,
     returnRunTime = 0;
   const passCall = el("passCall");
+  const playerCall = passCall.cloneNode(false) as HTMLElement;
+  playerCall.id = "playerCall";
+  playerCall.setAttribute("aria-label", "Player calling to a teammate");
+  passCall.after(playerCall);
+  let playerCallIndex = -1, playerCallUntil = 0;
+  function showPlayerCall(index: number, shot: boolean) {
+    if (playerCallIndex >= 0 && performance.now() < playerCallUntil) return;
+    const phrases = shot
+      ? ["HAVE ONE!", "HIT IT!", "SHOOT!", "SHOOT IT!"]
+      : ["HERE!", "PASS!"];
+    playerCall.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+    playerCallIndex = index;
+    playerCallUntil = performance.now() + 1500;
+    playerCall.hidden = false;
+  }
   let passCallIndex = -1,
     passCallAt = 0,
     passCallCooldown = 0,
@@ -9432,6 +9447,7 @@ async function start() {
       index < 4 &&
       performance.now() >= careerRequestCooldown
     ) {
+      if (index < 2) showPlayerCall(s.actor, index === 1);
       const target = players[s.actor].sprite.position;
       const carrier = players[active].sprite.position;
       const distance = target.distanceTo(carrier);
@@ -17508,6 +17524,22 @@ async function start() {
         ) + "px";
       callout.style.opacity = String(Math.min(1, feedbackTime / 0.22));
     }
+    if (playerCallIndex >= 0) {
+      if (performance.now() >= playerCallUntil || phase !== "play") {
+        playerCallIndex = -1;
+        playerCall.hidden = true;
+      } else {
+        const sprite = players[playerCallIndex].sprite;
+        headScreen.copy(sprite.position)
+          .addScaledVector(screenUp, sprite.scale.y * (1 - sprite.center.y))
+          .project(camera);
+        playerCall.style.left =
+          Math.round(((headScreen.x + 1) * canvas.clientWidth) / 2) + "px";
+        playerCall.style.top =
+          Math.round(((1 - headScreen.y) * canvas.clientHeight) / 2 - 8) + "px";
+      }
+    }
+    passCall.hidden = passCallIndex < 0 || playerCallIndex >= 0;
     if (passCallIndex >= 0) {
       const sprite = players[passCallIndex].sprite;
       headScreen

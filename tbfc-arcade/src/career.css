@@ -1623,10 +1623,10 @@ body:has(> .career-backdrop) #career.cr-slots-open section.cr-panel {
 }
 #career.cr-slots-open section.cr-panel h2 {
   margin: 0 0 1.5vw;
-  color: #fff6ef;
+  color: var(--burner-orange);
   font-size: 2.8vw;
   line-height: 1;
-  text-shadow: 2px 2px #190702;
+  text-shadow: 2px 2px black;
 }
 #career.cr-slots-open .cr-saves {
   display: grid;

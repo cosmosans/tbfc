@@ -39,6 +39,16 @@ test('daily advancement reveals persisted responses without replacing the lineup
  assert.throws(()=>advanceCaptainDay(c),/matchday/);
 });
 
+test('repeated sleep attempts on matchday leave the entire career unchanged',()=>{
+ const c=create();
+ while(c.day<5) advanceCaptainDay(c);
+ const matchday=structuredClone(c);
+ for(let press=0;press<20;press++){
+  assert.throws(()=>advanceCaptainDay(c),/matchday/);
+  assert.deepEqual(c,matchday);
+ }
+});
+
 test('captain saves retain independent identities, daily state and legacy saves without conversion',()=>{
  const store=new Map();
  globalThis.localStorage={getItem:key=>store.get(key)??null,setItem:(key,value)=>store.set(key,value),removeItem:key=>store.delete(key)};

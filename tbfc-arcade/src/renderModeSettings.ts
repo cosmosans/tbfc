@@ -6,25 +6,25 @@ import {
   type RenderEffects,
 } from "./renderModes";
 import { mountRenderModePreview } from "./renderModePreview";
-import { padBadge } from "./screenUI";
+
 import css from "./renderModeSettings.css?inline";
 
 const labels: Record<keyof RenderEffects, string> = {
-  trackingLine: "Tracking line strength",
-  resolution: "Pixel resolution",
-  precision: "Color depth",
-  dithering: "Ordered dithering",
-  scanlines: "Scanline strength",
-  glow: "Phosphor glow",
-  curvature: "Curved glass",
-  vignette: "Edge shading",
-  mask: "RGB phosphor mask",
-  grain: "Tape grain",
-  bleed: "Color bleed",
-  softness: "Image softness",
-  distortion: "Signal drift",
-  grid: "LCD pixel grid",
-  palette: "Pocket palette",
+  trackingLine: "Tracking Line Strength",
+  resolution: "Pixel Resolution",
+  precision: "Color Depth",
+  dithering: "Ordered Dithering",
+  scanlines: "Scanline Strength",
+  glow: "Phosphor Glow",
+  curvature: "Curved Glass",
+  vignette: "Edge Shading",
+  mask: "RGB Phosphor mask",
+  grain: "Tape Grain",
+  bleed: "Color Bleed",
+  softness: "Image Softness",
+  distortion: "Signal Drift",
+  grid: "LCD Pixel Grid",
+  palette: "Pocket Palette",
 };
 const ranges: Partial<Record<keyof RenderEffects, number[]>> = {
   trackingLine: [0, 0.5, 1],
@@ -42,16 +42,12 @@ const ranges: Partial<Record<keyof RenderEffects, number[]>> = {
   grid: [0, 0.06, 0.12, 0.24, 0.4],
 };
 export function renderModeSettingsMarkup() {
-  return `<style>${css}</style><header class="display-header"><div><small>MAKE IT YOUR ARCADE</small><h1 id="menu-title">Settings</h1></div><span class="display-save">SAVED AUTOMATICALLY</span></header><div class="display-layout"><section class="display-showcase" aria-label="Live render mode preview"><div class="display-signal"><span class="signal-dot"></span><span data-preview-status>MATCH LIVE FEED</span><span>WORLD ONLY · CRISP HUD</span></div><div class="display-glass" aria-label="Live match render preview"><video class="display-match-preview" muted autoplay playsinline aria-label="Live match with selected render effects"></video><span class="display-preview-placeholder">CONNECTING TO MATCH…</span><i></i><i></i><i></i><i></i></div><div class="display-caption"><small data-render-era></small><h2 data-render-title></h2><p data-render-description></p><div class="display-dots" aria-hidden="true"></div><p class="pocket-legend" hidden>▲ HOME &nbsp; □ AWAY &nbsp; K KEEPER &nbsp; R REFEREE</p></div></section><section class="display-panel" aria-label="Display settings"><div class="display-section-label">01 / RENDER MODE</div><div data-render-controls></div><div class="display-section-label">02 / COMFORT</div><div data-render-comfort></div><div class="display-section-label">03 / SOUND & MORE</div><nav class="display-existing" aria-label="Other settings"></nav></section></div>`;
+  return `<style>${css}</style><div class="display-layout"><section class="display-showcase" role="button" tabindex="0" data-render-action="mode" aria-label="Next render mode" aria-describedby="render-preview-title"><div class="display-glass" aria-label="Live match render preview"><video class="display-match-preview" muted autoplay playsinline aria-label="Live match with selected render effects"></video><span class="display-preview-placeholder">CONNECTING TO MATCH…</span></div><div class="display-caption"><h2 id="render-preview-title" data-render-title></h2><p data-render-description></p><div class="display-dots" aria-hidden="true"></div><p class="pocket-legend" hidden>▲ HOME &nbsp; □ AWAY &nbsp; K KEEPER &nbsp; R REFEREE</p></div></section><section class="display-panel" aria-label="Display settings"><div data-render-controls></div></section></div>`;
 }
 export function mountRenderModeSettings(shell: HTMLElement) {
   let preferences = readRenderPreferences(),
-    advanced = false,
     compare = false;
-  const captureResult = document.createElement("div");
-  let devExpanded = false;
   const controls = shell.querySelector<HTMLElement>("[data-render-controls]")!;
-  const comfort = shell.querySelector<HTMLElement>("[data-render-comfort]")!;
   function button(action: string, label: string, value = "", extra = "") {
     return `<button type="button" data-render-action="${action}" ${extra}><span>${label}</span><b>${value}</b></button>`;
   }
@@ -62,17 +58,21 @@ export function mountRenderModeSettings(shell: HTMLElement) {
     selected: number | boolean,
     names?: string[],
   ) {
-    const optionLabels = values.map((value, i) => names?.[i] ?? (typeof value === "boolean" ? (value ? "ON" : "OFF") : `${Math.round(value * 100)}%`));
+    const optionLabels = values.map(
+      (value, i) =>
+        names?.[i] ??
+        (typeof value === "boolean"
+          ? value
+            ? "ON"
+            : "OFF"
+          : `${Math.round(value * 100)}%`),
+    );
     const selectedIndex = values.indexOf(selected);
-    return `<fieldset class="settings-options render-options"><legend>${label}</legend><div role="radiogroup" aria-label="${label}">${values.map((value, i) => `<button type="button" role="radio" aria-checked="${value === selected}" data-render-action="${action}" data-render-choice="${i}" ${optionHint(action, i, optionLabels[i], label)}>${optionLabels[i]}</button>`).join("")}</div>${selectedIndex < 0 ? '' : selectedOptionHint(action, selectedIndex, optionLabels[selectedIndex], label)}</fieldset>`;
+    return `<fieldset class="settings-options render-options"><legend>${label}</legend><div role="radiogroup" aria-label="${label}">${values.map((value, i) => `<button type="button" role="radio" aria-checked="${value === selected}" data-render-action="${action}" data-render-choice="${i}" ${optionHint(action, i, optionLabels[i], label)}>${optionLabels[i]}</button>`).join("")}</div>${selectedIndex < 0 ? "" : selectedOptionHint(action, selectedIndex, optionLabels[selectedIndex], label)}</fieldset>`;
   }
   function paint() {
-    devExpanded =
-      shell.querySelector<HTMLDetailsElement>(".display-dev")?.open ??
-      devExpanded;
     const mode = renderModes.find((m) => m.id === preferences.mode)!;
     const effects = { ...mode.defaults, ...preferences.overrides[mode.id] };
-    shell.querySelector("[data-render-era]")!.textContent = mode.era;
     shell.querySelector("[data-render-title]")!.textContent = mode.name;
     shell.querySelector("[data-render-description]")!.textContent =
       mode.description;
@@ -83,32 +83,18 @@ export function mountRenderModeSettings(shell: HTMLElement) {
       mode.id !== "pocket-retro";
     shell.dataset.renderMode = mode.id;
     controls.innerHTML =
-      button(
-        "mode",
-        "‹ &nbsp; Render mode",
-        mode.name + " &nbsp; ›",
-        'aria-label="Render mode: ' +
-          mode.name +
-          '. Use left and right to change"',
-      ) +
       (mode.id !== "clean"
-        ? (mode.id === "console-16bit"
-            ? ""
-            : choices(
-                "intensity",
-                "Effect intensity",
-                [0.35, 0.7, 1],
-                preferences.intensity,
-                ["SUBTLE", "STANDARD", "AUTHENTIC"],
-              )) +
-          button(
-            "advanced",
-            "Fine tune",
-            advanced ? "−" : "+",
-            `aria-expanded="${advanced}"`,
-          )
-        : '<p class="display-note">Original rendering. No retro effects.</p>') +
-      (advanced && mode.id !== "clean"
+        ? mode.id === "console-16bit"
+          ? ""
+          : choices(
+              "intensity",
+              "Effect intensity",
+              [0.35, 0.7, 1],
+              preferences.intensity,
+              ["Subtle", "Standard", "Authentic"],
+            )
+        : "") +
+      (mode.id !== "clean"
         ? '<div class="display-advanced">' +
           mode.controls
             .map((key) => {
@@ -145,42 +131,7 @@ export function mountRenderModeSettings(shell: HTMLElement) {
             })
             .join("") +
           "</div>"
-        : "") +
-      '<div class="display-actions">' +
-      button(
-        "compare",
-        `${padBadge("X")} Hold: Clean`,
-        "",
-        'aria-label="Hold to compare with Clean"',
-      ) +
-      button("reset", "Reset mode") +
-      button("clean", "Use Clean") +
-      "</div>" +
-      (import.meta.env.DEV
-        ? '<details class="display-dev"><summary>Developer comparison</summary>' +
-          button("capture", "Capture six modes & profile") +
-          '<p class="display-note">Same scene and camera. Includes synchronized render timings, not gameplay FPS.</p><div data-render-capture></div></details>'
         : "");
-    const dev = shell.querySelector<HTMLDetailsElement>(".display-dev");
-    if (dev) {
-      dev.open = devExpanded;
-      dev.querySelector("[data-render-capture]")!.replaceWith(captureResult);
-      captureResult.dataset.renderCapture = "";
-    }
-    comfort.innerHTML =
-      button(
-        "motion",
-        "Reduce display motion",
-        preferences.reducedMotion ? "ON" : "SYSTEM",
-        `aria-pressed="${preferences.reducedMotion}"`,
-      ) +
-      button(
-        "flashing",
-        "Reduce display noise",
-        preferences.reducedFlashing ? "ON" : "OFF",
-        `aria-pressed="${preferences.reducedFlashing}"`,
-      ) +
-      '<p class="display-note">System reduced motion is always respected. No CRT flicker or flashing effects.</p>';
   }
   function setCompare(active: boolean) {
     if (compare === active) return;
@@ -194,12 +145,6 @@ export function mountRenderModeSettings(shell: HTMLElement) {
           location.origin,
         ),
       );
-    const status = shell.querySelector("[data-preview-status]")!;
-    status.textContent = active
-      ? "COMPARING · CLEAN"
-      : document.querySelector(".menu-broadcast.feed-live")
-        ? "MATCH LIVE FEED"
-        : "LIVE PREVIEW UNAVAILABLE";
   }
   function change(action: string, direction = 1, choice?: number) {
     const focused = (document.activeElement as HTMLElement)?.dataset
@@ -209,22 +154,6 @@ export function mountRenderModeSettings(shell: HTMLElement) {
       values[
         (values.indexOf(current) + direction + values.length) % values.length
       ];
-    if (action === "capture" && import.meta.env.DEV) {
-      const status = shell.querySelector("[data-render-capture]")!;
-      status.textContent = "Capturing…";
-      const feed = document.querySelector<HTMLIFrameElement>(
-        ".menu-broadcast.feed-live",
-      );
-      if (!feed) {
-        status.textContent = "A live match preview is required.";
-        return;
-      }
-      feed.contentWindow?.postMessage(
-        { type: "tbfc-render-capture" },
-        location.origin,
-      );
-      return;
-    }
     if (action === "mode") {
       preferences.mode = cycle(
         renderModes.map((m) => m.id),
@@ -235,16 +164,11 @@ export function mountRenderModeSettings(shell: HTMLElement) {
         choice === undefined
           ? cycle([0.35, 0.7, 1], preferences.intensity)
           : [0.35, 0.7, 1][choice];
-    else if (action === "advanced") advanced = !advanced;
     else if (action === "motion")
       preferences.reducedMotion = !preferences.reducedMotion;
     else if (action === "flashing")
       preferences.reducedFlashing = !preferences.reducedFlashing;
-    else if (action === "clean") preferences.mode = "clean";
-    else if (action === "reset") {
-      delete preferences.overrides[mode.id];
-      preferences.intensity = 0.7;
-    } else if (mode.controls.includes(action as keyof RenderEffects)) {
+    else if (mode.controls.includes(action as keyof RenderEffects)) {
       const key = action as keyof RenderEffects;
       const value = { ...mode.defaults, ...preferences.overrides[mode.id] }[
         key
@@ -264,7 +188,8 @@ export function mountRenderModeSettings(shell: HTMLElement) {
     } else return;
     saveRenderPreferences(preferences);
     paint();
-    shell
+    if (document.activeElement?.matches(".display-showcase")) return;
+    controls
       .querySelector<HTMLButtonElement>(
         `[data-render-action="${focused || action}"]`,
       )
@@ -295,6 +220,15 @@ export function mountRenderModeSettings(shell: HTMLElement) {
   };
   const up = () => setCompare(false);
   const keydown = (event: KeyboardEvent) => {
+    if (
+      (event.key === "Enter" || event.key === " ") &&
+      (event.target as HTMLElement).matches(".display-showcase")
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat) change("mode");
+      return;
+    }
     if (event.key.toLowerCase() === "x") {
       event.preventDefault();
       setCompare(true);
@@ -317,44 +251,12 @@ export function mountRenderModeSettings(shell: HTMLElement) {
     if (
       event.origin !== location.origin ||
       event.source !== feed?.contentWindow ||
-      !["tbfc-render-fallback", "tbfc-render-capture-result"].includes(
-        event.data?.type,
-      )
+      event.data?.type !== "tbfc-render-fallback"
     )
       return;
-    if (
-      import.meta.env.DEV &&
-      event.data.type === "tbfc-render-capture-result"
-    ) {
-      const host = shell.querySelector("[data-render-capture]");
-      if (
-        !host ||
-        typeof event.data.image !== "string" ||
-        !event.data.image.startsWith("data:image/png;base64,")
-      )
-        return;
-      host.textContent = "";
-      const link = document.createElement("a");
-      link.href = event.data.image;
-      link.download = "tbfc-render-mode-comparison.png";
-      link.textContent = "Download six-mode comparison";
-      host.append(link);
-      const table = document.createElement("p");
-      table.className = "display-note";
-      table.textContent = event.data.timings
-        .map(
-          (t: { mode: string; renderMs: number }) =>
-            `${t.mode}: ${t.renderMs.toFixed(1)} ms`,
-        )
-        .join(" · ");
-      host.append(table);
-      return;
-    }
     preferences.mode = "clean";
     saveRenderPreferences(preferences);
     paint();
-    shell.querySelector("[data-preview-status]")!.textContent =
-      "DISPLAY RESET TO CLEAN";
   };
   shell.addEventListener("click", click);
   shell.addEventListener("pointerdown", down);
@@ -366,9 +268,6 @@ export function mountRenderModeSettings(shell: HTMLElement) {
   window.addEventListener("message", fallback);
   paint();
   const disposePreview = mountRenderModePreview(shell);
-  const status = shell.querySelector("[data-preview-status]")!;
-  if (!document.querySelector(".menu-broadcast.feed-live"))
-    status.textContent = "LIVE PREVIEW UNAVAILABLE";
   return {
     adjust(direction: number) {
       const action = (document.activeElement as HTMLElement)?.dataset

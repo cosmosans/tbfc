@@ -4,6 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "desktop:build": "node scripts/split-stadium-assets.mjs && node tbfc-arcade/desktop/build.mjs && node --test tbfc-arcade/desktop/assets.test.mjs",
+    "desktop:smoke": "npm run desktop:build && npm --prefix tbfc-arcade/desktop run smoke",
+    "desktop:start": "npm run desktop:build && npm --prefix tbfc-arcade/desktop start",
+    "desktop:win": "npm run desktop:build && npm --prefix tbfc-arcade/desktop run win",
+    "desktop:mac": "npm run desktop:build && npm --prefix tbfc-arcade/desktop run mac",
     "predev": "node scripts/split-stadium-assets.mjs",
     "dev": "vite --host 127.0.0.1",
     "prebuild": "node scripts/split-stadium-assets.mjs",

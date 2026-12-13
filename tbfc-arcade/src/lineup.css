@@ -264,7 +264,7 @@
   background: transparent;
   border-color: transparent;
 }
-.lu-marker span:last-child {
+.lu-marker > span:last-child {
   background: #110d0c;
   line-height: 1.2;
   padding: 1px 4px;
@@ -350,7 +350,7 @@
   padding: 22px;
   background: #171414;
   color: #fff6da;
-  border: 2px solid #ca5126;
+  border: .1vw solid #ca5126;
   border-radius: 4px;
   font: inherit;
 }
@@ -372,7 +372,7 @@
 }
 #lineup .lu-sim-confirm > section {
   padding: clamp(20px, 2.5vw, 40px);
-  border: 2px solid var(--burner-orange, #ed5b23);
+  border: .1vw solid var(--burner-orange, #ed5b23);
   background: rgb(0 0 0 / 92%);
   text-align: center;
 }
@@ -403,7 +403,7 @@
   grid-template-columns: minmax(0, 1.55fr) minmax(190px, 0.85fr);
 }
 .lu-details {
-  border: 2px solid var(--burner-orange);
+  border: .1vw solid var(--burner-orange);
   background: rgb(0 0 0 / 75%);
   padding: 12px 16px;
   align-self: start;
@@ -1222,7 +1222,7 @@
   box-sizing: border-box;
   padding: 0;
   min-height: 0;
-  border: 4px solid var(--burner-orange);
+  border: .1vw solid var(--burner-orange);
   background: transparent;
   display: block;
   overflow: visible;
@@ -1349,7 +1349,7 @@
   margin-top: 0;
 }
 #career #lineup[data-lineup-lab] .lu-bench [data-slot] {
-  border: 4px solid var(--burner-orange);
+  border: .1vw solid var(--burner-orange);
 }
 #career #lineup[data-lineup-lab] :is(.lu-pickup-target, .lu-drop-target) {
   border-color: var(--burner-orange);
@@ -1465,7 +1465,7 @@
   display: block;
   margin: 0;
   padding: 18px;
-  border: 2px solid #ca5126;
+  border: .1vw solid #ca5126;
   background: rgba(0, 0, 0, 0.7);
   max-height: none;
   overflow: visible;
@@ -1627,4 +1627,22 @@
   zoom: 1;
   transform: none;
   margin: 0;
+}
+
+/* Isolate fallback head crops from full-body avatar layout and animation. */
+.lu-headshot-crop .lu-headshot-sprite {
+  position: absolute;
+  display: block;
+  width: 178.571429%;
+  height: 192.307692%;
+  left: -39.285714%;
+  top: -5.769231%;
+  background-size: auto 100%;
+  background-position: left top;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.lu-field-headshot > .lu-headshot-crop {
+  width: 100%;
+  height: 100%;
 }

@@ -53,7 +53,7 @@ export const renderModes: {
     name: "CLEAN",
     era: "THE ORIGINAL",
     description:
-      "Crisp pixel-art footballers, clean 3D environments and natural stadium lighting.",
+      "Crisp pixel-art players, clean 3D environments, and natural environment lighting.",
     defaults: { ...base },
     controls: [],
   },
@@ -61,8 +61,7 @@ export const renderModes: {
     id: "arcade-crt",
     name: "ARCADE CRT",
     era: "INSERT COIN · 1994",
-    description:
-      "Warm phosphor glow, fine scanlines and gently curved glass. Your favourite corner of the arcade.",
+    description: "Warm phosphor glow, fine scanlines and gently curved glass.",
     defaults: {
       ...base,
       trackingLine: 0.5,
@@ -86,7 +85,7 @@ export const renderModes: {
     name: "SCANLINES",
     era: "LESS IS MORE",
     description:
-      "Classic horizontal scanlines. Original colors, crisp sprites, nothing between you and the football.",
+      "Classic horizontal scanlines with original colors and crisp sprites.",
     defaults: { ...base, scanlines: 0.22 },
     controls: ["scanlines"],
   },
@@ -95,7 +94,7 @@ export const renderModes: {
     name: "16-BIT CONSOLE",
     era: "BLOW ON THE CARTRIDGE",
     description:
-      "Chunky pixels, limited color depth and a whole stadium that feels like a lost console classic.",
+      "Chunky pixels, limited color depth and a classic console feel.",
     defaults: { ...base, resolution: 360, precision: 5, dithering: true },
     controls: ["resolution", "precision", "dithering"],
   },
@@ -103,8 +102,7 @@ export const renderModes: {
     id: "vhs",
     name: "VHS",
     era: "PLEASE REWIND",
-    description:
-      "Thursday night football, recorded straight onto an old videotape. Soft color, gentle grain, all the memories.",
+    description: "Soft color and gentle grain, recorded onto an old videotape.",
     defaults: {
       ...base,
       grain: 0.035,
