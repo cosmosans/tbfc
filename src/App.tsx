@@ -134,6 +134,12 @@ import { withCleanSheets } from "./cleanSheets";
 export default function App() {
   const manageModeKey = "tbfc-manage-mode";
   const location = useLocation();
+  useEffect(() => {
+    if (location.pathname !== "/arcade") return;
+    const previous = document.title;
+    document.title = "Turf Burners Arcade";
+    return () => { document.title = previous; };
+  }, [location.pathname]);
   const [needsFullClub, setNeedsFullClub] = useState(
     () =>
       location.pathname !== "/" ||
@@ -856,7 +862,7 @@ export default function App() {
           ← Back to TBFC
         </Button>
         <iframe
-          title="TBFC Arcade"
+          title="Turf Burners Arcade"
           src="/tbfc-arcade/play.html"
           allow="autoplay; gamepad; fullscreen"
           onLoad={(event) => event.currentTarget.focus()}

@@ -312,7 +312,9 @@ body:has(#main-menu[data-screen="settings"]) > .menu-broadcast.feed-live {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  /* The live canvas follows the window aspect ratio, including 16:10 displays. */
+  object-fit: cover;
+  object-position: center;
   pointer-events: none;
 }
 .display-preview-placeholder {

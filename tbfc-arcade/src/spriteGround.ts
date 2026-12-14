@@ -22,3 +22,40 @@ export function spriteGroundPadding(image:CanvasImageSource&{width:number;height
  }
  return pads[Math.min(row,pads.length-1)]?.[baseline?0:Math.min(column,columns-1)]??2
 }
+
+type SheetImage = CanvasImageSource & {width:number;height:number}
+const standingHeights = new WeakMap<SheetImage,number>()
+
+// Read the first south-facing pose once. Measuring each animated frame would
+// stretch crouches and shrink jumps, raised arms, and costume effects.
+function standingHeight(image:SheetImage, cell:number):number {
+  const cached=standingHeights.get(image)
+  if(cached!==undefined)return cached
+  let height=0
+  if(Number.isInteger(cell) && cell>0 && cell<=image.width && cell<=image.height){
+    const canvas=document.createElement('canvas')
+    canvas.width=canvas.height=cell
+    const ctx=canvas.getContext('2d')
+    if(ctx)try{
+      ctx.drawImage(image,0,0,cell,cell,0,0,cell,cell)
+      const data=ctx.getImageData(0,0,cell,cell).data
+      let top=cell,bottom=-1
+      for(let y=0;y<cell;y++)for(let x=0;x<cell;x++){
+        if(data[(y*cell+x)*4+3]<=24)continue
+        top=Math.min(top,y)
+        bottom=y
+        break
+      }
+      height=Math.max(0,bottom-top+1)
+    }catch{ /* Unreadable textures use normal gameplay pixel scale. */ }
+  }
+  standingHeights.set(image,height)
+  return height
+}
+
+export function celebrationSize(base:number,cell:number,idle:SheetImage,reference:SheetImage,referenceCell:number):number {
+  const normal=standingHeight(idle,idle.height)
+  const pose=standingHeight(reference,referenceCell)
+  const ratio=normal && pose ? normal/pose : 1
+  return base*cell/48*(ratio>=0.75 && ratio<=2 ? ratio : 1)
+}

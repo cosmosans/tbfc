@@ -247,9 +247,7 @@ export function mainMenu(
         shell.innerHTML =
           title +
           homeTilesMarkup() +
-          (desktop
-            ? '<button class="home-debug" data-action="quitGame">Quit Game</button>'
-            : debugMenuEnabled
+          (!desktop && debugMenuEnabled
             ? '<button class="home-debug" data-action="debug">Debug</button>'
             : "");
       if (next === "debug")
@@ -288,7 +286,7 @@ export function mainMenu(
         const isScrollingPage = next === "changeLog" || next === "achievements";
         const backControl = canBack
           ? `<button data-action="back">${padBadge("B")} Back</button>`
-          : "";
+          : `<button data-action="quitGame">${padBadge("B")} QUIT GAME</button>`;
         const navigationControls =
           next === "achievements"
             ? `<span>${padBadge("LS")} Page / Scroll</span><span class="mode-carousel-jump"><button data-action="challenge-prev" aria-label="Jump back three challenge pages">${padBadge("LB")}</button><button data-action="challenge-next" aria-label="Jump forward three challenge pages">${padBadge("RB")}</button><span>Jump</span></span><button data-action="challenge-filter">${padBadge("X")} <span data-challenge-filter-label>Filter • All Challenges</span></button><button data-action="challenge-sort">${padBadge("Y")} <span data-challenge-sort-label>Sort • NAME</span></button>${backControl}`
@@ -363,7 +361,31 @@ export function mainMenu(
       if (button && button !== document.activeElement)
         button.focus({ preventScroll: true });
     };
+    let quitDialog: HTMLDialogElement | null = null;
+    function askQuit() {
+      if (screen !== "menu" || quitDialog) return;
+      const dialog = document.createElement("dialog");
+      quitDialog = dialog;
+      dialog.className = "menu-quit-modal";
+      dialog.setAttribute("aria-labelledby", "quit-question");
+      dialog.innerHTML = `<form method="dialog">
+        <p id="quit-question">Are you sure you want to quit Turf Burners Arcade?</p>
+        <button value="cancel" autofocus>CANCEL</button>
+        <button value="quit">QUIT</button>
+      </form>`;
+      dialog.onclose = () => {
+        dialog.remove();
+        quitDialog = null;
+        if (desktop && dialog.returnValue === "quit") window.close();
+      };
+      shell.append(dialog);
+      dialog.showModal();
+    }
+    function focusQuitChoice(right: boolean) {
+      quitDialog?.querySelector<HTMLButtonElement>(right ? '[value="quit"]' : '[value="cancel"]')?.focus();
+    }
     shell.onclick = (e) => {
+      if (quitDialog) return;
       const button = (e.target as HTMLElement).closest<HTMLButtonElement>(
         "button:enabled",
       );
@@ -385,7 +407,7 @@ export function mainMenu(
       }
       switch (button?.dataset.action) {
         case "quitGame":
-          if (desktop) window.close();
+          askQuit();
           break;
         case "career":
           leave("career");
@@ -623,6 +645,18 @@ export function mainMenu(
       }
     }
     root.onkeydown = (e) => {
+      if (quitDialog) {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          focusQuitChoice(e.key === "ArrowRight");
+        }
+        return;
+      }
+      if (screen === "menu" && e.key === "Escape") {
+        e.preventDefault();
+        if (!e.repeat) askQuit();
+        return;
+      }
       if (screen === "menu" && e.key.startsWith("Arrow")) {
         e.preventDefault();
         moveHome(
@@ -767,6 +801,18 @@ export function mainMenu(
       }
       const pad = menuPad(),
         dir = pad ? menuDirection(pad) : "";
+      if (quitDialog) {
+        const back = !!pad?.buttons[1]?.pressed;
+        const down = confirm(pad);
+        if (back && !backHeld) quitDialog.close();
+        else if (down && !held) quitDialog.querySelector<HTMLButtonElement>("button:focus")?.click();
+        else if (dir !== direction && (dir === "l" || dir === "r")) focusQuitChoice(dir === "r");
+        direction = dir;
+        backHeld = back;
+        held = down;
+        frame = requestAnimationFrame(poll);
+        return;
+      }
       if (screen === "loading") {
         const a = !!pad?.buttons.some(button => button.pressed);
         if (loadingComplete && a && !loadingAHeld)
@@ -844,7 +890,8 @@ export function mainMenu(
       direction = dir;
       const down = confirm(pad),
         back = !!pad?.buttons[1]?.pressed;
-      if (
+      if (screen === "menu" && back && !backHeld) askQuit();
+      else if (
         back &&
         !backHeld &&
         (screen === "settings" ||

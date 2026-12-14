@@ -1,0 +1,24 @@
+.studio-ident {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+.studio-ident canvas {
+  width: min(100vw, 177.777778dvh);
+  height: min(100dvh, 56.25vw);
+  image-rendering: auto;
+  /* Fade inside the artwork so the edges meet black at any window height. */
+  mask-image: linear-gradient(to bottom, transparent, black 9%, black 91%, transparent);
+}
+/* Preserve the original click target and accessible name without a visible prompt. */
+.studio-ident-skip {
+  position: absolute;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: 90px;
+  height: 42px;
+  opacity: 0;
+}

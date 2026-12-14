@@ -2,6 +2,7 @@ const { app, BrowserWindow, dialog, Menu, net, protocol, session } = require('el
 const path = require('node:path');
 const { entry, assetURL } = require('./assets.cjs');
 
+app.setName('Turf Burners Arcade');
 // Keep Chromium storage independent of the install path, title and build number.
 app.setPath('userData', path.join(app.getPath('appData'), 'TBFCArcade'));
 protocol.registerSchemesAsPrivileged([{
@@ -20,8 +21,12 @@ async function launch() {
   });
   session.defaultSession.setPermissionRequestHandler((_contents, _permission, respond) => respond(false));
   Menu.setApplicationMenu(null);
+  // Development launches use Electron's own executable and bundle icon.
+  const devIcon = path.join(__dirname, process.platform === 'darwin' ? 'build/dock.png' : '../src/art/ground/crest.png');
+  if (!app.isPackaged) app.dock?.setIcon(devIcon);
   game = new BrowserWindow({
-    title: 'Turf Burners FC: Arcade Soccer',
+    ...(!app.isPackaged && { icon: devIcon }),
+    title: 'Turf Burners Arcade',
     width: 1280, height: 720, useContentSize: true,
     backgroundColor: '#000000', fullscreen: !process.argv.includes('--windowed'),
     webPreferences: {
@@ -59,7 +64,7 @@ if (!app.requestSingleInstanceLock()) {
   });
   app.on('window-all-closed', () => app.quit());
   app.whenReady().then(launch).catch(error => {
-    dialog.showErrorBox('Could not start Arcade Soccer', error.message);
+    dialog.showErrorBox('Could not start Turf Burners Arcade', error.message);
     app.quit();
   });
 }

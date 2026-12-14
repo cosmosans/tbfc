@@ -47,7 +47,6 @@ export function spriteViewer():Promise<void>{
  function frameCount(){if(isReaction())return reactionSpec()?.frames??1;const d=dimensions();return !d?0:d.rows===1&&d.columns===8&&([0,8].includes(slot)||slots[slot]==='Keeper idle')?1:d.columns}
  function sheetUrl(file:string|null){
   if(!file)return ''
-  if(isReaction())return art[`./art/${file}`]
   const folder=kitFolders[teams[team].name]
   const secondary=kitSelect.value==='secondary' && secondarySheets[`./art/${folder}/${file}`]
   return secondary || art[`./art/${file}`]

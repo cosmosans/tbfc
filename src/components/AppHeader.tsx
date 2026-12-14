@@ -161,7 +161,7 @@ export default function AppHeader({
               Turf Burners FC
             </Typography>
           </Brand>
-          <IconButton onClick={onArcade} aria-label="Play TBFC Arcade" title="Play TBFC Arcade"
+          <IconButton onClick={onArcade} aria-label="Play Turf Burners Arcade" title="Play Turf Burners Arcade"
             sx={{ ml: "auto", color: "#fff", width: 44, height: 44 }}>
             <SportsEsportsIcon />
           </IconButton>

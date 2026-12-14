@@ -26,7 +26,7 @@ export async function buildCatalog(root){
  if(team.name===teamNames[0]){for(const [label,spec] of Object.entries(reactions[player.name]??{}))animations[label]={...spec,status:'Individual',reaction:true};if(player.name==='José')animations['Bicycle kick']={file:'jose-overhead.png',cell:48,rows:8,columns:9,status:'Individual'}}
  for(const kit of ['Primary','Secondary'])for(const [label,spec] of Object.entries(animations)){
  let file=spec.file,secondary=false;
- if(file&&kit==='Secondary'&&!spec.reaction){const folder=folders[teamNames.indexOf(team.name)];if(folder){try{await access(resolve(art,folder,file));file=folder+'/'+file;secondary=true}catch{}}}
+ if(file&&kit==='Secondary'){const folder=folders[teamNames.indexOf(team.name)];if(folder){try{await access(resolve(art,folder,file));file=folder+'/'+file;secondary=true}catch{}}}
  const dimensions=spec.cell?spec:catalog.dimensions[spec.file]??(spec.file==='spencer-goal-stand.png'?{cell:68,rows:8,columns:11}:null);
  const rotation=!spec.reaction&&dimensions?.rows===1&&dimensions?.columns===8&&['Idle (rotations)','Standing celebration','Keeper idle'].includes(label);
  entries.push({id:JSON.stringify([team.name,player.name,kit,label]),team:team.name,player:player.name,kit,label,file,dimensions:dimensions?{cell:dimensions.cell,columns:dimensions.columns,rows:dimensions.rows}:null,frames:spec.reaction?spec.frames:rotation?1:dimensions?.columns??0,directions:spec.reaction?1:rotation?8:dimensions?.rows??1,rotation,reaction:!!spec.reaction,fps:spec.fps??12,status:spec.status,note:spec.note??'',fallback:kit==='Secondary'&&!secondary});
@@ -40,7 +40,9 @@ export function spriteWorkshopDev(){let root,cache,queue=Promise.resolve();const
  const send=(status,value)=>{res.statusCode=status;res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.end(JSON.stringify(value))};
  const host=req.headers.host??'';if(!/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)||req.headers.origin&&!['http://'+host,'https://'+host].includes(req.headers.origin))return send(403,{error:'Open Sprite Workshop on localhost.'});
  const run=async()=>{try{
- cache??=await buildCatalog(root);const {entries,valid,art}=cache;
+ // Discover newly added secondary sheets when the Workshop reloads.
+ if(!cache || (req.method==='GET' && url.pathname.endsWith('/catalog')))cache=await buildCatalog(root);
+ const {entries,valid,art}=cache;
  const statePath=resolve(root,'tbfc-arcade/sprite-workshop/launch-ready.json');
  const state=await readFile(statePath,'utf8').then(JSON.parse).catch(e=>{if(e.code==='ENOENT')return {};throw e});
  if(req.method==='GET'&&url.pathname.endsWith('/catalog')){

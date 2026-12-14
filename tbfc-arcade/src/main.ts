@@ -261,7 +261,7 @@ import {
   broadcastStarters,
 } from "./menuBroadcast";
 import { hint, reveal, padBadge } from "./screenUI";
-import { spriteGroundPadding } from "./spriteGround";
+import { celebrationSize, spriteGroundPadding } from "./spriteGround";
 import { createChipBins } from "./chipBins";
 import { practiceMenu } from "./tutorial/practiceMenu";
 import { TutorialDirector } from "./tutorial/director";
@@ -498,7 +498,7 @@ import blueRun from "./art/stars-run.png?url";
 import meghan_idle from "./art/meghan-new-idle.png?url";
 import meghan_run from "./art/meghan-new-run.png?url";
 const burnerHomeSheets = import.meta.glob<string>(
-  "./art/{bjorn,chris,daniel,jan,jeremy,jose,mandy,meghan,nadia,nelson,pam,spencer,steven,stubbs}-*.png",
+  "./art/{bjorn,chris,daniel,felipe,jan,jeremy,jose,mandy,meghan,nadia,nelson,pam,spencer,steven,stubbs}-*.png",
   { eager: true, query: "?url", import: "default" },
 );
 const burnerWhiteSheets = import.meta.glob<string>("./art/away-preview/*.png", {
@@ -2710,13 +2710,6 @@ async function start() {
             : undefined,
     );
     if (name === "Sean" && !street) actor.maps[0].userData.seanKeeper = true;
-    if (
-      name === "Sean" ||
-      name === "Daniel" ||
-      name === "Stubbs" ||
-      name === "Bjorn"
-    )
-      actor.maps[0].userData.celebrationScale = 1;
     return actor;
   };
   const trainingSheets = [trainingIdle, trainingRun, trainingKick];
@@ -2757,26 +2750,6 @@ async function start() {
       art?.reaction,
       art?.reactionFlash,
     );
-    if (club.name === "Fleet Feet FC" && !rivalWomen[club.name].has(name))
-      actor.maps[0].userData.celebrationScale = 0.84;
-    if (club.name === "Barely United")
-      actor.maps[0].userData.celebrationScale = 1;
-    if (club.name === "Onsider Trading FC" && rivalWomen[club.name].has(name))
-      actor.maps[0].userData.celebrationScale = 1;
-    if (
-      club.name === "Inter Your Mom" ||
-      club.name === "Net Six & Chill" ||
-      club.name === "Atlético Espresso" ||
-      club.name === "Whiff City FC" ||
-      club.name === "Shooting Stars FC" ||
-      club.name === "Trash Pandas FC" ||
-      club.name === "Grass Assassins" ||
-      club.name === "Crossbar Cowboys" ||
-      club.name === "Goal Diggers" ||
-      club.name === "Cleatwood Mac" ||
-      club.name === "Sweeper Creepers FC"
-    )
-      actor.maps[0].userData.celebrationScale = 1;
     if (art?.stand && art.support) {
       const [stand, support] = await Promise.all(
         [art.stand, art.support].map(celebrationSheet),
@@ -2790,8 +2763,6 @@ async function start() {
         map.userData.directionalCelebration = true;
         map.repeat.set(cell / map.image.width, 1 / 8);
       }
-      if (club.name === "Goal Dancers FC" && rivalWomen[club.name].has(name))
-        run.userData.useNativeRunScale = true;
       fleetCelebrations.set(actor.maps[0], { run, stand, support });
     }
     return actor;
@@ -4145,7 +4116,6 @@ async function start() {
   }
   pamSkateGoal.repeat.set(1 / 13, 1 / 8);
   pamSkateGoal.userData.cell = 68;
-  pamSkateGoal.userData.useNativeRunScale = true;
   pamSkateGoal.userData.directionalRun = true;
   joseOverhead.repeat.y = 1 / 8;
   mandyGoal.repeat.set(68 / mandyGoal.image.width, 1 / 8);
@@ -4161,7 +4131,6 @@ async function start() {
     map.userData.directionalCelebration = true;
     map.repeat.set(72 / map.image.width, 1 / 8);
   }
-  felipeGoalRun.userData.useNativeRunScale = true;
   const spencerGoalStand = await celebrationSheet(spencerGoalStandUrl);
   spencerGoalStand.repeat.set(68 / spencerGoalStand.image.width, 1 / 8);
   spencerGoalStand.userData.cell = 68;
@@ -4205,7 +4174,6 @@ async function start() {
     T.Texture,
     { run: T.Texture; stand: T.Texture; support: T.Texture }
   >();
-  greenGroup.userData.greenKeeperGroup = true;
   const supportMaps = new WeakMap<
     typeof sean,
     { source: T.Texture; map: T.Texture }
@@ -16669,7 +16637,9 @@ async function start() {
       ) {
         spiderIdle.offset.x = ((actor.face + screenRotation() + 8) % 8) / 8;
         actor.sprite.material.map = spiderIdle;
-        actor.sprite.scale.setScalar(cinematicPlayerSize);
+        actor.sprite.scale.setScalar(
+          celebrationSize(cinematicPlayerSize, 48, actor.maps[0].image, spiderGoalStand.image, spiderGoalStand.userData.cell),
+        );
         actor.sprite.center.set(
           0.5,
           spriteGroundPadding(
@@ -16703,26 +16673,12 @@ async function start() {
             (7 - ((actor.face + screenRotation() + 8) % 8)) / 8,
           );
         actor.sprite.material.map = runCelebration;
-        const celebrationScale = actor.maps[0].userData.celebrationScale as
-          | number
-          | undefined;
-        if (celebrationScale)
-          actor.sprite.scale.setScalar(
-            ((cinematicPlayerSize * cell) / 48) * celebrationScale,
-          );
-        else if (
-          cell === 50 ||
-          cell === 54 ||
-          actor.displayName === "Jan" ||
-          actor.displayName === "Nadia" ||
-          actor.displayName === "Jules" ||
-          actor.displayName === "Mina" ||
-          runCelebration.userData.useNativeRunScale ||
-          runCelebration === meghanSkate ||
-          runCelebration === spiderRun
-        )
-          actor.sprite.scale.setScalar((cinematicPlayerSize * cell) / 48);
-        else actor.sprite.scale.setScalar(cinematicPlayerSize);
+        // Use the standing pose for the entire scorer sequence, including slides.
+        // Meghan switches out of her hockey costume before the standing pose.
+        const reference = runCelebration === meghanSkate ? runCelebration : goalMap ?? runCelebration;
+        actor.sprite.scale.setScalar(
+          celebrationSize(cinematicPlayerSize, cell, actor.maps[0].image, reference.image, reference.userData.cell ?? 48),
+        );
         actor.sprite.center.set(
           0.5,
           spriteGroundPadding(
@@ -16769,26 +16725,9 @@ async function start() {
             (7 - ((actor.face + screenRotation() + 8) % 8)) / 8;
         actor.sprite.material.map = groupMap;
         const rows = groupMap.image.height / cell;
-        const celebrationScale = actor.maps[0].userData.celebrationScale as
-          | number
-          | undefined;
-        if (celebrationScale)
-          actor.sprite.scale.setScalar(
-            ((cinematicPlayerSize * cell) / 48) * celebrationScale,
-          );
-        else if (
-          groupMap.userData.greenKeeperGroup ||
-          cell === 50 ||
-          cell === 54 ||
-          actor.displayName === "Jan" ||
-          actor.displayName === "Nadia" ||
-          actor.displayName === "Jeremy" ||
-          actor.displayName === "Mandy" ||
-          actor.displayName === "Jules" ||
-          actor.displayName === "Mina"
-        )
-          actor.sprite.scale.setScalar((cinematicPlayerSize * cell) / 48);
-        else actor.sprite.scale.setScalar(cinematicPlayerSize);
+        actor.sprite.scale.setScalar(
+          celebrationSize(cinematicPlayerSize, cell, actor.maps[0].image, groupMap.image, groupMap.userData.cell ?? 48),
+        );
         actor.sprite.center.set(
           0.5,
           spriteGroundPadding(
@@ -16821,26 +16760,9 @@ async function start() {
         goalMap.offset.x = frame / frames;
         actor.sprite.material.map = goalMap;
         const rows = goalMap.image.height / cell;
-        const celebrationScale = actor.maps[0].userData.celebrationScale as
-          | number
-          | undefined;
-        if (celebrationScale)
-          actor.sprite.scale.setScalar(
-            ((cinematicPlayerSize * cell) / 48) * celebrationScale,
-          );
-        else if (
-          cell === 50 ||
-          cell === 54 ||
-          actor.displayName === "Jan" ||
-          actor.displayName === "Nadia" ||
-          actor.displayName === "Jeremy" ||
-          actor.displayName === "Mandy" ||
-          actor.displayName === "Jules" ||
-          actor.displayName === "Mina" ||
-          goalMap === spiderGoalStand
-        )
-          actor.sprite.scale.setScalar((cinematicPlayerSize * cell) / 48);
-        else actor.sprite.scale.setScalar(cinematicPlayerSize);
+        actor.sprite.scale.setScalar(
+          celebrationSize(cinematicPlayerSize, cell, actor.maps[0].image, goalMap.image, goalMap.userData.cell ?? 48),
+        );
         actor.sprite.center.set(
           0.5,
           spriteGroundPadding(

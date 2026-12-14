@@ -1,4 +1,4 @@
-# Turf Burners FC Arcade Soccer 1.0.0
+# Turf Burners Arcade 1.0.0
 
 Run from the repository root with Node 22.23.1 and npm. The desktop tools are
 isolated so the website and iOS builds don't need Electron.
@@ -41,7 +41,10 @@ The profile lives under %APPDATA% on Windows and ~/Library/Application Support
 on macOS. Browser saves are separate. The profile is shared by desktop launches
 under one OS login. Do not sync the whole Chromium profile to Steam Cloud.
 
-Before public distribution, verify installed builds on each target, replace
-default Electron branding, configure release signing and macOS notarization,
+The packaged icons in `build/crest.icns` and `build/crest.ico` use the same
+pixel-art crest as `../src/art/ground/crest.png`. Regenerate both if it changes.
+
+Before public distribution, verify installed builds on each target,
+configure release signing and macOS notarization,
 and test launch options and controller behavior via a private Steam branch.
 Steamworks achievements, per-account saves and Cloud integration are separate work.
